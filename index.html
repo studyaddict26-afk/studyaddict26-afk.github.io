@@ -5878,6 +5878,8 @@
     word-break: keep-all;
   }
   .cd-promo { margin: 0 0 20px 0; }
+  .cd-promo-pre { margin-bottom: 8px; font-size: 1.05rem; font-weight: 800; line-height: 1.5; color: #0D2155; word-break: keep-all; }
+  .cd-plain { color: var(--green-deep); font-weight: 700; }
   .cd-promo-head { font-size: 1.05rem; font-weight: 800; line-height: 1.5; word-break: keep-all; }
   .cd-scope { margin-left: 12px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; }
   .cd-promo-sub { margin-top: 6px; font-size: 0.86rem; color: var(--ink-soft); word-break: keep-all; }
@@ -7617,6 +7619,7 @@
   .fee-sum-more { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-soft); }
   .fee-sum-more::before, .fee-sum-more::after { content: ""; flex: 1; height: 1px; background: var(--line-dark); }
   .prog-detail .cd-promo-head { font-size: 0.95rem; }
+  .prog-detail .cd-promo-pre { font-size: 0.95rem; margin-bottom: 6px; }
   .prog-detail .cd-promo-sub { font-size: 0.76rem; }
   .prog-detail .ci-reco-label { font-size: 0.6rem; }
   .prog-detail .reco-grid { gap: 8px; }
@@ -8926,12 +8929,12 @@
           <div class="apply-pgroup"><div class="apply-pgroup-t">수학 클리닉</div><div class="apply-pgroup-row">
             <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 클리닉 4주 8회 (주 2회, 1회 2시간, 60만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 8회</b><em>주 2회, 1회 2시간</em></span><span class="apply-prog-p">60만원</span></label>
             <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 38만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b><em>주 1회, 1회 2시간 30분</em></span><span class="apply-prog-p">38만원</span></label>
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 클리닉 시범 수업 · 1회성 특강 (90분, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>시범 수업</b><em>1회성 특강 · 90분</em></span><span class="apply-prog-p">6만원</span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 클리닉 시범 수업 · 1회성 특강 (60분, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>시범 수업</b><em>1회성 특강 · 60분</em></span><span class="apply-prog-p">6만원</span></label>
           </div></div>
           <div class="apply-pgroup"><div class="apply-pgroup-t">국어 독해력 클리닉</div><div class="apply-pgroup-row">
             <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 8회 (주 2회, 1회 2시간, 60만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 8회</b><em>주 2회, 1회 2시간</em></span><span class="apply-prog-p">60만원</span></label>
             <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 38만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b><em>주 1회, 1회 2시간 30분</em></span><span class="apply-prog-p">38만원</span></label>
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 시범 수업 · 1회성 특강 (90분, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>시범 수업</b><em>1회성 특강 · 90분</em></span><span class="apply-prog-p">6만원</span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 시범 수업 · 1회성 특강 (60분, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>시범 수업</b><em>1회성 특강 · 60분</em></span><span class="apply-prog-p">6만원</span></label>
           </div></div>
           </div>
         </div>
@@ -10204,7 +10207,7 @@
             <div class="fee-plan trial">
               <div class="fp-l">시범 수업 · 1회성 특강</div>
               <div class="fp-p">6만원</div>
-              <div class="fp-c">1회 90분</div>
+              <div class="fp-c">1회 60분</div>
             </div>
             <div class="fee-plan">
               <div class="fp-l">4주 8회 (총 16시간)</div>
@@ -10244,7 +10247,7 @@
             <div class="fee-plan trial">
               <div class="fp-l">시범 수업 · 1회성 특강</div>
               <div class="fp-p">6만원</div>
-              <div class="fp-c">1회 90분</div>
+              <div class="fp-c">1회 60분</div>
             </div>
             <div class="fee-plan">
               <div class="fp-l">4주 8회 (총 16시간)</div>
@@ -10617,7 +10620,7 @@
         <span class="prog-vs-arrow" aria-hidden="true">&rarr;</span>
         <div class="prog-vs-box keep">
           <h4>합친 장점</h4>
-          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절 &amp; 맞춤형 자체 교재 제공</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
+          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
           <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후, 독서실에서 <em class="pp-em">'과외 수업 총정리 복습' 시간</em>을 가짐<small>로드맵 독서실 관리 선생님이 직접 검사</small></li><li><em class="pp-em">숙제 이행 현황</em>을 매일 독서실에서 점검</li></ul></div>
         </div>
       </div>
@@ -10632,7 +10635,7 @@
         <div class="prog-flow">
           <div class="prog-step"><span class="prog-step-tag">수업 전</span><ul><li>상담을 통해 학생의 문제 상황을 분석</li><li>수업으로 도움을 줄 수 있는 학생인지 판단</li><li>맞춤형 수업을 학생과 함께 설계</li></ul></div>
           <span class="prog-arrow" aria-hidden="true">&rarr;</span>
-          <div class="prog-step"><span class="prog-step-tag">수업 중</span><ul><li>학생 수준 맞춤형 1:1 대면 수업</li><li>학생 맞춤형 자체 교재 제공</li></ul></div>
+          <div class="prog-step"><span class="prog-step-tag">수업 중</span><ul><li>학생 수준 맞춤형 1:1 대면 수업</li><li>자체 교재 제공</li></ul></div>
           <span class="prog-arrow" aria-hidden="true">&rarr;</span>
           <div class="prog-step"><span class="prog-step-tag">수업 후</span><ul><li>수업 직후 1시간 이내, 총정리 복습 과제 제출</li><li>수업 복습, 숙제 현황을 매일 독서실에서 점검</li><li>수업 시간 이외에 카카오톡 질의응답 가능</li></ul></div>
         </div>
@@ -10834,7 +10837,8 @@
       </div>
       <div class="split"></div>
       <div class="cd-promo">
-        <div class="cd-promo-head"><span class="ef-hl ef-red">모든 유형을 하나의 일관된 논리 체계로 푸는 방법을 알려드립니다.</span></div>
+        <div class="cd-promo-pre">학생이 스스로 수학 문제를 분석하고 공부할 수 있도록 만들어드립니다.</div>
+        <div class="cd-promo-head"><span class="cd-plain">모든 유형을 하나의 일관된 논리 체계로 푸는 방법을 알려드립니다.</span></div>
       </div>
       <div class="consult-panel on">
         <div class="cd-section">
@@ -10941,7 +10945,8 @@
       </div>
       <div class="split"></div>
       <div class="cd-promo">
-        <div class="cd-promo-head"><span class="ef-hl ef-red">공감은 부수적인 것입니다. 문학을 비문학처럼 읽게 만들어 드립니다.</span></div>
+        <div class="cd-promo-pre">학생 스스로 지문을 분석하고 공부할 수 있도록 만들어 드립니다.</div>
+        <div class="cd-promo-head"><span class="cd-plain">공감은 부수적인 것입니다. 문학을 비문학처럼 읽게 만들어 드립니다.</span></div>
       </div>
       <div class="consult-panel on">
         <div class="cd-section">
@@ -12307,7 +12312,7 @@
       secs: [
         { h: "과외의 아쉬운 점", p: "수업 시간 밖에는 관리가 없어서 숙제를 수업 직전에 몰아서 하게 되고, 수업이 끝나면 마음이 풀려서 배운 내용을 쉽게 잊어요." },
         { h: "관리형 독서실의 아쉬운 점", p: "자리에 앉아 있게 할 뿐 공부 방법은 알려 주지 않고, 학생에게 맞춘 수업도 없어요." },
-        { h: "합쳐서 이렇게 해요", p: "노베이스에서 시작한 수능 상위 0.8% 선생님이 1:1로 대면 수업을 해요. 학생 수준에 맞게 내용을 조절하고 자체 교재를 주며, 수업 밖에서도 카카오톡으로 질문할 수 있어요. 수업 직후에는 독서실에서 총정리 복습 시간을 갖고, 관리 선생님이 직접 검사해요. 숙제 이행도 매일 독서실에서 점검해요." },
+        { h: "합쳐서 이렇게 해요", p: "노베이스에서 시작한 수능 상위 0.8% 선생님이 1:1로 대면 수업을 해요. 학생 수준에 맞게 내용을 조절하고, 수업 밖에서도 카카오톡으로 질문할 수 있어요. 수업 직후에는 독서실에서 총정리 복습 시간을 갖고, 관리 선생님이 직접 검사해요. 숙제 이행도 매일 독서실에서 점검해요." },
       ],
       go: "consult-programs", sec: "intro", more: "프로그램 소개 보기" },
     { q: "누가 가르치나요?", lead: "로드맵이 직접 선택한 송의준 선생님이 수업해요.",
@@ -12320,7 +12325,7 @@
     { q: "수업은 어떻게 진행되나요?", lead: "수업 전 · 중 · 후로 나눠 관리해요.",
       secs: [
         { h: "수업 전", p: "상담으로 학생의 문제 상황을 분석하고, 수업이 도움이 될 학생인지 먼저 판단해요. 그다음 맞춤 수업을 학생과 함께 설계해요." },
-        { h: "수업 중", p: "학생 수준에 맞춘 1:1 대면 수업이고, 자체 교재를 제공해요. 수업은 로드맵 독서실 상담실이나 근처 스터디카페에서 해요." },
+        { h: "수업 중", p: "학생 수준에 맞춘 1:1 대면 수업이에요. 수업은 로드맵 독서실 상담실이나 근처 스터디카페에서 해요." },
         { h: "수업 후", p: "수업 직후 1시간 이내에 총정리 복습 과제를 제출해요. 복습과 숙제 현황은 매일 독서실에서 점검하고, 수업 시간 밖에도 카카오톡으로 질문할 수 있어요." },
       ],
       note: "총정리 복습 과제를 지키지 않으면 수업은 자동으로 종료되고 환불은 불가능해요.",
@@ -12328,7 +12333,7 @@
     { q: "비용이 궁금해요", lead: "시중 과외보다 저렴하고, 학습 관리는 더 철저해요.",
       secs: [
         { h: "공부 컨설팅", p: "1회 90분, 1:1 대면으로 6만 원이에요. 타 업체 평균(온라인 60분, 15만 원)보다 30분 길고 60% 저렴해요." },
-        { h: "수학 · 국어 클리닉", p: "시범 수업(1회 90분)은 6만 원이에요. 4주 8회(총 16시간)는 60만 원, 4주 4회(총 10시간)는 38만 원이고, 최상위대학 과외 평균가보다 각각 20만 원, 12만 원 저렴해요." },
+        { h: "수학 · 국어 클리닉", p: "시범 수업(1회 60분)은 6만 원이에요. 4주 8회(총 16시간)는 60만 원, 4주 4회(총 10시간)는 38만 원이고, 최상위대학 과외 평균가보다 각각 20만 원, 12만 원 저렴해요." },
         { h: "비용 외에 달라지는 점", p: "로드맵 관리 선생님이 매일 공부 현황을 점검하고, 수업 직후 1시간 이내에 복습 과제를 제출 · 검사해요." },
       ],
       note: "신청은 위의 '자세히 알아보기'에서 할 수 있어요.",
