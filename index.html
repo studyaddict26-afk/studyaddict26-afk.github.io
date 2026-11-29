@@ -4142,6 +4142,11 @@
   .adk-ev { font-size: 0.78rem; color: #333; }
   .adk-ev-img img { margin-top: 8px; max-width: 360px; max-height: 420px; border-radius: 8px; border: 1px solid #E2E5EC; display: block; }
   .adk-acts { display: flex; gap: 8px; }
+  .adk-final { display: flex; flex-direction: column; gap: 5px; }
+  .adk-final label { font-size: 0.74rem; font-weight: 800; color: #0D2155; }
+  .adk-final label .adk-dim { font-weight: 500; margin-left: 4px; }
+  .adk-final-in { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.82rem; line-height: 1.55; color: #17181A; background: #F7F8FB; border: 1px solid #C9D1E6; border-radius: 8px; padding: 8px 10px; resize: vertical; }
+  .adk-final-in:focus { outline: none; border-color: #0D2155; background: #fff; }
   .adk-btn { font-family: inherit; font-size: 0.78rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #C9D1E6; border-radius: 7px; padding: 6px 14px; cursor: pointer; }
   .adk-btn:hover { background: #F3F5FA; }
   .adk-btn-ok { color: #fff; background: #0D2155; border-color: #0D2155; }
@@ -4184,21 +4189,40 @@
   /* 시간표 박스는 낮게(사진은 눌러서 크게 보므로), 남는 높이는 위의 금일 스케줄 박스가 아래로 늘어나 채운다 — 고정 · 돌발 두 페이지 공통 */
   #view-schedFixed .sched-sidebar, #view-schedAdhoc .sched-sidebar { flex: 1 1 0; min-height: 0; }
   #view-schedFixed .sched-timetable-box, #view-schedAdhoc .sched-timetable-box { flex: 0 0 240px; }
-  /* 돌발 스케줄 내역: 과거 · 금일 스케줄 · 예정 세 칸(월~토 박스와 같은 디자인), 칸 안에서 세로로 쭉, 넘치면 스크롤 */
+  /* 돌발 스케줄 내역: 승인 대기 | 확정 스케줄(타임라인). 박스 안에서 넘치면 스크롤 */
   /* 고정 스케줄 페이지와 오른쪽 큰 카드 높이를 같게(왼쪽 두 박스도 그래서 똑같아진다) — 남는 높이는 내역 세 칸이 채운다 */
   #view-schedFixed .sf-onecard, #view-schedAdhoc .sf-onecard { min-height: 501px; }
   #view-schedAdhoc .sf-right-main { flex: 1 1 0; min-height: 0; overflow: hidden; }
   #saList { height: 100%; display: flex; flex-direction: column; }
-  .sa-cols { flex: 1; min-height: 140px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; }
+  .sa-cols { flex: 1; min-height: 140px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); grid-template-rows: minmax(0, 1fr); gap: 10px; }
   .sa-col { background: var(--cream); border-radius: 8px; padding: 12px 12px 10px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-  .sa-col-h { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); text-align: center; margin-bottom: 10px; flex: none; }
+  .sa-col-h { font-size: 0.68rem; font-weight: 800; color: var(--ink-soft); text-align: center; margin-bottom: 7px; flex: none; }
   .sa-col-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; }
-  .sa-none { margin: auto; font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); }
-  .sa-item { display: flex; flex-direction: column; gap: 2px; padding: 8px 2px; border-bottom: 1px solid #E6E2D6; font-size: 0.74rem; line-height: 1.5; color: var(--ink); }
+  .sa-none { margin: auto; font-size: 0.62rem; font-weight: 600; color: var(--ink-soft); }
+  .sa-item { display: flex; flex-direction: column; gap: 1px; padding: 6px 1px; border-bottom: 1px solid #E6E2D6; font-size: 0.6rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
   .sa-item:last-child { border-bottom: none; }
-  .sa-item b { font-weight: 800; }
-  .sa-item.past, .sa-item.past b { color: var(--ink-soft); }
-  .sa-i-r { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .sa-wh { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+  .sa-wh b { font-size: 0.62rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .sa-waitbox .sa-wh .sp-link, .sa-waitbox .sa-wh em { font-size: 0.56rem; }
+  /* 확정 스케줄 타임라인: 점 · 날짜 · 오늘 표시 · 내용 */
+  .sa-tl { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; background: #fff; border-radius: 8px; padding: 5px 12px; }
+  .sa-tl-r { position: relative; flex: none; display: grid; grid-template-columns: 11px 34px 26px minmax(0, 1fr) auto; column-gap: 7px; align-items: center; min-height: 29px; padding: 2px 6px; font-size: 0.6rem; line-height: 1.5; color: var(--ink); }
+  .sa-tl-r::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 1.5px; background: #E3E0D6; }
+  .sa-tl-r:first-child::before { top: 50%; }
+  .sa-tl-r:last-child::before { bottom: 50%; }
+  .sa-tl-r:first-child:last-child::before { display: none; }
+  .sa-tl-r > s { position: relative; justify-self: center; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid #17294F; text-decoration: none; }
+  .sa-tl-r > b { font-size: 0.62rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .sa-tl-r > i { font-style: normal; font-size: 0.56rem; font-weight: 800; color: #17294F; white-space: nowrap; }
+  .sa-tl-r > span { min-width: 0; overflow-wrap: anywhere; }
+  .sa-tl-tools { display: flex; gap: 7px; align-items: baseline; }
+  .sa-tl-tools .sp-link, .sa-tl-tools em { font-size: 0.56rem; }
+  .sa-tl-r.old, .sa-tl-r.old > b { color: #9A9DA4; }
+  .sa-tl-r.old > s { background: #C9C5B8; border-color: #C9C5B8; }
+  .sa-tl-r.now { background: #EEF1FA; border-radius: 7px; }
+  .sa-tl-r.now > s { width: 9px; height: 9px; background: #17294F; box-shadow: 0 0 0 2.5px #D5DCF0; }
+  .sa-tl-r.now > span { font-weight: 700; }
+  .sa-tl-r.now.none > span { font-weight: 500; color: var(--ink-soft); }
   .sa-wait { font-style: normal; font-weight: 700; color: #C0392B; }
   .sa-rej { font-style: normal; font-weight: 700; color: #C0392B; }
   .sfw-h2 small { font-weight: 400; color: #8A8F99; margin-left: 4px; font-size: 0.7rem; }
@@ -14998,7 +15022,6 @@
     if (tEl) tEl.innerHTML = todayRows.length ? todayRows.join("") : '<div class="hdk-empty">오늘 돌발 스케줄이 없어요.</div>';
     const upcoming = adhoc.filter(a => a.date > today).sort((x, y) => x.date.localeCompare(y.date));
     const pastMonth = adhoc.filter(a => a.date < today && a.date.slice(0, 7) === ym);
-    const monthCount = adhoc.filter(a => a.date.slice(0, 7) === ym).length;
     const cEl = document.getElementById("hdkAdhocCount");
     if (cEl) cEl.textContent = "누적 " + adhoc.length + "회 / 이번 달 " + monthCount + "회";
     const allRows = upcoming.map(a => row(a.date, schedAdhocDesc(a), "예정", "", false))
@@ -15916,30 +15939,41 @@
     document.getElementById("saList").innerHTML = '<div class="sp-empty">불러오는 중…</div>';
     schedFetch().then(saRenderList).catch(() => { document.getElementById("saList").innerHTML = '<div class="sp-empty">불러오지 못했어요. 잠시 후 다시 들어와 주세요.</div>'; });
   }
-  // 내역: 과거(이번 달) · 금일 스케줄 · 예정을 가로 세 칸으로, 각 칸은 세로로 쭉 — 넘치면 칸 안에서 스크롤
+  // 내역: 왼쪽 "승인 대기", 오른쪽 "확정 스케줄"(이번 달 지난 것 → 오늘 → 앞으로를 위에서 아래로 잇는 타임라인)
   function saRenderList() {
     const d = schedData || {}, today = getCalendarDateKey(), ym = today.slice(0, 7);
     const adhoc = d.adhoc || [];
     const reqs = (d.requests || []).filter(r => r.kind === "adhoc" && (r.status === "pending" || r.status === "rejected")).slice(0, 15);
-    const past = adhoc.filter(a => a.date < today && a.date.slice(0, 7) === ym).sort((x, y) => y.date.localeCompare(x.date));
+    const past = adhoc.filter(a => a.date < today && a.date.slice(0, 7) === ym).sort((x, y) => x.date.localeCompare(y.date));
     const now = adhoc.filter(a => a.date === today);
     const next = adhoc.filter(a => a.date > today).sort((x, y) => x.date.localeCompare(y.date));
-    const monthCount = adhoc.filter(a => a.date.slice(0, 7) === ym).length;
     const pendingFor = id => reqs.some(r => r.status === "pending" && Number(r.payload.replaces) === Number(id));
-    const item = (date, desc, right, cls) => '<div class="sa-item' + (cls ? " " + cls : "") + '"><b>' + schedMd(date) + '</b><span>' + escapeHtml(desc) + '</span>' + (right ? '<div class="sa-i-r">' + right + '</div>' : "") + '</div>';
-    const reqItem = r => item(r.payload.date, (r.payload.cancel ? "취소 요청" : (r.payload.replaces ? "수정 요청 · " : "") + (r.payload.request ? (r.payload.type ? r.payload.type + " · " : "") + r.payload.request : schedAdhocDesc(r.payload))),
-      r.status === "pending" ? '<em class="sa-wait">승인 대기 중</em><button type="button" class="sp-link" onclick="saCancelReq(' + Number(r.id) + ')">요청 취소</button>'
-        : '<em class="sa-rej">반려</em>' + (r.admin_note ? '<span class="sp-dim"> ' + escapeHtml(r.admin_note) + '</span>' : ""));
-    const done = '<em class="sa-ok">승인 완료</em>';
-    const okItem = a => item(a.date, schedAdhocDesc(a), a.memo ? done : pendingFor(a.id) ? '<em class="sa-wait">변경 승인 대기 중</em>' : done + '<button type="button" class="sp-link" onclick="saOpen(' + Number(a.id) + ')">수정</button><button type="button" class="sp-link" onclick="saCancelApproved(' + Number(a.id) + ')">취소 요청</button>');
-    const col = (title, html) => '<div class="sa-col"><div class="sa-col-h">' + title + '</div><div class="sa-col-list">' + (html || '<div class="sa-none">없어요</div>') + '</div></div>';
+    // 승인 대기: 날짜 바로 오른쪽에 "요청 취소". 아직 안 지난 반려도 여기서 알려 준다
+    const waiting = reqs.filter(r => r.status === "pending" || r.payload.date >= today).sort((x, y) => String(x.payload.date).localeCompare(String(y.payload.date)));
+    const waitItem = r => {
+      const p = r.payload, wd = SCHED_WD[new Date(p.date + "T12:00:00").getDay()];
+      const text = p.cancel ? "취소 요청" : (p.replaces ? "수정 요청 · " : "") + (p.request ? (p.type ? p.type + " · " : "") + p.request : schedAdhocDesc(p));
+      const right = r.status === "pending" ? '<button type="button" class="sp-link" onclick="saCancelReq(' + Number(r.id) + ')">요청 취소</button>' : '<em class="sa-rej">반려</em>';
+      return '<div class="sa-item"><div class="sa-wh"><b>' + schedMd(p.date) + ' (' + wd + ')</b>' + right + '</div><span>' + escapeHtml(text) + '</span>' +
+        (r.status !== "pending" && r.admin_note ? '<span class="sp-dim">' + escapeHtml(r.admin_note) + '</span>' : "") + '</div>';
+    };
+    // 확정 스케줄 한 줄
+    const row = (date, text, cls, tools) => '<div class="sa-tl-r' + (cls ? " " + cls : "") + '"><s></s><b>' + schedMd(date) + '</b><i>' + (date === today ? "오늘" : "") + '</i><span>' + escapeHtml(text) + '</span>' +
+      (tools ? '<div class="sa-tl-tools">' + tools + '</div>' : "") + '</div>';
+    const tools = a => a.memo ? "" : pendingFor(a.id) ? '<em class="sa-wait">변경 승인 대기 중</em>' : '<button type="button" class="sp-link" onclick="saOpen(' + Number(a.id) + ')">수정</button><button type="button" class="sp-link" onclick="saCancelApproved(' + Number(a.id) + ')">취소 요청</button>';
+    let line = past.map(a => row(a.date, schedAdhocDesc(a), "old", "")).join("") +
+      (now.length ? now.map(a => row(a.date, schedAdhocDesc(a), "now", tools(a))).join("") : (past.length || next.length ? row(today, "확정된 변경 일정이 없어요", "now none", "") : "")) +
+      next.map(a => row(a.date, schedAdhocDesc(a), "", tools(a))).join("");
+    const box = (title, cls, html) => '<div class="sa-col ' + cls + '"><div class="sa-col-h">' + title + '</div>' + html + '</div>';
     document.getElementById("saList").innerHTML =
-      '<div class="sf-weekhead"><h4 class="sf-weektitle">돌발 스케줄 내역 <span class="sp-dim">· 이번 달 ' + monthCount + '회</span></h4><button type="button" class="sf-edit" onclick="saOpen()">돌발 스케줄 등록하기</button></div>' +
+      '<div class="sf-weekhead"><h4 class="sf-weektitle">돌발 스케줄 내역</h4><button type="button" class="sf-edit" onclick="saOpen()">돌발 스케줄 등록하기</button></div>' +
       '<div class="sa-cols">' +
-        col("과거", past.map(a => item(a.date, schedAdhocDesc(a), done, "past")).join("")) +
-        col("금일 스케줄", reqs.filter(r => r.payload.date === today).map(reqItem).join("") + now.map(okItem).join("")) +
-        col("예정", reqs.filter(r => r.payload.date !== today).map(reqItem).join("") + next.map(okItem).join("")) +
+        box("승인 대기", "sa-waitbox", '<div class="sa-col-list">' + (waiting.map(waitItem).join("") || '<div class="sa-none">없어요</div>') + '</div>') +
+        box("확정 스케줄", "sa-okbox", '<div class="sa-tl">' + (line || '<div class="sa-none">없어요</div>') + '</div>') +
       '</div>';
+    // 지난 일정이 많아도 처음에는 오늘이 보이게
+    const tl = document.querySelector("#saList .sa-tl"), cur = tl && tl.querySelector(".sa-tl-r.now");
+    if (cur) tl.scrollTop = Math.max(0, cur.offsetTop - (tl.clientHeight - cur.offsetHeight) / 2);
   }
   function saCancelReq(id) {
     if (!confirm("이 요청을 취소할까요?")) return;
@@ -21917,8 +21951,14 @@
     if (p.adj) return !!(c.base && c.base.length && adkApplyAdj(c.base, p.adj).length);
     return !p.request; // 예전 방식(시각 구간을 직접 받은 것)은 자동 반영
   }
+  // 글로 받은 돌발 요청: 승인 전에 선생님이 내용을 다듬는다. 목록이 20초마다 다시 그려져도 쓰던 글은 남긴다
+  let adkDrafts = {};
+  const adkEditable = r => { const p = r.payload || {}; return r.kind === "adhoc" && r.status === "pending" && !p.cancel && !!p.request && !(p.blocks || []).length; };
+  const adkFinalText = r => adkDrafts[r.id] !== undefined ? adkDrafts[r.id] : String((r.payload || {}).request || "");
+  function adkDraft(id, v) { adkDrafts[id] = v; }
   function adkRenderSched() {
     const el = document.getElementById("adkSchedList"); if (!el) return;
+    if (el.contains(document.activeElement) && document.activeElement.classList.contains("adk-final-in")) return; // 입력 중에는 다시 그리지 않는다
     if (!adkSchedItems.length) { el.innerHTML = '<div class="admin-empty" style="display:block">' + (adkSchedMode === "pending" ? "승인을 기다리는 요청이 없습니다." : "처리한 요청이 없습니다.") + '</div>'; return; }
     const today = adkKey(new Date());
     // 오늘 날짜 돌발 스케줄 요청을 맨 위로(급한 것 먼저), 나머지는 들어온 순서
@@ -21951,6 +21991,7 @@
           if (p.adj && c.base && c.base.length) { const nb = adkApplyAdj(c.base, p.adj); after = nb.length ? "승인하면 " + schedBlocksText(nb) + " 로 자동 반영돼요" : "그날 스케줄 밖의 시각이라 자동 반영이 안 돼요 — 직접 반영해 주세요"; }
           else if (p.type === "결석") after = "승인하면 그날은 등원 안 함으로 자동 반영돼요";
           else if (p.adj || p.request) after = "그날 시각 정보가 없거나 글로 받은 요청이라, 승인해도 스케줄 표는 안 바뀌어요 — 직접 반영해 주세요";
+          if (adkEditable(r) && !p.adj) after = "아래에 다듬은 내용이 학생의 확정 스케줄에 나와요. 금일 스케줄 표는 자동으로 안 바뀌어요";
         }
         body = (p.cancel ? '<div>승인된 돌발 스케줄을 취소하겠다는 요청이에요.</div>' : p.request ? '<div>' + (p.type ? '<b>' + escapeHtml(p.type) + '</b> · ' : "") + '요청: ' + escapeHtml(p.request) + '</div>' : p.type === "결석" ? '<div><b>결석</b> · 하루 결석(등원 안 함)</div>' : '<div><b>' + escapeHtml(p.type || "") + '</b> · ' + escapeHtml(schedBlocksText(p.blocks)) + '</div>') +
           (r.ctx ? '<div class="adk-ctx"><div><span>그날 스케줄</span>' + escapeHtml(baseTxt || "-") + ' <span class="adk-dim">(' + baseNote + ')</span></div>' + (after ? '<div><span>승인 후</span>' + escapeHtml(after) + '</div>' : "") + '<div><span>돌발 횟수</span>승인된 것 기준 이번 달 ' + Number(c.month || 0) + '회 · 누적 ' + Number(c.total || 0) + '회</div></div>' : "");
@@ -21964,9 +22005,11 @@
       const actions = r.status === "pending"
         ? '<div class="adk-acts"><button type="button" class="adk-btn adk-btn-ok" onclick="adkDecide(' + id + ',\'approved\')">승인</button><button type="button" class="adk-btn adk-btn-no" onclick="adkDecide(' + id + ',\'rejected\')">반려</button></div>'
         : '<div class="adk-dim">' + (ADK_ST_LABEL[r.status] || r.status) + (r.decided_at ? " · " + adkTime(r.decided_at) : "") + (r.admin_note ? " · 사유: " + escapeHtml(r.admin_note) : "") + '</div>';
+      const finalBox = adkEditable(r) ? '<div class="adk-final"><label for="adkFinal' + id + '">학생의 확정 스케줄에 보일 내용 <span class="adk-dim">깔끔하게 다듬은 뒤 승인해 주세요</span></label><textarea id="adkFinal' + id + '" class="adk-final-in" rows="2" maxlength="300" oninput="adkDraft(' + id + ', this.value)">' + escapeHtml(adkFinalText(r)) + '</textarea></div>' : "";
+      const origin = r.status !== "pending" && p.original ? '<div class="adk-dim">학생이 처음 보낸 내용: ' + escapeHtml(p.original) + '</div>' : "";
       return '<div class="adk-item">' +
         '<div class="adk-item-top">' + who + badges + '<span class="adk-kind">' + title + '</span></div>' +
-        body + (r.reason && r.reason !== "최초 제출" ? '<div class="adk-reason">사유: ' + escapeHtml(r.reason) + '</div>' : "") + ev + procs + actions + '</div>';
+        body + origin + (r.reason && r.reason !== "최초 제출" ? '<div class="adk-reason">사유: ' + escapeHtml(r.reason) + '</div>' : "") + ev + finalBox + procs + actions + '</div>';
     }).join("");
   }
   // 처리 체크(증빙자료 확인 · 학부모대화 발송)
@@ -21977,7 +22020,7 @@
   // 에듀패밀리 · 노션 비고 한 줄 / 학부모대화 문구를 복사
   function adkCopy(id, what) {
     const r = adkSchedItems.find(x => Number(x.id) === Number(id)); if (!r) return;
-    const p = r.payload || {}, name = adkStudentName(r.student_id), md = schedMd(p.date), wd = SCHED_WD[new Date((p.date || "") + "T12:00:00").getDay()];
+    const p = adkEditable(r) ? Object.assign({}, r.payload, { request: adkFinalText(r) }) : (r.payload || {}), name = adkStudentName(r.student_id), md = schedMd(p.date), wd = SCHED_WD[new Date((p.date || "") + "T12:00:00").getDay()];
     const content = p.request ? (String(p.request).indexOf(p.type || "0000") === 0 ? p.request : (p.type || "") + " " + p.request) : (p.type || "") + " " + schedBlocksText(p.blocks || []);
     const needEv = r.evidence_mode === "admin" || r.evidence_mode === "later";
     let text;
@@ -22000,18 +22043,27 @@
     }).catch(() => { box.textContent = "불러오지 못했어요."; });
   }
   function adkDecide(id, decision) {
-    let note = "";
+    let note = "", finalText = "";
     if (decision === "rejected") {
       note = prompt("반려 사유를 적어 주세요. (학생 화면에 보여요)", "");
       if (note === null) return;
     } else {
       const it = adkSchedItems.find(x => Number(x.id) === Number(id));
-      const auto = it ? adkAutoApplies(it) : true;
-      if (!confirm(auto ? "승인할까요? 승인하면 학생 스케줄에 바로 반영돼요." : "승인할까요? 이 요청은 승인해도 스케줄 표가 자동으로 바뀌지 않아요. 직접 반영해 주세요.")) return;
+      if (it && adkEditable(it)) {
+        finalText = adkFinalText(it).trim();
+        if (!finalText) { alert("학생에게 보일 내용을 적어 주세요."); return; }
+        if (!confirm("승인할까요? 학생의 확정 스케줄에 이렇게 나와요.\n\n" + finalText + "\n\n금일 스케줄 표는 자동으로 바뀌지 않아요.")) return;
+      } else {
+        const auto = it ? adkAutoApplies(it) : true;
+        if (!confirm(auto ? "승인할까요? 승인하면 학생 스케줄에 바로 반영돼요." : "승인할까요? 이 요청은 승인해도 스케줄 표가 자동으로 바뀌지 않아요. 직접 반영해 주세요.")) return;
+      }
     }
-    adminAuthPost({ action: "admin_desk_sched_decide", id: id, decision: decision, note: note }).then(r => {
+    adminAuthPost({ action: "admin_desk_sched_decide", id: id, decision: decision, note: note, finalText: finalText }).then(r => {
       if (!r || !r.ok) { alert((r && r.error) || "처리하지 못했어요."); return; }
-      if (r.apply === "manual") alert("승인했어요. 이 요청은 스케줄 표가 자동으로 바뀌지 않았어요. 직접 반영해 주세요.");
+      delete adkDrafts[id];
+      if (finalText) showToast("승인했어요. 학생의 확정 스케줄에 반영됐어요.");
+      else if (r.apply === "manual") alert("승인했어요. 이 요청은 스케줄 표가 자동으로 바뀌지 않았어요. 직접 반영해 주세요.");
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       adkLoadSched();
     });
   }
