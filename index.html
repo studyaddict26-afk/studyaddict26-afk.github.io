@@ -4147,6 +4147,88 @@
   .adk-reason { font-size: 0.8rem; color: #333; background: #F6F7FA; border-radius: 6px; padding: 6px 10px; }
   .adk-ev { font-size: 0.78rem; color: #333; }
   .adk-ev-img img { margin-top: 8px; max-width: 360px; max-height: 420px; border-radius: 8px; border: 1px solid #E2E5EC; display: block; }
+  /* 관리자: 플래너 검사 */
+  .apc-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 8px; }
+  .apc-date { display: flex; align-items: center; gap: 6px; }
+  .apc-date button, .apc-refresh { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #C9D1E6; border-radius: 7px; padding: 6px 11px; cursor: pointer; }
+  .apc-date button:disabled { opacity: 0.35; cursor: default; }
+  .apc-date input { font-family: inherit; font-size: 0.8rem; padding: 5px 9px; border: 1px solid #C9D1E6; border-radius: 7px; }
+  .apc-date span { font-size: 0.8rem; font-weight: 700; color: #333; }
+  .apc-progress { font-size: 0.8rem; color: #555; }
+  .apc-progress b { color: #0D2155; }
+  .apc-refresh { margin-left: auto; }
+  .apc-rule { margin-bottom: 10px; font-size: 0.78rem; color: #444; }
+  .apc-rule summary { cursor: pointer; font-weight: 700; color: #0D2155; }
+  .apc-rule > div { margin-top: 6px; background: #F7F8FB; border-radius: 8px; padding: 8px 14px; line-height: 1.7; }
+  .apc-rule p { margin: 0; }
+  .apc { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .apc-side { display: flex; flex-direction: column; gap: 7px; background: #fff; border: 1px solid #E2E5EC; border-radius: 10px; padding: 10px; position: sticky; top: 10px; max-height: calc(100vh - 20px); box-sizing: border-box; }
+  .apc-side input, .apc-side select { font-family: inherit; font-size: 0.78rem; padding: 7px 9px; border: 1px solid #D5DAE6; border-radius: 7px; width: 100%; box-sizing: border-box; background: #fff; }
+  .apc-modes { display: flex; gap: 4px; background: #F1F2F6; border-radius: 8px; padding: 3px; }
+  .apc-modes button { flex: 1; font-family: inherit; font-size: 0.72rem; font-weight: 700; color: #666; background: none; border: none; border-radius: 6px; padding: 6px 2px; cursor: pointer; }
+  .apc-modes button.on { background: #fff; color: #0D2155; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .apc-list { overflow-y: auto; min-height: 120px; }
+  .apc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; width: 100%; text-align: left; font-family: inherit; background: none; border: none; border-top: 1px solid #EEF0F4; padding: 8px 7px; cursor: pointer; }
+  .apc-row.on { background: #EEF1FA; border-radius: 7px; }
+  .apc-name { font-size: 0.82rem; font-weight: 800; color: #17181A; }
+  .apc-name i { font-style: normal; font-size: 0.68rem; font-weight: 700; color: #6B7487; margin-right: 6px; }
+  .apc-score { font-size: 0.8rem; color: #0D2155; }
+  .apc-meta { grid-column: 1 / -1; font-size: 0.7rem; color: #7A7F8C; }
+  .apc-meta em { font-style: normal; color: #B03A2E; font-weight: 700; }
+  .apc-none { padding: 14px 8px; font-size: 0.76rem; color: #8A8F99; text-align: center; }
+  .apc-main { min-width: 0; background: #fff; border: 1px solid #E2E5EC; border-radius: 10px; padding: 14px 16px; }
+  .apc-pickme { padding: 60px 10px; }
+  .apc-who { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+  .apc-who b { font-size: 1rem; color: #17181A; }
+  .apc-who span { font-size: 0.76rem; color: #6B7487; }
+  .apc-who em { margin-left: auto; font-style: normal; font-size: 0.74rem; font-weight: 800; }
+  .apc-who em.ok { color: #1E7A46; }
+  .apc-who em.no { color: #B03A2E; }
+  .apc-who em.mute { color: #7A7F8C; }
+  #adminDashboard #adminPanelDeskVac .apply-submit-btn { background: #fff; color: #0D2155; border: 1px solid #C9D1E6; border-radius: 4px; box-shadow: none; }
+  .apc-recent { font-size: 0.74rem; color: #7A7F8C; margin: 4px 0 10px; }
+  .apc-recent span { margin-left: 10px; }
+  .apc-recent b { color: #0D2155; }
+  .apc-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .apc-plan { background: #F7F8FB; border-radius: 9px; padding: 10px 12px; min-width: 0; }
+  .apc-plan h5 { margin: 0 0 6px; font-size: 0.76rem; font-weight: 800; color: #0D2155; }
+  .apc-blk h6 { margin: 8px 0 3px; font-size: 0.7rem; font-weight: 800; color: #8A8F99; }
+  .apc-blk ul { list-style: none; margin: 0; padding: 0; }
+  .apc-blk li { display: flex; align-items: baseline; gap: 5px; font-size: 0.78rem; line-height: 1.55; padding: 2px 0; color: #222; }
+  .apc-blk li span { min-width: 0; overflow-wrap: anywhere; }
+  .apc-blk li b { flex: none; font-size: 0.72rem; color: #0D2155; }
+  .apc-blk li s { flex: none; width: 13px; height: 13px; border: 1.4px solid #B9C0D0; border-radius: 4px; text-decoration: none; font-size: 0.6rem; line-height: 13px; text-align: center; color: #fff; align-self: center; }
+  .apc-blk li.done s { background: #0D2155; border-color: #0D2155; }
+  .apc-blk li u { flex: none; text-decoration: none; font-size: 0.62rem; font-weight: 800; color: #8A6100; background: #FFF3D6; border-radius: 5px; padding: 0 5px; }
+  .apc-note { margin-top: 8px; font-size: 0.78rem; background: #FFF9E8; border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .apc-facts { margin-top: 8px; font-size: 0.74rem; font-weight: 700; color: #4B5563; }
+  .apc-grade { margin-top: 12px; border-top: 1px solid #E2E5EC; padding-top: 10px; }
+  .apc-grade-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .apc-grade-h > b { font-size: 0.86rem; }
+  .apc-grade-h > span { font-size: 0.7rem; color: #7A7F8C; }
+  .apc-grade-h button { margin-left: auto; font-family: inherit; font-size: 0.72rem; font-weight: 700; color: #0D2155; background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .apc-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid #F0F1F5; }
+  .apc-item b { display: block; font-size: 0.8rem; color: #17181A; }
+  .apc-item small { font-size: 0.7rem; color: #7A7F8C; }
+  .apc-item.off { opacity: 0.4; }
+  .apc-lv { display: flex; border: 1px solid #C9D1E6; border-radius: 8px; overflow: hidden; }
+  .apc-lv button { font-family: inherit; font-size: 0.74rem; font-weight: 700; color: #4B5563; background: #fff; border: none; border-left: 1px solid #E2E5EC; padding: 7px 15px; cursor: pointer; }
+  .apc-lv button:first-child { border-left: none; }
+  .apc-lv button.on { background: #0D2155; color: #fff; }
+  .apc-total { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; font-size: 0.76rem; }
+  .apc-total label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .apc-total input[type="number"] { width: 78px; font-family: inherit; font-size: 0.86rem; padding: 6px 8px; border: 1px solid #C9D1E6; border-radius: 7px; }
+  .apc-sum { margin-left: auto; display: flex; align-items: baseline; gap: 8px; }
+  .apc-sum b { font-size: 1.5rem; color: #0D2155; }
+  .apc-sum span { font-size: 0.78rem; font-weight: 700; color: #6B7487; }
+  .apc-comment label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; }
+  .apc-comment textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.82rem; line-height: 1.55; border: 1px solid #C9D1E6; border-radius: 8px; padding: 8px 10px; resize: vertical; }
+  .apc-msg { min-height: 18px; margin-top: 4px; font-size: 0.74rem; font-weight: 700; color: #B03A2E; }
+  .apc-acts { display: flex; align-items: center; gap: 8px; }
+  .apc-acts span { margin-left: auto; }
+  .apc-del { font-family: inherit; font-size: 0.72rem; color: #B03A2E; background: none; border: none; cursor: pointer; padding: 0; }
+  @media (max-width: 1100px) { .apc-plans { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .apc { grid-template-columns: 1fr; } .apc-side { position: static; max-height: 320px; } }
   .adk-acts { display: flex; gap: 8px; }
   .adk-final { display: flex; flex-direction: column; gap: 5px; }
   .adk-final label { font-size: 0.74rem; font-weight: 800; color: #0D2155; }
@@ -4181,6 +4263,8 @@
   .tsf-ex { font-size: 0.78rem; line-height: 1.6; color: var(--ink); margin: 0 0 4px; white-space: pre-wrap; }
   .tsf-ex em { font-style: normal; font-weight: 700; color: var(--ink-soft); margin-right: 6px; }
   .tsf-ack { margin-top: 8px; font-family: inherit; font-size: 0.74rem; font-weight: 800; color: #fff; background: #17294F; border: none; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  .adk-branch { font-family: inherit; font-size: 0.78rem; border: 1px solid #D5D9E1; border-radius: 6px; padding: 3px 4px; color: var(--ink); background: #fff; }
+  .adk-branch.none { color: #B03A2E; border-color: #E3B4AD; font-weight: 700; }
   .adk-start { font-family: inherit; font-size: 0.78rem; border: 1px solid #D5D9E1; border-radius: 6px; padding: 3px 6px; color: var(--ink); background: #fff; }
   .adk-seat { width: 64px; font-family: inherit; font-size: 0.8rem; border: 1px solid #D5D9E1; border-radius: 6px; padding: 3px 6px; transition: border-color 0.3s; }
   /* ── 고정 · 돌발 스케줄 페이지 (sp-) ── */
@@ -6714,6 +6798,181 @@
   .adk-d-v { white-space: pre-wrap; word-break: break-word; }
   .admin-delete-btn { border: none; background: none; color: #B3261E; font-weight: 700; font-size: 0.78rem; cursor: pointer; text-decoration: underline; }
   .admin-empty { padding: 40px 20px; text-align: center; color: var(--ink-soft); font-size: 0.88rem; }
+  .rpt-planner { margin: 8px 0 0; font-size: 0.8rem; color: #333; }
+  .rpt-planner b { color: #0D2155; }
+  .rpt-planner span { font-size: 0.72rem; color: #7A7F8C; }
+
+  /* ═════ 관리자 화면 공통 디자인: 흰 바탕 · 각진 모서리 · 얇은 선 · 강조 색 하나(남색) · 상태는 색 글씨 ═════ */
+  #adminDashboard { background: #fff; }
+  #adminDashboard .admin-main { padding: 30px 36px 50px; }
+  #adminDashboard .admin-main.adk-bleed { padding: 0; }
+  #adminDashboard .admin-sidebar { background: #0D2155; }
+  #adminDashboard .admin-nav-ico { display: inline-flex; width: 15px; height: 15px; flex: none; opacity: 0.85; }
+  #adminDashboard .admin-nav-ico svg { width: 15px; height: 15px; }
+  #adminDashboard .admin-nav-item { border-radius: 4px; }
+  #adminDashboard .admin-nav-group-items .admin-nav-item { padding: 8px 10px; font-size: 0.8rem; }
+  #adminDashboard .admin-side-logout { border-radius: 4px; }
+  #adminDashboard .adk-badge { border-radius: 3px; }
+  #adminDashboard .admin-page-head { display: block; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E2E5EC; }
+  #adminDashboard .admin-page-ico, #adminDashboard .admin-page-head .split { display: none; }
+  #adminDashboard .admin-page-head h2 { font-size: 1.22rem; margin: 0; color: #17181A; }
+  #adminDashboard .admin-page-sub { margin: 5px 0 0; font-size: 0.76rem; color: #7A7F8C; line-height: 1.6; }
+  #adminDashboard .admin-table-wrap { border-radius: 0; border: none; border-top: 1px solid #17181A; border-bottom: 1px solid #E2E5EC; background: #fff; }
+  #adminDashboard .admin-table { font-size: 0.8rem; }
+  #adminDashboard .admin-table th { font-size: 0.7rem; color: #7A7F8C; padding: 8px 10px; }
+  #adminDashboard .admin-table td { padding: 9px 10px; border-bottom-color: #EEF0F4; }
+  #adminDashboard .admin-status-pill { background: none; padding: 0; border-radius: 0; font-size: 0.74rem; }
+  #adminDashboard .admin-status-btn { color: #0D2155; text-decoration: none; font-size: 0.75rem; }
+  #adminDashboard .admin-delete-btn { text-decoration: none; font-size: 0.75rem; }
+  #adminDashboard .admin-status-btn:hover, #adminDashboard .admin-delete-btn:hover { text-decoration: underline; }
+  #adminDashboard .admin-filter-tabs { gap: 18px; }
+  #adminDashboard .admin-filter-tab { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 6px 1px; font-size: 0.8rem; color: #7A7F8C; }
+  #adminDashboard .admin-filter-tab.active { background: none; color: #0D2155; border-bottom-color: #0D2155; }
+  #adminDashboard input[type="text"], #adminDashboard input[type="password"], #adminDashboard input[type="date"], #adminDashboard input[type="search"], #adminDashboard input[type="number"], #adminDashboard select, #adminDashboard textarea { border-radius: 4px; }
+  #adminDashboard .adk-btn, #adminDashboard .apc-date button, #adminDashboard .apc-refresh, #adminDashboard .apc-lv { border-radius: 4px; }
+  /* 밑줄 탭 */
+  .adm-tabs { display: flex; gap: 18px; flex-wrap: wrap; }
+  .adm-tabs button { font-family: inherit; font-size: 0.8rem; font-weight: 700; color: #7A7F8C; background: none; border: none; border-bottom: 2px solid transparent; padding: 6px 1px; cursor: pointer; }
+  .adm-tabs button.on { color: #0D2155; border-bottom-color: #0D2155; }
+  .adm-link { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #0D2155; background: none; border: none; padding: 0; cursor: pointer; }
+  .adm-link:hover { text-decoration: underline; }
+  .adm-link.strong { font-size: 0.82rem; color: #17181A; }
+  .adm-diary { margin: 6px 0 0; }
+  .adm-diary dt { font-size: 0.7rem; font-weight: 800; color: #7A7F8C; margin-top: 10px; }
+  .adm-diary dd { margin: 3px 0 0; font-size: 0.8rem; line-height: 1.65; color: #222; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* 플래너 검사: 상자를 줄이고 선으로 */
+  #adminDashboard .apc-side, #adminDashboard .apc-main { border-radius: 0; border: none; border-top: 1px solid #17181A; padding-left: 0; padding-right: 0; }
+  #adminDashboard .apc-main { padding-left: 16px; border-left: 1px solid #E2E5EC; }
+  #adminDashboard .apc-side { background: none; }
+  #adminDashboard .apc-modes { background: none; padding: 0; border-radius: 0; border-bottom: 1px solid #E2E5EC; }
+  #adminDashboard .apc-modes button { border-radius: 0; box-shadow: none; border-bottom: 2px solid transparent; white-space: nowrap; font-size: 0.7rem; }
+  #adminDashboard .apc-modes button.on { background: none; border-bottom-color: #0D2155; }
+  #adminDashboard .apc-row.on { border-radius: 0; background: #F2F4F9; box-shadow: inset 2px 0 0 #0D2155; }
+  #adminDashboard .apc-plan { background: none; border-radius: 0; padding: 8px 0; border-top: 1px solid #E2E5EC; }
+  #adminDashboard .apc-rule > div { background: none; border-radius: 0; border-left: 2px solid #E2E5EC; }
+  #adminDashboard .apc-blk li u { background: none; padding: 0; color: #8A6100; }
+  #adminDashboard .apc-note { background: none; border-radius: 0; border-top: 1px solid #E2E5EC; padding: 8px 0; margin-top: 0; }
+  .apc-who .adm-link { font-size: 0.72rem; }
+  .apc-progress em { font-style: normal; font-weight: 800; color: #B03A2E; }
+  .apc-penalty { margin-top: 8px; padding: 7px 0 7px 10px; border-left: 3px solid #B03A2E; font-size: 0.78rem; color: #333; }
+  .apc-penalty b { color: #B03A2E; margin-right: 6px; }
+  .apc-off { margin-top: 8px; padding: 7px 0 7px 10px; border-left: 3px solid #0D2155; font-size: 0.78rem; color: #333; }
+  .apc-off b { color: #0D2155; margin-right: 6px; }
+  .apc-offline { margin-top: 6px; }
+  .apc-absbtn { font-family: inherit; font-size: 0.72rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #C9D1E6; border-radius: 4px; padding: 4px 10px; margin-left: 10px; cursor: pointer; }
+  .apc-offline .apc-absbtn { margin-left: 0; }
+  .apc-progress strong { color: #0D2155; }
+  .adm-sub-h { margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #E2E5EC; }
+  .adm-sub-h h3 { margin: 0; font-size: 1rem; }
+  .adm-sub-h p { margin: 4px 0 0; font-size: 0.76rem; color: #7A7F8C; }
+  .apc-adhoc { margin-top: 6px; padding-left: 10px; border-left: 3px solid #C9D1E6; font-size: 0.76rem; color: #333; }
+  .apc-adhoc b { color: #0D2155; margin-right: 6px; }
+  .apc-diary { margin-top: 8px; border-top: 1px solid #E2E5EC; padding-top: 8px; }
+  .apc-diary summary { cursor: pointer; font-size: 0.78rem; font-weight: 800; color: #0D2155; }
+  .apc-diary[data-empty] summary { color: #8A8F99; }
+  /* 학생 현황 · 상세 */
+  .arc-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 4px 0 10px; }
+  .arc-filter .adm-tabs { margin-right: auto; }
+  .arc-filter input, .arc-filter select { font-family: inherit; font-size: 0.78rem; padding: 6px 9px; border: 1px solid #D5DAE6; border-radius: 4px; background: #fff; }
+  .arc-table tbody tr { cursor: pointer; }
+  .arc-table tbody tr:hover, .arc-table tbody tr.on { background: #F2F4F9; }
+  .arc-table tbody tr.on td:first-child { box-shadow: inset 2px 0 0 #0D2155; }
+  .arc-table td i { font-style: normal; color: #B4B9C4; }
+  .arc-table .arc-empty { text-align: center; color: #8A8F99; padding: 34px 10px; cursor: default; }
+  #adminDashboard .arc-table td { height: 44px; box-sizing: border-box; padding-top: 6px; padding-bottom: 6px; }
+  #adminDashboard .arc-in { width: 54px; height: 25px; box-sizing: border-box; font-family: inherit; font-size: 0.8rem; font-weight: 700; text-align: center; color: #0D2155; background: #fff; border: 1px solid #C9D1E6; border-radius: 3px; padding: 0 2px; }
+  #adminDashboard .arc-in::placeholder { color: #AEB4C2; font-weight: 500; }
+  #adminDashboard .arc-in:focus { outline: none; border-color: #0D2155; }
+  #adminDashboard .arc-in.bad { border-color: #B03A2E; color: #B03A2E; }
+  .arc-saved { font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #17181A; background: none; border: none; padding: 3px 0; cursor: text; }
+  .arc-flash { margin-left: 10px; font-size: 0.68rem; font-weight: 700; color: #0D2155; animation: arcFlash 2.2s forwards; }
+  @keyframes arcFlash { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+  #adminDashboard .admin-nav-more { margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 8px; }
+  .admin-nav-more summary { cursor: pointer; font-size: 0.7rem; font-weight: 700; color: rgba(255,255,255,0.5); padding: 6px 10px; }
+  .admin-nav-more summary:hover { color: rgba(255,255,255,0.8); }
+  #adminDashboard .admin-nav-more .admin-nav-item { width: 100%; }
+  .adr-why { white-space: normal !important; color: #4B5563; }
+  #adminDashboard .arc-table tr.adr-open td { white-space: normal; background: #F7F8FB; padding: 4px 18px 14px; cursor: default; }
+  #adminDashboard #adkSchedList[hidden], #adminDashboard #adkFixedAll[hidden] { display: none; }
+  .sfa td { vertical-align: middle; font-size: 0.76rem; line-height: 1.5; }
+  .sfa tbody tr { cursor: default; }
+  .sbd { max-width: 920px; }
+  .sbd-closed { margin: 6px 0 0; font-size: 0.8rem; font-weight: 800; color: #0D2155; }
+  .sbd-sec { margin-top: 24px; }
+  .sbd-sec h3 { margin: 0 0 8px; font-size: 1rem; color: #17181A; padding-bottom: 7px; border-bottom: 1px solid #17181A; }
+  .sbd-guide { margin: 0 0 6px; padding: 4px 0 4px 12px; border-left: 3px solid #D5DAE6; font-size: 0.76rem; color: #6B7487; }
+  .sbd-list { list-style: none; margin: 0; padding: 0; }
+  .sbd-list li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 2px; border-bottom: 1px solid #EEF0F4; font-size: 0.82rem; line-height: 1.55; }
+  .sbd-list li > input, .sbd-list li > i { flex: none; width: 15px; height: 15px; margin: 3px 0 0; accent-color: #0D2155; }
+  .sbd-list li span { min-width: 0; overflow-wrap: anywhere; }
+  .sbd-list li b { margin-right: 4px; }
+  .sbd-list li em { font-style: normal; color: #7A7F8C; }
+  .sbd-list li.done > span { color: #A6ABB6; text-decoration: line-through; }
+  .sbd-list li.done > span em, .sbd-list li.done > span b { color: #A6ABB6; }
+  .sbd-flag { display: inline-block; text-decoration: none; margin-left: 6px; font-family: inherit; font-size: 0.72rem; font-weight: 800; background: none; border: none; padding: 0; cursor: pointer; }
+  .sbd-flag.warn { color: #8A6100; }
+  .sbd-flag.bad { color: #B03A2E; }
+  .sbd-flag.ok { color: #0D2155; }
+  .sbd-flag input { vertical-align: -2px; accent-color: #0D2155; }
+  .sbd-del { font-family: inherit; font-size: 0.68rem; color: #A6ABB6; background: none; border: none; margin-left: 8px; cursor: pointer; }
+  .sbd-del:hover { color: #B03A2E; }
+  .sbd-empty { padding: 10px 2px; font-size: 0.76rem; color: #A6ABB6; border-bottom: 1px solid #EEF0F4; }
+  .sbd-add { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  #adminDashboard .sbd-add select, #adminDashboard .sbd-add input { font-family: inherit; font-size: 0.78rem; padding: 6px 9px; border: 1px solid #D5DAE6; border-radius: 4px; background: #fff; }
+  .sbd-add input { flex: 1; min-width: 220px; }
+  .sbd-add button { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #C9D1E6; border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+  .sbd-toggles details { border-bottom: 1px solid #EEF0F4; }
+  .sbd-toggles summary { cursor: pointer; padding: 9px 2px; font-size: 0.82rem; font-weight: 700; color: #17181A; }
+  .sbd-toggles summary span { margin-left: 8px; font-weight: 500; font-size: 0.72rem; color: #8A8F99; }
+  .sbd-toggles summary b { margin-left: 8px; font-size: 0.68rem; color: #0D2155; }
+  .sbd-toggles details > ul { padding: 0 0 6px 18px; }
+  .t-mute { color: #7A7F8C; font-weight: 700; }
+  .t-ok { color: #0D2155; font-weight: 700; }
+  .t-warn { color: #8A6100; font-weight: 700; }
+  .t-bad { color: #B03A2E; font-weight: 800; }
+  .ast-back { font-family: inherit; font-size: 0.74rem; font-weight: 700; color: #7A7F8C; background: none; border: none; padding: 0; margin-bottom: 10px; cursor: pointer; }
+  .ast-tabs { border-bottom: 1px solid #E2E5EC; margin: -6px 0 6px; }
+  .ast-sec { margin-top: 18px; }
+  .ast-sec h4 { margin: 0 0 8px; font-size: 0.86rem; color: #17181A; }
+  .ast-sec h4 small { font-weight: 500; font-size: 0.7rem; color: #8A8F99; margin-left: 6px; }
+  .ast-older { margin-top: 8px; font-size: 0.74rem; color: #7A7F8C; }
+  .ast-older input { font-family: inherit; font-size: 0.76rem; padding: 4px 8px; border: 1px solid #D5DAE6; margin-left: 6px; }
+  .ast-check { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; border-top: 1px solid #E2E5EC; padding-top: 8px; margin-top: 6px; }
+  .ast-check b { font-size: 0.8rem; color: #0D2155; }
+  .ast-check p { margin: 0; font-size: 0.78rem; color: #333; white-space: pre-wrap; flex: 1; min-width: 200px; }
+  .ast-lines { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid #17181A; }
+  .ast-lines li { display: grid; grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; align-items: baseline; padding: 9px 4px; border-bottom: 1px solid #EEF0F4; font-size: 0.8rem; }
+  .ast-lines.wide li { grid-template-columns: 110px minmax(0, 1fr) auto; }
+  .ast-lines li b { color: #0D2155; }
+  .ast-lines li span { overflow-wrap: anywhere; }
+  .ast-lines li span small { display: block; font-size: 0.72rem; color: #6B7487; margin-top: 3px; }
+  .ast-lines li em { font-style: normal; font-size: 0.72rem; color: #8A8F99; }
+  .ast-report { border-bottom: 1px solid #EEF0F4; padding: 9px 2px; }
+  .ast-report summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #0D2155; }
+  .ast-report > div { font-size: 0.8rem; line-height: 1.7; padding: 8px 0 4px; }
+  #adminDashboard .adkc-tab { border-radius: 3px; }
+  #adminDashboard .adkc-tab.on, #adminDashboard .adkc-mode button.on { background: #0D2155; border-color: #0D2155; }
+  #adminDashboard .adkc-mode button { border-radius: 4px; }
+  /* 홈 */
+  #adminDashboard .admin-home-band { margin: -30px -36px 0; padding: 18px 24px 14px; background: #fff; }
+  #adminDashboard .admin-home-split { display: none; }
+  #adminDashboard .admin-home-title { margin-top: 4px; font-size: 1.15rem; }
+  @media (max-width: 760px) { #adminDashboard .admin-home-band { margin: -30px -18px 0; } }
+  #adminDashboard .admin-home-wrap { max-width: 1100px; }
+  #adminDashboard .admin-home-guide-box { border-radius: 0; }
+  .ahm-todo { text-align: left; margin-bottom: 30px; }
+  .ahm-todo-h { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #17181A; padding-bottom: 8px; }
+  .ahm-todo-h h3 { margin: 0; font-size: 1.05rem; }
+  .ahm-todo-h button { font-family: inherit; font-size: 0.72rem; color: #7A7F8C; background: none; border: none; cursor: pointer; }
+  .ahm-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 34px; }
+  .ahm-row { display: flex; align-items: center; gap: 10px; text-align: left; font-family: inherit; background: none; border: none; border-bottom: 1px solid #EEF0F4; padding: 12px 4px; cursor: pointer; }
+  .ahm-row:hover { background: #F2F4F9; }
+  .ahm-row span { font-size: 0.82rem; color: #17181A; margin-right: auto; }
+  .ahm-row b { font-size: 0.9rem; color: #0D2155; white-space: nowrap; }
+  .ahm-row i { font-style: normal; color: #B4B9C4; }
+  .ahm-row.alert b { color: #B03A2E; }
+  .ahm-row.zero span, .ahm-row.zero b { color: #A6ABB6; font-weight: 500; }
+  @media (max-width: 900px) { .ahm-list { grid-template-columns: 1fr; } }
   
   
   
@@ -7046,6 +7305,7 @@
     font-size: 0.6rem; font-weight: 800; color: var(--ink-soft);
     background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
   }
+  .record-submit-rule { margin-left: auto; flex: none; font-size: 0.64rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
   .record-submit-status.done { color: var(--green-deep); background: var(--green-soft); border-color: #C9D2E6; }
   .record-submit-status.edited { color: #9A5B00; background: #FFF3DC; border-color: #F0D9A8; }
   .record-mini-submit-btn {
@@ -7311,6 +7571,23 @@
     padding: 4px 8px; border-radius: 999px;
   }
   .today-title-row .diary-required-badge { font-size: 0.6rem; }
+  /* 자기평가: 남색 점수 칸 + 옅은 남색 이유 칸(아래 선이 왼쪽 특이사항 메모 칸과 맞는 높이) */
+  .record-diary-col .diary-q-field.diary-self-row { flex-direction: row !important; gap: 10px !important; align-items: stretch; height: 80px; position: relative; top: -4px; }
+  .self-score-box { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 8px; background: #0D2155; color: #fff; cursor: text; }
+  #view-todayrecord .record-diary-col .diary-self-row:last-child .self-score-box label { display: block; height: auto; margin: 0; font-size: 0.64rem; font-weight: 700; color: rgba(255,255,255,0.75); }
+  .self-score-box > div { display: flex; align-items: baseline; justify-content: center; gap: 2px; }
+  #selfInScore { width: 40px; border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; outline: 0; background: transparent; font-family: inherit; font-size: 1.6rem; line-height: 1.25; font-weight: 800; color: #fff; text-align: center; padding: 0; }
+  #selfInScore:focus { border-bottom-color: rgba(255,255,255,0.65); }
+  #selfInScore::placeholder { font-size: 0.66rem; font-weight: 600; color: rgba(255,255,255,0.55); }
+  .self-score-box span { font-size: 0.7rem; color: rgba(255,255,255,0.75); }
+  .self-reason-box { flex: 1; min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; border-radius: 8px; border: 1.5px solid transparent; background: #EEF1F8; overflow: hidden; }
+  .self-reason-box:focus-within { border-color: #0D2155; }
+  .self-reason-h { flex: none; display: flex; align-items: center; gap: 8px; padding: 9px 12px 0; }
+  #view-todayrecord .record-diary-col .diary-self-row:last-child .self-reason-h label { display: flex; align-items: center; gap: 6px; height: auto; margin: 0; font-size: 0.66rem; font-weight: 800; color: #0D2155; }
+  .self-reason-h u { text-decoration: none; font-weight: 500; color: #7A7F8C; }
+  .self-reason-h em { margin-left: auto; font-style: normal; font-size: 0.6rem; font-weight: 700; color: #0D2155; white-space: nowrap; }
+  .self-reason-h em.bad { color: #B03A2E; }
+  #view-todayrecord .record-diary-col .diary-q-field.diary-self-row:last-child .self-reason-box textarea { flex: 1; width: 100%; height: auto !important; min-height: 0 !important; max-height: none !important; box-sizing: border-box; border: 0; border-radius: 0; outline: 0; resize: none; background: transparent; padding: 6px 12px 4px; font-family: inherit; font-size: 0.8rem; color: var(--ink); }
   .diary-gate-warning {
     font-size: 0.66rem; font-weight: 700; color: var(--ink-soft);
     line-height: 1.6; margin: 0 0 8px 0; white-space: nowrap; overflow-x: auto;
@@ -9077,6 +9354,10 @@
               <span class="rh-tile-status-label">공부 일기</span>
               <span class="rh-tile-status-val pending" id="rhTileStatus-diary">확인 중…</span>
             </div>
+            <div class="rh-tile-status-row">
+              <span class="rh-tile-status-label">자기평가 점수</span>
+              <span class="rh-tile-status-val pending" id="rhTileStatus-self">확인 중…</span>
+            </div>
           </div>
         </div>
       </div>
@@ -9657,22 +9938,6 @@
       </div>
     </div>
   </section>
-  <!-- ─── 자기평가 점수: 공부일기 제출 직전 팝업 ─── -->
-  <div class="ss-pop" id="selfScorePop">
-    <div class="ss-card">
-      <div class="ss-title">오늘 나의 공부 점수를 정해주세요.</div>
-      <div class="ss-sub">수정 가능합니다.</div>
-      <div class="ss-num"><b id="ssNum">70</b><span>점</span></div>
-      <input type="range" id="ssRange" min="0" max="97" step="1" value="70" oninput="ssInput(this.value)" aria-label="자기평가 점수">
-      <div class="ss-scale"><span>0</span><span>48</span><span>97</span></div>
-      <input type="text" id="ssReason" class="ss-reason" maxlength="100" autocomplete="off" placeholder="이 점수를 준 이유를 한 줄로" oninput="ssReasonInput()" aria-label="점수를 준 이유">
-      <div class="ss-reason-hint" id="ssReasonHint">예) 숙제를 다 끝냈다 · 오늘 공부에 집중을 못했다</div>
-      <div class="ss-actions">
-        <button type="button" class="ghost" onclick="selfScoreCancel()">취소</button>
-        <button type="button" id="ssConfirmBtn" onclick="selfScoreConfirm()">점수 남기고 제출하기</button>
-      </div>
-    </div>
-  </div>
   <!-- ─── 메모장(홈 도구 버튼): 자동 저장되는 간단한 메모 ─── -->
   <div class="memo-pop" id="memoPop" onclick="if(event.target===this)memoClose()">
     <div class="memo-card">
@@ -11073,8 +11338,7 @@
             <span class="diary-required-badge">필수</span>
             하루의 시작, 플래너 작성하기
           </h3>
-          <span class="record-submit-status" id="planSubmitStatus">미제출</span>
-          <button type="button" class="record-mini-submit-btn" id="planSubmitBtn" onclick="quickSubmit(this, 'planSubmitStatus')">제출하기</button>
+          <span class="record-submit-rule">완료 체크 1개 이상 → 자동 제출</span>
         </div>
         <div class="record-date" id="recordDate"></div>
         <div class="planner-body-ghost" id="plannerBodyGhost" hidden></div>
@@ -11143,8 +11407,7 @@
               <span class="diary-required-badge">필수</span>
               하루의 마무리, 공부일기 작성하기
             </h3>
-            <span class="record-submit-status" id="diarySubmitStatus">미제출</span>
-            <button type="button" class="record-mini-submit-btn" id="diarySubmitBtn" onclick="quickSubmit(this, 'diarySubmitStatus')">제출하기</button>
+            <span class="record-submit-rule">1~4번 작성 → 자동 제출</span>
           </div>
           <div class="diary-gate-warning">⚠️ 공부하면서 틈틈이 작성해주세요. 작성하면 자동으로 저장됩니다.</div>
 
@@ -11164,9 +11427,15 @@
             <label>4. 오늘 공부하다가 막혔던 개념이나 문제가 있나요?</label>
             <textarea id="diary-q4" oninput="scheduleDiarySave()"></textarea>
           </div>
-          <div class="diary-q-field">
-            <label>자유롭게 기록하고 싶은 내용이 있다면 남겨주세요 (선택)</label>
-            <textarea id="diary-free" oninput="scheduleDiarySave()"></textarea>
+          <div class="diary-q-field diary-self-row">
+            <div class="self-score-box" onclick="document.getElementById('selfInScore').focus()">
+              <label for="selfInScore">자기평가</label>
+              <div><input type="text" id="selfInScore" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="0~97" oninput="selfInput()" onblur="selfFlush()"><span>점</span></div>
+            </div>
+            <div class="self-reason-box">
+              <div class="self-reason-h"><label for="diary-free">점수를 준 이유 <u>선택</u></label><em id="selfInMsg" role="status"></em></div>
+              <textarea id="diary-free" maxlength="500" oninput="scheduleDiarySave(); selfInput()" onblur="selfFlush()"></textarea>
+            </div>
           </div>
         </div>
       </div>
@@ -11327,57 +11596,87 @@
           <div class="admin-logo">STUDY ADDICT<br>학습 상담 관리자</div>
         </div>
         <nav class="admin-nav">
-          <button class="admin-nav-item home-item active" type="button" onclick="showAdminPanel('home', this)">
-            <span class="admin-nav-ico">🏠</span> 홈
+          <button class="admin-nav-item home-item active" type="button" data-nav="home" onclick="showAdminPanel('home', this)">
+            <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg></span> 홈
           </button>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">독서실 관리</div>
+            <div class="admin-nav-group-title">학습 관리</div>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('deskReq', this)">
-                <span class="admin-nav-ico">💬</span> 데스크 요청 <span class="adk-badge" id="adkReqBadge" hidden></span>
+              <button class="admin-nav-item" type="button" data-nav="records" onclick="showAdminPanel('records', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 현황
               </button>
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('deskSched', this)">
-                <span class="admin-nav-ico">🗓️</span> 스케줄 승인 <span class="adk-badge" id="adkSchedBadge" hidden></span>
+              <button class="admin-nav-item" type="button" data-nav="planner" onclick="showAdminPanel('planner', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 플래너
               </button>
-              <button class="admin-nav-item" type="button" onclick="previewRoomSchedule()">
-                <span class="admin-nav-ico">🕘</span> 독서실 스케줄
-              </button>
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('deskVac', this)">
-                <span class="admin-nav-ico">🏖️</span> 방학 운영 기간
+              <button class="admin-nav-item" type="button" data-nav="diary" onclick="showAdminPanel('diary', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h4"/></svg></span> 공부일기 · 자기평가
               </button>
             </div>
           </div>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">AI HOLO</div>
+            <div class="admin-nav-group-title">생활 관리</div>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('students', this)">
-                <span class="admin-nav-ico">🔑</span> 학생 계정 관리
-              </button>
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('mex', this)">
-                <span class="admin-nav-ico">📊</span> 모의고사 제출 현황
-              </button>
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('tscore', this)">
-                <span class="admin-nav-ico">✏️</span> 6일 분석지 관리
+              <button class="admin-nav-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
               </button>
             </div>
           </div>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">학습 상담</div>
+            <div class="admin-nav-group-title">스케줄 관리</div>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('reservations', this)">
-                <span class="admin-nav-ico">📋</span> 학습 상담 예약 현황
+              <button class="admin-nav-item" type="button" data-nav="sboard" onclick="showAdminPanel('sboard', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span> 스케줄 현황
               </button>
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('availability', this)">
-                <span class="admin-nav-ico">🕒</span> 상담 선생님 일정
+              <button class="admin-nav-item" type="button" data-nav="schedFix" onclick="showAdminPanel('schedFix', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span> 고정 스케줄 <span class="adk-badge" id="adkFixBadge" hidden></span>
               </button>
-              <button class="admin-nav-item" type="button" onclick="showAdminPanel('schedule', this)">
-                <span class="admin-nav-ico">🗓️</span> 확정된 상담 현황
+              <button class="admin-nav-item" type="button" data-nav="schedAdh" onclick="showAdminPanel('schedAdh', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/><path d="m9 15 2 2 4-4"/></svg></span> 돌발 스케줄 <span class="adk-badge" id="adkSchedBadge" hidden></span>
               </button>
             </div>
           </div>
+
+          <div class="admin-nav-group">
+            <div class="admin-nav-group-title">학습 프로그램</div>
+            <div class="admin-nav-group-items">
+              <button class="admin-nav-item" type="button" data-nav="resInq" onclick="showAdminPanel('resInq', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 상담 문의 현황 <span class="adk-badge" id="resInqBadge" hidden></span>
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="resApp" onclick="showAdminPanel('resApp', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg></span> 수업 신청 현황 <span class="adk-badge" id="resAppBadge" hidden></span>
+              </button>
+            </div>
+          </div>
+
+          <details class="admin-nav-more" id="adminNavMore">
+            <summary>그 밖의 메뉴</summary>
+            <div class="admin-nav-group-items">
+              <button class="admin-nav-item" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8M16 6l3 3"/></svg></span> 학생 계정 관리
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="tscore" onclick="showAdminPanel('tscore', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span> 6일 분석지 관리
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="mex" onclick="showAdminPanel('mex', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg></span> 모의고사 제출 현황
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="deskVac" onclick="showAdminPanel('deskVac', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span> 방학 · 휴무일
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="room" onclick="previewRoomSchedule()">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span> 독서실 스케줄
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="availability" onclick="showAdminPanel('availability', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.5-6 7-6s6.2 2 7 6"/></svg></span> 상담 선생님 일정
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="schedule" onclick="showAdminPanel('schedule', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span> 확정된 상담 현황
+              </button>
+            </div>
+          </details>
 
         </nav>
         <div class="admin-sidebar-bottom">
@@ -11394,6 +11693,10 @@
             <div class="admin-home-split"></div>
           </div>
           <div class="admin-home-wrap">
+            <section class="ahm-todo">
+              <div class="ahm-todo-h"><h3>오늘 할 일</h3><button type="button" onclick="ahmLoad()">새로고침</button></div>
+              <div class="ahm-list" id="ahmList"><div class="apc-none">불러오는 중…</div></div>
+            </section>
             <div class="admin-home-guide" id="adminHomeGuide">
               <div class="admin-home-cols">
                 <div class="admin-home-col">
@@ -11401,7 +11704,7 @@
                   <div class="admin-home-guide-box">
                     <ol>
                       <li>학생이 AI Holo에서 학습 상담을 예약<br><span class="admin-home-guide-note">(카운터로 문의하면 Holo 들어가서 관리 선생님이 학생 대신 예약해주세요!)</span></li>
-                      <li><span class="ef-hl">'학습 상담 예약 현황'</span>에서 예약 상태가 대기인 학생들의 상담 일정을 픽스해야 함</li>
+                      <li><span class="ef-hl">'수업 신청 현황'</span>에서 예약 상태가 대기인 학생들의 상담 일정을 픽스해야 함</li>
                       <li><span class="ef-hl">'상담 선생님 일정'</span>을 확인한 후, 데스크 또는 카카오톡에서 상담 일정을 학생과 조율</li>
                       <li><span class="ef-hl">'확정된 상담 현황'</span>을 참고하여, 상담 시간은 가능하면 연속해서 이어지도록 조율</li>
                       <li>상담 일정이 확정되면, <span class="ef-hl">'공부중독 학습 상담 신청서'</span> 링크 전달 후 제출 요청하기</li>
@@ -11432,12 +11735,125 @@
           </div>
         </div>
 
+        <!-- 독서실 관리: 학생 현황 -->
+        <div class="admin-panel" id="adminPanelRecords" style="display:none;">
+          <div class="admin-page-head">
+            <div>
+              <h2>학생 현황</h2>
+            </div>
+          </div>
+          <div class="apc-bar">
+            <div class="apc-date">
+              <button type="button" onclick="arcShift(-1)" aria-label="이전 날">◀</button>
+              <input type="date" id="arcDate" onchange="arcSetDate(this.value)" onclick="try { this.showPicker(); } catch (e) {}" aria-label="볼 날짜">
+              <button type="button" id="arcNextDay" onclick="arcShift(1)" aria-label="다음 날">▶</button>
+              <button type="button" onclick="arcSetDate(getLocalDateKey())">오늘</button>
+            </div>
+          </div>
+          <div class="arc-filter">
+            <div class="adm-tabs" id="arcTabs"><button type="button" data-f="all" onclick="arcSetFilter('all')">전체</button><button type="button" data-f="penalty" onclick="arcSetFilter('penalty')">벌점 대상</button><button type="button" data-f="off" onclick="arcSetFilter('off')">미등원 학생</button></div>
+            <select id="arcBranch" onchange="arcSetBranch(this.value)" aria-label="관 선택"><option value="">전체 관</option><option value="하이엔드관">하이엔드관</option><option value="N수관">N수관</option></select>
+            <input type="search" id="arcSearch" placeholder="이름 · 좌석 검색" autocomplete="off" oninput="arcSetQuery(this.value)">
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table arc-table">
+            <thead><tr><th style="width:7%">좌석</th><th style="width:12%">이름</th><th style="width:11%">관</th><th style="width:8%">학년</th><th style="width:15%">플래너</th><th style="width:15%">공부일기</th><th style="width:13%">영단어 Test</th><th style="width:9%">자기평가</th><th style="width:10%">선생님 점수</th></tr></thead>
+            <tbody id="arcBody"></tbody>
+          </table></div>
+        </div>
+
+        <!-- 학습 관리: 공부일기 · 자기평가 -->
+        <div class="admin-panel" id="adminPanelDiary" style="display:none;">
+          <div class="admin-page-head"><div><h2>공부일기 · 자기평가</h2></div></div>
+          <div class="apc-bar">
+            <div class="apc-date">
+              <button type="button" onclick="adrShift(-1)" aria-label="이전 날">◀</button>
+              <input type="date" id="adrDate" onchange="adrSetDate(this.value)" onclick="try { this.showPicker(); } catch (e) {}" aria-label="볼 날짜">
+              <button type="button" id="adrNextDay" onclick="adrShift(1)" aria-label="다음 날">▶</button>
+              <button type="button" onclick="adrSetDate(getLocalDateKey())">오늘</button>
+            </div>
+          </div>
+          <div class="arc-filter">
+            <div class="adm-tabs" id="adrTabs"><button type="button" data-f="all" onclick="adrSetFilter('all')">전체</button><button type="button" data-f="done" onclick="adrSetFilter('done')">제출</button><button type="button" data-f="miss" onclick="adrSetFilter('miss')">미제출</button></div>
+            <select id="adrBranch" onchange="adrSetBranch(this.value)" aria-label="관 선택"><option value="">전체 관</option><option value="하이엔드관">하이엔드관</option><option value="N수관">N수관</option></select>
+            <input type="search" id="adrSearch" placeholder="이름 · 좌석 검색" autocomplete="off" oninput="adrSetQuery(this.value)">
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table arc-table">
+            <thead><tr><th style="width:7%">좌석</th><th style="width:11%">이름</th><th style="width:10%">관</th><th style="width:7%">학년</th><th style="width:15%">공부일기</th><th style="width:9%">자기평가</th><th>점수를 매긴 이유</th><th style="width:9%"></th></tr></thead>
+            <tbody id="adrBody"></tbody>
+          </table></div>
+        </div>
+
+        <!-- 스케줄 관리: 스케줄 현황(노션 '일별 전달사항 · 월별 돌발 스케줄' 구조) -->
+        <div class="admin-panel" id="adminPanelSboard" style="display:none;">
+          <div class="admin-page-head"><div><h2>스케줄 현황</h2></div></div>
+          <div class="apc-bar">
+            <div class="apc-date">
+              <button type="button" onclick="sbdShift(-1)" aria-label="이전 날">◀</button>
+              <input type="date" id="sbdDate" onchange="sbdSetDate(this.value)" onclick="try { this.showPicker(); } catch (e) {}" aria-label="볼 날짜">
+              <button type="button" id="sbdNextDay" onclick="sbdShift(1)" aria-label="다음 날">▶</button>
+              <button type="button" onclick="sbdSetDate(getCalendarDateKey())">오늘</button>
+            </div>
+          </div>
+          <div class="sbd" id="sbdBody"></div>
+        </div>
+
+        <!-- 독서실 관리: 학생 상세 -->
+        <div class="admin-panel" id="adminPanelStudent" style="display:none;">
+          <button type="button" class="ast-back" onclick="astBack()">← 학생 현황</button>
+          <div id="astHead"></div>
+          <div class="adm-tabs ast-tabs" id="astTabs"></div>
+          <div id="astBody"></div>
+        </div>
+
+        <!-- 독서실 관리: 플래너 검사 -->
+        <div class="admin-panel" id="adminPanelPlanner" style="display:none;">
+          <div class="admin-page-head">
+            <span class="admin-page-ico">📝</span>
+            <div>
+              <h2>플래너</h2>
+              <div class="split"></div>
+              <p class="admin-page-sub">학생이 홀로에 작성한 그날의 플래너를 보고 점수와 코멘트를 남겨요. 코멘트는 <b>관리자 화면에만</b> 보이고, 점수는 6일 분석지에 평균으로만 들어가요.</p>
+            </div>
+          </div>
+          <div class="apc-bar">
+            <div class="apc-date">
+              <button type="button" onclick="apcShift(-1)" aria-label="이전 날">◀</button>
+              <input type="date" id="apcDate" onchange="apcSetDate(this.value)" onclick="try { this.showPicker(); } catch (e) {}" aria-label="검사할 날짜">
+              <button type="button" id="apcNextDay" onclick="apcShift(1)" aria-label="다음 날">▶</button>
+              <button type="button" onclick="apcSetDate(getLocalDateKey())">오늘</button>
+              <span id="apcDow"></span>
+            </div>
+            <div class="apc-progress" id="apcProgress"></div>
+            <button type="button" class="apc-refresh" onclick="apcLoad()">새로고침</button>
+          </div>
+          <details class="apc-rule">
+            <summary>점수 기준 보기</summary>
+            <div>
+              <p>네 항목을 각각 <b>우수(0) · 보통(−1) · 부족(−2) · 미흡(−3)</b>으로 고르면 100점에서 빼서 계산해요. 네 항목이 모두 '보통'이면 96점이에요.</p>
+              <p><b>매우 잘함</b> 100 · <b>잘함</b> 98~99 · <b>평균</b> 96~97 · <b>부족</b> 95 · <b>매우 부족</b> 94 이하</p>
+              <p><b>자동 제안</b>은 AI 없이 정해진 규칙으로 계산해요(AI 사용료 없음). 글의 내용까지 읽지는 못하니 확인하고 고친 뒤 저장해 주세요. 저장하기 전에는 점수가 남지 않아요.</p>
+              <p><b>벌점</b>은 지난 날짜에 플래너 · 공부일기를 안 낸 학생에게 <b>각각 1점</b>이에요. 학생은 제출 버튼 없이, <b>플래너는 완료 체크 1개 이상</b> · <b>공부일기는 1~4번 모두 작성</b>하면 자동으로 제출돼요. 일요일 · 휴무일 · '등원 안 함' 요일 · 승인된 스케줄에 등원 시간이 없는 날 · 등원 시작일 전은 빠져요.</p>
+              <p>연락만 받았거나 갑자기 안 온 날은 학생을 누르고 <b>'이날 안 온 학생이에요'</b>를 눌러 주세요. 휴무일은 <b>방학 · 휴무일</b> 메뉴에서 넣어요.</p>
+              <p>플래너를 거의 쓰지 않은 날처럼 이 방식으로 맞지 않으면 <b>점수 직접 입력</b>을 쓰세요.</p>
+            </div>
+          </details>
+          <div class="apc">
+            <div class="apc-side">
+              <input type="search" id="apcSearch" placeholder="학생 이름 · 좌석 번호 검색" autocomplete="off" oninput="apcSetQuery(this.value)">
+              <select id="apcBranch" onchange="apcSetBranch(this.value)" aria-label="관 선택"><option value="">전체 관</option><option value="하이엔드관">하이엔드관</option><option value="N수관">N수관</option></select>
+              <div class="apc-modes" id="apcModes"><button type="button" data-m="todo" onclick="apcSetMode('todo')">미검사</button><button type="button" data-m="done" onclick="apcSetMode('done')">검사 완료</button><button type="button" data-m="penalty" onclick="apcSetMode('penalty')">벌점 대상</button><button type="button" data-m="all" onclick="apcSetMode('all')">전체</button></div>
+              <div class="apc-list" id="apcList"></div>
+            </div>
+            <div class="apc-main" id="apcMain"></div>
+          </div>
+        </div>
+
         <!-- 독서실 관리: 데스크 요청 -->
         <div class="admin-panel" id="adminPanelDeskReq" style="display:none;">
           <div class="admin-page-head">
             <span class="admin-page-ico">💬</span>
             <div>
-              <h2>데스크 요청</h2>
+              <h2>학생과의 채팅</h2>
               <div class="split"></div>
               <p class="admin-page-sub">학생이 홈 화면 '데스크에 요청하기'로 보낸 요청이에요. 확인하면 '확인 완료, 처리 중', 끝나면 '처리 완료'를 눌러 주세요. 학생 화면에 그대로 표시돼요. 소음 신고는 신고한 학생 이름이 이 화면에만 보여요. 이 화면을 켜 두면 20초마다 새로 확인하고, 새 요청이 오면 소리가 나요.</p>
             </div>
@@ -11459,18 +11875,20 @@
           <div class="admin-page-head">
             <span class="admin-page-ico">🗓️</span>
             <div>
-              <h2>스케줄 승인</h2>
+              <h2 id="adkSchedTitle">돌발 스케줄</h2>
               <div class="split"></div>
-              <p class="admin-page-sub">학생이 제출한 고정 스케줄(처음 제출 · 수정)과 돌발 스케줄(등록 · 수정 · 취소)이에요. 증빙자료를 확인하고 승인하면 학생 스케줄에 바로 반영돼요. 반려할 때 사유를 적으면 학생 화면에 보여요.</p>
+              <p class="admin-page-sub" id="adkSchedSub"></p>
             </div>
           </div>
           <div class="admin-toolbar">
             <div class="admin-filter-tabs">
               <button class="admin-filter-tab active" id="adkTabPending" onclick="adkSchedTab('pending')">승인 대기</button>
               <button class="admin-filter-tab" id="adkTabDone" onclick="adkSchedTab('done')">처리한 요청</button>
+              <button class="admin-filter-tab" id="adkTabAll" onclick="adkSchedTab('all')" hidden>학생별 시간표</button>
             </div>
           </div>
           <div id="adkSchedList" class="adk-list"></div>
+          <div id="adkFixedAll" hidden></div>
         </div>
 
         <!-- 독서실 관리: 방학 운영 기간 -->
@@ -11478,7 +11896,7 @@
           <div class="admin-page-head">
             <span class="admin-page-ico">🏖️</span>
             <div>
-              <h2>방학 운영 기간</h2>
+              <h2>방학 · 휴무일</h2>
               <div class="split"></div>
               <p class="admin-page-sub">하이엔드관은 학기 중과 방학 중의 운영 시간이 달라요. 여기에 넣은 기간에는 학생이 스케줄을 낼 때 방학 시간표(08:30 ~ 22:50) 기준으로 확인해요. N수관은 늘 같은 시간표예요.</p>
             </div>
@@ -11498,6 +11916,23 @@
               <tbody id="adkVacBody"></tbody>
             </table>
             <div class="admin-empty" id="adkVacEmpty" style="display:none;">등록된 방학 운영 기간이 없습니다.</div>
+          </div>
+          <div class="adm-sub-h"><h3>휴무일</h3><p>독서실이 쉬는 날이에요. 이 날은 플래너 벌점 대상에서 빠져요. 일요일은 넣지 않아도 자동으로 빠져요.</p></div>
+          <div class="admin-toolbar">
+            <form onsubmit="admClosedAdd(event)" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+              <div class="apply-field" style="flex:none; margin-bottom:0;"><label for="admClosedStart">날짜</label><input type="date" id="admClosedStart" required></div>
+              <div class="apply-field" style="flex:none; margin-bottom:0;"><label for="admClosedEnd">끝 날짜 (하루면 비워요)</label><input type="date" id="admClosedEnd"></div>
+              <div class="apply-field" style="flex:none; width:160px; margin-bottom:0;"><label for="admClosedLabel">이름 (선택)</label><input type="text" id="admClosedLabel" maxlength="40" placeholder="예: 설 연휴"></div>
+              <button type="submit" class="apply-submit-btn" style="flex:none;">+ 휴무일 추가</button>
+            </form>
+          </div>
+          <div class="apply-status-msg" id="admClosedMsg" style="margin-bottom:10px;"></div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>이름</th><th>시작일</th><th>종료일</th><th></th></tr></thead>
+              <tbody id="admClosedBody"></tbody>
+            </table>
+            <div class="admin-empty" id="admClosedEmpty" style="display:none;">등록된 휴무일이 없습니다.</div>
           </div>
         </div>
 
@@ -11532,14 +11967,14 @@
           <div class="admin-page-head">
             <span class="admin-page-ico">📋</span>
             <div>
-              <h2>학습 상담 예약 현황</h2>
+              <h2 id="resTitle">수업 신청 현황</h2>
               <div class="split"></div>
-              <p class="admin-page-sub">등록된 상담 신청을 조회하고 진행 상태를 관리합니다.</p>
+              <p class="admin-page-sub" id="resSub"></p>
             </div>
           </div>
 
           <div class="admin-toolbar">
-            <div class="admin-filter-tabs" id="adminFilterTabs">
+            <div class="admin-filter-tabs" id="adminFilterTabs" data-res="tabs">
               <button class="admin-filter-tab active" data-type="all" onclick="setAdminFilter('all', this)">전체</button>
               <button class="admin-filter-tab" data-type="전반적인 학습 컨설팅" onclick="setAdminFilter('전반적인 학습 컨설팅', this)">전반적인 학습 컨설팅</button>
               <button class="admin-filter-tab" data-type="수학 과외" onclick="setAdminFilter('수학 과외', this)">수학 과외</button>
@@ -11636,7 +12071,7 @@
             <div>
               <h2>6일 분석지 관리</h2>
               <div class="split"></div>
-              <p class="admin-page-sub">월~토 6일마다 학생별로 <b>선생님 코멘트(필수)</b>와 선생님 점수(0~100)를 적습니다. 분석지에는 이 둘이 함께 들어가고, 학생 페이지의 점수 그래프와 평균에는 들어가지 않습니다. 분석지는 일요일 아침에 자동으로 만들어지며, 아래에서 <b>기록이 적어 간단 형식으로 나간 학생 · AI가 실패한 학생 · 위험 신호가 있는 학생</b>을 확인하고 AI 분석지를 다시 만들 수 있습니다. 학생 이름을 누르면 학생이 적은 목표 · 습관 · 계획이 펼쳐집니다.</p>
+              <p class="admin-page-sub">6일(월~토)마다 학생별 <b>선생님 코멘트(필수)</b>와 점수(0~100)를 적어요. 점수는 분석지에만 들어가고 학생의 점수 그래프 · 평균에는 들어가지 않아요.<br>분석지는 일요일 아침에 자동으로 만들어져요. 간단 형식 · AI 실패 · 위험 신호를 확인하고 다시 만들 수 있고, 학생 이름을 누르면 목표 · 습관 · 계획이 보여요.</p>
             </div>
           </div>
           <div class="admin-toolbar">
@@ -11668,7 +12103,7 @@
             <div>
               <h2>학생 계정 관리 <span class="admin-status-pill status-대기" id="adminStudentsPendingCount" style="display:none;"></span></h2>
               <div class="split"></div>
-              <p class="admin-page-sub">'AI 홀로' 사이트에 로그인할 수 있는 학생 계정을 관리합니다. 학생이 직접 회원가입한 계정은 '승인 대기' 상태로 뜨며, 승인해야 로그인할 수 있습니다. 독서실을 그만둔 학생은 '이용 중지'를 누르면 기록은 남긴 채 바로 로그인이 막히고, '다시 이용'으로 되살릴 수 있습니다. '삭제'는 기록까지 지웁니다. 학생이 비밀번호 찾기를 요청하면 '재설정 요청' 표시가 뜨니, '비밀번호 재설정'으로 임시 비밀번호를 정해 학생에게 알려주세요.</p>
+              <p class="admin-page-sub">직접 가입한 학생은 '승인'해야 로그인할 수 있어요. 그만둔 학생은 '이용 중지'(기록 유지), '삭제'는 기록까지 지워요.<br>'재설정 요청'이 뜨면 '비밀번호 재설정'으로 임시 비밀번호를 정해 알려 주세요. 이름을 누르면 학생 기록이 보여요.</p>
               <p class="admin-page-sub" id="adminAiSpend"></p>
             </div>
           </div>
@@ -11724,6 +12159,7 @@
                   <th>학교</th>
                   <th>이름</th>
                   <th>생년월일</th>
+                  <th>관</th>
                   <th>좌석</th>
                   <th>등원 시작일</th>
                   <th>등록일</th>
@@ -13412,6 +13848,7 @@
         const hasPlan = !!data.hasPlan, hasDiary = !!data.hasDiary, hasChat = !!data.hasChat;
         setRhTileStatus("plan", hasPlan, "제출 완료", "미제출");
         setRhTileStatus("diary", hasDiary, "제출 완료", "미제출");
+        setRhTileStatus("self", typeof data.selfScore === "number", data.selfScore + "점", "미입력");
 
         const score = [hasPlan, hasDiary].filter(Boolean).length;
         if (scoreBigEl) {
@@ -13423,6 +13860,7 @@
       .catch(() => {
         setRhTileStatus("plan", false, "제출 완료", "확인 실패");
         setRhTileStatus("diary", false, "제출 완료", "확인 실패");
+        setRhTileStatus("self", false, "", "확인 실패");
 
         // 점수는 조회 실패 시 건드리지 않고 기본 표시(1/3점)를 그대로 둔다.
       })
@@ -13631,12 +14069,11 @@
     // 항상 "학습 플래너 및 공부일기" 탭부터 보여준다.
     switchRecordTab("plan");
 
-    submitContentReady.plan = false;
     loadPlan();
     loadNotes();
     loadSpecialNote();
     loadDiaryEntry();
-    syncTodaySubmitBadges();
+    selfLoad();
     lockDiaryTextareaMinHeights();
   }
   // 공부일기 textarea는 학생이 드래그로 세로 길이를 늘릴 수 있는데, 아무것도 안 건드린 원래
@@ -13653,61 +14090,43 @@
     });
   }
 
-  // "미제출/제출완료" 배지는 원래 quickSubmit()을 눌러야만 바뀌는 화면 표시용 상태라,
-  // 실제로는 계속 자동저장되고 있는 플래너·일기 내용과 따로 놀아서 페이지에 새로 들어올 때마다
-  // "미제출"로 초기화돼 보였다(내 학습 기록 살펴보기 타일은 실제 데이터를 조회해서 맞게 나오는데,
-  // 이 페이지 안 배지만 안 맞는 버그). 실제 데이터 유무(today_status, 타일과 동일한 기준)로
-  // 페이지에 들어올 때마다 다시 맞춰준다.
-  function syncTodaySubmitBadges() {
-    planApi({ action: "today_status", date: getLocalDateKey() })
-      .then(data => {
-        submitServerDone.plan = !!data.hasPlan;
-        submitServerDone.diary = !!data.hasDiary;
-        refreshSubmitChip("plan");
-        refreshSubmitChip("diary");
+  // ── 자동 제출 표시 ──
+  // 학생은 "제출하기"를 누르지 않는다. 내용은 자동 저장되고, 기준을 채우면 서버가 제출로 남긴다(제출 시각 = 기준을 처음 채운 때).
+  //   플래너: 완료 체크 1개 이상 · 공부일기: 1~4번 모두 작성
+  // 플래너 · 일기가 서버에 저장된 뒤: 홈의 점수 · 오늘의 공부 카드를 다시 맞춘다(제출 판정은 서버가 한다)
+  let submitRefreshTimer = null;
+  function scheduleSubmitRefresh() {
+    clearTimeout(submitRefreshTimer);
+    submitRefreshTimer = setTimeout(() => { try { loadHomeWeeklyOverview(); loadTodayTileStatus(); } catch (e) {} }, 600);
+  }
+
+  // ── 자기평가(0~97점 + 이유 한 줄): 쓰면 자동 저장. 하루 점수 = 플래너 1 + 일기 1 + 영어 단어 Test 1 + 자기평가 ──
+  let selfTimer = null, selfDirty = false, selfDate = "";
+  function selfSay(text, bad) { const el = document.getElementById("selfInMsg"); if (el) { el.textContent = text; el.classList.toggle("bad", !!bad); } }
+  function selfLoad() {
+    const date = getLocalDateKey(), score = document.getElementById("selfInScore"), reason = document.getElementById("diary-free");
+    if (!score || !reason) return;
+    if (selfDate !== date) { selfDate = date; selfDirty = false; score.value = ""; selfSay(""); }
+    planApi({ action: "self_score_get", date: date })
+      .then(d => {
+        if (!d || selfDirty || selfDate !== date) return; // 그 사이 학생이 쓰기 시작했으면 덮어쓰지 않는다
+        score.value = typeof d.score === "number" ? String(Math.min(97, d.score)) : "";
+        // 예전 팝업에서 적은 이유가 있고 이 칸이 비어 있으면 보여 준다
+        if (!reason.value && typeof d.reason === "string") reason.value = d.reason;
       })
       .catch(err => console.error(err));
   }
-
-  // ── 제출 후 수정하면 "수정됨" ──
-  // 서버에는 플래너=제출 시각만, 일기=1~4번이 다 채워졌는지만 남아서 "제출한 시점의 내용"이 없다.
-  // 그래서 이 기기에서 제출한 시점(또는 이미 제출완료 상태로 들어온 시점)의 내용을 학생·날짜별로
-  // 기억해두고, 지금 내용과 다르면 "수정됨" + "다시 제출하기"로 보여준다.
-  const submitServerDone = { plan: false, diary: false };
-  const submitContentReady = { plan: false, diary: false };
-  function submitSnapKey(kind) {
-    return "holoSubmitSnap_" + (localStorage.getItem("holoStudentId") || "") + "_" + getLocalDateKey() + "_" + kind;
+  function selfInput() { selfDirty = true; selfSay(""); clearTimeout(selfTimer); selfTimer = setTimeout(selfSave, 900); }
+  function selfFlush() { if (selfDirty) { clearTimeout(selfTimer); selfSave(); } }
+  function selfSave() {
+    const raw = document.getElementById("selfInScore").value.trim(), reason = document.getElementById("diary-free").value.trim().slice(0, 500);
+    if (!raw) { selfDirty = false; selfSay(reason ? "점수도 적어 주세요" : "", !!reason); return; } // 쓴 글은 일기와 함께 저장된다
+    if (!/^\d{1,2}$/.test(raw) || Number(raw) > 97) { selfSay("0~97 사이의 숫자로", true); return; }
+    selfDirty = false;
+    planApi({ action: "self_score_save", date: selfDate || getLocalDateKey(), score: Number(raw), reason: reason })
+      .then(d => { if (!d || !d.ok) throw new Error("save failed"); selfSay("저장됨"); scheduleSubmitRefresh(); })
+      .catch(() => { selfDirty = true; selfSay("저장하지 못했어요", true); });
   }
-  function currentSubmitSig(kind) {
-    if (kind === "plan") {
-      return JSON.stringify(planItems.filter(it => it.active).slice().sort((a, b) => a.id - b.id)
-        .map(it => [it.block, it.subject || "", it.text, Number(it.done) ? 1 : 0]));
-    }
-    return JSON.stringify(["diary-q1", "diary-q2", "diary-q3", "diary-q4", "diary-free"].map(id => {
-      const el = document.getElementById(id);
-      return el ? el.value.trim() : "";
-    }));
-  }
-  function refreshSubmitChip(kind) {
-    const statusId = kind === "plan" ? "planSubmitStatus" : "diarySubmitStatus";
-    const statusEl = document.getElementById(statusId);
-    const btn = document.getElementById(statusId.replace("Status", "Btn"));
-    if (!statusEl || !btn || btn.disabled || !submitContentReady[kind]) return;
-    let snap = null;
-    try { snap = localStorage.getItem(submitSnapKey(kind)); } catch (e) {}
-    if (!snap && submitServerDone[kind]) {
-      snap = currentSubmitSig(kind);
-      try { localStorage.setItem(submitSnapKey(kind), snap); } catch (e) {}
-    }
-    const state = !snap ? "none" : (snap === currentSubmitSig(kind) ? "same" : "changed");
-    statusEl.textContent = state === "same" ? "제출완료" : state === "changed" ? "수정됨" : "미제출";
-    statusEl.classList.toggle("done", state === "same");
-    statusEl.classList.toggle("edited", state === "changed");
-    btn.textContent = state === "none" ? "제출하기" : "다시 제출하기";
-  }
-  document.addEventListener("input", e => {
-    if (e.target && /^diary-(q[1-4]|free)$/.test(e.target.id)) refreshSubmitChip("diary");
-  });
 
   // 플래너/일기 둘 다 이미 계속 자동저장되고 있어서, 이 버튼은 저장 용도가 아니라
   // "확인했다"는 짧은 시각적 피드백만 준다.
@@ -13719,103 +14138,6 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-  }
-
-  // 공부일기는 1~4번 질문이 전부 필수 — 하나라도 비어있으면 제출을 막고 어떤 질문이 비었는지 알려준다.
-  const DIARY_REQUIRED_FIELDS = [
-    { id: "diary-q1", num: "1" },
-    { id: "diary-q2", num: "2" },
-    { id: "diary-q3", num: "3" },
-    { id: "diary-q4", num: "4" },
-  ];
-  // ── 자기평가 점수: 플래너 · 공부일기 제출 직전에 뜨는 작은 팝업(0~97점, 서버 holo_self_scores에 저장) ──
-  // 하루 점수(100점) = 계획 제출 1 + 일기 완성 1 + 영어 단어 Test 통과 1 + 자기평가(0~97). 계산은 서버 records.ts(selfScoreMap)
-  let selfScoreConfirmed = false, selfScoreAfter = null, ssTouched = false;
-  function ssSync(v) { document.getElementById("ssNum").textContent = v; }
-  function ssInput(v) { ssTouched = true; ssSync(v); } // 학생이 직접 움직이면, 뒤늦게 도착한 이전 점수가 그 값을 덮어쓰지 않게 표시해 둔다
-  function selfScoreOpen(after) {
-    selfScoreAfter = after; ssTouched = false;
-    const range = document.getElementById("ssRange");
-    range.value = 70; ssSync(70); // 처음 남기는 날의 기본값
-    const reasonEl = document.getElementById("ssReason"); reasonEl.value = ""; ssReasonInput();
-    document.getElementById("selfScorePop").classList.add("on");
-    // 다시 제출할 때는 이미 남긴 점수 · 근거를 미리 채워 보여주고, 그 자리에서 자유롭게 수정할 수 있다
-    planApi({ action: "self_score_get", date: getLocalDateKey() })
-      .then(d => {
-        if (!d) return;
-        if (!ssTouched && typeof d.score === "number") { const v = Math.min(97, d.score); range.value = v; ssSync(v); } // 예전에 98점 이상을 남긴 날은 97로
-        if (!reasonEl.value && typeof d.reason === "string") { reasonEl.value = d.reason; ssReasonInput(); }
-      })
-      .catch(() => {});
-  }
-  function ssReasonInput() {
-    const h = document.getElementById("ssReasonHint");
-    h.classList.remove("warn");
-    h.textContent = "예) 숙제를 다 끝냈다 · 오늘 공부에 집중을 못했다";
-  }
-  function selfScoreCancel() { document.getElementById("selfScorePop").classList.remove("on"); selfScoreAfter = null; }
-  function selfScoreConfirm() {
-    const score = Number(document.getElementById("ssRange").value);
-    const reason = document.getElementById("ssReason").value.replace(/\s+/g, " ").trim();
-    if (!reason) { // 점수의 근거를 한 줄 적게 한다
-      const h = document.getElementById("ssReasonHint");
-      h.classList.add("warn"); h.textContent = "점수를 준 이유를 한 줄만 적어 주세요.";
-      document.getElementById("ssReason").focus();
-      return;
-    }
-    const btn = document.getElementById("ssConfirmBtn"); btn.disabled = true;
-    planApi({ action: "self_score_save", date: getLocalDateKey(), score: score, reason: reason })
-      .then(d => { if (!d || !d.ok) throw new Error("save failed"); })
-      .catch(() => { showToast("점수는 저장하지 못했어요. 일기는 그대로 제출할게요."); }) // 점수 저장이 잘못돼도 일기 제출은 막지 않는다
-      .then(() => {
-        document.getElementById("selfScorePop").classList.remove("on");
-        const fn = selfScoreAfter; selfScoreAfter = null;
-        btn.disabled = false;
-        if (fn) fn();
-      });
-  }
-  function quickSubmit(btn, statusId) {
-    if (btn.disabled) return;
-    if (statusId === "diarySubmitStatus") {
-      for (const field of DIARY_REQUIRED_FIELDS) {
-        const el = document.getElementById(field.id);
-        if (!el || !el.value.trim()) {
-          showToast(field.num + "번 질문에 대한 답변을 입력해주세요");
-          return;
-        }
-      }
-    }
-    // 플래너든 일기든 제출할 때마다, 오늘 하루를 스스로 평가한 점수와 그 이유를 남기거나 고친다(남기면 이어서 제출된다).
-    if ((statusId === "diarySubmitStatus" || statusId === "planSubmitStatus") && !selfScoreConfirmed) {
-      selfScoreOpen(() => { selfScoreConfirmed = true; try { quickSubmit(btn, statusId); } finally { selfScoreConfirmed = false; } });
-      return;
-    }
-    if (statusId === "planSubmitStatus") {
-      // "실제로 이행한 계획"의 제출완료는 계획을 쓴 것과는 별개로, 이 버튼을 직접 눌러야
-      // 서버(holo_plan_submissions)에 남는다 — 안 그러면 계획 항목만 있어도 저절로
-      // 제출완료로 보이게 되어, 공부를 실제로 다 마쳤는지와 무관해진다.
-      planApi({ action: "plan_submit_mark", date: getLocalDateKey() })
-        .then(() => loadTodayTileStatus()) // 홈 화면 "오늘의 공부" 카드도 바로 반영
-        .catch(err => console.error(err));
-    }
-    const kind = statusId === "planSubmitStatus" ? "plan" : "diary";
-    submitServerDone[kind] = true;
-    try { localStorage.setItem(submitSnapKey(kind), currentSubmitSig(kind)); } catch (e) {}
-    const statusEl = statusId ? document.getElementById(statusId) : null;
-    if (statusEl) {
-      statusEl.textContent = "제출완료";
-      statusEl.classList.add("done");
-      statusEl.classList.remove("edited");
-    }
-    // 제출하면 홈의 "이번 주 학습 현황"(점수 그래프)과 오늘의 공부 카드도 바로 새로 불러온다 (계획 1점 + 일기 1점 + 자기평가가 반영되도록)
-    setTimeout(() => { try { loadHomeWeeklyOverview(); loadTodayTileStatus(); } catch (e) {} }, 1800);
-    btn.textContent = "제출완료 ✓";
-    btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = "다시 제출하기";
-      btn.disabled = false;
-      refreshSubmitChip(kind);
-    }, 1200);
   }
 
   // ── 공부일기 (구조화된 3문항 + 자유기록) — 원래 팝업의 질문 그대로, 이제 인라인으로 자동저장 ──
@@ -13835,9 +14157,7 @@
         if (q2) q2.value = data.q2 || "";
         if (q3) q3.value = data.q3 || "";
         if (q4) q4.value = data.q4 || "";
-        if (free) free.value = data.free || "";
-        submitContentReady.diary = true;
-        refreshSubmitChip("diary");
+        if (free && (data.free || !free.value)) free.value = data.free || "";
       })
       .catch(err => console.error(err));
   }
@@ -13845,13 +14165,13 @@
     clearTimeout(diarySaveTimer);
     diarySaveTimer = setTimeout(saveDiaryEntry, 700);
   }
-  function saveDiaryEntry() {
+  function saveDiaryEntry() { // 저장 요청(promise)을 돌려준다
     const q1 = document.getElementById("diary-q1");
     const q2 = document.getElementById("diary-q2");
     const q3 = document.getElementById("diary-q3");
     const q4 = document.getElementById("diary-q4");
     const free = document.getElementById("diary-free");
-    planApi({
+    return planApi({
       action: "diary_save",
       date: getLocalDateKey(),
       q1: q1 ? q1.value : "",
@@ -13859,7 +14179,7 @@
       q3: q3 ? q3.value : "",
       q4: q4 ? q4.value : "",
       free: free ? free.value : "",
-    }).catch(err => console.error(err));
+    }).catch(err => { console.error(err); return { error: "저장 실패" }; });
   }
 
   // ── 특이사항 메모 (오늘 계획에 참고할 특이사항 — 최초 계획과 달리 언제든 수정 가능, 자동저장) ──
@@ -14660,11 +14980,14 @@
 
   function planApi(payload) {
     const studentId = localStorage.getItem("holoStudentId");
-    return fetch(CHAT_API_URL, {
+    const request = fetch(CHAT_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.assign({ studentId: studentId }, payload)),
     }).then(res => res.json());
+    // 제출 상태가 바뀔 수 있는 저장은 끝난 뒤에 화면의 제출 표시를 다시 맞춘다
+    if (/^(plan_toggle|plan_delete|diary_save)$/.test(payload.action)) request.then(() => scheduleSubmitRefresh()).catch(() => {});
+    return request;
   }
 
   // ── 내 스케줄 관리하기 / 홈 화면 "오늘의 스케줄" ──
@@ -16257,7 +16580,6 @@
     planApi({ action: "plan_list", date: getLocalDateKey() })
       .then(data => {
         planItems = data.items || [];
-        submitContentReady.plan = true;
         initialPlanLocked = planItems.length > 0; // 이미 항목이 있으면 최초 계획은 이미 세워진 것
         restorePlannerBodyFromGate(); // 이 페이지에 다시 들어올 때마다 일단 제자리로 되돌려둔 뒤 판단한다
         renderPlanner();
@@ -16376,7 +16698,6 @@
     document.getElementById("plannerCountBadge").textContent = done + "/" + total;
 
     renderPlannerOriginal();
-    refreshSubmitChip("plan");
   }
 
   function renderPlannerOriginal() {
@@ -17626,7 +17947,9 @@
       ["영어 단어 Test", s.vocabWordDays || 0, " / " + n + "일"],
     ];
     const notice = s.simpleNotice ? '<div class="rpt-notice">' + escapeHtml(s.simpleNotice) + '</div>' : "";
-    return notice + '<div class="rpt-nums">' + cells.map(c => '<div class="rpt-num"><span>' + c[0] + '</span><b>' + escapeHtml(String(c[1])) + '<i>' + escapeHtml(c[2]) + '</i></b></div>').join("") + '</div>';
+    const pc = r.planner_check;
+    const planner = pc && typeof pc.avg === "number" ? '<p class="rpt-planner">선생님 플래너 검사 평균 <b>' + Number(pc.avg) + '점</b> <span>(' + Number(pc.days) + '일 검사 · 100점 만점)</span></p>' : "";
+    return notice + '<div class="rpt-nums">' + cells.map(c => '<div class="rpt-num"><span>' + c[0] + '</span><b>' + escapeHtml(String(c[1])) + '<i>' + escapeHtml(c[2]) + '</i></b></div>').join("") + '</div>' + planner;
   }
   // 글 아래: 선생님 코멘트(선생님 평가 점수 포함)와 하루 점수 계산법
   function reportTailHtml(r) {
@@ -21260,6 +21583,7 @@
       adminResetReqs = {};
       ((r && r.items) || []).forEach(x => { adminResetReqs[x.role + ":" + x.id] = x; });
       renderStudents();
+      ahmRender();
     }).catch(err => console.error(err));
   }
   // 관리자: 임시 비밀번호로 재설정 — 학생이 이미 로그인해 둔 기기도 바로 로그아웃된다
@@ -21301,6 +21625,11 @@
         adminAllStudents = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         renderStudents();
         if (document.getElementById("tscorePeriod") && document.getElementById("tscorePeriod").options.length) tscoreRender();
+        if (adkPanel === "planner") apcRefresh();
+        if (adkPanel === "records") arcRender();
+        if (adkPanel === "diary") adrRender();
+        if (adkPanel === "sboard") sbdRender();
+        ahmRender();
         syncPublicStudentCount();
       }, err => console.error(err));
   }
@@ -21320,6 +21649,13 @@
     if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) { showToast("날짜를 다시 골라 주세요"); return; }
     db.collection("students").doc(id).update({ startDate: v ? v : firebase.firestore.FieldValue.delete() })
       .then(() => showToast(v ? "등원 시작일을 " + v + "로 저장했어요" : "등원 시작일을 지웠어요(가입일 기준)"))
+      .catch(() => showToast("저장하지 못했어요"));
+  }
+  function saveStudentBranch(id, input) {
+    const v = input.value;
+    if (v !== "하이엔드관" && v !== "N수관") return;
+    db.collection("students").doc(id).update({ branch: v })
+      .then(() => showToast("관을 " + v + "(으)로 저장했어요"))
       .catch(() => showToast("저장하지 못했어요"));
   }
   function renderStudents() {
@@ -21366,8 +21702,9 @@
       return "<tr>"
         + "<td>" + escapeHtml(s.id) + "</td>"
         + "<td>" + escapeHtml(s.school || "-") + "</td>"
-        + "<td>" + escapeHtml(s.name || "-") + "</td>"
+        + "<td>" + (isPending ? escapeHtml(s.name || "-") : "<button type=\"button\" class=\"adm-link\" onclick=\"astOpen('" + sid + "')\">" + escapeHtml(s.name || s.id) + "</button>") + "</td>"
         + "<td>" + escapeHtml(s.birth || "-") + "</td>"
+        + "<td><select class=\"adk-branch" + (s.branch ? "" : " none") + "\" onchange=\"saveStudentBranch('" + sid + "', this)\" aria-label=\"관\">" + (s.branch ? "" : "<option value=\"\">선택 필요</option>") + ["하이엔드관", "N수관"].map(b => "<option" + (s.branch === b ? " selected" : "") + ">" + b + "</option>").join("") + "</select></td>"
         + "<td><input type=\"text\" class=\"adk-seat\" maxlength=\"20\" value=\"" + escapeHtml(adkSeats[s.id] || "") + "\" placeholder=\"-\" onchange=\"adkSeatSave('" + sid + "', this)\" aria-label=\"좌석 번호\"></td>"
         + "<td><input type=\"date\" class=\"adk-start\" value=\"" + escapeHtml(/^\d{4}-\d{2}-\d{2}$/.test(s.startDate || "") ? s.startDate : "") + "\" onchange=\"saveStudentStart('" + sid + "', this)\" aria-label=\"등원 시작일\"></td>"
         + "<td>" + created + "</td>"
@@ -21434,11 +21771,8 @@
     if (!confirm("이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.")) return;
     adminAuthPost({ action: "admin_auth_delete", role: "student", id: id }).catch(err => console.error(err));
     db.collection("students").doc(id).delete().catch(err => console.error(err));
-    fetch(CHAT_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "delete_history", studentId: id }),
-    }).catch(err => console.error(err));
+    // 기록 삭제는 관리자 확인 정보(idToken)가 있어야 서버가 받아 준다
+    adminAuthPost({ action: "delete_history", studentId: id }).then(r => { if (!r || !r.ok) alert("계정은 삭제했지만 학생 기록을 지우지 못했어요. 잠시 후 다시 시도해 주세요."); }).catch(err => console.error(err));
   }
 
   // ── 홈 화면 — 전달 사항 ──
@@ -21578,15 +21912,40 @@
         adminAllReservations = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         renderAdminTable();
         renderAdminSchedule();
+        resBadges();
+        ahmRender();
       }, err => console.error(err));
+  }
+  // 상담 문의(문의 신청서) / 수업 신청(학습 프로그램 신청서)
+  let adminResKind = "apply";
+  const resIsInquiry = r => (r.types || (r.type ? [r.type] : [])).indexOf("상담 문의") >= 0;
+  function resSetKind(kind) {
+    adminResKind = kind;
+    document.getElementById("resTitle").textContent = kind === "inquiry" ? "상담 문의 현황" : "수업 신청 현황";
+    document.getElementById("resSub").textContent = kind === "inquiry" ? "홈페이지에서 보낸 상담 문의예요. '자세히'를 누르면 문의 내용과 성적을 볼 수 있어요." : "학습 프로그램(수업 · 컨설팅) 신청이에요. 일정을 정하면 '확정'으로 바꿔 주세요.";
+    document.getElementById("adminFilterTabs").style.visibility = kind === "inquiry" ? "hidden" : "";
+    adminTypeFilter = "all";
+    document.querySelectorAll("#adminFilterTabs .admin-filter-tab").forEach(b => b.classList.toggle("active", b.dataset.type === "all"));
+    renderAdminTable();
+  }
+  function resBadges() {
+    const wait = adminAllReservations.filter(r => statusLabel(r.status) === "대기");
+    adkBadge("resInqBadge", wait.filter(resIsInquiry).length);
+    adkBadge("resAppBadge", wait.filter(r => !resIsInquiry(r)).length);
   }
   function setAdminFilter(type, btn) {
     adminTypeFilter = type;
-    document.querySelectorAll(".admin-filter-tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#adminFilterTabs .admin-filter-tab").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     renderAdminTable();
   }
   function showAdminPanel(name, btn) {
+    // 목차 이름 → 실제 화면(상담 문의 · 수업 신청, 고정 · 돌발 스케줄은 화면 하나를 나눠 쓴다)
+    const menu = name;
+    if (name === "resInq" || name === "resApp") name = "reservations";
+    if (name === "schedFix" || name === "schedAdh") name = "deskSched";
+    if (!btn) btn = document.querySelector('#adminDashboard [data-nav="' + menu + '"]');
+    if (btn && btn.closest("details")) btn.closest("details").open = true;
     const _mainEl = document.querySelector(".admin-main"); if (_mainEl) _mainEl.classList.toggle("adk-bleed", name === "deskReq");
     document.querySelectorAll(".admin-nav-item").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
@@ -21600,17 +21959,680 @@
     document.getElementById("adminPanelDeskReq").style.display = name === "deskReq" ? "block" : "none";
     document.getElementById("adminPanelDeskSched").style.display = name === "deskSched" ? "block" : "none";
     document.getElementById("adminPanelDeskVac").style.display = name === "deskVac" ? "block" : "none";
+    document.getElementById("adminPanelPlanner").style.display = name === "planner" ? "block" : "none";
+    document.getElementById("adminPanelRecords").style.display = name === "records" ? "block" : "none";
+    document.getElementById("adminPanelStudent").style.display = name === "student" ? "block" : "none";
+    document.getElementById("adminPanelDiary").style.display = name === "diary" ? "block" : "none";
+    document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
+    if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
+    if (menu === "schedFix" || menu === "schedAdh") adkSetSchedKind(menu === "schedFix" ? "fixed" : "adhoc");
+    if (name === "diary") { loadStudents(); adrInit(); }
+    if (name === "sboard") { loadStudents(); adkStart(); sbdInit(); }
+    if (name === "planner") { loadStudents(); apcInit(); }
+    if (name === "records") { loadStudents(); arcInit(); }
+    if (name === "home") ahmLoad();
     if (name === "deskReq" || name === "deskSched") { loadStudents(); adkStart(); }
     if (name === "deskReq") adkLoadReq();
     if (name === "deskSched") adkLoadSched();
-    if (name === "deskVac") adkLoadVac();
+    if (name === "deskVac") { adkLoadVac(); admClosedLoad(); }
     if (name === "mex") loadAdminMex();
     if (name === "tscore") { loadStudents(); tscoreInit(); }
     if (name === "schedule") renderAdminSchedule();
     if (name === "availability") renderAvailability();
     if (name === "students") renderStudents();
   }
+  // ── 관리자: 플래너 검사 ──
+  // 네 항목을 감점(0~3)으로 매긴다. 모두 '보통'이면 96점이라 독서실의 기존 점수대(매우 잘함 100 · 평균 96~97 · 매우 부족 94 이하)와 맞는다.
+  const APC_ITEMS = [
+    ["specific", "계획의 구체성", "과목 · 교재 · 분량이 분명한가요?"],
+    ["done", "실천", "세운 계획을 해냈나요?"],
+    ["balance", "분량과 균형", "시간에 맞는 분량이고, 과목이 치우치지 않았나요?"],
+    ["review", "점검과 수정", "완료 체크 · 계획 수정 · 특이사항을 남겼나요?"],
+  ];
+  const APC_LEVELS = ["우수", "보통", "부족", "미흡"];
+  const apcBand = s => s >= 100 ? "매우 잘함" : s >= 98 ? "잘함" : s >= 96 ? "평균" : s >= 95 ? "부족" : "매우 부족";
+  const apc = { date: "", data: null, sel: "", mode: "todo", branch: "", q: "", drafts: {}, saving: false, req: 0 };
+  function apcInit() { if (!apc.date) apc.date = getLocalDateKey(); apcLoad(); }
+  function apcSetDate(v) {
+    const today = getLocalDateKey();
+    if (!v) v = apc.date;
+    apc.date = v > today ? today : v; apc.sel = ""; apc.data = null; apcLoad();
+  }
+  function apcShift(n) { const d = new Date(apc.date + "T12:00:00"); d.setDate(d.getDate() + n); apcSetDate(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")); }
+  function apcLoad() {
+    const date = apc.date, req = ++apc.req;
+    document.getElementById("apcDate").value = date;
+    document.getElementById("apcDate").max = getLocalDateKey();
+    document.getElementById("apcNextDay").disabled = date >= getLocalDateKey();
+    document.getElementById("apcDow").textContent = SCHED_WD[new Date(date + "T12:00:00").getDay()] + "요일";
+    if (!apc.data) { document.getElementById("apcList").innerHTML = '<div class="apc-none">불러오는 중…</div>'; document.getElementById("apcMain").innerHTML = ""; }
+    adminAuthPost({ action: "admin_desk_planner_day", date: date }).then(r => {
+      if (req !== apc.req) return; // 그 사이 날짜를 바꿨으면 버린다
+      if (!r || !r.ok) { document.getElementById("apcList").innerHTML = '<div class="apc-none">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + '</div>'; return; }
+      apc.data = r; apcRender();
+    }).catch(() => { if (req === apc.req) document.getElementById("apcList").innerHTML = '<div class="apc-none">불러오지 못했어요.</div>'; });
+  }
+  function apcAll() {
+    return (adminAllStudents || []).filter(s => s.status !== "pending" && s.status !== "disabled" && (!apc.branch || s.branch === apc.branch));
+  }
+  function apcMarks(s) {
+    const D = apc.data, off = admOff(D, s.id);
+    const plan = admPlanState(s, apc.date, D.submitted[s.id], off), diary = admPlanState(s, apc.date, typeof (D.diaryDone || {})[s.id] === "string", off);
+    return { plan: plan, diary: diary, points: (plan === "penalty" ? 1 : 0) + (diary === "penalty" ? 1 : 0) };
+  }
+  // 검사할 것이 없는 학생: 안 오는(안 온) 날인데 플래너도 없는 경우
+  function apcSkip(s) { const D = apc.data; return !!admOff(D, s.id) && !D.submitted[s.id] && !(D.plans[s.id] || []).length; }
+  // 목록: 검색 · 미검사/완료 · 좌석 번호 순(좌석이 없으면 이름 순)
+  function apcShown() {
+    const D = apc.data, q = apc.q.trim().toLowerCase(), seat = s => String((adkSeats || {})[s.id] || "");
+    return apcAll().filter(s => {
+      if (apc.mode === "todo" && (D.checks[s.id] || apcSkip(s))) return false;
+      if (apc.mode === "done" && !D.checks[s.id]) return false;
+      if (apc.mode === "penalty" && !apcMarks(s).points) return false;
+      return !q || (String(s.name || "") + " " + s.id + " " + seat(s)).toLowerCase().indexOf(q) >= 0;
+    }).sort((a, b) => (seat(a) ? 0 : 1) - (seat(b) ? 0 : 1) || seat(a).localeCompare(seat(b), "ko", { numeric: true }) || String(a.name || a.id).localeCompare(String(b.name || b.id), "ko"));
+  }
+  function apcSetMode(m) { apc.mode = m; apc.sel = ""; apcRender(); }
+  function apcSetBranch(b) { apc.branch = b; apc.sel = ""; apcRender(); }
+  function apcSetQuery(v) { apc.q = v; apcRenderList(); }
+  function apcSelect(sid) { apc.sel = sid; apcRender(); }
+  function apcRender() {
+    if (!apc.data) return;
+    const all = apcAll(), target = all.filter(s => apc.data.checks[s.id] || !apcSkip(s)), done = target.filter(s => apc.data.checks[s.id]).length, sub = all.filter(s => apc.data.submitted[s.id]).length;
+    const pen = all.filter(s => apcMarks(s).points).length;
+    const dayOff = (apc.data.off || {}).all;
+    document.getElementById("apcProgress").innerHTML = (dayOff ? '<strong>' + escapeHtml(dayOff) + ' · 벌점 없음</strong> · ' : "") + '검사 <b>' + done + ' / ' + target.length + '</b>명 · 플래너 제출 ' + sub + '명' + (pen ? ' · <em>벌점 대상 ' + pen + '명</em>' : "");
+    document.querySelectorAll("#apcModes button").forEach(b => b.classList.toggle("on", b.dataset.m === apc.mode));
+    const shown = apcShown();
+    // 고른 학생이 없으면 첫 학생. 저장해서 '미검사' 목록에서 빠진 학생은 그대로 보여 준다
+    if (!apc.sel || !all.some(s => s.id === apc.sel)) apc.sel = shown.length ? shown[0].id : "";
+    apcRenderList();
+    apcRenderMain();
+  }
+  // 학생 · 좌석 정보가 뒤늦게 들어왔을 때: 코멘트 · 점수를 쓰는 중이면 오른쪽은 건드리지 않는다
+  function apcRefresh() {
+    if (!apc.data) return;
+    const a = document.activeElement;
+    if (a && (a.id === "apcComment" || a.id === "apcManualScore")) apcRenderList(); else apcRender();
+  }
+  function apcRenderList() {
+    if (!apc.data) return;
+    const D = apc.data, shown = apcShown();
+    document.getElementById("apcList").innerHTML = shown.map(s => {
+      const c = D.checks[s.id], plans = D.plans[s.id] || [], act = plans.filter(x => x.active), fin = act.filter(x => x.done).length, seat = (adkSeats || {})[s.id];
+      return '<button type="button" class="apc-row' + (s.id === apc.sel ? " on" : "") + '" data-sid="' + escapeHtml(s.id) + '" onclick="apcSelect(this.dataset.sid)">' +
+        '<span class="apc-name">' + (seat ? '<i>' + escapeHtml(seat) + '</i>' : "") + escapeHtml(s.name || s.id) + '</span>' +
+        (c ? '<b class="apc-score">' + c.score + '점</b>' : "") +
+        '<span class="apc-meta">' + (apcMarks(s).points ? "<em>미제출 벌점 " + apcMarks(s).points + "점</em>" : ({ ok: "제출", wait: "제출 전", before: "등원 전", off: escapeHtml(admOff(D, s.id)) })[apcMarks(s).plan]) + ' · ' + (act.length ? "완료 " + fin + "/" + act.length : "계획 없음") + (apcDirty(s.id) ? " · 작성 중" : "") + '</span></button>';
+    }).join("") || '<div class="apc-none">' + (apc.mode === "todo" && !apc.q ? "모두 검사했어요." : apc.mode === "penalty" && !apc.q ? ((apc.data.off || {}).all || apc.date < getLocalDateKey() ? "벌점 대상이 없어요." : "벌점 대상은 하루가 지난 뒤에 정해져요.") : "해당하는 학생이 없어요.") + '</div>';
+  }
+  // 벌점 대상 판정: 지난 날짜에 '제출하기'를 하지 않은 학생. 등원 시작일 전과, 오지 않아도 되는 날 · 안 온 날(off)은 뺀다.
+  // 오늘은 아직 하루가 안 끝났으니 '미제출'로만 둔다.
+  const admOff = (data, sid) => { const o = (data && data.off) || {}; return o.all || (o.students || {})[sid] || ""; };
+  function admStartKey(s) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s.startDate || "")) return s.startDate;
+    const c = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate() : null;
+    return c ? c.getFullYear() + "-" + String(c.getMonth() + 1).padStart(2, "0") + "-" + String(c.getDate()).padStart(2, "0") : "";
+  }
+  function admPlanState(s, date, submitted, off) {
+    if (submitted) return "ok";
+    if (date < admStartKey(s)) return "before";
+    if (off) return "off";
+    return date < getLocalDateKey() ? "penalty" : "wait";
+  }
+  // 자동 채점 제안 — AI를 부르지 않고 정해진 규칙으로만 계산한다. 계획이 없으면 제안하지 않는다.
+  function apcSuggest(sid, data) {
+    const D = data || apc.data, plans = (D && D.plans[sid]) || [], act = plans.filter(x => x.active);
+    if (!act.length) return null;
+    const lv = (v, a, b, c) => v >= a ? 0 : v >= b ? 1 : v >= c ? 2 : 3;
+    const first = plans.filter(x => x.initial).length ? plans.filter(x => x.initial) : act;
+    const withNum = first.filter(x => /\d/.test(x.original || x.text) && x.subject).length;
+    const fin = act.filter(x => x.done).length;
+    const blocks = new Set(act.map(x => x.block)).size, subjects = new Set(act.map(x => x.subject).filter(Boolean)).size;
+    // 점검과 수정: 완료 체크 · 계획을 고친 흔적 · 특이사항 메모
+    const edited = plans.some(x => !x.initial || !x.active || x.text !== x.original);
+    const signs = [fin > 0, edited, !!D.notes[sid]], signCount = signs.filter(Boolean).length;
+    return {
+      items: {
+        specific: lv(withNum / first.length, 0.8, 0.5, 0.2),
+        done: lv(fin / act.length, 0.9, 0.7, 0.4),
+        balance: blocks >= 3 && subjects >= 3 ? 0 : blocks >= 2 && subjects >= 2 ? 1 : blocks >= 2 || subjects >= 2 ? 2 : 3,
+        review: 3 - signCount,
+      },
+      why: {
+        specific: "과목과 숫자(분량)가 있는 계획 " + withNum + "/" + first.length,
+        done: "완료 " + fin + "/" + act.length + " (" + Math.round(fin / act.length * 100) + "%)",
+        balance: "시간대 " + blocks + "곳 · 과목 " + subjects + "개",
+        review: [signs[0] ? "완료 체크 ○" : "완료 체크 ✕", signs[1] ? "계획 수정 ○" : "계획 수정 ✕", signs[2] ? "특이사항 ○" : "특이사항 ✕"].join(" · "),
+      },
+    };
+  }
+  // 선생님이 손댄 내용만 학생 · 날짜별로 남겨 둔다. 손대지 않았으면 매번 저장된 점수(없으면 자동 제안)로 새로 만든다.
+  function apcDraft(sid) {
+    const k = apc.date + "|" + sid;
+    if (!apc.drafts[k] || !apc.drafts[k].touched) apc.drafts[k] = apcFromSaved(sid);
+    return apc.drafts[k];
+  }
+  function apcFromSaved(sid) {
+    const c = apc.data && apc.data.checks[sid];
+    if (c) return { items: Object.assign({}, c.items), manual: c.manual, score: c.manual ? String(c.score) : "", comment: c.comment, touched: false };
+    const s = apcSuggest(sid);
+    return { items: s ? Object.assign({}, s.items) : {}, manual: false, score: "", comment: "", touched: false };
+  }
+  function apcDirty(sid) { const d = apc.drafts[apc.date + "|" + sid]; return !!(d && d.touched); }
+  function apcTouch() { const d = apcDraft(apc.sel); d.touched = true; return d; }
+  function apcReset() { delete apc.drafts[apc.date + "|" + apc.sel]; apcRenderMain(); apcRenderList(); }
+  function apcScoreOf(d) {
+    if (d.manual) { const v = String(d.score).trim(); return /^\d{1,3}$/.test(v) && Number(v) <= 100 ? Number(v) : null; }
+    return APC_ITEMS.every(i => d.items[i[0]] !== undefined) ? 100 - APC_ITEMS.reduce((a, i) => a + d.items[i[0]], 0) : null;
+  }
+  function apcPlanColumn(title, list, final) {
+    const blocks = PLAN_BLOCKS.map(b => {
+      const rows = list.filter(x => x.block === b).map(x => {
+        const text = final ? x.text : x.original;
+        const tag = final && !x.initial ? '<u>추가</u>' : final && x.text !== x.original ? '<u>수정</u>' : "";
+        return '<li class="' + (final && x.done ? "done" : "") + '">' + (final ? '<s>' + (x.done ? "✓" : "") + '</s>' : "") + (x.subject ? '<b>[' + escapeHtml(x.subject) + ']</b> ' : "") + '<span>' + escapeHtml(text) + '</span>' + tag + '</li>';
+      }).join("");
+      return rows ? '<div class="apc-blk"><h6>' + b + '</h6><ul>' + rows + '</ul></div>' : "";
+    }).join("");
+    return '<div class="apc-plan"><h5>' + title + '</h5>' + (blocks || '<div class="apc-none">없어요</div>') + '</div>';
+  }
+  function apcRenderMain() {
+    const el = document.getElementById("apcMain"), sid = apc.sel;
+    const s = (adminAllStudents || []).find(x => x.id === sid);
+    if (!s) { el.innerHTML = '<div class="apc-none apc-pickme">' + (apcAll().length ? "왼쪽에서 학생을 선택해 주세요." : "승인된 학생이 없어요.") + '</div>'; return; }
+    const D = apc.data, plans = D.plans[sid] || [], initial = plans.filter(x => x.initial), act = plans.filter(x => x.active), fin = act.filter(x => x.done).length;
+    const added = act.filter(x => !x.initial).length, removed = plans.filter(x => !x.active).length, edited = act.filter(x => x.initial && x.text !== x.original).length;
+    const d = apcDraft(sid), score = apcScoreOf(d), saved = D.checks[sid], recent = D.recent[sid] || [], seat = (adkSeats || {})[sid];
+    const state = admPlanState(s, apc.date, D.submitted[sid], admOff(D, sid));
+    const when = D.submitted[sid] ? adkTime(D.submitted[sid]) + " 제출" : state === "before" ? "등원 시작 전" : state === "off" ? "등원하지 않는 날" : state === "wait" ? "제출 전" : "플래너 미제출";
+    const marks = apcMarks(s), missed = [marks.plan === "penalty" ? "플래너" : "", marks.diary === "penalty" ? "공부일기" : ""].filter(Boolean);
+    const manualOff = !!((D.off || {}).manual || {})[sid];
+    const absBtn = on => '<button type="button" class="apc-absbtn" onclick="apcAbsent(' + on + ')">' + (on ? "이날 안 온 학생이에요 (벌점 제외)" : "'안 온 날' 표시 취소") + '</button>';
+    const sug = saved_ => (saved_ ? null : apcSuggest(sid));
+    const auto = sug(D.checks[sid]);
+    const adhoc = (D.adhoc || {})[sid] || [], diary = (D.diaries || {})[sid];
+    const facts = act.length ? "완료 " + fin + "/" + act.length + " (" + Math.round(fin / act.length * 100) + "%) · 추가 " + added + " · 수정 " + edited + " · 삭제 " + removed : "이 날짜에 작성한 계획이 없어요";
+    el.innerHTML =
+      '<div class="apc-who"><b>' + escapeHtml(s.name || sid) + '</b><button type="button" class="adm-link" data-sid="' + escapeHtml(sid) + '" onclick="astOpen(this.dataset.sid, apc.date)">전체 기록 ›</button><span>' + escapeHtml([seat ? "좌석 " + seat : "", s.branch || "", s.grade || ""].filter(Boolean).join(" · ")) + '</span><em class="' + (D.submitted[sid] ? "ok" : state === "off" || state === "before" ? "mute" : "no") + '">' + escapeHtml(when) + '</em></div>' +
+      (state === "off" ? '<div class="apc-off"><b>벌점 제외</b> ' + escapeHtml(admOff(D, sid)) + (manualOff ? absBtn(false) : "") + '</div>' : manualOff ? '<div class="apc-off"><b>안 온 날로 표시됨</b> 그런데 플래너를 제출했어요.' + absBtn(false) + '</div>' : !marks.points && (marks.plan === "wait" || marks.diary === "wait") ? '<div class="apc-offline">' + absBtn(true) + '</div>' : "") +
+      (marks.points ? '<div class="apc-penalty"><b>미제출 벌점 ' + marks.points + '점</b> ' + missed.join(" · ") + '를 내지 않았어요.' + (marks.plan === "penalty" && act.length ? " (플래너는 계획만 있고 완료 체크가 없었어요)" : "") + (adhoc.length ? " 아래 돌발 스케줄을 확인해 주세요." : "") + absBtn(true) + '</div>' : "") +
+      adhoc.map(a => '<div class="apc-adhoc"><b>이날 돌발 스케줄 · ' + (a.status === "approved" ? "승인" : "승인 대기") + '</b> ' + escapeHtml([a.type, a.text, a.reason].filter(Boolean).join(" · ")) + '</div>').join("") +
+      '<div class="apc-recent">' + (recent.length ? "최근 점수 " + recent.map(r => '<span>' + schedMd(r.date) + ' <b>' + r.score + '</b></span>').join("") : "최근 2주 검사 기록이 없어요.") + '</div>' +
+      '<div class="apc-plans">' + apcPlanColumn("최초 계획", initial, false) + apcPlanColumn("공부하면서 고친 계획 · 완료 체크", act, true) + '</div>' +
+      (D.notes[sid] ? '<div class="apc-note"><b>특이사항 메모</b> ' + escapeHtml(D.notes[sid]) + '</div>' : "") +
+      '<div class="apc-facts">' + facts + '</div>' +
+      '<details class="apc-diary"' + (diary ? "" : " data-empty") + '><summary>이날 공부 일기' + (diary ? "" : " · 없음") + '</summary>' + admDiaryHtml(diary) + '</details>' +
+      '<div class="apc-grade">' +
+        '<div class="apc-grade-h"><b>점수</b><span>' + (saved ? "저장된 점수예요" : auto ? "자동 제안이에요. 확인하고 저장해야 남아요" : "계획이 없어 자동 제안이 없어요") + '</span>' + (d.touched ? '<button type="button" onclick="apcReset()">' + (saved ? "저장된 내용으로" : "자동 제안으로") + ' 되돌리기</button>' : "") + '</div>' +
+        APC_ITEMS.map(i => '<div class="apc-item' + (d.manual ? " off" : "") + '"><div><b>' + i[1] + '</b><small>' + (auto ? escapeHtml(auto.why[i[0]]) : i[2]) + '</small></div><div class="apc-lv" role="group" aria-label="' + i[1] + '">' +
+          APC_LEVELS.map((n, v) => '<button type="button"' + (d.manual ? " disabled" : "") + ' class="' + (d.items[i[0]] === v ? "on" : "") + '" aria-pressed="' + (d.items[i[0]] === v) + '" onclick="apcPick(\'' + i[0] + '\',' + v + ')">' + n + '</button>').join("") + '</div></div>').join("") +
+        '<div class="apc-total"><label><input type="checkbox" onchange="apcManual(this.checked)"' + (d.manual ? " checked" : "") + '> 점수 직접 입력</label>' +
+          (d.manual ? '<input type="number" id="apcManualScore" min="0" max="100" step="1" value="' + escapeHtml(d.score) + '" oninput="apcManualInput(this.value)" aria-label="점수 직접 입력">' : "") +
+          '<div class="apc-sum" id="apcSum">' + apcSumHtml(score) + '</div></div>' +
+        '<div class="apc-comment"><label for="apcComment">코멘트</label><textarea id="apcComment" rows="3" maxlength="500" placeholder="예: 계획이 구체적이었어요. 내일은 수학 분량을 조금 줄여 봐요." oninput="apcComment(this.value)">' + escapeHtml(d.comment) + '</textarea></div>' +
+        '<div class="apc-msg" id="apcMsg" role="status"></div>' +
+        '<div class="apc-acts">' + (saved ? '<button type="button" class="apc-del" onclick="apcRemove()">검사 취소</button>' : "") +
+          '<span></span><button type="button" class="adk-btn" onclick="apcSave(false)">저장</button><button type="button" class="adk-btn adk-btn-ok" onclick="apcSave(true)">저장하고 다음 학생</button></div>' +
+      '</div>';
+  }
+  const apcSumHtml = score => score === null ? '<b>-</b><span>항목을 모두 골라 주세요</span>' : '<b>' + score + '점</b><span>' + apcBand(score) + '</span>';
+  function apcPick(k, v) { apcTouch().items[k] = v; apcRenderMain(); apcRenderList(); }
+  function apcManual(on) { const d = apcTouch(); d.manual = on; if (on && d.score === "") { const s = apcScoreOf(Object.assign({}, d, { manual: false })); d.score = s === null ? "" : String(s); } apcRenderMain(); }
+  function apcManualInput(v) { const d = apcTouch(); d.score = v; document.getElementById("apcSum").innerHTML = apcSumHtml(apcScoreOf(d)); }
+  function apcComment(v) { apcTouch().comment = v; }
+  function apcSay(t) { const el = document.getElementById("apcMsg"); if (el) el.textContent = t; }
+  function apcSave(goNext) {
+    if (apc.saving || !apc.sel) return;
+    const sid = apc.sel, date = apc.date, d = apcDraft(sid), score = apcScoreOf(d);
+    if (score === null) { apcSay(d.manual ? "점수를 0~100 사이의 숫자로 적어 주세요." : "네 가지 항목을 모두 골라 주세요."); return; }
+    const order = apcShown().map(s => s.id), at = order.indexOf(sid); // 저장 전 목록 순서로 다음 학생을 정한다
+    apc.saving = true; apcSay("저장하는 중…");
+    adminAuthPost({ action: "admin_desk_planner_save", studentId: sid, date: date, items: d.items, manual: d.manual, score: score, comment: d.comment }).then(r => {
+      apc.saving = false;
+      if (!r || !r.ok) { apcSay((r && r.error) || "저장하지 못했어요."); return; }
+      if (apc.date !== date || !apc.data) return;
+      apc.data.checks[sid] = r.check; delete apc.drafts[date + "|" + sid];
+      if (goNext) {
+        const rest = order.slice(at + 1).concat(order.slice(0, Math.max(0, at))), next = rest.find(id => !apc.data.checks[id]);
+        if (next) apc.sel = next; else showToast("남은 미검사 학생이 없어요.");
+      }
+      showToast("저장했어요.");
+      apcRender();
+    }).catch(() => { apc.saving = false; apcSay("저장하지 못했어요. 잠시 후 다시 눌러 주세요."); });
+  }
+  function apcAbsent(on) {
+    const sid = apc.sel, date = apc.date;
+    adminAuthPost({ action: "admin_desk_absence_set", studentId: sid, date: date, absent: on }).then(r => {
+      if (!r || !r.ok) { showToast((r && r.error) || "바꾸지 못했어요."); return; }
+      if (apc.date !== date || !apc.data) return;
+      apc.data.off = r.off; showToast(on ? "안 온 날로 표시했어요. 벌점에서 빠져요." : "표시를 취소했어요."); apcRender();
+    }).catch(() => showToast("바꾸지 못했어요."));
+  }
+  function apcRemove() {
+    const sid = apc.sel, date = apc.date;
+    if (!confirm("이 학생의 검사 기록(점수 · 코멘트)을 지울까요?")) return;
+    adminAuthPost({ action: "admin_desk_planner_save", studentId: sid, date: date, remove: true }).then(r => {
+      if (!r || !r.ok) { apcSay((r && r.error) || "지우지 못했어요."); return; }
+      if (apc.date !== date || !apc.data) return;
+      delete apc.data.checks[sid]; delete apc.drafts[date + "|" + sid]; showToast("검사 기록을 지웠어요."); apcRender();
+    }).catch(() => apcSay("지우지 못했어요."));
+  }
+  // 저장하지 않은 검사 내용이 있으면 창을 닫기 전에 알려 준다
+  window.addEventListener("beforeunload", e => {
+    if (apc.data && Object.keys(apc.drafts).some(k => { const i = k.indexOf("|"); return k.slice(0, i) === apc.date && apcDirty(k.slice(i + 1)); })) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  // ── 관리자 공통 ──
+  const ADM_DIARY_Q = [["q1", "오늘 하루 공부는 어땠나요?"], ["q2", "집중이 안 됐던 순간과 이유"], ["q3", "오늘 잘 풀렸던 부분"], ["q4", "막혔던 개념 · 문제"], ["free", "자기평가 이유 · 자유 기록"]];
+  function admDiaryHtml(d) {
+    const rows = d ? ADM_DIARY_Q.filter(q => d[q[0]]).map(q => '<dt>' + q[1] + '</dt><dd>' + escapeHtml(d[q[0]]) + '</dd>').join("") : "";
+    return rows ? '<dl class="adm-diary">' + rows + '</dl>' : '<div class="apc-none">작성한 일기가 없어요.</div>';
+  }
+  const admNav = name => document.querySelector('#adminDashboard [data-nav="' + name + '"]');
+  const admShiftKey = (key, n) => { const d = new Date(key + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const admDayLabel = key => schedMd(key) + " (" + SCHED_WD[new Date(key + "T12:00:00").getDay()] + ")";
+  const admSeatSort = (a, b) => { const x = String((adkSeats || {})[a.id] || ""), y = String((adkSeats || {})[b.id] || ""); return (x ? 0 : 1) - (y ? 0 : 1) || x.localeCompare(y, "ko", { numeric: true }) || String(a.name || a.id).localeCompare(String(b.name || b.id), "ko"); };
+  const admActive = () => (adminAllStudents || []).filter(s => s.status !== "pending" && s.status !== "disabled");
+  function admOpenPlanner(date, sid, mode) {
+    apc.date = date; apc.sel = sid || ""; apc.mode = mode || (sid ? "all" : "todo"); apc.branch = ""; apc.q = ""; apc.data = null;
+    document.getElementById("apcBranch").value = ""; document.getElementById("apcSearch").value = "";
+    showAdminPanel("planner", admNav("planner"));
+  }
+
+  // ── 관리자: 학생 현황 ──
+  const arc = { date: "", data: null, filter: "all", branch: "", q: "", req: 0, unsaved: {}, pending: false };
+  function arcInit() { if (!arc.date) arc.date = getLocalDateKey(); arcLoad(); }
+  function arcSetDate(v) { const today = getLocalDateKey(); if (!v) v = arc.date; arc.date = v > today ? today : v; arc.data = null; arc.unsaved = {}; arcLoad(); }
+  function arcShift(n) { arcSetDate(admShiftKey(arc.date, n)); }
+  function arcSetFilter(f) { arc.filter = f; arcRender(); }
+  function arcSetBranch(b) { arc.branch = b; arcRender(); }
+  function arcSetQuery(v) { arc.q = v; arcRender(); }
+  function arcMsg(text) { document.getElementById("arcBody").innerHTML = '<tr><td colspan="9" class="arc-empty">' + escapeHtml(text) + '</td></tr>'; }
+  function arcLoad() {
+    const date = arc.date, req = ++arc.req;
+    document.getElementById("arcDate").value = date;
+    document.getElementById("arcDate").max = getLocalDateKey();
+    document.getElementById("arcNextDay").disabled = date >= getLocalDateKey();
+    if (!arc.data) arcMsg("불러오는 중…");
+    adminAuthPost({ action: "admin_desk_records_day", date: date }).then(r => {
+      if (req !== arc.req) return;
+      if (!r || !r.ok) { arcMsg((r && r.error) || "불러오지 못했어요."); return; }
+      arc.data = r; arcRender();
+    }).catch(() => { if (req === arc.req) arcMsg("불러오지 못했어요."); });
+  }
+  // 벌점: 플래너 · 공부일기를 각각 1점씩(영어 단어 Test는 벌점 없음)
+  function arcMarks(s) {
+    const x = arc.data.rows[s.id] || {}, off = admOff(arc.data, s.id);
+    return { x: x, off: off, plan: admPlanState(s, arc.date, x.submitted, off), diary: admPlanState(s, arc.date, typeof x.diaryAt === "string", off) };
+  }
+  const ADM_DASH = '<i>–</i>';
+  const admClock = iso => { const v = iso ? adkTime(iso) : ""; return v ? v.split(" ")[1] + " " : ""; };
+  // 플래너 칸: 제출 시각(이행 정도는 플래너 검사에서 본다). 학생 현황 · 학생 상세가 같이 쓴다
+  function admPlanCell(state, at, off) {
+    if (state === "ok") return '<span class="t-ok">' + admClock(at) + '제출</span>';
+    return state === "penalty" ? '<span class="t-bad">미제출 벌점 1점</span>' : state === "wait" ? '<span class="t-mute">제출 전</span>' : state === "off" ? '<i>' + escapeHtml(off) + '</i>' : '<i>등원 전</i>';
+  }
+  function admDiaryCell(state, at) {
+    if (state === "ok") return '<span class="t-ok">' + admClock(at) + '제출</span>';
+    return state === "penalty" ? '<span class="t-bad">미제출 벌점 1점</span>' : state === "wait" ? '<span class="t-mute">제출 전</span>' : ADM_DASH;
+  }
+  // 선생님 점수 칸: 저장 버튼 없이, 칸을 벗어나거나 Enter를 누르면 저장한다
+  function arcSuggest(sid) {
+    const x = arc.data.rows[sid] || {}, one = {};
+    one[sid] = x.plans || [];
+    const note = {}; if (x.note) note[sid] = true;
+    return apcSuggest(sid, { plans: one, notes: note });
+  }
+  function arcInputHtml(sid, value, old, bad) {
+    const s = old === "" ? arcSuggest(sid) : null;
+    return '<input type="text" class="arc-in' + (bad ? " bad" : "") + '" inputmode="numeric" maxlength="3" autocomplete="off" data-sid="' + escapeHtml(sid) + '" data-date="' + arc.date + '" data-old="' + old + '" value="' + escapeHtml(value) + '" placeholder="' + (s ? 100 - APC_ITEMS.reduce((a, i) => a + s.items[i[0]], 0) : "") + '" aria-label="선생님 점수" onkeydown="arcScoreKey(event, this)" onblur="arcScoreBlur(this)">';
+  }
+  function arcScoreHtml(s, saved) {
+    const m = arcMarks(s), x = m.x, un = arc.unsaved[s.id];
+    if (un !== undefined) return arcInputHtml(s.id, un, typeof x.check === "number" ? String(x.check) : "", true);
+    if (typeof x.check === "number") return '<button type="button" class="arc-saved" data-sid="' + escapeHtml(s.id) + '" onclick="arcScoreEdit(this)" title="눌러서 고치기">' + x.check + '점</button>' + (saved ? '<span class="arc-flash">저장됨</span>' : "");
+    if (m.plan === "before" || (m.plan === "off" && !x.planCount)) return ADM_DASH;
+    return arcInputHtml(s.id, "", "", false);
+  }
+  function arcCellOf(sid) { return [...document.querySelectorAll("#arcBody td.arc-sc")].find(td => td.dataset.sid === sid); }
+  function arcDrawScore(sid, saved) {
+    const td = arcCellOf(sid), s = (adminAllStudents || []).find(z => z.id === sid);
+    if (td && s && arc.data) td.innerHTML = arcScoreHtml(s, saved);
+  }
+  function arcScoreEdit(btn) {
+    const sid = btn.dataset.sid, td = btn.parentNode, v = String((arc.data.rows[sid] || {}).check);
+    td.innerHTML = arcInputHtml(sid, v, v, false);
+    td.firstChild.focus(); td.firstChild.select();
+  }
+  function arcScoreKey(e, input) {
+    if (e.isComposing) return;
+    if (e.key === "Escape") { input.dataset.done = "1"; delete arc.unsaved[input.dataset.sid]; arcDrawScore(input.dataset.sid); return; }
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const all = [...document.querySelectorAll("#arcBody input.arc-in")], next = all[all.indexOf(input) + 1];
+    if (!arcScoreCommit(input, true)) return;
+    if (next && next.isConnected) { next.focus(); next.select(); } else input.blur();
+  }
+  function arcScoreBlur(input) {
+    arcScoreCommit(input, false);
+    // 쓰는 동안 미뤄 둔 새로고침
+    setTimeout(() => { const a = document.activeElement; if (arc.pending && !(a && a.classList.contains("arc-in"))) arcRender(); }, 0);
+  }
+  // false = 값이 잘못돼 이 칸에 머문다
+  function arcScoreCommit(input, byEnter) {
+    if (input.dataset.done || !input.isConnected) return true;
+    const sid = input.dataset.sid, date = input.dataset.date, old = input.dataset.old, v = input.value.trim().replace(/점$/, "");
+    const drop = () => { delete arc.unsaved[sid]; if (old !== "") { input.dataset.done = "1"; arcDrawScore(sid); } };
+    let body = null;
+    if (v === "") {
+      // 빈칸: 이미 저장한 점수는 그대로(지우기는 플래너 검사의 '검사 취소'). 새 칸에서 Enter만 누르면 회색 자동 제안을 저장
+      const s = byEnter && old === "" ? arcSuggest(sid) : null;
+      if (!s) { drop(); return true; }
+      body = { items: s.items, manual: false, score: 0, comment: "" };
+    } else if (v === old) { drop(); return true; }
+    else {
+      if (!/^\d{1,3}$/.test(v) || Number(v) > 100) { input.classList.add("bad"); arc.unsaved[sid] = input.value; showToast("점수는 0~100 사이의 숫자로 적어 주세요."); return false; }
+      body = { quick: true, score: Number(v) };
+    }
+    input.dataset.done = "1"; input.readOnly = true; delete arc.unsaved[sid];
+    adminAuthPost(Object.assign({ action: "admin_desk_planner_save", studentId: sid, date: date }, body)).then(r => {
+      if (!r || !r.ok) throw new Error((r && r.error) || "저장하지 못했어요.");
+      apc.data = null; // 플래너 검사 화면은 다음에 열 때 새로 불러온다
+      if (!arc.data || arc.data.date !== date) return;
+      (arc.data.rows[sid] = arc.data.rows[sid] || {}).check = r.check.score;
+      arcDrawScore(sid, true);
+    }).catch(err => {
+      showToast(err && err.message ? err.message : "저장하지 못했어요.");
+      if (!arc.data || arc.data.date !== date) return;
+      arc.unsaved[sid] = v;
+      const td = arcCellOf(sid);
+      if (td) td.innerHTML = arcInputHtml(sid, v, old, true);
+    });
+    return true;
+  }
+  function arcRender() {
+    if (!arc.data) return;
+    const a = document.activeElement;
+    if (a && a.classList.contains("arc-in") && !a.dataset.done) { arc.pending = true; return; } // 점수를 쓰는 중에는 표를 다시 그리지 않는다
+    arc.pending = false;
+    const q = arc.q.trim().toLowerCase();
+    const base = admActive().filter(s => !arc.branch || s.branch === arc.branch);
+    document.querySelectorAll("#arcTabs button").forEach(b => b.classList.toggle("on", b.dataset.f === arc.filter));
+    const shown = base.filter(s => {
+      const m = arcMarks(s);
+      if (arc.filter === "penalty" && m.plan !== "penalty" && m.diary !== "penalty") return false;
+      if (arc.filter === "off" && (!m.off || admPlanState(s, arc.date, "", "") === "before")) return false;
+      return !q || (String(s.name || "") + " " + s.id + " " + ((adkSeats || {})[s.id] || "")).toLowerCase().indexOf(q) >= 0;
+    }).sort(admSeatSort);
+    if (!shown.length) { arcMsg(!base.length ? "승인된 학생이 없어요." : arc.filter === "penalty" && !q ? (arc.date < getLocalDateKey() ? "벌점 대상이 없어요." : "벌점 대상은 하루가 지난 뒤에 정해져요.") : arc.filter === "off" && !q ? "미등원 학생이 없어요." : "해당하는 학생이 없어요."); return; }
+    document.getElementById("arcBody").innerHTML = shown.map(s => {
+      const m = arcMarks(s), x = m.x, sid = escapeHtml(s.id);
+      return '<tr data-sid="' + sid + '" onclick="astOpen(this.dataset.sid, arc.date)">' +
+        '<td>' + (escapeHtml((adkSeats || {})[s.id] || "") || ADM_DASH) + '</td>' +
+        '<td><button type="button" class="adm-link strong">' + escapeHtml(s.name || s.id) + '</button></td>' +
+        '<td>' + (escapeHtml(s.branch || "") || '<span class="t-bad">미선택</span>') + '</td>' +
+        '<td>' + (escapeHtml(s.grade || "") || ADM_DASH) + '</td>' +
+        '<td>' + admPlanCell(m.plan, x.submitted, m.off) + '</td>' +
+        '<td>' + admDiaryCell(m.diary, x.diaryAt) + '</td>' +
+        '<td>' + (x.vocabWord ? '<span class="t-ok">통과</span>' : ADM_DASH) + '</td>' +
+        '<td>' + (typeof x.self === "number" ? x.self + "점" : ADM_DASH) + '</td>' +
+        '<td class="arc-sc" data-sid="' + sid + '" onclick="event.stopPropagation()">' + arcScoreHtml(s) + '</td></tr>';
+    }).join("");
+  }
+  function arcOpen(date, filter) { arc.date = date; arc.filter = filter || "all"; arc.data = null; arc.unsaved = {}; showAdminPanel("records", admNav("records")); }
+
+  // ── 관리자: 공부일기 · 자기평가 ──
+  const adr = { date: "", data: null, filter: "all", branch: "", q: "", open: {}, req: 0 };
+  function adrInit() { if (!adr.date) adr.date = getLocalDateKey(); adrLoad(); }
+  function adrSetDate(v) { const today = getLocalDateKey(); if (!v) v = adr.date; adr.date = v > today ? today : v; adr.data = null; adr.open = {}; adrLoad(); }
+  function adrShift(n) { adrSetDate(admShiftKey(adr.date, n)); }
+  function adrSetFilter(f) { adr.filter = f; adrRender(); }
+  function adrSetBranch(b) { adr.branch = b; adrRender(); }
+  function adrSetQuery(v) { adr.q = v; adrRender(); }
+  function adrToggle(sid) { adr.open[sid] = !adr.open[sid]; adrRender(); }
+  function adrMsg(text) { document.getElementById("adrBody").innerHTML = '<tr><td colspan="8" class="arc-empty">' + escapeHtml(text) + '</td></tr>'; }
+  function adrLoad() {
+    const date = adr.date, req = ++adr.req, input = document.getElementById("adrDate");
+    input.value = date; input.max = getLocalDateKey();
+    document.getElementById("adrNextDay").disabled = date >= getLocalDateKey();
+    if (!adr.data) adrMsg("불러오는 중…");
+    adminAuthPost({ action: "admin_desk_records_day", date: date }).then(r => {
+      if (req !== adr.req) return;
+      if (!r || !r.ok) { adrMsg((r && r.error) || "불러오지 못했어요."); return; }
+      adr.data = r; adrRender();
+    }).catch(() => { if (req === adr.req) adrMsg("불러오지 못했어요."); });
+  }
+  function adrRender() {
+    if (!adr.data) return;
+    const q = adr.q.trim().toLowerCase(), base = admActive().filter(s => !adr.branch || s.branch === adr.branch);
+    const info = s => { const x = adr.data.rows[s.id] || {}, off = admOff(adr.data, s.id); return { x: x, off: off, state: admPlanState(s, adr.date, typeof x.diaryAt === "string", off) }; };
+    document.querySelectorAll("#adrTabs button").forEach(b => b.classList.toggle("on", b.dataset.f === adr.filter));
+    const shown = base.filter(s => {
+      const m = info(s);
+      if (adr.filter === "done" && m.state !== "ok") return false;
+      if (adr.filter === "miss" && m.state !== "penalty" && m.state !== "wait") return false;
+      return !q || (String(s.name || "") + " " + s.id + " " + ((adkSeats || {})[s.id] || "")).toLowerCase().indexOf(q) >= 0;
+    }).sort(admSeatSort);
+    if (!shown.length) { adrMsg(base.length ? "해당하는 학생이 없어요." : "승인된 학생이 없어요."); return; }
+    document.getElementById("adrBody").innerHTML = shown.map(s => {
+      const m = info(s), x = m.x, sid = escapeHtml(s.id), has = !!x.diaryBody, open = has && !!adr.open[s.id];
+      const diary = m.state === "off" ? '<i>' + escapeHtml(m.off) + '</i>' : admDiaryCell(m.state, x.diaryAt);
+      return '<tr data-sid="' + sid + '"' + (has ? ' onclick="adrToggle(this.dataset.sid)"' : "") + (open ? ' class="on"' : "") + '>' +
+        '<td>' + (escapeHtml((adkSeats || {})[s.id] || "") || ADM_DASH) + '</td>' +
+        '<td><button type="button" class="adm-link strong" data-sid="' + sid + '" onclick="event.stopPropagation(); astOpen(this.dataset.sid, adr.date)">' + escapeHtml(s.name || s.id) + '</button></td>' +
+        '<td>' + (escapeHtml(s.branch || "") || ADM_DASH) + '</td><td>' + (escapeHtml(s.grade || "") || ADM_DASH) + '</td>' +
+        '<td>' + diary + (x.diary === "part" && m.state !== "ok" ? ' <span class="t-mute">· 작성 중</span>' : "") + '</td>' +
+        '<td>' + (typeof x.self === "number" ? x.self + "점" : ADM_DASH) + '</td>' +
+        '<td class="adr-why">' + (x.selfReason ? escapeHtml(x.selfReason) : ADM_DASH) + '</td>' +
+        '<td>' + (has ? '<button type="button" class="adm-link">' + (open ? "접기 ▴" : "일기 보기 ▾") + '</button>' : "") + '</td></tr>' +
+        (open ? '<tr class="adr-open"><td colspan="8">' + admDiaryHtml(x.diaryBody) + '</td></tr>' : "");
+    }).join("");
+  }
+
+  // ── 관리자: 스케줄 현황 ── 노션처럼 "제목 · 안내 한 줄 · 체크 목록", 아래에는 날짜별 접기 목록
+  const sbd = { date: "", data: null, open: {}, req: 0 };
+  function sbdInit() { if (!sbd.date) sbd.date = getCalendarDateKey(); sbdLoad(); }
+  function sbdSetDate(v) { if (!v) v = sbd.date; sbd.date = v; sbd.data = null; sbd.open = {}; sbdLoad(); }
+  function sbdShift(n) { sbdSetDate(admShiftKey(sbd.date, n)); }
+  function sbdLoad() {
+    const date = sbd.date, req = ++sbd.req;
+    document.getElementById("sbdDate").value = date;
+    if (!sbd.data) document.getElementById("sbdBody").innerHTML = '<div class="apc-none">불러오는 중…</div>';
+    adminAuthPost({ action: "admin_desk_sched_board", date: date }).then(r => {
+      if (req !== sbd.req) return;
+      if (!r || !r.ok) { document.getElementById("sbdBody").innerHTML = '<div class="apc-none">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + '</div>'; return; }
+      sbd.data = r; sbdRender();
+    }).catch(() => { if (req === sbd.req) document.getElementById("sbdBody").innerHTML = '<div class="apc-none">불러오지 못했어요.</div>'; });
+  }
+  function sbdWho(sid) { const seat = (adkSeats || {})[sid]; return '<b>' + escapeHtml((seat ? seat + " " : "") + adkStudentName(sid)) + '</b>'; }
+  function sbdText(a) { return escapeHtml([a.type, a.text || (a.blocks && a.blocks.length ? schedBlocksText(a.blocks) : a.type === "결석" ? "하루 결석" : "")].filter(Boolean).join(" · ")) + (a.reason ? ' <em>(' + escapeHtml(a.reason) + ')</em>' : ""); }
+  function sbdAdhocLine(a) {
+    const needEv = a.evidenceMode === "admin" || a.evidenceMode === "later";
+    return '<li class="' + (a.boardDone ? "done" : "") + '"><input type="checkbox"' + (a.boardDone ? " checked" : "") + ' onchange="sbdMark(' + Number(a.id) + ', this.checked)" aria-label="확인">' +
+      '<span>' + sbdWho(a.studentId) + ' ' + sbdText(a) + ' <em>(학생)</em>' +
+      (a.status === "pending" ? ' <button type="button" class="sbd-flag warn" onclick="showAdminPanel(\'schedAdh\')">승인 대기 ›</button>' : "") +
+      (needEv ? ' <label class="sbd-flag ' + (a.evChecked ? "ok" : "bad") + '"><input type="checkbox"' + (a.evChecked ? " checked" : "") + ' onchange="sbdEvidence(' + Number(a.id) + ', this.checked)"> ' + (a.evChecked ? "증빙 확인 완료" : "증빙 자료 확인 필요") + '</label>' : "") + '</span></li>';
+  }
+  const sbdSection = (title, guide, body) => '<section class="sbd-sec"><h3>' + title + '</h3>' + (guide ? '<p class="sbd-guide">' + guide + '</p>' : "") + body + '</section>';
+  const sbdList = (items, empty) => items.length ? '<ul class="sbd-list">' + items.join("") + '</ul>' : '<div class="sbd-empty">' + empty + '</div>';
+  function sbdRender() {
+    const D = sbd.data, el = document.getElementById("sbdBody");
+    if (!D) return;
+    const a = document.activeElement;
+    if (a && a.id === "sbdEarlyText" && a.value) return; // 쓰는 중에는 다시 그리지 않는다
+    const todays = D.adhoc.filter(x => x.date === sbd.date);
+    const early = D.early.map(x => '<li class="' + (x.done ? "done" : "") + '"><input type="checkbox"' + (x.done ? " checked" : "") + ' onchange="sbdEarlyDone(' + Number(x.id) + ', this.checked)" aria-label="확인"><span>' + sbdWho(x.studentId) + ' ' + escapeHtml(x.text) + ' <button type="button" class="sbd-del" onclick="sbdEarlyDelete(' + Number(x.id) + ')" aria-label="삭제">삭제</button></span></li>');
+    const students = admActive().slice().sort(admSeatSort);
+    const earlyForm = '<form class="sbd-add" onsubmit="sbdEarlyAdd(event)"><select id="sbdEarlyWho" aria-label="학생"><option value="">학생 선택</option>' + students.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(((adkSeats || {})[s.id] ? (adkSeats || {})[s.id] + " " : "") + (s.name || s.id)) + '</option>').join("") + '</select><input type="text" id="sbdEarlyText" maxlength="200" placeholder="예: 몸살로 15:00 조퇴 (학부모 확인)" autocomplete="off"><button type="submit">추가</button></form>';
+    const fixedLines = D.fixed.map(f => {
+      const days = f.days.map(d => SCHED_WD[Number(d.weekday)] + " " + (d.mode === "off" ? "등원 안 함" : d.mode === "duty" ? "정상 학습" : schedBlocksText(d.blocks || []))).join(" / ");
+      return '<li class="' + (f.boardDone ? "done" : "") + '">' + (f.status === "approved" ? '<input type="checkbox"' + (f.boardDone ? " checked" : "") + ' onchange="sbdMark(' + Number(f.id) + ', this.checked)" aria-label="반영 완료">' : '<i></i>') +
+        '<span>' + sbdWho(f.studentId) + ' ' + (f.isFirst ? "처음 제출" : escapeHtml(f.why || "수정")) + (days ? ' <em>' + escapeHtml(days) + '</em>' : "") + (f.status === "pending" ? ' <button type="button" class="sbd-flag warn" onclick="showAdminPanel(\'schedFix\')">승인 대기 ›</button>' : "") + '</span></li>';
+    });
+    const off = D.off || {};
+    const away = off.all ? [] : students.filter(s => (off.students || {})[s.id]).map(s => '<li class="plain"><span>' + sbdWho(s.id) + ' <em>' + escapeHtml(off.students[s.id]) + '</em></span></li>');
+    // 날짜별 돌발 스케줄(노션 '월별 돌발 스케줄'처럼 날짜를 눌러 펼친다)
+    const byDate = {};
+    D.adhoc.forEach(x => { (byDate[x.date] = byDate[x.date] || []).push(x); });
+    const toggles = Object.keys(byDate).sort().map(k => '<details data-d="' + k + '"' + (sbd.open[k] ? " open" : "") + ' ontoggle="sbd.open[this.dataset.d] = this.open"><summary>' + admDayLabel(k) + ' <span>' + byDate[k].length + '건</span>' + (k === sbd.date ? ' <b>선택한 날</b>' : "") + '</summary><ul class="sbd-list">' + byDate[k].map(sbdAdhocLine).join("") + '</ul></details>').join("");
+    el.innerHTML = (off.all ? '<p class="sbd-closed">' + escapeHtml(off.all) + ' — 모든 학생이 등원하지 않는 날이에요.</p>' : "") +
+      sbdSection("돌발 스케줄", "증빙 자료가 필요한 학생은 입실할 때 꼭 확인해 주세요. 확인한 줄은 체크해 두세요.", sbdList(todays.map(sbdAdhocLine), "이날 돌발 스케줄이 없어요.")) +
+      sbdSection("돌발 조퇴", "예고 없이 학부모님 확인을 받고 바로 조퇴한 경우(몸살, 수행평가 등)를 적어 주세요.", sbdList(early, "기록이 없어요.") + earlyForm) +
+      sbdSection("고정 스케줄 변경", "등하원 정보와 바둑판을 고친 뒤 체크해 주세요. 이날 승인한 것과 승인 대기 중인 것이 보여요.", sbdList(fixedLines, "변경이 없어요.")) +
+      sbdSection("미등원 학생", "", sbdList(away, off.all ? "—" : "미등원 학생이 없어요.")) +
+      sbdSection("날짜별 돌발 스케줄", admDayLabel(sbd.date.slice(0, 8) + "01") + "부터 선택한 날의 45일 뒤까지예요.", toggles ? '<div class="sbd-toggles">' + toggles + '</div>' : '<div class="sbd-empty">등록된 돌발 스케줄이 없어요.</div>');
+  }
+  function sbdSave(body, apply) {
+    adminAuthPost(body).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "저장하지 못했어요."); if (apply) apply(); }).catch(err => { showToast(err && err.message ? err.message : "저장하지 못했어요."); sbdLoad(); });
+  }
+  function sbdMark(id, on) { sbdSave({ action: "admin_desk_sched_board_mark", id: id, value: on }, () => { const D = sbd.data; if (!D) return; D.adhoc.concat(D.fixed).forEach(x => { if (Number(x.id) === id) x.boardDone = on; }); sbdRender(); }); }
+  function sbdEvidence(id, on) { sbdSave({ action: "admin_desk_sched_mark", id: id, field: "ev_checked", value: on }, () => { if (!sbd.data) return; sbd.data.adhoc.forEach(x => { if (Number(x.id) === id) x.evChecked = on; }); sbdRender(); }); }
+  function sbdEarlyDone(id, on) { sbdSave({ action: "admin_desk_early_done", id: id, value: on }, () => { if (!sbd.data) return; sbd.data.early.forEach(x => { if (Number(x.id) === id) x.done = on; }); sbdRender(); }); }
+  function sbdEarlyAdd(e) {
+    e.preventDefault();
+    const who = document.getElementById("sbdEarlyWho").value, input = document.getElementById("sbdEarlyText"), text = input.value.trim();
+    if (!who || !text) { showToast("학생을 고르고 내용을 적어 주세요."); return; }
+    sbdSave({ action: "admin_desk_early_add", studentId: who, date: sbd.date, text: text }, () => { input.value = ""; input.blur(); sbdLoad(); });
+  }
+  function sbdEarlyDelete(id) { if (confirm("이 돌발 조퇴 기록을 지울까요?")) sbdSave({ action: "admin_desk_early_delete", id: id }, sbdLoad); }
+
+  // ── 관리자: 학생 상세 ──
+  const AST_TABS = [["day", "하루 기록"], ["sched", "스케줄"], ["desk", "데스크 요청"], ["goal", "목표 · 계획"], ["mex", "모의고사"], ["report", "6일 분석지"]];
+  const ast = { sid: "", date: "", tab: "day", data: null, req: 0 };
+  function astOpen(sid, date) {
+    if (ast.sid !== sid) ast.tab = "day";
+    ast.sid = sid; ast.date = date || getLocalDateKey(); ast.data = null;
+    showAdminPanel("student", admNav("records"));
+    document.querySelector(".admin-main").scrollTop = 0;
+    astLoad();
+  }
+  function astBack() { showAdminPanel("records", admNav("records")); }
+  function astSetTab(t) { ast.tab = t; astRender(); }
+  function astSetDate(d) { if (d > getLocalDateKey()) return; ast.date = d; astLoad(); }
+  function astLoad() {
+    const req = ++ast.req;
+    if (!ast.data) { astRender(); }
+    adminAuthPost({ action: "admin_desk_student", studentId: ast.sid, date: ast.date }).then(r => {
+      if (req !== ast.req) return;
+      if (!r || !r.ok) { document.getElementById("astBody").innerHTML = '<div class="apc-none">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + '</div>'; return; }
+      ast.data = r; astRender();
+    }).catch(() => { if (req === ast.req) document.getElementById("astBody").innerHTML = '<div class="apc-none">불러오지 못했어요.</div>'; });
+  }
+  function astRender() {
+    const s = (adminAllStudents || []).find(x => x.id === ast.sid) || { id: ast.sid }, D = ast.data;
+    const seat = (adkSeats || {})[ast.sid];
+    const dday = (Array.isArray(s.ddayList) ? s.ddayList : []).map(d => escapeHtml(d.title + " " + d.date)).join(" · ");
+    document.getElementById("astHead").innerHTML = '<div class="admin-page-head"><div><h2>' + escapeHtml(s.name || ast.sid) + '</h2><p class="admin-page-sub">' +
+      escapeHtml([seat ? "좌석 " + seat : "", s.branch || "관 미선택", s.grade || "", s.school || "", "아이디 " + ast.sid, admStartKey(s) ? "등원 " + admStartKey(s) : ""].filter(Boolean).join(" · ")) +
+      ((s.goalUniv || s.goalMajor) ? '<br>목표 ' + escapeHtml([s.goalUniv, s.goalMajor].filter(Boolean).join(" ")) : "") + (dday ? '<br>디데이 ' + dday : "") + '</p></div></div>';
+    document.getElementById("astTabs").innerHTML = AST_TABS.map(t => '<button type="button" class="' + (ast.tab === t[0] ? "on" : "") + '" onclick="astSetTab(\'' + t[0] + '\')">' + t[1] + '</button>').join("");
+    const el = document.getElementById("astBody");
+    if (!D) { el.innerHTML = '<div class="apc-none">불러오는 중…</div>'; return; }
+    el.innerHTML = ({ day: astDayHtml, sched: astSchedHtml, desk: astDeskHtml, goal: astGoalHtml, mex: astMexHtml, report: astReportHtml })[ast.tab](D, s);
+  }
+  const astSec = (title, body) => '<section class="ast-sec"><h4>' + title + '</h4>' + body + '</section>';
+  const astEmpty = t => '<div class="apc-none">' + t + '</div>';
+  function astDayHtml(D, s) {
+    const rows = D.days.map(x => {
+      const plan = admPlanState(s, x.date, x.submitted, x.off), diary = admPlanState(s, x.date, typeof x.diaryAt === "string", x.off);
+      return '<tr class="' + (x.date === ast.date ? "on" : "") + '" data-d="' + x.date + '" onclick="astSetDate(this.dataset.d)"><td><b>' + admDayLabel(x.date) + '</b></td>' +
+        '<td>' + admPlanCell(plan, x.submitted, x.off) + '</td>' +
+        '<td>' + admDiaryCell(diary, x.diaryAt) + '</td>' +
+        '<td>' + (x.vocabWord ? '<span class="t-ok">통과</span>' : ADM_DASH) + '</td>' +
+        '<td>' + (x.self === null ? ADM_DASH : x.self + "점") + '</td>' +
+        '<td>' + (x.check === null ? ADM_DASH : '<b>' + x.check + '점</b>') + '</td></tr>';
+    }).join("");
+    const day = D.day, act = day.plans.filter(x => x.active), ck = day.check;
+    return astSec(admDayLabel(admShiftKey(D.date, -13)) + " ~ " + admDayLabel(D.date) + ' <small>날짜를 누르면 아래에 그날 기록이 보여요</small>',
+      '<div class="admin-table-wrap"><table class="admin-table arc-table"><thead><tr><th>날짜</th><th>플래너</th><th>공부일기</th><th>영단어 Test</th><th>자기평가</th><th>선생님 점수</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="ast-older"><label>다른 날짜 보기 <input type="date" value="' + ast.date + '" max="' + getLocalDateKey() + '" onchange="astSetDate(this.value || ast.date)"></label></div>') +
+      astSec(admDayLabel(D.date) + ' 플래너',
+        '<div class="apc-plans">' + apcPlanColumn("최초 계획", day.plans.filter(x => x.initial), false) + apcPlanColumn("공부하면서 고친 계획 · 완료 체크", act, true) + '</div>' +
+        (day.note ? '<div class="apc-note"><b>특이사항 메모</b> ' + escapeHtml(day.note) + '</div>' : "") +
+        '<div class="ast-check">' + (ck ? '<b>검사 ' + ck.score + '점 · ' + apcBand(ck.score) + '</b>' + (ck.comment ? '<p>' + escapeHtml(ck.comment) + '</p>' : "") : '<b>아직 검사하지 않았어요</b>') +
+        '<button type="button" class="adm-link" onclick="admOpenPlanner(ast.date, ast.sid)">' + (ck ? "검사 고치기 ›" : "검사하러 가기 ›") + '</button></div>') +
+      astSec(admDayLabel(D.date) + ' 공부 일기', admDiaryHtml(day.diary)) +
+      (day.self ? astSec(admDayLabel(D.date) + ' 자기평가 ' + day.self.score + '점', day.self.reason ? '<dl class="adm-diary"><dt>점수를 이렇게 매긴 이유</dt><dd>' + escapeHtml(day.self.reason) + '</dd></dl>' : astEmpty("이유는 적지 않았어요.")) : "");
+  }
+  const AST_REQ_STATUS = { pending: '<span class="t-warn">승인 대기</span>', approved: '<span class="t-ok">승인</span>', rejected: '<span class="t-bad">반려</span>', canceled: '<i>취소</i>' };
+  function astSchedHtml(D) {
+    const fixed = [1, 2, 3, 4, 5, 6].map(w => {
+      const f = D.fixed[String(w)];
+      const time = !f ? "의무 시간표대로" : !f.blocks.length ? "등원 안 함" : f.blocks.map(b => b.start + "–" + b.end).join(" · ");
+      return '<li><b>' + SCHED_WD[w] + '</b><span>' + escapeHtml(time) + '</span><em>' + escapeHtml(f && f.reason && f.reason !== "등원 안 함" ? f.reason : "") + '</em></li>';
+    }).join("");
+    const reqs = D.sched.map(q => '<li><b>' + (q.kind === "fixed" ? "고정 스케줄" : "돌발 " + escapeHtml(q.date ? schedMd(q.date) : "")) + '</b><span>' + escapeHtml([q.cancel ? "취소 요청" : "", q.type, q.text, q.kind === "fixed" ? q.why : q.reason].filter(Boolean).join(" · ")) + '</span><em>' + (AST_REQ_STATUS[q.status] || "") + ' · ' + adkTime(q.createdAt) + ' 신청</em></li>').join("");
+    return astSec("확정 고정 스케줄", '<ul class="ast-lines">' + fixed + '</ul>') + astSec("스케줄 요청 기록 <small>최근 30건</small>", reqs ? '<ul class="ast-lines wide">' + reqs + '</ul>' : astEmpty("요청한 기록이 없어요."));
+  }
+  const AST_DESK_KIND = { pdf: "PDF 프린트", water: "얼음물", cold: "추워요", hot: "더워요", noise: "주변 소음", etc: "기타" };
+  function astDeskHtml(D) {
+    const li = D.desk.map(q => '<li><b>' + (AST_DESK_KIND[q.kind] || "기타") + '</b><span>' + escapeHtml(q.text || "") + (q.msgs || []).map(m => '<small>' + (m.sender === "admin" ? "선생님" : "학생") + ": " + escapeHtml(m.text) + '</small>').join("") + '</span><em>' + (q.status === "done" ? '<span class="t-ok">처리 완료</span>' : q.status === "doing" ? "처리 중" : '<span class="t-warn">미확인</span>') + ' · ' + adkTime(q.created_at) + '</em></li>').join("");
+    return astSec("데스크 요청 <small>최근 20건</small>", li ? '<ul class="ast-lines wide">' + li + '</ul>' : astEmpty("요청한 기록이 없어요."));
+  }
+  const AST_GUIDE = [["univ", "최종 목표 대학"], ["grade", "최종 목표 성적"], ["goal", "목표"], ["pros", "내 공부 장점"], ["cons", "내 공부 단점"], ["routine", "루틴(매일 공부)"], ["main", "메인(핵심 공부)"], ["sub", "서브(주 1~2번)"], ["amount", "공부 분량"], ["pledge", "다짐"]];
+  function astGoalHtml(D) {
+    const g = D.guide || {}, rows = AST_GUIDE.filter(k => g[k[0]]).map(k => '<dt>' + k[1] + '</dt><dd>' + escapeHtml(g[k[0]]) + '</dd>').join("");
+    return astSec("학생이 직접 정한 공부 계획", rows ? '<dl class="adm-diary">' + rows + '</dl>' : astEmpty("아직 작성하지 않았어요."));
+  }
+  function astMexHtml(D) {
+    const li = D.mex.map(m => '<li><b>' + escapeHtml(m.date || String(m.submittedAt || "").slice(0, 10)) + '</b><span>' + escapeHtml([m.title, m.subject].filter(Boolean).join(" · ")) + (m.mine ? ' <strong>' + escapeHtml(m.mine + (m.max ? " / " + m.max : "") + "점") + '</strong>' : "") + '</span><em>' + (m.kind === "reflection" ? "오답 성찰" : "시험 피드백") + ' 제출</em></li>').join("");
+    return astSec("모의고사 · 내신 제출 <small>최근 30건</small>", (li ? '<ul class="ast-lines wide">' + li + '</ul>' : astEmpty("제출한 기록이 없어요.")) +
+      '<button type="button" class="adm-link" onclick="showAdminPanel(\'mex\', admNav(\'mex\'))">제출한 내용 자세히 보기 ›</button>');
+  }
+  function astReportHtml(D) {
+    const li = D.reports.map(r => '<details class="ast-report"><summary>' + escapeHtml(String(r.start).slice(0, 10) + " ~ " + String(r.end).slice(0, 10)) + '</summary><div>' + formatAiAnswer(r.content || "") + '</div></details>').join("");
+    return astSec("6일 분석지 <small>최근 8개</small>", li || astEmpty("아직 만들어진 분석지가 없어요."));
+  }
+
+  // ── 관리자 홈: 오늘 할 일 ──
+  const ahm = { today: null, prev: null, req: 0 };
+  function ahmLoad() {
+    const req = ++ahm.req, today = getLocalDateKey();
+    const get = d => adminAuthPost({ action: "admin_desk_records_day", date: d }).then(r => (r && r.ok ? r : null)).catch(() => null);
+    Promise.all([get(today), get(admShiftKey(today, -1))]).then(a => { if (req !== ahm.req) return; ahm.today = a[0]; ahm.prev = a[1]; ahmRender(); });
+    ahmRender();
+  }
+  function ahmRender() {
+    const el = document.getElementById("ahmList");
+    if (!el) return;
+    const today = getLocalDateKey(), prev = admShiftKey(today, -1), act = admActive();
+    const badge = id => { const b = document.getElementById(id); return b && !b.hidden ? Number(b.textContent) || 0 : 0; };
+    const items = [];
+    const add = (label, n, text, go, alert) => items.push('<button type="button" class="ahm-row' + (n ? "" : " zero") + (alert && n ? " alert" : "") + '" onclick="' + go + '"><span>' + label + '</span><b>' + text + '</b><i>›</i></button>');
+    if (ahm.prev) {
+      const rows = ahm.prev.rows, state = s => admPlanState(s, prev, (rows[s.id] || {}).submitted, admOff(ahm.prev, s.id));
+      // 검사할 대상: 등원하는 날인 학생 + 안 오는 날이어도 플래너를 쓴 학생
+      const here = act.filter(s => state(s) !== "before" && (state(s) !== "off" || (rows[s.id] || {}).planCount));
+      const todo = here.filter(s => typeof (rows[s.id] || {}).check !== "number").length;
+      const points = act.map(s => [state(s), admPlanState(s, prev, typeof (rows[s.id] || {}).diaryAt === "string", admOff(ahm.prev, s.id))].filter(v => v === "penalty").length);
+      const pen = points.filter(Boolean).length, total = points.reduce((a, b) => a + b, 0);
+      add("어제 " + admDayLabel(prev) + " 플래너 검사 남음", todo, todo + "명", "admOpenPlanner('" + prev + "')");
+      add("어제 벌점 대상" + ((ahm.prev.off || {}).all ? " (" + escapeHtml(ahm.prev.off.all) + ")" : ""), pen, pen + "명" + (total ? " · " + total + "점" : ""), "arcOpen('" + prev + "', 'penalty')", true);
+    }
+    if (ahm.today) {
+      const rows = ahm.today.rows, here = act.filter(s => { const st = admPlanState(s, today, (rows[s.id] || {}).submitted, admOff(ahm.today, s.id)); return st !== "before" && st !== "off"; });
+      const sub = here.filter(s => (rows[s.id] || {}).submitted).length;
+      add("오늘 플래너 제출" + ((ahm.today.off || {}).all ? " (" + escapeHtml(ahm.today.off.all) + ")" : ""), here.length, sub + " / " + here.length + "명", "arcOpen(getLocalDateKey())");
+    }
+    const count = (label, n, unit, panel, alert) => add(label, n, n + unit, "showAdminPanel('" + panel + "', admNav('" + panel + "'))", alert);
+    count("돌발 스케줄 승인 대기", badge("adkSchedBadge"), "건", "schedAdh");
+    count("고정 스케줄 승인 대기", badge("adkFixBadge"), "건", "schedFix");
+    count("상담 문의 대기", badge("resInqBadge"), "건", "resInq");
+    count("수업 신청 대기", badge("resAppBadge"), "건", "resApp");
+    count("학생 채팅 · 새 요청", badge("adkReqBadge"), "건", "deskReq");
+    count("가입 승인 대기", (adminAllStudents || []).filter(s => s.status === "pending").length, "명", "students");
+    count("비밀번호 재설정 요청", Object.keys(typeof adminResetReqs === "object" && adminResetReqs ? adminResetReqs : {}).filter(k => k.indexOf("student:") === 0).length, "명", "students");
+    const noBranch = act.filter(s => !s.branch).length;
+    if (noBranch) count("관이 선택되지 않은 학생", noBranch, "명", "students", true);
+    el.innerHTML = items.join("");
+  }
+  // 데스크 · 스케줄 숫자 배지가 바뀌면 홈의 숫자도 같이 바꾼다
+  document.addEventListener("DOMContentLoaded", () => {
+    ["adkReqBadge", "adkSchedBadge", "adkFixBadge", "resInqBadge", "resAppBadge"].forEach(id => { const b = document.getElementById(id); if (b) new MutationObserver(() => ahmRender()).observe(b, { childList: true, attributes: true }); });
+  });
+
   // ── 관리자: 6일 분석지 관리 (6일=월~토에 한 번: 선생님 코멘트(필수) · 점수 · 분석지 현황 · 위험 신호 · 다시 만들기) ──
   let tscoreData = { scores: {}, comments: {}, self: {}, status: {}, openFlags: {}, hasReport: {} };
   const TS_STATUS = { ok: ["정상", "ok"], sparse: ["기록 부족 · 간단 형식", "warn"], ai_failed: ["AI 실패 · 간단 형식", "bad"] };
@@ -21848,6 +22870,7 @@
     const empty = document.getElementById("adminEmptyMsg");
     const statusFilter = document.getElementById("adminStatusFilter").value;
     const rows = adminAllReservations.filter(r => {
+      if (resIsInquiry(r) !== (adminResKind === "inquiry")) return false;
       const types = r.types || (r.type ? [r.type] : []);
       if (adminTypeFilter !== "all" && !types.some(t => t.indexOf(adminTypeFilter) === 0)) return false;
       if (statusFilter !== "all" && statusLabel(r.status) !== statusFilter) return false;
@@ -21948,7 +22971,7 @@
   const adkStudentName = id => { const s = adminAllStudents.find(x => x.id === id); return s && s.name ? s.name : id; };
   const adkTime = iso => { const d = new Date(iso); return isNaN(d) ? "" : (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); };
   function adkLoadSeats() {
-    adminAuthPost({ action: "admin_desk_seats" }).then(r => { if (r && r.ok) { adkSeats = r.seats || {}; renderStudents(); if (adkPanel === "deskReq") adkRenderReq(); } }).catch(() => {});
+    adminAuthPost({ action: "admin_desk_seats" }).then(r => { if (r && r.ok) { adkSeats = r.seats || {}; renderStudents(); if (adkPanel === "deskReq") adkRenderReq(); if (adkPanel === "planner") apcRefresh(); if (adkPanel === "records") arcRender(); if (adkPanel === "diary") adrRender(); if (adkPanel === "sboard") sbdRender(); } }).catch(() => {});
   }
   function adkSeatSave(id, input) {
     const v = (input.value || "").trim();
@@ -21988,7 +23011,7 @@
     }).catch(() => {});
     adminAuthPost({ action: "admin_desk_sched_list", status: "pending" }).then(r => {
       if (!r || !r.ok) return;
-      adkBadge("adkSchedBadge", (r.items || []).length);
+      adkSchedBadges(r.items || []);
       if (adkPanel === "deskSched" && adkSchedMode === "pending") { adkSchedItems = r.items || []; adkRenderSched(); }
     }).catch(() => {});
   }
@@ -22094,17 +23117,47 @@
     adminAuthPost({ action: "admin_desk_status", id: id, status: status }).then(r => { if (!r || !r.ok) { alert((r && r.error) || "바꾸지 못했어요."); adkTick(); } });
   }
 
+  let adkSchedKind = "adhoc";
+  function adkSchedBadges(pending) {
+    adkBadge("adkFixBadge", pending.filter(x => x.kind === "fixed").length);
+    adkBadge("adkSchedBadge", pending.filter(x => x.kind === "adhoc").length);
+  }
+  function adkSetSchedKind(kind) {
+    adkSchedKind = kind;
+    document.getElementById("adkSchedTitle").textContent = kind === "fixed" ? "고정 스케줄" : "돌발 스케줄";
+    document.getElementById("adkSchedSub").textContent = kind === "fixed" ? "학생이 낸 고정 스케줄(처음 제출 · 수정)이에요. 승인하면 학생 스케줄에 바로 반영돼요. 반려 사유는 학생 화면에 보여요."
+      : "학생이 낸 돌발 스케줄이에요. 내용을 확인하고 승인해 주세요. 반려 사유는 학생 화면에 보여요.";
+    document.getElementById("adkTabAll").hidden = kind !== "fixed";
+    adkSchedMode = "pending"; adkSchedItems = [];
+    adkSchedTabPaint();
+  }
+  function adkSchedTabPaint() {
+    [["adkTabPending", "pending"], ["adkTabDone", "done"], ["adkTabAll", "all"]].forEach(x => document.getElementById(x[0]).classList.toggle("active", adkSchedMode === x[1]));
+    document.getElementById("adkSchedList").hidden = adkSchedMode === "all";
+    document.getElementById("adkFixedAll").hidden = adkSchedMode !== "all";
+  }
   function adkSchedTab(mode) {
     adkSchedMode = mode;
-    document.getElementById("adkTabPending").classList.toggle("active", mode === "pending");
-    document.getElementById("adkTabDone").classList.toggle("active", mode === "done");
-    adkLoadSched();
+    adkSchedTabPaint();
+    if (mode === "all") adkLoadFixedAll(); else adkLoadSched();
+  }
+  // 학생별 확정(승인된) 고정 스케줄 — 월~토
+  function adkLoadFixedAll() {
+    const el = document.getElementById("adkFixedAll");
+    el.innerHTML = '<div class="apc-none">불러오는 중…</div>';
+    adminAuthPost({ action: "admin_desk_fixed_all" }).then(r => {
+      if (!r || !r.ok) throw new Error("fail");
+      const cell = f => !f ? '<i>정상 학습</i>' : !f.blocks.length ? '<span class="t-mute">등원 안 함</span>' : f.blocks.map(b => escapeHtml(b.start + "–" + b.end)).join("<br>");
+      const rows = admActive().slice().sort(admSeatSort).map(s => '<tr><td>' + (escapeHtml((adkSeats || {})[s.id] || "") || ADM_DASH) + '</td><td><button type="button" class="adm-link strong" data-sid="' + escapeHtml(s.id) + '" onclick="astOpen(this.dataset.sid)">' + escapeHtml(s.name || s.id) + '</button></td>' +
+        [1, 2, 3, 4, 5, 6].map(w => '<td>' + cell((r.fixed[s.id] || {})[String(w)]) + '</td>').join("") + '</tr>').join("");
+      el.innerHTML = '<div class="admin-table-wrap"><table class="admin-table arc-table sfa"><thead><tr><th>좌석</th><th>이름</th>' + [1, 2, 3, 4, 5, 6].map(w => '<th>' + SCHED_WD[w] + '</th>').join("") + '</tr></thead><tbody>' + (rows || '<tr><td colspan="8" class="arc-empty">승인된 학생이 없어요.</td></tr>') + '</tbody></table></div>';
+    }).catch(() => { el.innerHTML = '<div class="apc-none">불러오지 못했어요.</div>'; });
   }
   function adkLoadSched() {
     document.getElementById("adkSchedList").innerHTML = '<div class="admin-empty" style="display:block">불러오는 중…</div>';
     adminAuthPost({ action: "admin_desk_sched_list", status: adkSchedMode }).then(r => {
       adkSchedItems = (r && r.items) || [];
-      if (adkSchedMode === "pending") adkBadge("adkSchedBadge", adkSchedItems.length);
+      if (adkSchedMode === "pending") adkSchedBadges(adkSchedItems);
       adkRenderSched();
     }).catch(() => { document.getElementById("adkSchedList").innerHTML = '<div class="admin-empty" style="display:block">불러오지 못했어요.</div>'; });
   }
@@ -22139,10 +23192,11 @@
   function adkRenderSched() {
     const el = document.getElementById("adkSchedList"); if (!el) return;
     if (el.contains(document.activeElement) && document.activeElement.classList.contains("adk-final-in")) return; // 입력 중에는 다시 그리지 않는다
-    if (!adkSchedItems.length) { el.innerHTML = '<div class="admin-empty" style="display:block">' + (adkSchedMode === "pending" ? "승인을 기다리는 요청이 없습니다." : "처리한 요청이 없습니다.") + '</div>'; return; }
+    const ofKind = adkSchedItems.filter(x => x.kind === adkSchedKind);
+    if (!ofKind.length) { el.innerHTML = '<div class="admin-empty" style="display:block">' + (adkSchedMode === "pending" ? "승인을 기다리는 요청이 없습니다." : "처리한 요청이 없습니다.") + '</div>'; return; }
     const today = adkKey(new Date());
     // 오늘 날짜 돌발 스케줄 요청을 맨 위로(급한 것 먼저), 나머지는 들어온 순서
-    const list = adkSchedItems.slice().sort((x, y) => {
+    const list = ofKind.slice().sort((x, y) => {
       const ux = adkSchedMode === "pending" && x.kind === "adhoc" && (x.payload || {}).date === today ? 0 : 1, uy = adkSchedMode === "pending" && y.kind === "adhoc" && (y.payload || {}).date === today ? 0 : 1;
       return ux - uy;
     });
@@ -22264,6 +23318,26 @@
       e.target.reset(); adkLoadVac();
     });
   }
+  function admClosedLoad() {
+    adminAuthPost({ action: "admin_desk_closed_list" }).then(r => {
+      const items = (r && r.items) || [];
+      document.getElementById("admClosedEmpty").style.display = items.length ? "none" : "block";
+      document.getElementById("admClosedBody").innerHTML = items.map(v => "<tr><td>" + escapeHtml(v.label || "-") + "</td><td>" + escapeHtml(v.start_date) + "</td><td>" + escapeHtml(v.end_date) + "</td><td><button type=\"button\" class=\"admin-delete-btn\" onclick=\"admClosedDel(" + Number(v.id) + ")\">삭제</button></td></tr>").join("");
+    }).catch(() => {});
+  }
+  function admClosedAdd(e) {
+    e.preventDefault();
+    const msg = document.getElementById("admClosedMsg"), form = e.target;
+    adminAuthPost({ action: "admin_desk_closed_add", start: document.getElementById("admClosedStart").value, end: document.getElementById("admClosedEnd").value, label: document.getElementById("admClosedLabel").value }).then(r => {
+      if (!r || !r.ok) { msg.textContent = (r && r.error) || "추가하지 못했어요."; msg.className = "apply-status-msg error"; return; }
+      msg.textContent = "추가했어요."; msg.className = "apply-status-msg success";
+      form.reset(); admClosedLoad();
+    }).catch(() => { msg.textContent = "추가하지 못했어요."; msg.className = "apply-status-msg error"; });
+  }
+  function admClosedDel(id) {
+    if (!confirm("이 휴무일을 삭제할까요? 그날은 다시 벌점 판정에 들어가요.")) return;
+    adminAuthPost({ action: "admin_desk_closed_delete", id: id }).then(() => admClosedLoad());
+  }
   function adkVacDel(id) {
     if (!confirm("이 방학 운영 기간을 삭제할까요?")) return;
     adminAuthPost({ action: "admin_desk_vac_delete", id: id }).then(() => adkLoadVac());
@@ -22281,6 +23355,7 @@
       loadStudents();
       loadNotices();
       adkStart();
+      ahmLoad();
     } else {
       loginBox.style.display = "block";
       dash.style.display = "none";
