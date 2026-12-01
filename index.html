@@ -3155,6 +3155,9 @@
   .hp-circle.empty { background: transparent; border: 1.5px dashed #B9B5A8; }
   .hp-circle.empty span { font-size: 0.8rem; font-weight: 700; color: #B45309; }
   .hp-circle.loading { background: var(--cream); }
+  #view-home .hp-circle.done.timed { flex-direction: column; gap: 2px; background: #fff; border: 3px solid #0D2155; box-sizing: border-box; }
+  .hp-circle.timed small { font-size: 0.54rem; font-weight: 700; color: #6B7487; }
+  .hp-circle.timed b { font-size: 0.86rem; font-weight: 800; line-height: 1.25; text-align: center; color: #0D2155; }
   .hp-status-text { flex: none; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); }
   .hp-status-text.done { color: var(--ink); }
   .hps-block { display: flex; flex-direction: column; gap: calc(4px * var(--hs, 1)); flex: none; }
@@ -3237,7 +3240,7 @@
   /* ── 내 플래너 관리하기 (내 스케줄 관리하기와 같은 레이아웃, 왼쪽 칸만 살짝 더 넓게) ── */
   /* 챗봇 박스는 "오늘 계획 세우기" 버튼의 오른쪽 끝 선에서 시작한다(예전 챗봇 시작선에서 184px 오른쪽).
      왼쪽 위 박스(플래너 + 특이사항)는 그만큼 넓어지고, 아래 달력 박스는 예전 폭(230px) 그대로. */
-  .pp-layout.sched-manage-layout { --pp-left-w: 380px; }
+  .pp-layout.sched-manage-layout { --pp-left-w: 420px; }
   /* 왼쪽 칸은 흰 박스 하나(위: 달력 + 특이사항 메모, 아래: 플래너). 안쪽 두 구역은 카드 모양을 벗고 이 큰 박스 안에 들어간다. */
   /* 왼쪽 칸은 흰 박스 없이 누런 플래너 박스만 두고, 박스에 얇은 테두리를 준다. */
   .pp-layout .sched-left-col { flex: 0 0 var(--pp-left-w); background: none; border: none; border-radius: 0; padding: 0; box-sizing: border-box; gap: 0; }
@@ -3246,11 +3249,6 @@
   /* 달력 박스는 무조건 고정 크기(6줄짜리 달도 들어가는 높이), 플래너 박스가 남는 높이를 쓰고 내용이 많으면 그 안에서만 스크롤한다. */
   .pp-layout .sched-sidebar { flex: 1 1 0; min-height: 0; }
   /* 플래너 위의 "사용 방법"은 글 높이만큼만, 남는 높이는 모두 플래너가 쓴다 */
-  .pp-layout .sched-left-col > .pp-howto { flex: none; margin: 0 0 10px; padding: 9px 14px; gap: 10px; }
-  .pp-layout .pp-howto .sf-info-t { font-size: 0.74rem; margin-bottom: 2px; }
-  .pp-layout .pp-howto ul { font-size: 0.66rem; line-height: 1.5; padding-left: 14px; word-break: keep-all; }
-  .pp-layout .pp-howto li + li { margin-top: 0; }
-  .pp-layout .pp-howto li.pp-howto-alert, .pp-layout .pp-howto li.pp-howto-alert b { color: #C62828; }
   .pp-layout .sched-sidebar-inner { min-height: 0; }
   .pp-plan-box-title { grid-column: 1; justify-self: start; font-size: 0.68rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
   /* 학습 플래너 · 날짜 · 수정하기를 한 줄에: 제목은 왼쪽, 날짜와 수정하기는 오른쪽 */
@@ -7470,7 +7468,9 @@
   .plan-gate-submit-btn:hover { background: var(--green-deep); }
 
   /* 오늘 공부 성찰하기: 일기만 가운데에 */
-  #view-todayrecord .record-split { width: min(760px, 94vw); max-width: 760px; }
+  #view-todayrecord .record-split { width: min(580px, 94vw); max-width: 580px; }
+  #view-todayrecord .consult-page.rf-head { flex: none; width: min(580px, 94vw); max-width: 580px; margin: auto auto 0; padding: 16px 20px 6px; }
+  #view-todayrecord .rf-see-btn { white-space: nowrap; }
   #view-todayrecord .record-diary-col { border-left: 0; border-top: 0; padding-left: 0; }
   #view-todayrecord .record-diary-col .today-title-row { border-radius: 12px 12px 0 0; }
   .rf-see-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #0D2155; background: #fff; color: #0D2155; border-radius: 6px; padding: 5px 11px; font-family: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
@@ -7508,9 +7508,32 @@
   .pp-today-head { flex: none; display: flex; align-items: center; gap: 8px; margin: -14px -14px 10px; padding: 10px 16px; background: var(--cream); border-radius: 12px 12px 0 0; font-size: 0.84rem; }
   .pp-today-head [hidden] { display: none; }
   #ppPlanBlocks .planner-task-row .planner-task-check { flex: none; cursor: pointer; }
+  .pp-layout .pp-plan-inner { position: relative; }
+  .pt-total { flex: none; display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: -2px 0 2px; font-size: 0.66rem; color: var(--ink-soft); }
+  .pt-total b { font-size: 0.82rem; font-weight: 800; color: #0D2155; }
+  .pt-total[hidden], .pt-pop[hidden] { display: none; }
+  .pt-btn { flex: none; margin-left: 6px; min-width: 66px; box-sizing: border-box; padding: 3px 8px; border: 1px solid #D5D9E4; border-radius: 6px; background: #fff; font-family: inherit; font-size: 0.64rem; font-weight: 700; line-height: 1.4; color: #8A8F99; white-space: nowrap; cursor: pointer; }
+  .pt-btn:hover { border-color: #0D2155; color: #0D2155; }
+  .pt-btn.set { border-color: transparent; background: #EEF1F8; color: #0D2155; font-weight: 800; }
+  .pt-btn.open { border-color: #0D2155; color: #0D2155; }
+  .pt-text { flex: none; margin-left: 6px; font-size: 0.64rem; font-weight: 800; color: #0D2155; white-space: nowrap; }
+  .pt-pop { position: absolute; z-index: 20; width: 220px; box-sizing: border-box; padding: 12px; background: #fff; border: 1px solid #D5D9E4; border-radius: 10px; box-shadow: 0 10px 28px rgba(13,33,85,0.16); }
+  .pt-big { display: flex; align-items: baseline; justify-content: center; gap: 3px; font-size: 0.66rem; color: var(--ink-soft); }
+  .pt-big input { width: 30px; margin-left: 4px; padding: 0; border: 0; border-bottom: 1.5px solid #D5D9E4; border-radius: 0; outline: 0; background: transparent; text-align: center; font-family: inherit; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+  .pt-big input:focus { border-bottom-color: #0D2155; }
+  .pt-quick { display: flex; gap: 6px; margin: 10px 0; }
+  .pt-quick button { flex: 1; padding: 6px 0; border: 1px solid #C9D1E6; border-radius: 6px; background: #fff; font-family: inherit; font-size: 0.64rem; font-weight: 800; color: #0D2155; cursor: pointer; }
+  .pt-quick button:hover { background: #EEF1F8; }
+  .pt-foot { display: flex; align-items: center; justify-content: space-between; }
+  .pt-clear { border: 0; background: none; padding: 4px 0; font-family: inherit; font-size: 0.64rem; color: #8A8F99; cursor: pointer; }
+  .pt-done { border: 0; border-radius: 6px; padding: 6px 18px; background: #0D2155; font-family: inherit; font-size: 0.66rem; font-weight: 800; color: #fff; cursor: pointer; }
+  .pv-item em { margin-left: auto; flex: none; padding-left: 8px; font-style: normal; font-weight: 800; color: #0D2155; white-space: nowrap; }
+  .pv-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.7rem; color: var(--ink-soft); }
+  .pv-total b { font-size: 0.82rem; color: #0D2155; }
+  .apc-plan li em { margin-left: auto; flex: none; padding-left: 6px; font-style: normal; font-weight: 800; color: #0D2155; white-space: nowrap; }
+  .apc-time { margin-top: 6px; text-align: right; font-size: 0.7rem; color: #7A7F8C; }
+  .apc-time b { margin-left: 6px; color: #0D2155; }
   #ppPlanBlocks .planner-task-text.editable { cursor: text; }
-  .pp-note-hint { margin: -2px 0 6px; text-align: center; font-size: 0.62rem; font-weight: 600; color: #0D2155; }
-  .pp-note-hint[hidden] { display: none; }
 
   .record-back-link-row {
     max-width: 1100px; width: 100%; margin: 18px auto 0 auto; padding: 0 20px; box-sizing: border-box;
@@ -7552,7 +7575,7 @@
   #view-todayrecord .record-plan-diary-card { flex: 0 1 auto; }
   #view-todayrecord .record-plan-diary-row { flex: 0 1 auto; }
   /* 오늘의 학습 기록: 플래너 + 공부일기 박스를 화면 가로·세로 가운데에 둔다(남는 위아래 공간을 똑같이 나눔). */
-  #view-todayrecord .record-split { flex: 0 1 auto; margin: auto; }
+  #view-todayrecord .record-split { flex: 0 1 auto; margin: 0 auto auto; }
   /* 특이사항 메모(왼쪽)와 자유롭게 기록하는 칸(오른쪽 맨 아래)은 제목 줄 · 입력칸 높이와 아래 끝을 똑같이 맞춘다. */
   #view-todayrecord .planner-special-note, #view-todayrecord .record-diary-col .diary-q-field:last-child { flex: none; margin-top: 0; gap: 0; }
   #view-todayrecord .planner-special-note-label { justify-content: center; }
@@ -8587,6 +8610,9 @@
   .vverdict span { font-size: 0.8rem; line-height: 1.5; }
   .vverdict.pass { background: #EAF4EA; border-color: #4C9A5B; color: #1F5E2E; }
   .vverdict.fail { background: #FDECEC; border-color: #D96A6A; color: #9B2C2C; }
+  .fc-practice { display: flex; justify-content: center; margin: 0 0 14px; }
+  .fc-practice button { border: 0; border-radius: 10px; padding: 12px 44px; background: #0D2155; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: #fff; cursor: pointer; }
+  .fc-practice button:hover { background: #1B356F; }
   .vocab-callout { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 18px; padding: 14px 16px; background: #EEF1FA; border: 1px solid #D5DBEE; border-radius: 12px; }
   .vocab-callout .vc-ico { flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--green-deep); color: #fff; font-size: 0.68rem; font-weight: 800; font-style: italic; display: flex; align-items: center; justify-content: center; }
   .vocab-callout ul { margin: 0; padding-left: 16px; font-size: 0.78rem; line-height: 1.7; color: var(--ink); }
@@ -8607,18 +8633,8 @@
   .vhome b { font-size: 1.35rem; font-weight: 800; color: var(--ink); }
   .vhome span { font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); }
   @media (max-width: 560px) { .vhome { grid-template-columns: 1fr; } }
-  .vstudy-menu { display: flex; flex-direction: row; gap: 12px; margin-top: clamp(30px, 10vh, 120px); }
-  .vstudy-menu button { font-family: inherit; text-align: left; background: #fff; border: 1px solid var(--line-dark); border-radius: 12px; padding: 22px 22px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: background 0.15s, border-color 0.15s; }
-  .vstudy-menu button:hover { background: var(--cream); border-color: var(--green-deep); }
-  .vstudy-menu b { font-size: 1.02rem; font-weight: 800; color: var(--ink); }
-  .vstudy-menu span { font-size: 0.78rem; color: var(--ink-soft); }
   .fc-wrap { padding-top: 0; }
   .fc-wrap .vocab-top { margin-bottom: clamp(28px, 5vh, 56px); }
-  .vstudy-menu button { flex: 1 1 0; min-width: 0; }
-  @media (max-width: 560px) { .vstudy-menu { flex-direction: column; } }
-  .vstudy-menu button.vs-test { background: #D93025; border-color: #D93025; }
-  .vstudy-menu button.vs-test b, .vstudy-menu button.vs-test span { color: #fff; }
-  .vstudy-menu button.vs-test:hover { background: #C22B21; }
   .fc-speak { position: absolute; top: 5px; left: 7px; z-index: 3; width: 24px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; color: var(--ink-soft); cursor: pointer; border-radius: 6px; }
   .fc-speak:hover { color: var(--ink); background: rgba(0,0,0,0.05); }
   .fc-speak svg { width: 16px; height: 16px; }
@@ -9876,18 +9892,11 @@
 
       <div class="sched-manage-layout pp-layout">
         <div class="sched-left-col">
-          <div class="vocab-callout sf-callout pp-howto"><span class="vc-ico">i</span><div><div class="sf-info-t">사용 방법</div><ul>
-            <li class="pp-howto-alert">금일 플래너는 <b>이 페이지에서만</b> 작성 · 수정할 수 있어요.</li>
-            <li>날짜를 골라 <b>오늘이나 앞으로의 계획</b>을 세워요.</li>
-            <li><b>수정하기</b>로 추가 · 고치기 · 삭제하고, <b>끝낸 계획은 체크</b>해요.</li>
-            <li>과목과 할 일은 <b>구체적으로</b> 적어 주세요.</li>
-            <li><b>한눈에 보기</b>로 월 · 주 계획을 모아 볼 수 있어요.</li>
-          </ul></div></div>
           <aside class="sched-sidebar">
             <div class="sched-sidebar-inner pp-plan-inner">
               <div class="pp-today-head" id="ppHead">
                 <span class="diary-required-badge" id="ppHeadBadge">필수</span>
-                <b id="ppHeadTitle">오늘의 플래너</b>
+                <b id="ppHeadTitle">플래너 작성하기</b>
                 <span class="record-submit-status" id="planSubmitStatus" role="status">미제출</span>
               </div>
               <div class="pp-plan-date-row">
@@ -9899,10 +9908,16 @@
                 </button>
                 <button type="button" class="pp-plan-edit-btn" id="ppPlanEditBtn" onclick="togglePpPlanEditMode()">수정하기 →</button>
               </div>
+              <div class="pt-total" id="ppTimeTotal" hidden></div>
               <div class="pp-plan-blocks" id="ppPlanBlocks"></div>
+              <!-- 공부한 시간 입력: 빠른 단추(+10분 · +30분 · +1시간) 또는 직접 입력. 창 밖을 누르면 저장 -->
+              <div class="pt-pop" id="ptPop" role="dialog" aria-label="공부한 시간" hidden>
+                <div class="pt-big">공부한 시간<input type="text" id="ptH" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="시간" oninput="ptTyped()">시간<input type="text" id="ptM" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="분" oninput="ptTyped()">분</div>
+                <div class="pt-quick"><button type="button" onclick="ptAdd(10)">+10분</button><button type="button" onclick="ptAdd(30)">+30분</button><button type="button" onclick="ptAdd(60)">+1시간</button></div>
+                <div class="pt-foot"><button type="button" class="pt-clear" onclick="ptClear()">지우기</button><button type="button" class="pt-done" onclick="ptClose(true)">완료</button></div>
+              </div>
               <div class="pp-note-box">
                 <div class="pp-note-label" id="ppNoteLabel">&lt;특이사항 메모&gt;</div>
-                <div class="pp-note-hint" id="ppNoteHint">계획이 어려운 날은 사유만 적어도 제출돼요</div>
                 <textarea id="ppSpecialNoteInput" class="planner-special-note-input" placeholder="예: 여행으로 인해 공부 시간 부족" oninput="schedulePpSpecialNoteSave()" spellcheck="false"></textarea>
               </div>
             </div>
@@ -11385,6 +11400,12 @@
   <!-- ─── 오늘의 학습 기록 (플래너+일기+고민 통합) ─── -->
   <section class="view" id="view-todayrecord">
 
+    <div class="consult-page rf-head">
+      <span class="eyebrow">REFLECTION</span>
+      <h2>오늘 공부 성찰하기</h2>
+      <div class="split"></div>
+    </div>
+
     <div class="record-split tab-plan" id="recordSplit">
       <div class="record-left-col">
       <div class="record-plan-diary-card">
@@ -11394,7 +11415,7 @@
           <div class="today-title-row">
             <h3 class="record-pane-title">
               <span class="diary-required-badge">필수</span>
-              하루의 마무리, 오늘 공부 성찰하기
+              하루의 마무리, 공부일기 작성하기
             </h3>
             <button type="button" class="rf-see-btn" onclick="planViewOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 10h6M9 14h6"/></svg>플래너 확인하기</button>
             <span class="record-submit-status" id="diarySubmitStatus" role="status">미제출</span>
@@ -13431,7 +13452,7 @@
       '<button type="button" onclick="vocabPickSubject(\'grammar\')"><b>영어 문법</b><span>문법 문제 공부 · TEST</span></button></div>';
   }
   function vocabModeHtml() {
-    return '<div class="vhome"><button type="button" onclick="vocabPickStage(\'study\')"><b>TEST 연습</b><span>' + (vocabSubject === "grammar" ? "3지선다로 문법을 공부해요" : "카드 보기 · 객관식으로 공부해요") + '</span></button>' +
+    return '<div class="vhome"><button type="button" onclick="vocabPickStage(\'study\')"><b>TEST 연습</b><span>' + (vocabSubject === "grammar" ? "3지선다로 문법을 공부해요" : "카드 보기 · TEST 연습") + '</span></button>' +
       '<button type="button" onclick="vocabPickStage(\'test\')"><b>TEST 응시하기</b><span>매일 하나 이상 응시해요</span></button></div>';
   }
   function vocabTabsHtml() { return ""; } // 탭은 없앴다(위 흐름으로 대체)
@@ -13584,44 +13605,16 @@
     if (id === "star" && !vocabStarList().length) { showToast("별표한 카드가 아직 없어요. 카드나 문제에서 ☆를 눌러 보세요."); return; }
     const set = id === "star" ? { id: "star", label: "별표한 카드", items: vocabStarList().slice().sort((a, b) => a - b) }
       : (id === "all" || /-all$/.test(id)) ? { id: id, label: "전체 무작위", items: vocabShuffle(vocabAllPool()).slice(0, VOCAB_RANDOM_N) } : vocabSets().find(s => s.id === id); if (!set) return;
-    vocabRun = { mode: "study", set: set, step: "menu", queue: set.items.slice(), i: 0, flipped: false, retry: [], q: null, wrong: 0, correct: 0 };
-    vocabSplash("vstudy", function () { vocabLiveOpen(); vocabRenderStudy(); });
-  }
-  function vocabStepTitle(step) { return { q1: "1. 단어 보고 뜻 고르기", q2: "2. 뜻 보고 단어 고르기" }[step]; }
-  // DAY를 열면 먼저 "카드 보기 / 객관식 문제 풀어보기" 중에 고른다.
-  function vocabStudyMenuHtml(r) {
-    return '<div class="vocab-top"><button type="button" class="vocab-back" onclick="initVocab()">← 목록</button><span class="vocab-step">' + escapeHtml(r.set.label) + '</span><span class="vocab-count">' + r.set.items.length + '개</span></div>' +
-      '<div class="vstudy-menu"><button type="button" onclick="vocabShowCards()"><b>카드 보기</b><span>카드를 눌러 뜻을 확인해요</span></button>' +
-      '<button type="button" onclick="vocabStartQuiz()"><b>객관식 문제 풀어보기</b><span>3지선다로 공부해요</span></button>' +
-      '<button type="button" class="vs-test" onclick="vocabStartTest(\'' + r.set.id + '\')"><b>TEST 응시하기</b><span>이 DAY의 Test를 바로 응시해요</span></button></div>';
+    vocabRun = { mode: "study", set: set };
+    vocabSplash("vstudy", function () { vocabLiveOpen(); vocabShowCards(); });
   }
   function vocabShowCards() {
-    const r = vocabRun; if (!r) return; r.step = "grid";
-    vocabWrap().innerHTML = '<div class="fc-wrap"><div class="vocab-top"><button type="button" class="vocab-back" onclick="vocabBackToMenu()">← 뒤로</button><span class="vocab-step">' + escapeHtml(r.set.label) + ' · 카드 보기</span><span class="vocab-count">' + r.set.items.length + '개</span></div>' +
+    const r = vocabRun; if (!r) return;
+    vocabWrap().innerHTML = '<div class="fc-wrap"><div class="vocab-top"><button type="button" class="vocab-back" onclick="initVocab()">← 목록</button><span class="vocab-step">' + escapeHtml(r.set.label) + ' · 카드 보기</span><span class="vocab-count">' + r.set.items.length + '개</span></div>' +
+      '<div class="fc-practice"><button type="button" onclick="vocabStartPractice()">TEST 연습하기</button></div>' +
       '<div class="fc-grid">' + r.set.items.map(i => { const e = vocabE(i); return '<div class="fc" onclick="this.classList.toggle(\'flip\')">' + vocabStarBtn(i, "fc-star") + '<button type="button" class="fc-speak" onclick="event.stopPropagation();vocabSpeak(' + i + ')" aria-label="발음 듣기" title="발음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div class="fc-in"><div class="fc-face">' + escapeHtml(e[0]) + '</div><div class="fc-face fc-back">' + escapeHtml(e[2]) + '</div></div></div>'; }).join("") + '</div></div>';
     if (vocabIsKo()) vocabWrap().querySelectorAll(".fc-speak").forEach(b => b.remove()); // 국어는 스피커 없음
     document.getElementById("vocabLiveBody").scrollTop = 0;
-  }
-  function vocabBackToMenu() { const r = vocabRun; if (!r) return; r.step = "menu"; vocabWrap().innerHTML = vocabStudyMenuHtml(r); }
-  function vocabStartQuiz() {
-    const r = vocabRun; if (!r) return;
-    r.step = "q1"; r.queue = vocabShuffle(r.set.items); r.i = 0; r.retry = []; r.wrong = 0; r.correct = 0; vocabRenderStudy();
-  }
-  function vocabProgress(r) { return '<div class="vocab-top"><button type="button" class="vocab-back" onclick="initVocab()">← 목록</button><span class="vocab-step">' + escapeHtml(r.set.label) + ' · ' + vocabStepTitle(r.step) + '</span><span class="vocab-count">' + Math.min(r.i + 1, r.queue.length) + ' / ' + r.queue.length + '</span></div><div class="vocab-bar"><i style="width:' + Math.round((r.i / Math.max(1, r.queue.length)) * 100) + '%"></i></div>'; }
-  function vocabRenderStudy() {
-    const r = vocabRun; if (!r) return;
-    if (r.step === "menu") { vocabWrap().innerHTML = vocabStudyMenuHtml(r); return; }
-    if (r.i >= r.queue.length) {
-      return vocabNextStep(); // 틀려도 되풀이하지 않고 정해진 개수만 풀고 다음 단계로
-    }
-    r.q = vocabQuestion(r.queue[r.i], r.step === "q1" ? "w2m" : "m2w");
-    vocabWrap().innerHTML = vocabProgress(r) + vocabQuestionHtml(r.q, true);
-  }
-  function vocabNextStep() {
-    const r = vocabRun; if (!r) return;
-    if (r.step === "q1") { r.step = "q2"; }
-    else { return vocabFinishStudy(); }
-    r.queue = vocabShuffle(r.set.items); r.i = 0; r.retry = []; vocabRenderStudy();
   }
   function vocabQuestionHtml(q, withFeedback) {
     const e = vocabE(q.idx);
@@ -13633,18 +13626,8 @@
   }
   let vocabLocked = false;
   function vocabAnswer(k) {
-    const r = vocabRun; if (!r || vocabLocked) return;
-    if (r.mode === "test") return vocabTestAnswer(k);
-    const q = r.q, ok = k === q.answer; vocabLocked = true;
-    document.querySelectorAll(".vq-opt").forEach((b, n) => { b.classList.toggle("correct", n === q.answer); if (n === k && !ok) b.classList.add("wrong"); b.disabled = true; });
-    if (!ok) { r.retry.push(q.idx); r.wrong++; } else { r.correct++; }
-    setTimeout(() => { vocabLocked = false; if (vocabRun !== r) return; r.i++; vocabRenderStudy(); }, ok ? 650 : 1400);
-  }
-  function vocabFinishStudy() {
-    const r = vocabRun; if (!r) return;
-    const st = vocabLoad(); st.studied[r.set.id] = getLocalDateKey(); st.count[r.set.id] = (st.count[r.set.id] || 0) + 1; vocabSave(st); engVocabRender();
-    vocabWrap().innerHTML = '<div class="vocab-done"><div class="vd-title">' + st.count[r.set.id] * 100 + '% 공부 완료</div><p>' + escapeHtml(r.set.label) + ' ' + r.set.items.length + '개를 모두 공부했어요.<br>같은 DAY를 또 공부하면 200%, 300%… 계속 쌓여요.</p><div class="vocab-actions"><button type="button" class="vocab-btn" onclick="initVocab()">목록으로</button></div></div>';
-    vocabRun = null;
+    if (!vocabRun || vocabRun.mode !== "test" || vocabLocked) return;
+    return vocabTestAnswer(k);
   }
 
   // ── 테스트 ──
@@ -13653,15 +13636,27 @@
     let pool, label, n;
     if (id === "all" || /-all$/.test(id)) { pool = vocabAllPool(); label = "전체 무작위"; n = VOCAB_RANDOM_N; }
     else { const s = sets.find(x => x.id === id); if (!s) return; pool = s.items; label = s.label; n = Math.min(VOCAB_TEST_N, s.items.length); }
+    vocabBeginTest(id, label, pool, n, false);
+  }
+  // 카드 보기의 "TEST 연습하기": 보고 있는 카드에서 실제 테스트와 같은 수(DAY 20문제 · 전체 무작위 30문제)를 낸다
+  function vocabStartPractice() {
+    const r = vocabRun; if (!r || r.mode !== "study") return;
+    const set = r.set, all = set.id === "all" || /-all$/.test(set.id);
+    vocabBeginTest(set.id, set.label, set.items, Math.min(all ? VOCAB_RANDOM_N : VOCAB_TEST_N, set.items.length), true);
+  }
+  let vocabLastPractice = null; // "다시 테스트"용
+  function vocabBeginTest(scope, label, pool, n, practice) {
+    if (practice) vocabLastPractice = { scope: scope, label: label, pool: pool.slice(), n: n };
     const picked = vocabShuffle(pool).slice(0, n);
-    vocabRun = { mode: "test", label: label, scope: id, qs: picked.map(i => vocabQuestion(i, Math.random() < 0.5 ? "w2m" : "m2w")), i: 0, answers: [] };
+    vocabRun = { mode: "test", practice: practice, label: label, scope: scope, qs: picked.map(i => vocabQuestion(i, Math.random() < 0.5 ? "w2m" : "m2w")), i: 0, answers: [] };
     vocabSplash("vtest", function () { vocabLiveOpen(); vocabRenderTest(); });
   }
+  function vocabRetryPractice() { const x = vocabLastPractice; if (x) vocabBeginTest(x.scope, x.label, x.pool, x.n, true); }
   function vocabRenderTest() {
     const r = vocabRun; if (!r) return;
     if (r.i >= r.qs.length) return vocabFinishTest();
     vocabWrap().innerHTML =
-      '<div class="vocab-top"><button type="button" class="vocab-back" onclick="if(confirm(\'테스트를 그만둘까요? 지금까지 푼 건 저장되지 않아요.\'))initVocab()">← 그만두기</button><span class="vocab-step">' + escapeHtml(r.label) + ' 테스트</span><span class="vocab-count">' + (r.i + 1) + ' / ' + r.qs.length + '</span></div>' +
+      '<div class="vocab-top"><button type="button" class="vocab-back" onclick="if(confirm(\'테스트를 그만둘까요? 지금까지 푼 건 저장되지 않아요.\'))initVocab()">← 그만두기</button><span class="vocab-step">' + escapeHtml(r.label) + (r.practice ? ' 테스트 연습' : ' 테스트') + '</span><span class="vocab-count">' + (r.i + 1) + ' / ' + r.qs.length + '</span></div>' +
       '<div class="vocab-bar"><i style="width:' + Math.round((r.i / r.qs.length) * 100) + '%"></i></div>' + vocabQuestionHtml(r.qs[r.i], false);
   }
   function vocabTestAnswer(k) {
@@ -13682,15 +13677,17 @@
     const r = vocabRun; if (!r) return;
     const total = r.qs.length, score = r.qs.filter((q, i) => r.answers[i] === q.answer).length, pass = score / total >= VOCAB_PASS_RATE;
     const st = vocabLoad(), counted = pass; // 하루(밤 12시 전) 안에 아무 DAY나 하나를 60% 이상 맞혀 통과해야 응시 완료로 기록한다(미통과는 완료로 세지 않고, 통과할 때까지 다시 응시해도 된다)
-    st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted });
-    if (r.scope !== "all" && !/-all$/.test(r.scope)) { const pb = st.best[r.scope], cp = (counted && pass) || !!(pb && pb.pass), better = !pb || score / total >= pb.score / pb.total; st.best[r.scope] = better ? { score: score, total: total, pass: cp } : { score: pb.score, total: pb.total, pass: cp }; }
+    // 연습은 응시 기록 · 최고 점수에 남기지 않고, 그 DAY를 공부한 것(✓)으로만 표시한다
+    if (r.practice) { st.studied[r.scope] = getLocalDateKey(); st.count[r.scope] = (st.count[r.scope] || 0) + 1; }
+    else st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted });
+    if (!r.practice && r.scope !== "all" && !/-all$/.test(r.scope)) { const pb = st.best[r.scope], cp = (counted && pass) || !!(pb && pb.pass), better = !pb || score / total >= pb.score / pb.total; st.best[r.scope] = better ? { score: score, total: total, pass: cp } : { score: pb.score, total: pb.total, pass: cp }; }
     vocabSave(st); engVocabRender();
     const wrong = r.qs.map((q, i) => ({ q: q, a: r.answers[i] })).filter(x => x.a !== x.q.answer);
     vocabWrap().innerHTML =
-      '<div class="vocab-result ' + (pass ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + ' 테스트 결과</div><div class="vr-score">' + score + ' <span>/ ' + total + '</span></div><div class="vr-verdict">' + (pass ? "통과" : "미통과") + ' · ' + Math.round(score / total * 100) + '%</div></div>' +
-      vocabVerdictHtml(pass) + '<p class="vocab-hint" style="text-align:center">' + (pass ? "오늘 응시 완료로 기록됐어요." : "통과해야 오늘 응시 완료로 기록돼요. 다시 응시해 보세요.") + '</p>' +
+      '<div class="vocab-result ' + (pass ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + (r.practice ? ' 테스트 연습 결과' : ' 테스트 결과') + '</div><div class="vr-score">' + score + ' <span>/ ' + total + '</span></div><div class="vr-verdict">' + (pass ? "통과" : "미통과") + ' · ' + Math.round(score / total * 100) + '%</div></div>' +
+      vocabVerdictHtml(pass) + '<p class="vocab-hint" style="text-align:center">' + (r.practice ? "연습이라 Test 응시 기록에는 남지 않아요." : pass ? "오늘 응시 완료로 기록됐어요." : "통과해야 오늘 응시 완료로 기록돼요. 다시 응시해 보세요.") + '</p>' +
       (wrong.length ? '<div class="vocab-group-title">틀린 문제 ' + wrong.length + '개</div><ul class="vocab-wrong">' + wrong.map(x => { const e = vocabE(x.q.idx); return '<li><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></li>'; }).join("") + '</ul>' : '<p class="vocab-hint">모두 맞혔어요!</p>') +
-      '<div class="vocab-actions"><button type="button" class="vocab-btn ghost" onclick="initVocab()">목록으로</button><button type="button" class="vocab-btn" onclick="vocabStartTest(\'' + r.scope + '\')">다시 테스트</button></div>';
+      '<div class="vocab-actions"><button type="button" class="vocab-btn ghost" onclick="initVocab()">목록으로</button><button type="button" class="vocab-btn" onclick="' + (r.practice ? 'vocabRetryPractice()' : 'vocabStartTest(\'' + r.scope + '\')') + '">다시 테스트</button></div>';
     vocabRun = null;
   }
   // ── 문법 문제 (영어 자료 PDF 기반, grammar-data.js) ──
@@ -14106,7 +14103,7 @@
   let submitRefreshTimer = null;
   function scheduleSubmitRefresh() {
     clearTimeout(submitRefreshTimer);
-    submitRefreshTimer = setTimeout(() => { try { loadHomeWeeklyOverview(); loadTodayTileStatus(); } catch (e) {} }, 600);
+    submitRefreshTimer = setTimeout(() => { try { loadHomeWeeklyOverview(); loadTodayTileStatus(); loadHomePlannerToday(); } catch (e) {} }, 600);
   }
 
   // ── 자기평가(0~97점 + 이유 한 줄): 쓰면 자동 저장. 하루 점수 = 플래너 1 + 일기 1 + 영어 단어 Test 1 + 자기평가 ──
@@ -14223,8 +14220,8 @@
     const today = getLocalDateKey(), isToday = dateStr === today;
     const title = document.getElementById("ppHeadTitle");
     if (!title) return;
-    title.textContent = isToday ? "오늘의 플래너" : dateStr < today ? "지난 플래너" : "앞으로의 플래너";
-    ["ppHeadBadge", "planSubmitStatus", "ppNoteHint"].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = !isToday; });
+    title.textContent = isToday ? "플래너 작성하기" : dateStr < today ? "지난 플래너" : "앞으로의 플래너";
+    ["ppHeadBadge", "planSubmitStatus"].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = !isToday; });
   }
   function ppSetEditMode(on) {
     ppPlanEditMode = !!on;
@@ -14237,8 +14234,10 @@
   }
 
   function loadPpDate(dateStr, onDone) {
+    ptClose(true); // 다른 날짜로 넘어가기 전에 적던 시간을 저장한다
     ppSelectedDate = dateStr;
     ppHeadSync(dateStr);
+    ptSyncTotal([], dateStr);
     const dateEl = document.getElementById("ppSidebarDate");
     if (dateEl) {
       const [y, m, d] = dateStr.split("-").map(Number);
@@ -14287,6 +14286,7 @@
   function renderPpPlanBlocksReadOnly(items) {
     const wrap = document.getElementById("ppPlanBlocks");
     if (!wrap) return;
+    ptSyncTotal(items, ppSelectedDate);
     // 블록별 내용을 먼저 만들어보고, 세 블록 다 실제로 보여줄 항목이 하나도 없을 때만
     // "기록 없음"을 보여준다 — active 값 자체로 미리 판단하면(문자/숫자 등 타입 차이로)
     // "항목은 있다고 나오는데 셋 다 안 보이는" 불일치가 생길 수 있어, 실제로 그려질
@@ -14300,6 +14300,7 @@
             (it.subject ? '<span class="planner-task-subject">[' + escapeHtml(it.subject) + ']</span>' : '') +
             '<span class="planner-task-content">' + escapeHtml(it.text) + '</span>' +
           '</span>' +
+          (Number(it.minutes) ? '<span class="pt-text">' + ptFmt(it.minutes) + '</span>' : '') +
         '</div>'
       ).join("");
       return { block: block, rows: rows };
@@ -14321,6 +14322,7 @@
   function renderPpPlanBlocks() {
     const wrap = document.getElementById("ppPlanBlocks");
     if (!wrap) return;
+    ptSyncTotal(ppPlanItems, ppSelectedDate);
     const isToday = ppSelectedDate === getLocalDateKey(); // 완료 체크는 오늘 계획에만(수정하기를 안 눌러도 된다)
     wrap.innerHTML = PLAN_BLOCKS.map(block => {
       const items = ppPlanItems.filter(it => it.block === block && it.active);
@@ -14331,6 +14333,7 @@
             (it.subject ? '<span class="planner-task-subject">[' + escapeHtml(it.subject) + ']</span>' : '') +
             '<span class="planner-task-content">' + escapeHtml(it.text) + '</span>' +
           '</span>' +
+          (isToday ? '<button type="button" class="pt-btn' + (Number(it.minutes) ? ' set' : '') + '" data-id="' + it.id + '" onclick="ptOpen(' + it.id + ')" aria-label="공부한 시간">' + (Number(it.minutes) ? ptFmt(it.minutes) : '시간 기록') + '</button>' : '') +
           (ppPlanEditMode ? '<button type="button" class="planner-task-del" onclick="deletePpPlanItem(' + it.id + ')" aria-label="삭제">×</button>' : '') +
         '</div>'
       ).join("");
@@ -14977,7 +14980,7 @@
       body: JSON.stringify(Object.assign({ studentId: studentId }, payload)),
     }).then(res => res.json());
     // 제출 상태가 바뀔 수 있는 저장은 끝난 뒤에 화면의 제출 표시를 다시 맞춘다
-    if (/^(plan_add|plan_toggle|plan_delete|diary_save|special_note_save)$/.test(payload.action)) request.then(() => scheduleSubmitRefresh()).catch(() => {});
+    if (/^(plan_add|plan_toggle|plan_delete|plan_time|diary_save|special_note_save)$/.test(payload.action)) request.then(() => scheduleSubmitRefresh()).catch(() => {});
     return request;
   }
 
@@ -15055,12 +15058,19 @@
   }
   // 홈 "공부 계획 세우기" 박스: 오늘 계획을 입력했으면 파란 체크, 아직이면 점선 동그라미 + "미입력"으로 보여 준다.
   const HP_CHECK_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 52 L24 41 L40 64 C56 40 76 18 96 8 C80 36 62 66 46 92 L36 92 Z" fill="#17307A"/></svg>';
+  // 제출했고 공부 시간을 적었으면 동그라미 안에 오늘 합계를, 아직 안 적었으면 파란 체크를 보여 준다.
+  let hpSubmitted = null, hpMinutes = 0; // 제출 상태와 공부 시간은 따로 불러와서, 어느 쪽이 먼저 와도 같게 그린다
   function renderHomePlannerStatus(submitted) {
     const circle = document.getElementById("hpCircle"), text = document.getElementById("hpStatusText");
     if (!circle || !text) return;
+    hpSubmitted = submitted;
     if (submitted === null) { circle.className = "hp-circle loading"; circle.innerHTML = ""; text.className = "hp-status-text"; text.textContent = "확인 중…"; return; }
-    circle.className = "hp-circle " + (submitted ? "done" : "empty");
-    circle.innerHTML = submitted ? HP_CHECK_SVG : "<span>미제출</span>";
+    const timed = submitted && hpMinutes > 0;
+    circle.className = "hp-circle " + (submitted ? "done" : "empty") + (timed ? " timed" : "");
+    if (timed) {
+      const hh = Math.floor(hpMinutes / 60), mm = hpMinutes % 60;
+      circle.innerHTML = "<small>오늘 공부</small><b>" + [hh ? hh + "시간" : "", mm ? mm + "분" : ""].filter(Boolean).join("<br>") + "</b>";
+    } else circle.innerHTML = submitted ? HP_CHECK_SVG : "<span>미제출</span>";
     text.className = "hp-status-text " + (submitted ? "done" : "empty");
     text.textContent = submitted ? "오늘 플래너 제출 완료" : "오늘 계획을 세워 보세요";
   }
@@ -15078,6 +15088,8 @@
       .then(data => {
         const items = data.items || [];
         PLAN_BLOCKS.forEach(block => renderHomePlannerList(block, items));
+        hpMinutes = ptSum(items); // 오늘 공부한 시간 합계
+        if (hpSubmitted !== null) renderHomePlannerStatus(hpSubmitted);
       })
       .catch(() => { PLAN_BLOCKS.forEach(block => renderHomePlannerList(block, [])); })
       .finally(() => syncHomeCardHeights());
@@ -16590,13 +16602,83 @@
         box.innerHTML = (items.length
           ? PLAN_BLOCKS.map(block => '<div class="pv-block"><b>' + block + '</b><div>' + items.filter(it => it.block === block).map(it =>
               '<div class="pv-item' + (Number(it.done) ? ' done' : '') + '"><i aria-label="' + (Number(it.done) ? '완료' : '미완료') + '">' + (Number(it.done) ? '✓' : '') + '</i><span>' +
-              (it.subject ? '<b>[' + escapeHtml(it.subject) + ']</b> ' : '') + escapeHtml(it.text) + '</span></div>').join("") + '</div></div>').join("")
+              (it.subject ? '<b>[' + escapeHtml(it.subject) + ']</b> ' : '') + escapeHtml(it.text) + '</span>' + (Number(it.minutes) ? '<em>' + ptFmt(it.minutes) + '</em>' : '') + '</div>').join("") + '</div></div>').join("") +
+            '<div class="pv-total">오늘 공부한 시간<b>' + ptFmt(ptSum(items)) + '</b></div>'
           : '<div class="pv-empty">오늘 적은 계획이 없어요.</div>') +
           (memo ? '<div class="pv-memo"><b>특이사항 메모</b>' + escapeHtml(memo) + '</div>' : '');
       })
       .catch(err => { console.error(err); box.innerHTML = '<div class="pv-empty">불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.</div>'; });
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") planViewClose(); });
+
+  // ── 공부 계획 세우기: 공부한 시간 ──
+  function ptFmt(min) {
+    const n = Math.max(0, Math.floor(Number(min) || 0)), hh = Math.floor(n / 60), mm = n % 60;
+    return hh && mm ? hh + "시간 " + mm + "분" : hh ? hh + "시간" : mm + "분";
+  }
+  const ptSum = list => list.filter(it => Number(it.active) === 1).reduce((a, it) => a + (Number(it.minutes) || 0), 0);
+  // 합계 줄: 오늘은 계획이 있으면 늘, 지난 날은 적은 시간이 있을 때만
+  function ptSyncTotal(items, dateStr) {
+    const el = document.getElementById("ppTimeTotal");
+    if (!el) return;
+    const today = getLocalDateKey(), sum = ptSum(items);
+    const show = dateStr === today ? items.some(it => Number(it.active) === 1) : dateStr < today && sum > 0;
+    el.hidden = !show;
+    el.innerHTML = show ? (dateStr === today ? "오늘 공부한 시간" : "공부한 시간") + "<b>" + ptFmt(sum) + "</b>" : "";
+  }
+  let ptState = null; // { id, min } — 입력 창이 열려 있는 계획
+  function ptShowInputs() {
+    document.getElementById("ptH").value = Math.floor(ptState.min / 60) || "";
+    document.getElementById("ptM").value = ptState.min % 60 || "";
+    ["ptH", "ptM"].forEach(id => { document.getElementById(id).placeholder = "0"; });
+  }
+  function ptOpen(id) {
+    const same = ptState && ptState.id === id;
+    ptClose(true);
+    if (same) return;
+    const item = ppPlanItems.find(it => it.id === id), pop = document.getElementById("ptPop");
+    const btn = document.querySelector('#ppPlanBlocks .pt-btn[data-id="' + id + '"]');
+    if (!item || !pop || !btn) return;
+    ptState = { id: id, min: Number(item.minutes) || 0 };
+    ptShowInputs();
+    btn.classList.add("open");
+    pop.hidden = false;
+    // 누른 단추 아래에 붙이고, 아래가 좁으면 위로 연다(화면 확대 비율을 감안)
+    const box = pop.parentElement, cr = box.getBoundingClientRect(), br = btn.getBoundingClientRect(), k = cr.width / box.offsetWidth || 1;
+    let top = (br.bottom - cr.top) / k + 6;
+    if (top + pop.offsetHeight > box.clientHeight - 8) top = (br.top - cr.top) / k - pop.offsetHeight - 6;
+    pop.style.top = Math.max(8, top) + "px";
+    pop.style.right = Math.max(8, (cr.right - br.right) / k) + "px";
+  }
+  function ptTyped() {
+    if (!ptState) return;
+    const num = id => { const el = document.getElementById(id); el.value = el.value.replace(/\D/g, ""); return Number(el.value) || 0; };
+    ptState.min = Math.min(1440, num("ptH") * 60 + num("ptM"));
+  }
+  function ptAdd(n) { if (!ptState) return; ptState.min = Math.min(1440, ptState.min + n); ptShowInputs(); }
+  function ptClear() { if (!ptState) return; ptState.min = 0; ptClose(true); }
+  function ptClose(save) {
+    const pop = document.getElementById("ptPop"), st = ptState;
+    ptState = null;
+    if (pop) pop.hidden = true;
+    document.querySelectorAll("#ppPlanBlocks .pt-btn.open").forEach(b => b.classList.remove("open"));
+    if (!st || !save) return;
+    const item = ppPlanItems.find(it => it.id === st.id);
+    if (!item || (Number(item.minutes) || 0) === st.min) return;
+    const before = Number(item.minutes) || 0;
+    item.minutes = st.min;
+    refreshAllPpPlanViews();
+    const undo = () => { item.minutes = before; refreshAllPpPlanViews(); showToast("공부한 시간을 저장하지 못했어요."); };
+    planApi({ action: "plan_time", itemId: st.id, minutes: st.min }).then(r => { if (!r || !r.ok) undo(); }).catch(undo);
+  }
+  document.addEventListener("click", e => {
+    if (ptState && !e.target.closest("#ptPop") && !e.target.closest(".pt-btn")) ptClose(true);
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (!ptState) return;
+    if (e.key === "Escape") ptClose(false);
+    else if (e.key === "Enter" && e.target.closest && e.target.closest("#ptPop") && e.target.tagName === "INPUT") ptClose(true);
+  });
 
   // ── 공부 계획 세우기: 계획 글 고치기 ──
   function editPpPlanItem(id) {
@@ -21939,11 +22021,12 @@
       const rows = list.filter(x => x.block === b).map(x => {
         const text = final ? x.text : x.original;
         const tag = final && !x.initial ? '<u>추가</u>' : final && x.text !== x.original ? '<u>수정</u>' : "";
-        return '<li class="' + (final && x.done ? "done" : "") + '">' + (final ? '<s>' + (x.done ? "✓" : "") + '</s>' : "") + (x.subject ? '<b>[' + escapeHtml(x.subject) + ']</b> ' : "") + '<span>' + escapeHtml(text) + '</span>' + tag + '</li>';
+        return '<li class="' + (final && x.done ? "done" : "") + '">' + (final ? '<s>' + (x.done ? "✓" : "") + '</s>' : "") + (x.subject ? '<b>[' + escapeHtml(x.subject) + ']</b> ' : "") + '<span>' + escapeHtml(text) + '</span>' + tag + (final && Number(x.minutes) ? '<em>' + ptFmt(x.minutes) + '</em>' : "") + '</li>';
       }).join("");
       return rows ? '<div class="apc-blk"><h6>' + b + '</h6><ul>' + rows + '</ul></div>' : "";
     }).join("");
-    return '<div class="apc-plan"><h5>' + title + '</h5>' + (blocks || '<div class="apc-none">없어요</div>') + '</div>';
+    const sum = final ? list.reduce((a, x) => a + (Number(x.minutes) || 0), 0) : 0;
+    return '<div class="apc-plan"><h5>' + title + '</h5>' + (blocks || '<div class="apc-none">없어요</div>') + (sum ? '<div class="apc-time">공부한 시간<b>' + ptFmt(sum) + '</b></div>' : "") + '</div>';
   }
   function apcRenderMain() {
     const el = document.getElementById("apcMain"), sid = apc.sel;
