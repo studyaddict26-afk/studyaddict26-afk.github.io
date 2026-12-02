@@ -2130,15 +2130,19 @@
   .ch2-mbti.ch2-inq:hover { background: #E8912F; border-color: #E8912F; }
   .ch2-mbti.ch2-inq .ch2-mbti-ico, .ch2-mbti.ch2-inq .ch2-mbti-text b { color: #1B2440; }
   .ch2-mbti.ch2-inq .ch2-mbti-text span { color: rgba(27,36,64,0.78); }
-  .ch2-row2 { display: grid; grid-template-columns: 1fr; gap: 10px; width: 232px; max-width: 100%; align-self: flex-start; } /* 아래 카드(232px)와 같은 폭 */
+  .ch2-row2 { display: grid; grid-template-columns: 1fr; gap: 12px; width: 232px; max-width: 100%; align-self: flex-start; } /* 아래 카드(232px)와 같은 폭 */
   .ch2-stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .ch2-stack .ch2-mini { flex: 1 1 0; padding: 4px 12px; gap: 8px; border-radius: 10px; }
   .ch2-stack .ch2-mini .ch2-mbti-ico { width: 22px; height: 22px; }
   .ch2-stack .ch2-mini .ch2-mbti-ico svg { width: 16px; height: 16px; }
   .ch2-stack .ch2-mini .ch2-mbti-text b { font-size: 0.74rem; }
   .ch2-row2 .ch2-mbti { padding: 14px 16px; gap: 10px; min-width: 0; }
-  .ch2-solo { flex: none; display: flex; align-items: flex-start; justify-content: flex-start; }
-  .pcar-card.pc-solo { position: relative; left: auto; top: auto; margin: 0; transform: none; opacity: 1; filter: none; z-index: auto; flex: none; box-shadow: none; }
+  .ch2-solo { flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; }
+  .pcar-card.pc-solo { position: relative; left: auto; top: auto; margin: 0; transform: none; opacity: 1; filter: none; z-index: auto; flex: none; box-shadow: none; height: auto; }
+  .pcar-card.pc-solo .pcar-btn { margin-top: 18px; }
+  .ch2-mbti.ch2-review-btn { background: #DDE6F5; border-color: #DDE6F5; }
+  .ch2-mbti.ch2-review-btn:hover { background: #D1DCF0; border-color: #D1DCF0; }
+  .ch2-mbti.ch2-review-btn .ch2-mbti-ico, .ch2-mbti.ch2-review-btn .ch2-mbti-text b { color: #17294F; }
   .ch2-row2 .ch2-mbti-ico { width: 30px; height: 30px; }
   .ch2-row2 .ch2-mbti-ico svg { width: 20px; height: 20px; }
   .ch2-row2 .ch2-mbti-text b { font-size: 0.86rem; }
@@ -2272,6 +2276,9 @@
   .pc-blue .pc-list { border-top-color: #B7C5E0; }
   .pc-blue .pc-list li { color: #17294F; }
   .pc-blue .pc-list li::before { color: #0D2155; }
+  .pc-blue .pc-list { flex-direction: row; justify-content: space-between; gap: 4px; }
+  .pc-blue .pc-list li { padding: 5px 7px; font-size: 0.62rem; letter-spacing: -0.03em; white-space: nowrap; background: rgba(255,255,255,0.75); border: 1px solid #B7C5E0; border-radius: 999px; line-height: 1.2; }
+  .pc-blue .pc-list li::before { display: none; }
   .pc-blue .pcar-btn { background: #F0A04B; color: #1B2440; }
   .pc-sand { background: #F6EBD3; color: #3A2F18; border: 1px solid #E8D9B5; }
   .pc-sand .pc-kicker { color: #8A5A12; }
@@ -9390,7 +9397,7 @@
   <div class="consult-header" id="consultHeader">
     <div class="consult-brand-row">
       <div class="consult-brand-inner">
-        <span class="consult-dday" id="consultDday"></span>
+        <span aria-hidden="true"></span>
         <button type="button" class="consult-brand" onclick="go('consult-home')">
           <span class="hb-logo" role="img" aria-label="로드맵 독서실 학습 프로그램">
             <svg class="hb-logo-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -9405,8 +9412,6 @@
           </span>
         </button>
         <div class="home-brand-actions">
-          <button type="button" class="consult-header-switch" onclick="go('mypage')">마이페이지</button>
-          <span class="hba-divider"></span>
           <button type="button" class="consult-header-switch ch-switch-btn" onclick="switchProduct('manager')">Road Map →</button>
         </div>
       </div>
@@ -10893,13 +10898,19 @@
               </span>
               <span class="ch2-mbti-text"><b>학습 성향 MBTI 검사하기</b></span>
             </button>
+              <button type="button" class="ch2-mbti ch2-review-btn" onclick="go('consult-teacher')">
+                <span class="ch2-mbti-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+                </span>
+                <span class="ch2-mbti-text"><b>수강후기 확인하기 →</b></span>
+              </button>
           </div>
           <div class="ch2-solo">
           <article class="pcar-card pc-blue pc-solo">
-            <span class="pc-kicker">어떤 수업이 맞을지 모르겠다면</span>
+            <span class="pc-kicker">수업이 고민된다면</span>
             <h4>상담 문의부터<br>남겨 주세요</h4>
-            <p class="pc-sub">학생에게 맞는 수업을<br>찾아드립니다.</p>
-            <ul class="pc-list"><li>공부 컨설팅</li><li>수학 클리닉</li><li>국어 독해력 클리닉</li></ul>
+            <p class="pc-sub">적합한 방법을 함께 고민해드립니다.</p>
+            <ul class="pc-list"><li>학습 컨설팅</li><li>수학 클리닉</li><li>국어 클리닉</li></ul>
             <button type="button" class="pcar-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
           </article>
           </div>
