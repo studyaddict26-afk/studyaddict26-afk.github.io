@@ -7801,15 +7801,25 @@
   .ts-group-label { font-size: 0.86rem; font-weight: 700; color: var(--ink); padding: 4px 2px; }
   .teacher-content { flex: 1; min-width: 0; }
   .teacher-content .ts-sec { margin-bottom: 56px; opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; scroll-margin-top: 20px; }
-  .rv-claim { text-align: center; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin: 6px 0 22px; }
-  .rv-claim em { font-style: normal; color: #0D2155; background: linear-gradient(transparent 62%, #FFE27A 62%); padding: 0 2px; }
+  .rv-head { text-align: center; margin: 4px 0 28px; }
+  .rv-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.34em; color: #B08A4A; margin-bottom: 10px; }
+  .rv-eyebrow::before, .rv-eyebrow::after { content: ""; width: 34px; height: 1px; background: #D9C7A0; }
+  .rv-claim { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 2.05rem; font-weight: 900; letter-spacing: -0.035em; line-height: 1.2; color: var(--ink); }
+  .rv-claim i { font-style: normal; font-size: 1.1rem; color: #E8B031; }
+  .rv-rule { display: block; width: 72px; height: 4px; border-radius: 2px; margin: 16px auto 0; background: linear-gradient(to right, var(--green) 50%, var(--ink) 50%); }
+  .rv-tag { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: #9CC3FF; margin: 0 0 14px; }
+  .rv-tag svg { flex: none; padding: 2px; border-radius: 50%; background: #2F63D8; color: #fff; box-sizing: content-box; }
+  .rv-src { margin: 14px 0 0 !important; padding-top: 11px; border-top: 1px dashed #3A3C42; font-size: 0.68rem !important; color: #8E919A !important; }
+  .rv-bubble { position: relative; }
+  .rv-bubble::after { content: "”"; position: absolute; right: 22px; top: 8px; font-size: 4.2rem; line-height: 1; font-weight: 800; color: rgba(255,226,122,0.16); pointer-events: none; }
+  .rv-claim em { font-style: normal; color: #0D2155; background: linear-gradient(transparent 58%, #FFE27A 58%); padding: 0 4px; }
   .rv-bubbles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 22px; align-items: start; }
   .rv-bubble { background: #1E1F22; border-radius: 30px; padding: 24px 28px 24px; min-width: 0; }
   .rv-bubble.left { border-bottom-left-radius: 8px; }
   .rv-bubble.right { border-bottom-right-radius: 8px; margin-top: 28px; }
   .rv-q { font-size: 1.08rem; font-weight: 700; line-height: 1.5; color: #FFE27A; margin: 0 0 10px; word-break: keep-all; }
   .rv-b { font-size: 0.82rem; line-height: 1.8; color: #C9CACE; margin: 0; word-break: keep-all; }
-  .rv-from { text-align: center; font-size: 0.72rem; color: var(--ink-soft); margin: -10px 0 18px; }
+  .rv-from { text-align: center; font-size: 0.74rem; color: var(--ink-soft); margin: -8px 0 20px; }
   .rv-bubble .rv-b + .rv-b { margin-top: 8px; }
   @media (max-width: 760px) { .rv-bubbles { grid-template-columns: 1fr; } .rv-bubble.right { margin-top: 0; } }
   .ts-ai-sum { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 18px 4px; margin: 0 0 14px; }
@@ -10697,21 +10707,25 @@
         <div class="teacher-content">
         <div id="teacherModeDetail">
         <div class="cx-block ts-sec" id="teacherPane-reviews">
-          <div class="rv-claim">학생들의 후기가 <em>증명</em>합니다</div>
+          <div class="rv-head"><span class="rv-eyebrow">REAL REVIEWS</span><div class="rv-claim"><i aria-hidden="true">✦</i><span>학생들의 후기가 <em>증명</em>합니다</span><i aria-hidden="true">✦</i></div><span class="rv-rule" aria-hidden="true"></span></div>
           <div class="rv-bubbles">
             <div class="rv-bubble left">
-              <p class="rv-q">“합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다”</p>
-              <p class="rv-b">“무조건 이렇게 해라 라는 답만 있었고 … 더 혼란스러웠는데”</p>
+              <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
+              <p class="rv-q">“막연한 불안감이 많이 줄었습니다”</p>
+              <p class="rv-b">인강이나 유튜브는 무조건 이렇게 하라는 답뿐이라 혼란스러웠는데, 합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다.</p>
               <p class="rv-b">“오답을 어떻게 정리해야 하는지, 개념을 어떤 식으로 반복해야 하는지 같은 실질적인 방법”</p>
               <p class="rv-b">“각 과목 공부법 커리큘럼과 함께 자세하게 방법을 설명”</p>
+              <p class="rv-src">카카오톡 상담 후기 원문에서 발췌</p>
             </div>
             <div class="rv-bubble right">
+              <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
               <p class="rv-q">“논리적으로 문제를 푸는 방식을 평가원 기출을 통해 직접 보여주시고”</p>
               <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서 좋았습니다”</p>
               <p class="rv-b">“방법대로 논리적이고 꼼꼼하게 문제를 바라보려고 하니 놓쳤던 조건들도 더 잘 보이는 것 같아”</p>
+              <p class="rv-src">상담 후기 원문에서 발췌</p>
             </div>
           </div>
-          <p class="rv-from">수강생 후기 중에서</p>
+          <p class="rv-from">수강생들이 직접 보내준 후기 원문입니다 · 원본 사진은 아래에서 볼 수 있어요</p>
           <div class="ts-ai-sum" id="tsAiSum">
             <div class="ts-ai-sum-head"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>학생들은 이렇게 말했어요<em>AI 후기 요약</em></div>
             <div class="ts-ai-rows">
