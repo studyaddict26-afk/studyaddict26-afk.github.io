@@ -3112,9 +3112,9 @@
   .hxl-rec-sum b { color: #0D2155; font-weight: 800; }
   @media (min-width: 901px) {
     /* 모의고사 관리 · 시험 시뮬레이션: 오늘의 공부 바로 아래 칸 */
-    .home-dash .home-promo-slot .home-exam-links { grid-column: 1; grid-row: 2; }
+    .home-dash .home-promo-slot .home-exam-links { grid-column: 2; grid-row: 2; }
     /* 스톱워치 · 타이머 · 메모장: 가운데 아래 칸을 꽉 채우는 작은 카드 3개(모의고사 관리 카드와 같은 모서리 · 테두리 · 아이콘 상자) */
-    .home-dash .home-promo-slot .home-tools-box { grid-column: 2; grid-row: 2; align-self: stretch; justify-self: stretch; width: auto; min-width: 0; min-height: 0; margin: 0; }
+    .home-dash .home-promo-slot .home-tools-box { grid-column: 1; grid-row: 2; align-self: stretch; justify-self: stretch; width: auto; min-width: 0; min-height: 0; margin: 0; }
   }
   /* 홈 영어 단어 Test 박스: 오늘의 공부 박스처럼 제목 아래에 상태 두 줄(라벨 + 상태 글씨) */
   .home-eng-status { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 2px; }
@@ -5321,19 +5321,36 @@
   .mex-review-desc { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.55; }
   /* 학습 기록 페이지 */
   #view-cumulative { overflow-y: auto; }
-  #view-cumulative .consult-page.rec-page { max-width: 760px; margin: 0 auto; padding-bottom: 80px; }
-  .rec-tabs { display: flex; gap: 8px; margin: 6px 0 18px; }
-  .rec-tab { padding: 8px 18px; border-radius: 999px; border: 1px solid #D7D3C5; background: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: #5C5E58; cursor: pointer; }
-  .rec-tab:hover { border-color: #0D2155; color: #0D2155; }
-  .rec-tab.on { background: #0D2155; border-color: #0D2155; color: #fff; }
-  .rec-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
-  .rec-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid #D7D3C5; background: #fff; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #5C5E58; cursor: pointer; }
-  .rec-chip.on { border-color: #0D2155; color: #0D2155; background: #EEF1F8; }
-  .rec-chip.add { border-style: dashed; color: #8A8F99; }
+  /* 모의고사 기록 페이지와 같은 틀: 제목 · 760px 칸(안쪽 20px) · 회색 바탕에 흰 칸이 올라가는 탭 */
+  #view-cumulative.view { scrollbar-gutter: stable; }
+  #view-cumulative .rec-wrap { padding-bottom: 80px; }
+  .rec-tabs { display: flex; gap: 6px; background: #ECEAE4; border-radius: 10px; padding: 4px; }
+  .rec-tab { flex: 1; padding: 9px 0; border: 0; border-radius: 8px; background: none; font-family: inherit; font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+  .rec-tab:hover { color: var(--ink); }
+  .rec-tab.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
+  /* 연도 · 월: 칩 없이 글씨와 밑줄만 */
+  #view-cumulative .ym-picker { max-width: none; margin: 0 0 14px; padding: 0; gap: 0; display: block; }
+  .rec-ym { display: flex; align-items: baseline; gap: 18px; padding: 0 2px 10px; border-bottom: 1px solid var(--line); }
+  .rec-ym-y { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); }
+  .rec-ym-m { border: 0; background: none; padding: 0 0 4px; margin-bottom: -11px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #A3A69E; border-bottom: 2px solid transparent; cursor: pointer; }
+  .rec-ym-m:hover { color: var(--ink); }
+  .rec-ym-m.active { color: var(--ink); border-bottom-color: var(--ink); }
+  #view-cumulative .day-list { max-width: none; margin: 0; padding: 0; gap: 8px; }
+  /* O / X 표시는 색 알약 대신 글씨만 */
+  #view-cumulative .day-row-flag { padding: 0; background: none; border: 0; font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); }
+  #view-cumulative .day-row-flag.yes { color: var(--green-deep); }
+  #view-cumulative .day-row-flag.no { color: #B23B3B; }
+  /* 과목별 메모: 과목은 글씨 탭, 메모는 줄로 쌓는다 */
+  .rec-chips { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; margin-bottom: 12px; padding: 0 2px 10px; border-bottom: 1px solid var(--line); }
+  .rec-chip { padding: 0 0 4px; margin-bottom: -11px; border: 0; border-bottom: 2px solid transparent; background: none; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #A3A69E; cursor: pointer; }
+  .rec-chip:hover { color: var(--ink); }
+  .rec-chip.on { color: var(--ink); border-bottom-color: var(--ink); }
+  .rec-chip.add { font-size: 0.78rem; color: #8A8F99; }
   .rec-chip-form { display: inline-flex; gap: 6px; align-items: center; }
-  .rec-chip-form input { width: 110px; padding: 6px 10px; border: 1px solid #0D2155; border-radius: 999px; font-family: inherit; font-size: 0.76rem; outline: none; }
-  .rec-chip-form button { padding: 6px 12px; border: 0; border-radius: 999px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
-  .rec-card { background: #fff; border: 1px solid #E7E4DA; border-radius: 14px; padding: 18px 20px; }
+  .rec-chip-form input { width: 110px; padding: 5px 9px; border: 1px solid var(--line-dark); border-radius: 8px; font-family: inherit; font-size: 0.78rem; outline: none; }
+  .rec-chip-form input:focus { border-color: #0D2155; }
+  .rec-chip-form button { padding: 6px 12px; border: 0; border-radius: 8px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+  .rec-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
   .rec-empty { padding: 26px 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.7; }
   .rec-memo-add { display: flex; gap: 8px; margin-bottom: 6px; }
   .rec-memo-add input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid #CFCBBC; border-radius: 10px; font-family: inherit; font-size: 0.82rem; outline: none; }
@@ -7784,6 +7801,15 @@
   .ts-group-label { font-size: 0.86rem; font-weight: 700; color: var(--ink); padding: 4px 2px; }
   .teacher-content { flex: 1; min-width: 0; }
   .teacher-content .ts-sec { margin-bottom: 56px; opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; scroll-margin-top: 20px; }
+  .rv-claim { text-align: center; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin: 6px 0 22px; }
+  .rv-claim em { font-style: normal; color: #0D2155; background: linear-gradient(transparent 62%, #FFE27A 62%); padding: 0 2px; }
+  .rv-bubbles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 22px; align-items: start; }
+  .rv-bubble { background: #1E1F22; border-radius: 30px; padding: 24px 28px 24px; min-width: 0; }
+  .rv-bubble.left { border-bottom-left-radius: 8px; }
+  .rv-bubble.right { border-bottom-right-radius: 8px; margin-top: 28px; }
+  .rv-q { font-size: 1.08rem; font-weight: 700; line-height: 1.5; color: #FFE27A; margin: 0 0 10px; word-break: keep-all; }
+  .rv-b { font-size: 0.82rem; line-height: 1.8; color: #C9CACE; margin: 0; word-break: keep-all; }
+  @media (max-width: 760px) { .rv-bubbles { grid-template-columns: 1fr; } .rv-bubble.right { margin-top: 0; } }
   .ts-ai-sum { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 18px 4px; margin: 0 0 14px; }
   .ts-ai-sum-head { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
   .ts-ai-sum-head svg { color: #4C6BD6; flex: none; }
@@ -9501,8 +9527,8 @@
       </div>
       </div>
       <div class="home-tools-box">
-        <button type="button" class="hxl-card" onclick="toolsPickOpen()"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg></span><span class="hxl-text"><b>스톱워치 · 타이머</b><small>공부 시간 재기</small></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
-        <button type="button" class="hxl-card" onclick="go('examhub')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9 2.5h6"/></svg></span><span class="hxl-text"><b>시험 시뮬레이션</b><small>수능 · 내신</small></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="hxl-card" onclick="toolsPickOpen()"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg></span><span class="hxl-text"><b>스톱워치 · 타이머</b></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="hxl-card" onclick="go('examhub')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9 2.5h6"/></svg></span><span class="hxl-text"><b>시험 시뮬레이션</b></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="home-exam-links">
         <button type="button" class="hxl-card hxl-rec" onclick="go('cumulative')">
@@ -10649,16 +10675,16 @@
         <div class="prog-side">
         <nav class="teacher-sidebar">
           <div class="ts-group">
-            <button type="button" class="ts-link on" id="tsLink-criteria" onclick="teacherShowSection('criteria')">선생님 선택 기준</button>
+            <button type="button" class="ts-link on" id="tsLink-reviews" onclick="teacherShowSection('reviews')">수강후기</button>
           </div>
           <div class="ts-group">
             <button type="button" class="ts-link" id="tsLink-profile" onclick="teacherShowSection('profile')">선생님 프로필</button>
           </div>
           <div class="ts-group">
-            <button type="button" class="ts-link" id="tsLink-reviews" onclick="teacherShowSection('reviews')">수강후기</button>
+            <button type="button" class="ts-link" id="tsLink-preview" onclick="teacherShowSection('preview')">미리보기</button>
           </div>
           <div class="ts-group ts-group-last">
-            <button type="button" class="ts-link" id="tsLink-preview" onclick="teacherShowSection('preview')">미리보기</button>
+            <button type="button" class="ts-link" id="tsLink-criteria" onclick="teacherShowSection('criteria')">선생님 선택 기준</button>
           </div>
         </nav>
           <div class="prog-ask">
@@ -10667,34 +10693,33 @@
           </div>
         </div>
         <div class="teacher-content">
-        <div id="teacherModeIntro">
-        <div class="cx-block ts-sec" id="teacherPane-criteria">
-          <div class="ts-crit-title"><h3>로드맵 독서실이 선생님을 선택하는 기준</h3></div>
-          <p class="ts-crit-lead">공부는 기술이기 전에, 사람과 사람 사이의 일이라고 생각합니다.<br>그래서 로드맵 독서실은 이런 선생님을 선택합니다.</p>
-          <div class="ts-crit">
-            <div class="ts-crit-row"><span class="num">01</span><div><b>먼저 걸어 본 사람</b><p>하위권의 막막함도, 상위권의 조급함도<br>직접 지나 와 본 사람.<br>그래서 학생이 지금 어디서 막혀 있는지 알아봅니다.</p></div></div>
-            <div class="ts-crit-row"><span class="num">02</span><div><b>이유를 말해 주는 사람</b><p>“그냥 해”라고 하지 않고,<br>왜 그렇게 하는지 끝까지 설명해 주는 사람.<br>납득이 되어야 공부가 오래 갑니다.</p></div></div>
-            <div class="ts-crit-row"><span class="num">03</span><div><b>눈높이를 낮출 줄 아는 사람</b><p>노베이스여도, 중위권이어도 괜찮습니다.<br>학생이 서 있는 바로 그 자리에서<br>함께 출발해 주는 사람.</p></div></div>
-            <div class="ts-crit-row"><span class="num">04</span><div><b>끝까지 곁에 있는 사람</b><p>상담이 끝난 뒤에도 질문을 받아 주고,<br>잘 해 나가고 있는지 함께 확인해 주는 사람.<br>혼자가 아니라는 느낌을 주는 사람.</p></div></div>
+        <div id="teacherModeDetail">
+        <div class="cx-block ts-sec" id="teacherPane-reviews">
+          <div class="rv-claim">학생들의 후기가 <em>증명</em>합니다</div>
+          <div class="rv-bubbles">
+            <div class="rv-bubble left">
+              <p class="rv-q">“막연한 불안감이<br>많이 줄었습니다”</p>
+              <p class="rv-b">인강이나 유튜브는 무조건 이렇게 하라는 답뿐이라 혼란스러웠는데, 합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다.</p>
+            </div>
+            <div class="rv-bubble right">
+              <p class="rv-q">“이렇게 친절하게 알려주신 분은<br>처음이었습니다”</p>
+              <p class="rv-b">직접 연구하고 쓰신 자료의 퀄리티에 경탄했고, 한 분 한 분 정성껏 답변해 주셔서 감동이었습니다.</p>
+            </div>
           </div>
-          <p class="ts-crit-end">학생이 올바른 방향으로 공부할 마음을 갖도록 돕는 선생님</p>
+          <div class="ts-ai-sum" id="tsAiSum">
+            <div class="ts-ai-sum-head"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>학생들은 이렇게 말했어요<em>AI 후기 요약</em></div>
+            <div class="ts-ai-rows">
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>정확한 진단</b></div><p>현재 실력과 문제점을 정확히 짚어주고,<br>직접 겪은 경험을 바탕으로 내 상황에 맞는 조언을 해줬다는 평가가 많았습니다.</p></div>
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>구체적인 방법</b></div><p>오답 정리, 개념 반복법까지 따라 할 수 있게 알려주고,<br>이유를 논리적으로 눈높이에 맞춰 설명해줘서 이해가 쉬웠다는 평가가 많았습니다.</p></div>
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>직접 만든 자료</b></div><p>직접 연구해 만든 공부법 자료와 파일을<br>받아 두고두고 볼 수 있어 좋았다는 평가가 많았습니다.</p></div>
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>방향 · 불안 해소</b></div><p>막연했던 공부가 정리되고 불안감이 줄었으며,<br>상담 뒤 성적과 공부 습관이 달라졌다는 평가가 많았습니다.</p></div>
+            </div>
+          </div>
+          <div class="review-track-wrap">
+            <div class="review-track" id="reviewTrack"></div>
+          </div>
         </div>
 
-        <div class="cx-block ts-sec" id="teacherPane-intro">
-          <div class="ts-intro-card">
-          <div class="ts-crit-title"><h3>송의준 선생님</h3></div>
-          <div class="ts-intro">
-            <p>송의준 선생님은 로드맵 독서실에서 학습 컨설턴트로 함께하고 있습니다.</p>
-            <p>초중등 시절 축구선수였던 선생님은<br>노베이스에서 시작해 하위권, 중위권, 상위권을 모두 직접 지나 왔습니다.<br>그래서 학생이 어디에서 막막해하는지,<br>어디에서 조급해지는지를 누구보다 먼저 알아봅니다.</p>
-            <p>독서실 안의 상담실에서 학생을 만나<br>지금의 공부를 정확히 진단하고,<br>오늘 바로 할 수 있는 방법으로 바꾸어 드립니다.<br>훌륭한 강의력뿐만 아니라, 4년간 800회가 넘는 상담을 하면서도<br>학생 한 명 한 명의 이야기를 끝까지 듣는 것,<br>로드맵 독서실이 이 선생님을 믿는 가장 큰 이유입니다.</p>
-          </div>
-          </div>
-          <div class="ts-intro-btn"><button type="button" onclick="teacherShowSection('profile')">선생님 프로필 확인하기 <span>&rarr;</span></button></div>
-        </div>
-
-        </div>
-
-        <div id="teacherModeDetail" style="display:none;">
         <div class="cx-block ts-sec" id="teacherPane-profile">
           <div class="cx-title">선생님 프로필</div>
                   <div class="spec-box">
@@ -10742,22 +10767,6 @@
           </div>
         </div>
 
-        <div class="cx-block ts-sec" id="teacherPane-reviews">
-          <div class="cx-title">수강후기</div>
-          <div class="ts-ai-sum" id="tsAiSum">
-            <div class="ts-ai-sum-head"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>학생들은 이렇게 말했어요<em>AI 후기 요약</em></div>
-            <div class="ts-ai-rows">
-              <div class="ts-ai-row"><div class="ts-ai-k"><b>정확한 진단</b></div><p>현재 실력과 문제점을 정확히 짚어주고,<br>직접 겪은 경험을 바탕으로 내 상황에 맞는 조언을 해줬다는 평가가 많았습니다.</p></div>
-              <div class="ts-ai-row"><div class="ts-ai-k"><b>구체적인 방법</b></div><p>오답 정리, 개념 반복법까지 따라 할 수 있게 알려주고,<br>이유를 논리적으로 눈높이에 맞춰 설명해줘서 이해가 쉬웠다는 평가가 많았습니다.</p></div>
-              <div class="ts-ai-row"><div class="ts-ai-k"><b>직접 만든 자료</b></div><p>직접 연구해 만든 공부법 자료와 파일을<br>받아 두고두고 볼 수 있어 좋았다는 평가가 많았습니다.</p></div>
-              <div class="ts-ai-row"><div class="ts-ai-k"><b>방향 · 불안 해소</b></div><p>막연했던 공부가 정리되고 불안감이 줄었으며,<br>상담 뒤 성적과 공부 습관이 달라졌다는 평가가 많았습니다.</p></div>
-            </div>
-          </div>
-          <div class="review-track-wrap">
-            <div class="review-track" id="reviewTrack"></div>
-          </div>
-        </div>
-
         <div class="cx-block ts-sec" id="teacherPane-preview">
           <div class="cx-title">미리보기</div>
           <p class="ts-note">공부 컨설팅 및 모든 수업은 로드맵 독서실 내부의 상담실 또는 근처 스터디카페에서 진행됩니다.</p>
@@ -10767,6 +10776,31 @@
             <div class="cx-photo is-filled"><video src="preview-3.mp4" autoplay muted loop playsinline></video></div>
           </div>
         </div>
+
+        <div class="cx-block ts-sec" id="teacherPane-criteria">
+          <div class="ts-crit-title"><h3>로드맵 독서실이 선생님을 선택하는 기준</h3></div>
+          <p class="ts-crit-lead">공부는 기술이기 전에, 사람과 사람 사이의 일이라고 생각합니다.<br>그래서 로드맵 독서실은 이런 선생님을 선택합니다.</p>
+          <div class="ts-crit">
+            <div class="ts-crit-row"><span class="num">01</span><div><b>먼저 걸어 본 사람</b><p>하위권의 막막함도, 상위권의 조급함도<br>직접 지나 와 본 사람.<br>그래서 학생이 지금 어디서 막혀 있는지 알아봅니다.</p></div></div>
+            <div class="ts-crit-row"><span class="num">02</span><div><b>이유를 말해 주는 사람</b><p>“그냥 해”라고 하지 않고,<br>왜 그렇게 하는지 끝까지 설명해 주는 사람.<br>납득이 되어야 공부가 오래 갑니다.</p></div></div>
+            <div class="ts-crit-row"><span class="num">03</span><div><b>눈높이를 낮출 줄 아는 사람</b><p>노베이스여도, 중위권이어도 괜찮습니다.<br>학생이 서 있는 바로 그 자리에서<br>함께 출발해 주는 사람.</p></div></div>
+            <div class="ts-crit-row"><span class="num">04</span><div><b>끝까지 곁에 있는 사람</b><p>상담이 끝난 뒤에도 질문을 받아 주고,<br>잘 해 나가고 있는지 함께 확인해 주는 사람.<br>혼자가 아니라는 느낌을 주는 사람.</p></div></div>
+          </div>
+          <p class="ts-crit-end">학생이 올바른 방향으로 공부할 마음을 갖도록 돕는 선생님</p>
+        </div>
+
+        <div class="cx-block ts-sec" id="teacherPane-intro">
+          <div class="ts-intro-card">
+          <div class="ts-crit-title"><h3>송의준 선생님</h3></div>
+          <div class="ts-intro">
+            <p>송의준 선생님은 로드맵 독서실에서 학습 컨설턴트로 함께하고 있습니다.</p>
+            <p>초중등 시절 축구선수였던 선생님은<br>노베이스에서 시작해 하위권, 중위권, 상위권을 모두 직접 지나 왔습니다.<br>그래서 학생이 어디에서 막막해하는지,<br>어디에서 조급해지는지를 누구보다 먼저 알아봅니다.</p>
+            <p>독서실 안의 상담실에서 학생을 만나<br>지금의 공부를 정확히 진단하고,<br>오늘 바로 할 수 있는 방법으로 바꾸어 드립니다.<br>훌륭한 강의력뿐만 아니라, 4년간 800회가 넘는 상담을 하면서도<br>학생 한 명 한 명의 이야기를 끝까지 듣는 것,<br>로드맵 독서실이 이 선생님을 믿는 가장 큰 이유입니다.</p>
+          </div>
+          </div>
+          <div class="ts-intro-btn"><button type="button" onclick="teacherShowSection('profile')">선생님 프로필 확인하기 <span>&rarr;</span></button></div>
+        </div>
+
 
         </div>
         </div>
@@ -11445,10 +11479,12 @@
 
   <!-- ─── 누적된 학습 기록 ─── -->
   <section class="view" id="view-cumulative">
-    <div class="consult-page rec-page">
+    <div class="chat-head">
       <span class="eyebrow">RECORD</span>
       <h2>학습 기록</h2>
       <div class="split"></div>
+    </div>
+    <div class="mex-wrap rec-wrap">
       <div class="rec-tabs" id="cumSubtabs" role="tablist">
         <button type="button" class="rec-tab on" data-tab="diary" onclick="switchCumTab('diary')">공부 일기</button>
         <button type="button" class="rec-tab" data-tab="memo" onclick="switchCumTab('memo')">과목별 메모</button>
@@ -16726,7 +16762,8 @@
       "후기14.png",
       "후기15.png",
       "후기16.jpg",
-      "후기17.png"
+      "후기17.png",
+      "후기18.png"
     ];
     const track = document.getElementById("reviewTrack");
     if (!track) return;
@@ -18008,17 +18045,13 @@
     const defaultYm = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
     // "학습 상담 프로그램 및 비용" 카드와 같은 모양(.grade-tabs-card) — 연도가 카드 제목,
     // 월은 그 안에서 세로 구분선으로 나뉜 링크로 나온다.
-    el.innerHTML = range.map(r =>
-      '<div class="grade-tabs-card">' +
-        '<div class="grade-tabs-card-title">' + r.year + '년</div>' +
-        '<div class="grade-tabs-cols" style="grid-template-columns: repeat(' + r.months.length + ', 1fr);">' +
-          r.months.map(m => {
-            const ym = r.year + "-" + String(m).padStart(2, "0");
-            return '<button type="button" class="grade-tab-col ym-month-col" data-ym="' + ym + '" onclick="selectYearMonth(\'' + ym + '\')"><span class="ef-hl">' + String(m).padStart(2, "0") + '월</span></button>';
-          }).join("") +
-        '</div>' +
-      '</div>'
-    ).join("");
+    el.innerHTML = '<div class="rec-ym">' + range.map(r =>
+      '<span class="rec-ym-y">' + r.year + '년</span>' +
+      r.months.map(m => {
+        const ym = r.year + "-" + String(m).padStart(2, "0");
+        return '<button type="button" class="rec-ym-m ym-month-col" data-ym="' + ym + '" onclick="selectYearMonth(\'' + ym + '\')">' + m + '월</button>';
+      }).join("")
+    ).join("") + '</div>';
     selectYearMonth(defaultYm);
   }
   // 달을 고르면 하루하루가 바로 나오지 않고, 그 달의 "N주차" 목록이 먼저 나온다 —
@@ -18137,30 +18170,23 @@
   //  · 소개 화면(처음): 독서실이 선생님을 선택하는 기준 + 송의준 선생님 소개 + "프로필 확인하기" 버튼
   //  · 상세 화면: 선생님 프로필 박스 → 수강후기 → 미리보기 → 상담 문의가 스크롤로 이어진다
   // 왼쪽 목차를 누르거나 "프로필 확인하기"를 누르면 상세 화면으로 넘어가 그 위치로 이동한다.
-  const TEACHER_DETAIL = ["profile", "reviews", "preview"];
-  const TEACHER_ALL = ["criteria", "intro"].concat(TEACHER_DETAIL);
+  const TEACHER_DETAIL = ["reviews", "profile", "preview", "criteria"];
+  const TEACHER_ALL = ["intro"].concat(TEACHER_DETAIL);
   function teacherSetActive(tab) {
-    ["criteria"].concat(TEACHER_DETAIL).forEach(t => { const l = document.getElementById("tsLink-" + t); if (l) l.classList.toggle("on", t === tab); });
+    TEACHER_DETAIL.forEach(t => { const l = document.getElementById("tsLink-" + t); if (l) l.classList.toggle("on", t === tab); });
   }
   function teacherSetMode(mode) {
-    const a = document.getElementById("teacherModeIntro"), b = document.getElementById("teacherModeDetail");
-    if (a) a.style.display = mode === "intro" ? "" : "none";
-    if (b) b.style.display = mode === "detail" ? "" : "none";
-    teacherSetActive(mode === "intro" ? "criteria" : "profile");
-    const first = document.getElementById(mode === "intro" ? "teacherPane-criteria" : "teacherPane-profile"); if (first) first.classList.add("in");
-    if (mode === "intro") { const intro = document.getElementById("teacherPane-intro"); if (intro) intro.classList.add("in"); }
+    // 한 화면에 수강후기 · 프로필 · 미리보기 · 선택 기준이 차례로 이어진다. 들어오면 늘 맨 위(수강후기)부터.
+    teacherSetActive("reviews");
+    const first = document.getElementById("teacherPane-reviews"); if (first) first.classList.add("in");
     window.scrollTo(0, 0); const m = document.querySelector(".main"); if (m) m.scrollTop = 0;
   }
   function teacherShowSection(tab) {
-    if (tab === "criteria") { teacherSetMode("intro"); return; } // 선생님 선택 기준: 소개 화면(맨 위)으로
-    const detail = document.getElementById("teacherModeDetail");
-    if (detail && detail.style.display === "none") teacherSetMode("detail");
     const el = document.getElementById("teacherPane-" + tab);
     if (!el) return;
     el.classList.add("in");
     teacherSetActive(tab);
-    // 소개 화면에서 내려와 있던 스크롤 위치가 그대로 남지 않도록, 가려는 구간의 맨 위로 직접 이동한다(프로필은 바로, 나머지는 부드럽게)
-    setTimeout(() => el.scrollIntoView({ behavior: tab === "profile" ? "auto" : "smooth", block: "start" }), 30);
+    setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
   }
   (function teacherSpyInit() {
     const secs = TEACHER_ALL.map(t => document.getElementById("teacherPane-" + t)).filter(Boolean);
