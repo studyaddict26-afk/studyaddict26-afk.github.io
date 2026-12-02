@@ -3099,25 +3099,22 @@
     .hxl-ico { display: none; }
     .hxl-text { margin-left: 11px; }
   }
-  .home-rest-tools { position: absolute; top: 16px; right: 14px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-  .home-rest-tools button { display: flex; align-items: center; gap: 6px; width: 98px; box-sizing: border-box; font-family: inherit; font-size: 0.68rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; padding: 5px 11px 5px 9px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-  .home-rest-tools button:hover, .home-rest-tools button:active { background: var(--cream); border-color: var(--ink-soft); }
-  .home-rest-tools svg { width: 12px; height: 12px; flex: none; color: var(--ink-soft); }
-  .home-rest-tools .hrt-label { flex: 1; text-align: left; }
-  .home-rest-tools .hrt-arrow { flex: none; color: var(--green); font-weight: 800; font-size: 0.8rem; line-height: 1; }
-  .home-rest-tools.home-tools-box { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
-  .home-rest-tools.home-tools-box button { width: auto; }
+  .home-tools-box { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+  /* 학습 기록 카드: 제목 · 큰 아이콘 · 이번 주 요약(칸 하나를 통째로 쓴다) */
+  .hxl-rec { flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 10px 12px; }
+  .hxl-rec-title { display: block; padding: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .hxl-rec-title i { margin-left: 5px; font-style: normal; font-weight: 800; color: var(--green); }
+  .hxl-rec-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .hxl-rec-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--cream); color: #17294F; display: flex; align-items: center; justify-content: center; }
+  .hxl-rec:hover .hxl-rec-ico { background: #fff; }
+  .hxl-rec-ico svg { width: 30px; height: 30px; }
+  .hxl-rec-sum { display: flex; flex-direction: column; gap: 2px; font-size: 0.7rem; line-height: 1.7; font-weight: 600; color: var(--ink-soft); }
+  .hxl-rec-sum b { color: #0D2155; font-weight: 800; }
   @media (min-width: 901px) {
     /* 모의고사 관리 · 시험 시뮬레이션: 오늘의 공부 바로 아래 칸 */
     .home-dash .home-promo-slot .home-exam-links { grid-column: 1; grid-row: 2; }
     /* 스톱워치 · 타이머 · 메모장: 가운데 아래 칸을 꽉 채우는 작은 카드 3개(모의고사 관리 카드와 같은 모서리 · 테두리 · 아이콘 상자) */
-    .home-dash .home-promo-slot .home-tools-box { grid-column: 2; grid-row: 2; position: static; align-self: stretch; justify-self: stretch; width: auto; min-width: 0; min-height: 0; margin: 0; flex-direction: column; flex-wrap: nowrap; gap: 10px; }
-    .home-dash .home-promo-slot .home-tools-box button { flex: 1 1 0; min-height: 0; width: 100%; gap: 6px; padding: 0 12px; font-size: 0.82rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; transition: background 0.18s, border-color 0.18s, box-shadow 0.18s; }
-    .home-dash .home-promo-slot .home-tools-box button:hover, .home-dash .home-promo-slot .home-tools-box button:active { background: var(--cream); border-color: var(--line-dark); box-shadow: 0 2px 12px rgba(23,24,26,0.05); }
-    .home-dash .home-promo-slot .home-tools-box svg { box-sizing: border-box; width: 32px; height: 32px; padding: 7.5px; border-radius: 9px; background: var(--cream); color: #17294F; }
-    .home-dash .home-promo-slot .home-tools-box button:hover svg { background: #fff; }
-    .home-dash .home-promo-slot .home-tools-box .hrt-label { white-space: nowrap; text-align: center; }
-    .home-dash .home-promo-slot .home-tools-box .hrt-arrow { flex: 0 0 32px; text-align: right; font-size: 0.95rem; }
+    .home-dash .home-promo-slot .home-tools-box { grid-column: 2; grid-row: 2; align-self: stretch; justify-self: stretch; width: auto; min-width: 0; min-height: 0; margin: 0; }
   }
   /* 홈 영어 단어 Test 박스: 오늘의 공부 박스처럼 제목 아래에 상태 두 줄(라벨 + 상태 글씨) */
   .home-eng-status { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 2px; }
@@ -5322,7 +5319,53 @@
   }
   /* ── 성찰 노트 / 피드백 (오늘의 공부 페이지의 플래너·일기 좌우 분할 카드 재사용: record-plan-diary-card 등) ── */
   .mex-review-desc { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.55; }
+  /* 학습 기록 페이지 */
+  #view-cumulative { overflow-y: auto; }
+  #view-cumulative .consult-page.rec-page { max-width: 760px; margin: 0 auto; padding-bottom: 80px; }
+  .rec-tabs { display: flex; gap: 8px; margin: 6px 0 18px; }
+  .rec-tab { padding: 8px 18px; border-radius: 999px; border: 1px solid #D7D3C5; background: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: #5C5E58; cursor: pointer; }
+  .rec-tab:hover { border-color: #0D2155; color: #0D2155; }
+  .rec-tab.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .rec-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .rec-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid #D7D3C5; background: #fff; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #5C5E58; cursor: pointer; }
+  .rec-chip.on { border-color: #0D2155; color: #0D2155; background: #EEF1F8; }
+  .rec-chip.add { border-style: dashed; color: #8A8F99; }
+  .rec-chip-form { display: inline-flex; gap: 6px; align-items: center; }
+  .rec-chip-form input { width: 110px; padding: 6px 10px; border: 1px solid #0D2155; border-radius: 999px; font-family: inherit; font-size: 0.76rem; outline: none; }
+  .rec-chip-form button { padding: 6px 12px; border: 0; border-radius: 999px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+  .rec-card { background: #fff; border: 1px solid #E7E4DA; border-radius: 14px; padding: 18px 20px; }
+  .rec-empty { padding: 26px 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.7; }
+  .rec-memo-add { display: flex; gap: 8px; margin-bottom: 6px; }
+  .rec-memo-add input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid #CFCBBC; border-radius: 10px; font-family: inherit; font-size: 0.82rem; outline: none; }
+  .rec-memo-add input:focus { border-color: #0D2155; }
+  .rec-memo-add button { padding: 11px 20px; border: 0; border-radius: 10px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+  .rec-memo-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 2px; border-bottom: 1px solid #F0EEE6; }
+  .rec-dot { flex: none; margin-top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #0D2155; }
+  .rec-memo-text { flex: 1; min-width: 0; font-size: 0.82rem; line-height: 1.6; color: var(--ink); word-break: break-word; cursor: text; }
+  .rec-memo-edit { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #0D2155; border-radius: 8px; font-family: inherit; font-size: 0.82rem; outline: none; }
+  .rec-x { flex: none; border: 0; background: none; padding: 0 2px; font-size: 1rem; line-height: 1.5; color: #B7B4A8; cursor: pointer; }
+  .rec-x:hover { color: #C23B3B; }
+  .rec-subdel { margin-top: 12px; text-align: right; }
+  .rec-subdel button { border: 0; background: none; padding: 0; font-family: inherit; font-size: 0.66rem; color: #8A8F99; cursor: pointer; text-decoration: underline; }
+  .rec-exam-top { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+  .rec-exam-top button { border: 0; background: none; font-family: inherit; font-size: 0.74rem; font-weight: 800; color: #0D2155; cursor: pointer; }
+  .rec-exam-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 2px; border: 0; border-bottom: 1px solid #F0EEE6; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+  .rec-exam-row:hover { background: #FAF9F4; }
+  .rec-exam-row .d { flex: none; width: 82px; font-size: 0.7rem; color: #8A8F99; font-weight: 600; }
+  .rec-exam-row .t { flex: 1; min-width: 0; font-size: 0.82rem; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rec-exam-row .t em { margin-right: 6px; font-style: normal; font-size: 0.62rem; font-weight: 700; color: #8A8F99; }
+  .rec-exam-row .s { flex: none; font-size: 0.78rem; font-weight: 800; color: #0D2155; }
+  .rec-exam-row .r { flex: none; font-size: 0.62rem; font-weight: 700; color: #8A8F99; }
+  .rec-exam-row .r.on { color: #0D2155; }
+  .rec-exam-row .a { flex: none; color: var(--green); font-weight: 800; }
   .mex-reflection-hint { font-size: 0.68rem; font-weight: 600; color: var(--ink-soft); }
+  /* 시험 회고: 헤더 띠는 카드 전체 폭, 입력칸은 가운데 좁게 */
+  .mex-retro-wrap { width: 100%; box-sizing: border-box; max-width: 620px; margin: 0 auto; padding: 4px 0 8px; display: flex; flex-direction: column; gap: 18px; }
+  .mex-retro-field label { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.84rem; font-weight: 800; color: var(--ink); }
+  .mex-retro-field label small { font-size: 0.64rem; font-weight: 600; color: #8A8F99; }
+  .mex-retro-field textarea { display: block; width: 100%; height: 150px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #CFCBBC; border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.8rem; line-height: 1.6; color: var(--ink); resize: vertical; }
+  .mex-retro-field textarea:focus { outline: none; border-color: #0D2155; }
+  .mex-retro-field textarea::placeholder { color: #A9A79B; }
   /* 성찰 노트: "+ 문제 추가" 버튼과 번호 칩들이 한 줄에 나란히 — 고른 번호 하나의 작성란만
      아래 보여주는 방식. 칩은 배경 없는 텍스트 버튼(채점하기/수정하기와 같은 스타일)으로,
      지금 보고 있는 번호만 초록색으로 구분한다. */
@@ -7318,14 +7361,6 @@
   }
   .record-submit-status.done { color: var(--green-deep); background: var(--green-soft); border-color: #C9D2E6; }
   .record-submit-status.edited { color: #9A5B00; background: #FFF3DC; border-color: #F0D9A8; }
-  .record-mini-submit-btn {
-    flex: none;
-    font-family: inherit; font-size: 0.6rem; font-weight: 700; color: var(--ink-soft);
-    background: var(--paper); border: 1px solid var(--line-dark); border-radius: 999px;
-    padding: 5px 12px; cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s;
-  }
-  .record-mini-submit-btn:hover { border-color: var(--green); color: var(--green-deep); }
-  .record-mini-submit-btn:disabled { opacity: 0.7; cursor: default; border-color: var(--green); color: var(--green-deep); }
   .record-date { display: block; font-size: 0.66rem; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
   .planner-body {
     flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
@@ -7491,16 +7526,16 @@
   .pv-head span { font-size: 0.74rem; color: var(--ink-soft); }
   .pv-head button { margin-left: auto; border: 0; background: none; font-size: 1.15rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
   .pv-note { margin: 8px 0 14px; font-size: 0.74rem; font-weight: 700; color: #C62828; }
-  .pv-block { display: flex; border-top: 1px solid var(--line); min-height: 44px; }
-  .pv-block > b { flex: none; width: 56px; display: flex; align-items: center; font-size: 0.76rem; }
-  .pv-block > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 0 9px 12px; border-left: 1px solid var(--line); }
-  .pv-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.76rem; line-height: 1.45; word-break: break-word; }
-  .pv-item i { flex: none; width: 13px; height: 13px; margin-top: 1px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #A9B1C4; color: #fff; font-style: normal; font-size: 9px; font-weight: 800; line-height: 10px; text-align: center; }
+  .pv-block { display: flex; border-top: 1px solid var(--line); min-height: 38px; }
+  .pv-block > b { flex: none; width: 50px; display: flex; align-items: center; font-size: 0.62rem; }
+  .pv-block > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 7px 0 7px 12px; border-left: 1px solid var(--line); }
+  .pv-item { display: flex; align-items: flex-start; gap: 7px; font-size: 0.62rem; line-height: 1.45; word-break: break-word; }
+  .pv-item i { flex: none; width: 11px; height: 11px; margin-top: 1px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #A9B1C4; color: #fff; font-style: normal; font-size: 8px; font-weight: 800; line-height: 8px; text-align: center; }
   .pv-item.done i { background: #0D2155; border-color: #0D2155; }
   .pv-item.done span { color: #8A8F99; text-decoration: line-through; }
-  .pv-memo { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.74rem; line-height: 1.55; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
+  .pv-memo { border-top: 1px solid var(--line); padding-top: 9px; font-size: 0.62rem; line-height: 1.55; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
   .pv-memo b { margin-right: 8px; color: var(--ink); }
-  .pv-empty { border-top: 1px solid var(--line); padding: 18px 0; text-align: center; font-size: 0.76rem; color: var(--ink-soft); }
+  .pv-empty { border-top: 1px solid var(--line); padding: 16px 0; text-align: center; font-size: 0.64rem; color: var(--ink-soft); }
   .pv-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
   .pv-foot a { font-size: 0.76rem; font-weight: 800; color: #0D2155; text-decoration: none; }
   .pv-foot button { border: 0; border-radius: 8px; padding: 9px 28px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
@@ -7509,27 +7544,24 @@
   .pp-today-head [hidden] { display: none; }
   #ppPlanBlocks .planner-task-row .planner-task-check { flex: none; cursor: pointer; }
   .pp-layout .pp-plan-inner { position: relative; }
-  .pt-total { flex: none; display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: -2px 0 2px; font-size: 0.66rem; color: var(--ink-soft); }
-  .pt-total b { font-size: 0.82rem; font-weight: 800; color: #0D2155; }
+  .pt-total { flex: none; display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: -2px 0 2px; font-size: 0.56rem; color: var(--ink-soft); }
+  .pt-total b { font-size: 0.66rem; font-weight: 800; color: #0D2155; }
   .pt-total[hidden], .pt-pop[hidden] { display: none; }
-  .pt-btn { flex: none; margin-left: 6px; min-width: 66px; box-sizing: border-box; padding: 3px 8px; border: 1px solid #D5D9E4; border-radius: 6px; background: #fff; font-family: inherit; font-size: 0.64rem; font-weight: 700; line-height: 1.4; color: #8A8F99; white-space: nowrap; cursor: pointer; }
+  .pt-btn { flex: none; margin-left: 6px; min-width: 50px; box-sizing: border-box; padding: 1px 6px; border: 1px solid #D5D9E4; border-radius: 5px; background: #fff; font-family: inherit; font-size: 0.52rem; font-weight: 700; line-height: 1.5; color: #8A8F99; white-space: nowrap; cursor: pointer; }
   .pt-btn:hover { border-color: #0D2155; color: #0D2155; }
   .pt-btn.set { border-color: transparent; background: #EEF1F8; color: #0D2155; font-weight: 800; }
   .pt-btn.open { border-color: #0D2155; color: #0D2155; }
-  .pt-text { flex: none; margin-left: 6px; font-size: 0.64rem; font-weight: 800; color: #0D2155; white-space: nowrap; }
-  .pt-pop { position: absolute; z-index: 20; width: 220px; box-sizing: border-box; padding: 12px; background: #fff; border: 1px solid #D5D9E4; border-radius: 10px; box-shadow: 0 10px 28px rgba(13,33,85,0.16); }
-  .pt-big { display: flex; align-items: baseline; justify-content: center; gap: 3px; font-size: 0.66rem; color: var(--ink-soft); }
-  .pt-big input { width: 30px; margin-left: 4px; padding: 0; border: 0; border-bottom: 1.5px solid #D5D9E4; border-radius: 0; outline: 0; background: transparent; text-align: center; font-family: inherit; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+  .pt-text { flex: none; margin-left: 6px; font-size: 0.56rem; font-weight: 800; color: #0D2155; white-space: nowrap; }
+  .pt-pop { position: absolute; z-index: 20; width: 176px; box-sizing: border-box; padding: 10px 12px; background: #fff; border: 1px solid #D5D9E4; border-radius: 10px; box-shadow: 0 10px 28px rgba(13,33,85,0.16); }
+  .pt-big { display: flex; align-items: baseline; justify-content: center; gap: 3px; margin-bottom: 8px; font-size: 0.58rem; color: var(--ink-soft); }
+  .pt-big input { width: 28px; margin-left: 3px; padding: 0; border: 0; border-bottom: 1.5px solid #D5D9E4; border-radius: 0; outline: 0; background: transparent; text-align: center; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: var(--ink); }
   .pt-big input:focus { border-bottom-color: #0D2155; }
-  .pt-quick { display: flex; gap: 6px; margin: 10px 0; }
-  .pt-quick button { flex: 1; padding: 6px 0; border: 1px solid #C9D1E6; border-radius: 6px; background: #fff; font-family: inherit; font-size: 0.64rem; font-weight: 800; color: #0D2155; cursor: pointer; }
-  .pt-quick button:hover { background: #EEF1F8; }
   .pt-foot { display: flex; align-items: center; justify-content: space-between; }
-  .pt-clear { border: 0; background: none; padding: 4px 0; font-family: inherit; font-size: 0.64rem; color: #8A8F99; cursor: pointer; }
-  .pt-done { border: 0; border-radius: 6px; padding: 6px 18px; background: #0D2155; font-family: inherit; font-size: 0.66rem; font-weight: 800; color: #fff; cursor: pointer; }
+  .pt-clear { border: 0; background: none; padding: 3px 0; font-family: inherit; font-size: 0.56rem; color: #8A8F99; cursor: pointer; }
+  .pt-done { border: 0; border-radius: 5px; padding: 4px 14px; background: #0D2155; font-family: inherit; font-size: 0.58rem; font-weight: 800; color: #fff; cursor: pointer; }
   .pv-item em { margin-left: auto; flex: none; padding-left: 8px; font-style: normal; font-weight: 800; color: #0D2155; white-space: nowrap; }
-  .pv-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.7rem; color: var(--ink-soft); }
-  .pv-total b { font-size: 0.82rem; color: #0D2155; }
+  .pv-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 7px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.58rem; color: var(--ink-soft); }
+  .pv-total b { font-size: 0.68rem; color: #0D2155; }
   .apc-plan li em { margin-left: auto; flex: none; padding-left: 6px; font-style: normal; font-weight: 800; color: #0D2155; white-space: nowrap; }
   .apc-time { margin-top: 6px; text-align: right; font-size: 0.7rem; color: #7A7F8C; }
   .apc-time b { margin-left: 6px; color: #0D2155; }
@@ -8596,20 +8628,24 @@
   .ss-actions button { flex: 1; font-family: inherit; font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 10px 0; cursor: pointer; border: 1px solid var(--green-deep); background: var(--green-deep); color: #fff; }
   .ss-actions button.ghost { background: #fff; color: var(--ink); border-color: var(--line-dark); }
   .ss-actions button:disabled { opacity: 0.6; cursor: default; }
-  .memo-pop { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(23,24,26,0.35); align-items: center; justify-content: center; padding: 20px; }
-  .memo-pop.on { display: flex; }
-  .memo-card { width: 100%; max-width: 460px; background: #fff; border-radius: 14px; border: 1px solid var(--line-dark); padding: 16px 18px 12px; box-sizing: border-box; }
-  .memo-head { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-  .memo-head b { font-size: 0.95rem; font-weight: 800; color: var(--ink); }
-  .memo-head button { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: inherit; background: none; border: none; font-size: 1.5rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
-  #memoText { width: 100%; height: 280px; resize: vertical; box-sizing: border-box; font-family: inherit; font-size: 0.88rem; line-height: 1.7; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; outline: none; }
-  #memoText:focus { border-color: var(--green-deep); }
-  .memo-foot { margin-top: 8px; font-size: 0.68rem; color: var(--ink-soft); text-align: right; }
   .vverdict { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; margin: 14px 0; padding: 18px 16px; border-radius: 12px; border: 1px solid; }
   .vverdict b { font-size: 1.1rem; font-weight: 800; }
   .vverdict span { font-size: 0.8rem; line-height: 1.5; }
   .vverdict.pass { background: #EAF4EA; border-color: #4C9A5B; color: #1F5E2E; }
   .vverdict.fail { background: #FDECEC; border-color: #D96A6A; color: #9B2C2C; }
+  .tp-pop { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(23,24,26,0.35); align-items: center; justify-content: center; padding: 20px; }
+  .tp-pop.on { display: flex; }
+  .tp-card { width: 100%; max-width: 340px; box-sizing: border-box; background: #fff; border: 1px solid var(--line-dark); border-radius: 14px; padding: 16px 18px 18px; }
+  .tp-head { position: relative; display: flex; justify-content: center; margin-bottom: 14px; }
+  .tp-head b { font-size: 0.95rem; font-weight: 800; color: var(--ink); }
+  .tp-head button { position: absolute; right: 0; top: 50%; transform: translateY(-50%); border: 0; background: none; font-family: inherit; font-size: 1.5rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+  .tp-opts { display: flex; gap: 10px; }
+  .tp-opts button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-family: inherit; color: var(--ink); cursor: pointer; transition: background 0.18s, border-color 0.18s; }
+  .tp-opts button:hover { background: var(--cream); border-color: var(--line-dark); }
+  .tp-ico { width: 44px; height: 44px; border-radius: 50%; background: var(--cream); color: #17294F; display: flex; align-items: center; justify-content: center; }
+  .tp-ico svg { width: 22px; height: 22px; }
+  .tp-opts b { font-size: 0.86rem; font-weight: 700; }
+  .tp-opts small { font-size: 0.62rem; font-weight: 600; color: var(--ink-soft); }
   .fc-practice { display: flex; justify-content: center; margin: 0 0 14px; }
   .fc-practice button { border: 0; border-radius: 10px; padding: 12px 44px; background: #0D2155; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: #fff; cursor: pointer; }
   .fc-practice button:hover { background: #1B356F; }
@@ -9464,14 +9500,18 @@
         </div>
       </div>
       </div>
-      <div class="home-rest-tools home-tools-box">
-          <button type="button" onclick="genTimerOpen('stopwatch')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span class="hrt-label">스톱워치</span><span class="hrt-arrow">›</span></button>
-          <button type="button" onclick="genTimerOpen('timer')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg><span class="hrt-label">타이머</span><span class="hrt-arrow">›</span></button>
-          <button type="button" onclick="memoOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span class="hrt-label">메모장</span><span class="hrt-arrow">›</span></button>
-        </div>
-      <div class="home-exam-links">
+      <div class="home-tools-box">
+        <button type="button" class="hxl-card" onclick="toolsPickOpen()"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg></span><span class="hxl-text"><b>스톱워치 · 타이머</b><small>공부 시간 재기</small></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
         <button type="button" class="hxl-card" onclick="go('examhub')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9 2.5h6"/></svg></span><span class="hxl-text"><b>시험 시뮬레이션</b><small>수능 · 내신</small></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
-        <button type="button" class="hxl-card" onclick="mexGoList('mock')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="m9 14.5 2.2 2.2 4-4.4"/></svg></span><span class="hxl-text"><b>모의고사 관리</b><small>점수 · 랩타임 · 성찰</small></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
+      </div>
+      <div class="home-exam-links">
+        <button type="button" class="hxl-card hxl-rec" onclick="go('cumulative')">
+          <span class="hxl-rec-title">학습 기록<i>›</i></span>
+          <span class="hxl-rec-mid">
+            <span class="hxl-rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>
+            <span class="hxl-rec-sum"><span>이번 주 일기 <b id="homeRecDiary">–</b></span><span>최근 모의고사 <b id="homeRecExam">–</b></span></span>
+          </span>
+        </button>
       </div>
     </div>
       </div>
@@ -9910,10 +9950,9 @@
               </div>
               <div class="pt-total" id="ppTimeTotal" hidden></div>
               <div class="pp-plan-blocks" id="ppPlanBlocks"></div>
-              <!-- 공부한 시간 입력: 빠른 단추(+10분 · +30분 · +1시간) 또는 직접 입력. 창 밖을 누르면 저장 -->
+              <!-- 공부한 시간 입력: 시간 · 분을 직접 적는다. 완료 · Enter · 창 밖을 누르면 저장 -->
               <div class="pt-pop" id="ptPop" role="dialog" aria-label="공부한 시간" hidden>
                 <div class="pt-big">공부한 시간<input type="text" id="ptH" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="시간" oninput="ptTyped()">시간<input type="text" id="ptM" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="분" oninput="ptTyped()">분</div>
-                <div class="pt-quick"><button type="button" onclick="ptAdd(10)">+10분</button><button type="button" onclick="ptAdd(30)">+30분</button><button type="button" onclick="ptAdd(60)">+1시간</button></div>
                 <div class="pt-foot"><button type="button" class="pt-clear" onclick="ptClear()">지우기</button><button type="button" class="pt-done" onclick="ptClose(true)">완료</button></div>
               </div>
               <div class="pp-note-box">
@@ -10011,11 +10050,13 @@
     </div>
   </section>
   <!-- ─── 메모장(홈 도구 버튼): 자동 저장되는 간단한 메모 ─── -->
-  <div class="memo-pop" id="memoPop" onclick="if(event.target===this)memoClose()">
-    <div class="memo-card">
-      <div class="memo-head"><b>메모장</b><button type="button" onclick="memoClose()" aria-label="닫기">&times;</button></div>
-      <textarea id="memoText" oninput="memoSave()" placeholder="자유롭게 적어 두세요. 자동으로 저장돼요."></textarea>
-      <div class="memo-foot" id="memoFoot">자동 저장됨 · 이 기기에만 저장돼요</div>
+  <div class="tp-pop" id="toolsPick" onclick="if(event.target===this)toolsPickClose()">
+    <div class="tp-card" role="dialog" aria-modal="true" aria-label="스톱워치 · 타이머">
+      <div class="tp-head"><b>무엇을 쓸까요?</b><button type="button" onclick="toolsPickClose()" aria-label="닫기">&times;</button></div>
+      <div class="tp-opts">
+        <button type="button" onclick="toolsPick('stopwatch')"><span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><b>스톱워치</b><small>공부한 시간을 재요</small></button>
+        <button type="button" onclick="toolsPick('timer')"><span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg></span><b>타이머</b><small>정해 둔 시간을 세요</small></button>
+      </div>
     </div>
   </div>
   <div class="vlive" id="vocabLive"><div class="vlive-body" id="vocabLiveBody"></div></div>
@@ -10055,7 +10096,7 @@
       <div class="exsim-selected-card" id="exsimSelectedCard"></div>
       <div class="vocab-callout exsim-guide"><span class="vc-ico">i</span><ul>
         <li>내신 시뮬레이션은 기록하지 않아요.</li>
-        <li>수능 시뮬레이션은 응시가 끝난 뒤 기록창에 내용을 입력하면, 모의고사 관리하기 페이지에서 확인할 수 있어요.</li>
+        <li>수능 시뮬레이션은 응시가 끝난 뒤 기록창에 내용을 입력하면, 학습 기록 › 모의고사에서 확인할 수 있어요.</li>
       </ul></div>
     </div>
   </section>
@@ -10088,7 +10129,7 @@
       <div class="exsim-selected-card" id="exsimNaeshinSelectedCard"></div>
       <div class="vocab-callout exsim-guide"><span class="vc-ico">i</span><ul>
         <li>내신 시뮬레이션은 기록하지 않아요.</li>
-        <li>수능 시뮬레이션은 응시가 끝난 뒤 기록창에 내용을 입력하면, 모의고사 관리하기 페이지에서 확인할 수 있어요.</li>
+        <li>수능 시뮬레이션은 응시가 끝난 뒤 기록창에 내용을 입력하면, 학습 기록 › 모의고사에서 확인할 수 있어요.</li>
       </ul></div>
     </div>
   </section>
@@ -10097,7 +10138,7 @@
   <section class="view" id="view-mexlist">
     <div class="chat-head" id="mexlistHead">
       <span class="eyebrow">MOCK EXAM</span>
-      <h2 id="mexlistTitle">모의고사 관리하기</h2>
+      <h2 id="mexlistTitle">모의고사 기록</h2>
       <div class="split"></div>
       <p class="mex-hint" id="mexlistHint">수능 시뮬레이션을 통해 기록하거나, 직접 입력할 수 있습니다.</p>
     </div>
@@ -10206,73 +10247,19 @@
           <div class="mex-detail-box-value" id="mexDetailBoxLap">풀이 시간 확인하기 →</div>
         </div>
       </div>
-      <div class="record-plan-diary-card">
-        <div class="record-plan-diary-row">
-          <div class="record-planner-pane">
-            <div class="today-title-row">
-              <h3 class="record-pane-title">피드백<span class="mex-reflection-hint">작성 후 제출하기 버튼을 눌러주세요. 언제든지 수정 가능합니다!</span></h3>
-              <span class="record-submit-status" id="mexFeedbackSubmitStatus">미제출</span>
-              <button type="button" class="record-mini-submit-btn" id="mexFeedbackSubmitBtn" onclick="mexSubmitReview(this,'mexFeedbackSubmitStatus')">제출하기</button>
-            </div>
-            <div class="diary-q-field">
-              <label>1. 오늘 시험 전체적으로 어땠나요? (시간 배분, 컨디션도 편하게 적어주세요)</label>
-              <textarea id="mexFeedbackQ1"></textarea>
-            </div>
-            <div class="diary-q-field">
-              <label>2. 시간이 가장 부족했거나 힘들었던 부분은 어디였고, 왜 그랬나요?</label>
-              <textarea id="mexFeedbackQ2"></textarea>
-            </div>
-            <div class="diary-q-field">
-              <label>3. 이번 시험에서 잘 풀렸던 부분이나 전략은 무엇인가요?</label>
-              <textarea id="mexFeedbackQ3"></textarea>
-            </div>
-            <div class="diary-q-field">
-              <label>4. 다음 시험까지 개선하고 싶은 부분은 무엇인가요? (구체적인 목표로 적어보세요)</label>
-              <textarea id="mexFeedbackQ4"></textarea>
-            </div>
-            <div class="diary-q-field">
-              <label>자유롭게 기록하고 싶은 내용이 있다면 남겨주세요 (선택)</label>
-              <textarea id="mexFeedbackFree"></textarea>
-            </div>
+      <div class="record-plan-diary-card mex-retro-card">
+        <div class="today-title-row">
+          <h3 class="record-pane-title">시험 회고<span class="mex-reflection-hint">내용을 작성하면 자동으로 저장됩니다.</span></h3>
+          <span class="record-submit-status done" id="mexRetroStatus" role="status">저장됨</span>
+        </div>
+        <div class="mex-retro-wrap">
+          <div class="mex-retro-field">
+            <label for="mexRetroLearned">깨달은 점<small>이번 시험에서 새로 알게 된 것</small></label>
+            <textarea id="mexRetroLearned" placeholder="예: 비문학은 문제를 먼저 보고 지문을 읽으니 시간이 줄었다. 화법과 작문은 안정적이었다."></textarea>
           </div>
-
-          <div class="record-diary-col" id="mexReflectionCard">
-            <div class="record-note-box">
-              <div class="today-title-row">
-                <h3 class="record-pane-title">성찰 노트<span class="mex-reflection-hint">작성 후 제출하기 버튼을 눌러주세요. 언제든지 수정 가능합니다!</span></h3>
-                <span class="record-submit-status" id="mexReflectionSubmitStatus">미제출</span>
-                <button type="button" class="record-mini-submit-btn" id="mexReflectionSubmitBtn" onclick="mexSubmitReview(this,'mexReflectionSubmitStatus')">제출하기</button>
-              </div>
-              <div class="mex-reflection-add-row">
-                <button type="button" class="mex-reflection-add-btn" onclick="mexOpenReflectionAddPopup()">+ 성찰 할 문제 추가</button>
-                <div class="mex-reflection-chips" id="mexReflectionChips"></div>
-              </div>
-              <div class="mex-reflection-form" id="mexReflectionForm" style="display:none;">
-                <div class="mex-reflection-form-head">
-                  <select class="mex-wrongnote-reason" id="mexReflectionReason" onchange="mexToggleReasonCustom(true)">
-                    <option value="">오답 원인 선택</option>
-                  </select>
-                  <button type="button" class="mex-reflection-remove-btn" id="mexReflectionRemoveBtn" onclick="mexRemoveReflectionQuestion()">이 번호 삭제하기 →</button>
-                </div>
-                <input type="text" class="mex-wrongnote-reason-custom" id="mexReflectionReasonCustom" placeholder="오답 원인을 직접 입력해주세요" style="display:none;">
-                <div class="diary-q-field">
-                  <label>어떤 개념이나 포인트를 놓쳤나요?</label>
-                  <textarea id="mexReflectionQ1"></textarea>
-                </div>
-                <div class="diary-q-field">
-                  <label>나의 잘못된 사고 과정을 작성해주세요.</label>
-                  <textarea id="mexReflectionQ2"></textarea>
-                </div>
-                <div class="diary-q-field">
-                  <label>올바른 사고 과정을 작성해주세요.</label>
-                  <textarea id="mexReflectionQ3"></textarea>
-                </div>
-                <div class="diary-q-field">
-                  <label>다음엔 어떻게 접근할 건가요?</label>
-                  <textarea id="mexReflectionQ4"></textarea>
-                </div>
-              </div>
-            </div>
+          <div class="mex-retro-field">
+            <label for="mexRetroImprove">보완할 점<small>다음 시험까지 고칠 것</small></label>
+            <textarea id="mexRetroImprove" placeholder="예: 문학 지문에서 시간이 부족했다. 다음엔 문학부터 풀고 독서는 지문당 12분으로 끊는다."></textarea>
           </div>
         </div>
       </div>
@@ -10335,30 +10322,6 @@
           <input type="date" id="mexNaeshinDdayEndInput">
         </div>
         <button type="button" class="exsim-picker-submit-btn" style="width:100%; padding:12px; font-size:0.86rem;" onclick="mexSaveNaeshinDday()">저장</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ─── 성찰 노트 번호 추가 팝업 ─── -->
-  <div class="exsim-picker-overlay" id="mexReflectionAddOverlay" onclick="if(event.target===this) mexCloseReflectionAddPopup()">
-    <div class="exsim-picker-box" style="max-width:360px;">
-      <div class="exsim-picker-head">
-        <span>성찰 할 문제 추가</span>
-        <button type="button" class="exsim-picker-close" onclick="mexCloseReflectionAddPopup()" aria-label="닫기">&times;</button>
-      </div>
-      <div style="padding:20px; display:flex; flex-direction:column; gap:14px;">
-        <div class="mex-field">
-          <label>문제 유형</label>
-          <div class="mex-reflection-type-row">
-            <button type="button" class="mex-reflection-type-btn" id="mexReflectionTypeBtnWrong" onclick="mexSelectReflectionAddType('wrong')">틀린 문제</button>
-            <button type="button" class="mex-reflection-type-btn" id="mexReflectionTypeBtnExtra" onclick="mexSelectReflectionAddType('extra')">맞았지만 성찰 할 문제</button>
-          </div>
-        </div>
-        <div class="mex-field">
-          <label>문제 번호</label>
-          <input type="text" id="mexReflectionAddInput" placeholder="문제 번호를 입력하세요 (여러 개는 쉼표로 구분)" oninput="this.value = this.value.replace(/[^0-9,]/g, '')" onkeydown="if(event.key==='Enter'){event.preventDefault();mexAddReflectionQuestion();}">
-        </div>
-        <button type="button" class="exsim-picker-submit-btn" style="width:100%; padding:12px; font-size:0.86rem;" onclick="mexAddReflectionQuestion()">추가</button>
       </div>
     </div>
   </div>
@@ -11420,7 +11383,7 @@
             <button type="button" class="rf-see-btn" onclick="planViewOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 10h6M9 14h6"/></svg>플래너 확인하기</button>
             <span class="record-submit-status" id="diarySubmitStatus" role="status">미제출</span>
           </div>
-          <div class="diary-gate-warning">⚠️ 공부하면서 틈틈이 작성하세요. 자동으로 저장 후 제출됩니다.</div>
+          <div class="diary-gate-warning">⚠️ 공부하면서 틈틈이 작성하세요. 자동으로 저장 후 1~4번 모두 작성하면 제출됩니다.</div>
 
           <div class="diary-q-field">
             <label>1. 오늘 하루 공부는 어땠나요? (컨디션·기분도 편하게 적어주세요)</label>
@@ -11482,22 +11445,28 @@
 
   <!-- ─── 누적된 학습 기록 ─── -->
   <section class="view" id="view-cumulative">
-    <div class="chat-head">
-      <span class="chat-head-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="12" height="12" rx="1.5"/><rect x="8" y="8" width="12" height="12" rx="1.5"/></svg>
-      </span>
-      <h2>누적된 학습 기록</h2>
+    <div class="consult-page rec-page">
+      <span class="eyebrow">RECORD</span>
+      <h2>학습 기록</h2>
       <div class="split"></div>
-    </div>
-    <div class="reports-subtabs" id="cumSubtabs">
-      <button type="button" class="reports-subtab-btn on" data-tab="all" onclick="switchCumTab('all')">전체</button>
-      <button type="button" class="reports-subtab-btn" data-tab="plan" onclick="switchCumTab('plan')">학습 플래너</button>
-      <button type="button" class="reports-subtab-btn" data-tab="diary" onclick="switchCumTab('diary')">공부 일기</button>
-      <button type="button" class="reports-subtab-btn" data-tab="exam" onclick="switchCumTab('exam')">시험 통계</button>
-    </div>
-    <div class="ym-picker" id="ymPicker"></div>
-    <div class="day-list" id="day-list-wrap">
-      <div class="reports-empty">불러오는 중...</div>
+      <div class="rec-tabs" id="cumSubtabs" role="tablist">
+        <button type="button" class="rec-tab on" data-tab="diary" onclick="switchCumTab('diary')">공부 일기</button>
+        <button type="button" class="rec-tab" data-tab="memo" onclick="switchCumTab('memo')">과목별 메모</button>
+        <button type="button" class="rec-tab" data-tab="exam" onclick="switchCumTab('exam')">모의고사</button>
+      </div>
+      <div id="recPaneDiary">
+        <div class="ym-picker" id="ymPicker"></div>
+        <div class="day-list" id="day-list-wrap">
+          <div class="reports-empty">불러오는 중...</div>
+        </div>
+      </div>
+      <div id="recPaneMemo" hidden>
+        <div class="rec-chips" id="recMemoChips"></div>
+        <div class="rec-card" id="recMemoBody"></div>
+      </div>
+      <div id="recPaneExam" hidden>
+        <div class="rec-card" id="recExamBody"></div>
+      </div>
     </div>
   </section>
 
@@ -12074,7 +12043,7 @@
             <div>
               <h2>모의고사 제출 현황</h2>
               <div class="split"></div>
-              <p class="admin-page-sub">학생들이 '제출하기'를 누른 모의고사·내신 피드백과 성찰 노트를 확인합니다. 제출하지 않은 임시 작성 내용은 보이지 않습니다.</p>
+              <p class="admin-page-sub">학생들의 모의고사·내신 기록과 시험 회고(깨달은 점 · 보완할 점)를 확인합니다. 학생이 쓰는 대로 자동 저장된 내용이에요.</p>
             </div>
           </div>
           <div class="admin-toolbar">
@@ -12084,7 +12053,7 @@
             <button type="button" class="admin-status-btn" onclick="loadAdminMex()">새로고침</button>
           </div>
           <div id="adminMexList" class="admin-mex-list"></div>
-          <div class="admin-empty" id="adminMexEmptyMsg" style="display:none;">아직 제출된 내용이 없습니다.</div>
+          <div class="admin-empty" id="adminMexEmptyMsg" style="display:none;">아직 기록이 없습니다.</div>
         </div>
 
         <div class="admin-panel" id="adminPanelTscore" style="display:none;">
@@ -12441,7 +12410,7 @@
 
 <script>
   // ── 뷰 전환 ──
-  const titles = { home: "홀로", vocabpick: "어휘력 Test", vocab: "영어", consult: "학습 상담 안내", "consult-1": "공부 컨설팅", "consult-teacher": "학습 컨설팅 송의준 선생님", "consult-korean": "국어 선생님 소개", "consult-math": "수학 선생님 소개", "consult-english": "영어 선생님 소개", "consult-materials": "공부자료", "consult-community": "커뮤니티", "consult-column": "선배들의 공부법 칼럼", "consult-home": "Holo Study", privacy: "개인정보 처리방침", terms: "이용약관", "consult-myclass": "나의 수업", "consult-programs": "수업 안내", "consult-fee": "수업 비용 및 신청", "consult-inquiry": "상담 문의", "consult-mbti": "학습 성향 MBTI", "consult-purpose": "운영 목적", "consult-2": "문제 풀이 전략 클리닉", "consult-3": "국어 독해력 클리닉", "consult-5": "'고1 · 예비 고1'을 위한 학습 상담 프로그램 및 비용", "consult-6": "'고2 · 예비 고2'을 위한 학습 상담 프로그램 및 비용", "consult-7": "'고3 · 예비 고3'을 위한 학습 상담 프로그램 및 비용", "consult-8": "'N수생'을 위한 학습 상담 프로그램 및 비용", todayrecord: "오늘의 학습 기록", plannerPage: "공부 계획 세우기", cumulative: "누적된 학습 기록", dayDetail: "그날의 학습 기록", reports: "내 분석지", mathexam: "수학 기출", engexam: "영어 기출", howto: "학습 관리 시스템 사용 방법", recordhub: "6일 분석지 확인하기", scheduleManage: "독서실 스케줄", schedFixed: "고정 스케줄", schedAdhoc: "돌발 스케줄", examhub: "시험 시뮬레이션", examSuneung: "수능 시뮬레이션", examNaeshin: "내신 시뮬레이션", mockexam: "모의고사·내신 관리하기", mexlist: "모의고사 관리하기", mypage: "마이페이지", studymusic: "공부 음악", community: "공부중독 커뮤니티", academyHome: "Academy", academyTeacher: "선생님 수업 현황", teacherHome: "내 학생 관리", admin: "관리자", form: "학습 상담 신청서" };
+  const titles = { home: "홀로", vocabpick: "어휘력 Test", vocab: "영어", consult: "학습 상담 안내", "consult-1": "공부 컨설팅", "consult-teacher": "학습 컨설팅 송의준 선생님", "consult-korean": "국어 선생님 소개", "consult-math": "수학 선생님 소개", "consult-english": "영어 선생님 소개", "consult-materials": "공부자료", "consult-community": "커뮤니티", "consult-column": "선배들의 공부법 칼럼", "consult-home": "Holo Study", privacy: "개인정보 처리방침", terms: "이용약관", "consult-myclass": "나의 수업", "consult-programs": "수업 안내", "consult-fee": "수업 비용 및 신청", "consult-inquiry": "상담 문의", "consult-mbti": "학습 성향 MBTI", "consult-purpose": "운영 목적", "consult-2": "문제 풀이 전략 클리닉", "consult-3": "국어 독해력 클리닉", "consult-5": "'고1 · 예비 고1'을 위한 학습 상담 프로그램 및 비용", "consult-6": "'고2 · 예비 고2'을 위한 학습 상담 프로그램 및 비용", "consult-7": "'고3 · 예비 고3'을 위한 학습 상담 프로그램 및 비용", "consult-8": "'N수생'을 위한 학습 상담 프로그램 및 비용", todayrecord: "오늘의 학습 기록", plannerPage: "공부 계획 세우기", cumulative: "학습 기록", dayDetail: "그날의 학습 기록", reports: "내 분석지", mathexam: "수학 기출", engexam: "영어 기출", howto: "학습 관리 시스템 사용 방법", recordhub: "6일 분석지 확인하기", scheduleManage: "독서실 스케줄", schedFixed: "고정 스케줄", schedAdhoc: "돌발 스케줄", examhub: "시험 시뮬레이션", examSuneung: "수능 시뮬레이션", examNaeshin: "내신 시뮬레이션", mockexam: "모의고사·내신 관리하기", mexlist: "모의고사 관리하기", mypage: "마이페이지", studymusic: "공부 음악", community: "공부중독 커뮤니티", academyHome: "Academy", academyTeacher: "선생님 수업 현황", teacherHome: "내 학생 관리", admin: "관리자", form: "학습 상담 신청서" };
   const GROUP_OF = { mathexam: "exam", engexam: "exam" };
   // 학습 상담 AI(홈 대화)를 잠시 꺼 둔다(2026-11-11). 다시 켜려면 true로 바꾸고, 서버 main.ts의 PAUSED_SUBJECTS에서 "chat"을 빼면 된다.
   const HOLO_CHAT_ENABLED = false;
@@ -12452,7 +12421,7 @@
     "consult-teacher": "consult-home", "consult-korean": "consult-home", "consult-math": "consult-home", "consult-english": "consult-home",
     "consult-materials": "consult-home", "consult-community": "consult-home", "consult-myclass": "consult-home",
     "consult-programs": "consult-home", "consult-4": "consult-programs", "consult-inquiry": "consult-home", "consult-mbti": "consult-home", "consult-purpose": "consult-home", "consult-column": "consult-home",
-    vocabpick: "home", vocab: "vocabpick", todayrecord: "home", cumulative: "recordhub", reports: "recordhub", dayDetail: "cumulative",
+    vocabpick: "home", vocab: "vocabpick", todayrecord: "home", cumulative: "home", reports: "recordhub", dayDetail: "cumulative",
     examSuneung: "home", examNaeshin: "home", mexlist: "examhub",
     mathexam: "examhub", engexam: "examhub",
     recordhub: "home", plannerPage: "home", scheduleManage: "home", schedFixed: "home", schedAdhoc: "home", mockexam: "home",
@@ -12716,10 +12685,10 @@
     if (view === "mypage") initMypage();
     if (view === "consult-column") colInit();
     if (view === "reports") loadReports();
-    if (view === "cumulative") loadDayList();
+    if (view === "cumulative") { loadDayList(); switchCumTab("diary"); }
     // "오늘의 학습 기록" 카드(계획/일기/AI 홀로 현황 + 점수)가 이제 홈 화면에 있어서, 홈에
     // 들어올 때도 recordhub와 똑같이 loadTodayTileStatus()로 채운다.
-    if (view === "home") { syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
+    if (view === "home") { homeRecRender(); mexPullAndRefresh(); syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
     if (view === "recordhub") { loadRecordHubStatus(); setRhWeekLabels(); loadRhWeekScore(); }
     if (view === "scheduleManage") loadScheduleManage();
     if (view === "schedFixed") sfEnter();
@@ -13259,6 +13228,7 @@
         const byDate = {};
         (data.days || []).forEach(d => { byDate[d.date] = d; });
         let total = 0, countedDays = 0;
+        homeRecDiaryDays = weekDates.filter(d => d <= todayKey && byDate[d] && byDate[d].hasDiary).length; homeRecRender();
         const startKey = homeStartKey();
         const points = weekDates.map((dateStr, i) => {
           const isFuture = dateStr > todayKey || (startKey && dateStr < startKey); // 오지 않은 날 · 등원 시작일 전 날은 점수 없음("-")
@@ -13426,15 +13396,24 @@
   function vocabPosLabel(p) { if (vocabIsKo()) return ""; return { n: "명사", v: "동사", adj: "형용사", adv: "부사", prep: "전치사", conj: "접속사", pron: "대명사", idm: "숙어" }[p] || p; }
   function vocabWrap() { const lv = document.getElementById("vocabLive"); return lv && lv.classList.contains("on") ? document.getElementById("vocabLiveBody") : document.getElementById("vocabWrap"); }
   function vocabLiveOpen() { const lv = document.getElementById("vocabLive"); if (!lv.classList.contains("on")) { lv.classList.add("on"); document.getElementById("vocabLiveBody").scrollTop = 0; } }
-  // ── 홈 메모장: 글을 쓰는 대로 이 기기에 자동 저장 ──
-  function memoKey() { return "holoMemo:" + (localStorage.getItem("holoStudentId") || "anon"); }
-  function memoOpen() {
-    const t = document.getElementById("memoText");
-    try { t.value = localStorage.getItem(memoKey()) || ""; } catch (e) { t.value = ""; }
-    document.getElementById("memoPop").classList.add("on"); t.focus();
+  // 예전 메모장(이 기기에만 저장됐던 글)은 없앴으니 남은 글도 지운다
+  (function () { try { Object.keys(localStorage).filter(k => k.indexOf("holoMemo:") === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} })();
+  // ── 홈: 스톱워치 · 타이머 고르기 ──
+  function toolsPickOpen() { document.getElementById("toolsPick").classList.add("on"); }
+  function toolsPickClose() { document.getElementById("toolsPick").classList.remove("on"); }
+  function toolsPick(mode) { toolsPickClose(); genTimerOpen(mode); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") toolsPickClose(); });
+  // ── 홈 "학습 기록" 카드의 요약: 이번 주 일기를 쓴 날 수 · 가장 최근 모의고사 점수 ──
+  let homeRecDiaryDays = null;
+  function homeRecRender() {
+    const d = document.getElementById("homeRecDiary"), e = document.getElementById("homeRecExam");
+    if (d) d.textContent = homeRecDiaryDays === null ? "–" : homeRecDiaryDays + "일";
+    if (e) {
+      const x = mexLoadExams().filter(z => z.scoreMine !== "" && z.scoreMine != null)
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+      e.textContent = x ? [x.subject, x.scoreMine + "점"].filter(Boolean).join(" ") : "기록 없음";
+    }
   }
-  function memoSave() { try { localStorage.setItem(memoKey(), document.getElementById("memoText").value); } catch (e) {} }
-  function memoClose() { memoSave(); document.getElementById("memoPop").classList.remove("on"); }
   function vocabLiveClose() { document.getElementById("vocabLive").classList.remove("on"); }
 
   // ── 목록(허브) ──
@@ -14066,6 +14045,7 @@
       chatInit();
       hdkLoad();
       hrpLoad();
+      homeRecRender(); mexPullAndRefresh(true);
     }
   }, 0);
 
@@ -16649,13 +16629,14 @@
     if (top + pop.offsetHeight > box.clientHeight - 8) top = (br.top - cr.top) / k - pop.offsetHeight - 6;
     pop.style.top = Math.max(8, top) + "px";
     pop.style.right = Math.max(8, (cr.right - br.right) / k) + "px";
+    const first = document.getElementById("ptH"); // 열리면 바로 적을 수 있게
+    first.focus({ preventScroll: true }); first.select();
   }
   function ptTyped() {
     if (!ptState) return;
     const num = id => { const el = document.getElementById(id); el.value = el.value.replace(/\D/g, ""); return Number(el.value) || 0; };
     ptState.min = Math.min(1440, num("ptH") * 60 + num("ptM"));
   }
-  function ptAdd(n) { if (!ptState) return; ptState.min = Math.min(1440, ptState.min + n); ptShowInputs(); }
   function ptClear() { if (!ptState) return; ptState.min = 0; ptClose(true); }
   function ptClose(save) {
     const pop = document.getElementById("ptPop"), st = ptState;
@@ -18193,19 +18174,118 @@
   // 점수를 보여주고, 플래너·일기는 allDaysData(이미 다 불러와 있음)를 이용해 클라이언트에서 바로
   // "작성한 날 수"를 계산해서 보여준다(별도 서버 호출 불필요). 시험 통계는 아직 오답노트 기능
   // 자체가 준비중이라 다른 시험 관련 페이지와 같은 "준비중입니다" 안내만 보여준다.
-  let currentCumTab = "all";
+  let currentCumTab = "diary";
   function switchCumTab(tab) {
     currentCumTab = tab;
-    document.querySelectorAll("#cumSubtabs .reports-subtab-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-    const ymPicker = document.getElementById("ymPicker");
-    const wrap = document.getElementById("day-list-wrap");
-    if (tab === "exam") {
-      if (ymPicker) ymPicker.style.display = "none";
-      if (wrap) wrap.innerHTML = '<p class="hub-coming-soon">준비중입니다</p>';
-      return;
-    }
-    if (ymPicker) ymPicker.style.display = "";
-    if (currentCumYm) renderCumWeekList(currentCumYm);
+    document.querySelectorAll("#cumSubtabs .rec-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    document.getElementById("recPaneDiary").hidden = tab !== "diary";
+    document.getElementById("recPaneMemo").hidden = tab !== "memo";
+    document.getElementById("recPaneExam").hidden = tab !== "exam";
+    if (tab === "diary" && currentCumYm) renderCumWeekList(currentCumYm);
+    if (tab === "memo") recMemoLoad();
+    if (tab === "exam") { recExamRender(); mexPullAndRefresh(true); }
+  }
+
+  // ── 학습 기록 › 과목별 메모: 과목 이름은 학생이 정하고, 날짜 없이 쭉 쌓는다(서버에 저장) ──
+  const recMemo = { loaded: false, subjects: [], active: "", adding: false };
+  function recMemoLoad() {
+    const body = document.getElementById("recMemoBody");
+    if (!recMemo.loaded) body.innerHTML = '<div class="rec-empty">불러오는 중...</div>';
+    planApi({ action: "memo_list" }).then(r => {
+      if (!r || !r.ok) throw new Error((r && r.error) || "load failed");
+      recMemo.subjects = r.subjects || []; recMemo.loaded = true;
+      if (!recMemo.subjects.some(s => s.name === recMemo.active)) recMemo.active = recMemo.subjects.length ? recMemo.subjects[0].name : "";
+      recMemoRender();
+    }).catch(err => { console.error(err); body.innerHTML = '<div class="rec-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }
+  function recMemoCur() { return recMemo.subjects.find(s => s.name === recMemo.active) || null; }
+  function recMemoRender() {
+    const chips = document.getElementById("recMemoChips"), body = document.getElementById("recMemoBody");
+    chips.innerHTML = recMemo.subjects.map(s => '<button type="button" class="rec-chip' + (s.name === recMemo.active ? " on" : "") + '" data-name="' + escapeHtml(s.name) + '" onclick="recMemoPick(this.dataset.name)">' + escapeHtml(s.name) + '</button>').join("") +
+      (recMemo.adding
+        ? '<span class="rec-chip-form"><input id="recSubInput" maxlength="12" placeholder="과목 이름" autocomplete="off" onkeydown="if(event.key===\'Enter\'){recMemoAddSubject();}else if(event.key===\'Escape\'){recMemo.adding=false;recMemoRender();}"><button type="button" onclick="recMemoAddSubject()">추가</button></span>'
+        : '<button type="button" class="rec-chip add" onclick="recMemoAddOpen()">+ 과목 추가</button>');
+    const cur = recMemoCur();
+    if (!cur) { body.hidden = false; body.innerHTML = '<div class="rec-empty">+ 과목 추가를 눌러 원하는 과목 이름을 만들어 보세요.<br>공부하면서 깨달은 점을 한 줄씩 쌓아 둘 수 있어요.</div>'; return; }
+    body.innerHTML = '<div class="rec-memo-add"><input id="recMemoInput" maxlength="300" autocomplete="off" placeholder="' + escapeHtml(cur.name) + ' 메모를 한 줄 적고 Enter" onkeydown="if(event.key===\'Enter\')recMemoAdd()"><button type="button" onclick="recMemoAdd()">추가</button></div>' +
+      (cur.memos.length ? cur.memos.map(m => '<div class="rec-memo-row" data-id="' + m.id + '"><span class="rec-dot"></span><span class="rec-memo-text" title="눌러서 고치기" onclick="recMemoEdit(' + m.id + ')">' + escapeHtml(m.text) + '</span><button type="button" class="rec-x" onclick="recMemoDel(' + m.id + ')" aria-label="메모 삭제">×</button></div>').join("") : '<div class="rec-empty">아직 메모가 없어요. 위 칸에 한 줄 적어 보세요.</div>') +
+      '<div class="rec-subdel"><button type="button" onclick="recMemoDelSubject()">이 과목 삭제</button></div>';
+  }
+  function recMemoPick(name) { recMemo.active = name; recMemo.adding = false; recMemoRender(); }
+  function recMemoAddOpen() { recMemo.adding = true; recMemoRender(); const el = document.getElementById("recSubInput"); if (el) el.focus(); }
+  function recMemoAddSubject() {
+    const el = document.getElementById("recSubInput"), name = el ? el.value.replace(/\s+/g, " ").trim().slice(0, 12) : "";
+    if (!name) { showToast("과목 이름을 적어 주세요"); return; }
+    if (recMemo.subjects.some(s => s.name === name)) { recMemo.active = name; recMemo.adding = false; recMemoRender(); return; }
+    planApi({ action: "memo_subject_add", name: name }).then(r => {
+      if (!r || !r.ok) throw new Error((r && r.error) || "add failed");
+      recMemo.subjects.push({ name: r.name || name, memos: [] }); recMemo.active = r.name || name; recMemo.adding = false; recMemoRender();
+      const inp = document.getElementById("recMemoInput"); if (inp) inp.focus();
+    }).catch(err => { console.error(err); showToast(err.message && err.message.indexOf("과목은") === 0 ? err.message : "과목을 만들지 못했어요"); });
+  }
+  function recMemoAdd() {
+    const cur = recMemoCur(), inp = document.getElementById("recMemoInput");
+    if (!cur || !inp) return;
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.disabled = true;
+    planApi({ action: "memo_add", subject: cur.name, text: text }).then(r => {
+      if (!r || !r.ok) throw new Error((r && r.error) || "add failed");
+      cur.memos.unshift({ id: r.id, text: text.slice(0, 300) }); recMemoRender();
+      const n = document.getElementById("recMemoInput"); if (n) n.focus();
+    }).catch(err => { console.error(err); inp.disabled = false; showToast(err.message && err.message.indexOf("메모는") === 0 ? err.message : "메모를 저장하지 못했어요"); });
+  }
+  function recMemoDel(id) {
+    const cur = recMemoCur(); if (!cur) return;
+    const before = cur.memos.slice();
+    cur.memos = cur.memos.filter(m => m.id !== id); recMemoRender();
+    planApi({ action: "memo_delete", id: id }).then(r => { if (!r || !r.ok) throw new Error("del failed"); })
+      .catch(err => { console.error(err); cur.memos = before; recMemoRender(); showToast("지우지 못했어요"); });
+  }
+  function recMemoEdit(id) {
+    const cur = recMemoCur(), m = cur && cur.memos.find(x => x.id === id);
+    const row = document.querySelector('#recMemoBody .rec-memo-row[data-id="' + id + '"]');
+    if (!m || !row || row.querySelector("input")) return;
+    const span = row.querySelector(".rec-memo-text"), inp = document.createElement("input");
+    inp.className = "rec-memo-edit"; inp.maxLength = 300; inp.value = m.text;
+    span.replaceWith(inp); inp.focus(); inp.select();
+    let done = false;
+    const finish = save => {
+      if (done) return; done = true;
+      const text = inp.value.trim();
+      if (!save || !text || text === m.text) { recMemoRender(); return; }
+      const before = m.text; m.text = text.slice(0, 300); recMemoRender();
+      planApi({ action: "memo_edit", id: id, text: text }).then(r => { if (!r || !r.ok) throw new Error("edit failed"); })
+        .catch(err => { console.error(err); m.text = before; recMemoRender(); showToast("고치지 못했어요"); });
+    };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); finish(true); } else if (e.key === "Escape") finish(false); });
+    inp.addEventListener("blur", () => finish(true));
+  }
+  function recMemoDelSubject() {
+    const cur = recMemoCur(); if (!cur) return;
+    if (!confirm("'" + cur.name + "' 과목과 그 메모를 모두 지울까요? 되돌릴 수 없어요.")) return;
+    planApi({ action: "memo_subject_delete", name: cur.name }).then(r => {
+      if (!r || !r.ok) throw new Error("del failed");
+      recMemo.subjects = recMemo.subjects.filter(s => s.name !== cur.name); recMemo.active = recMemo.subjects.length ? recMemo.subjects[0].name : ""; recMemoRender();
+    }).catch(err => { console.error(err); showToast("지우지 못했어요"); });
+  }
+
+  // ── 학습 기록 › 모의고사: 기록 목록(누르면 점수 · 랩타임 · 회고) ──
+  function recExamRender() {
+    const el = document.getElementById("recExamBody"); if (!el) return;
+    const list = mexLoadExams().slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0));
+    const top = '<div class="rec-exam-top"><button type="button" onclick="mexGoList(\'mock\')">점수 추이 · 새로 기록하기 ›</button></div>';
+    if (!list.length) { el.innerHTML = top + '<div class="rec-empty">아직 모의고사 기록이 없어요.<br>시험 시뮬레이션을 마치고 기록하면 여기에 쌓여요.</div>'; return; }
+    el.innerHTML = top + list.map(e => {
+      const score = e.scoreMine ? escapeHtml(e.scoreMine) + (e.scoreMax ? " / " + escapeHtml(e.scoreMax) : "") + "점" : "미채점";
+      const has = !!((e.retro && (e.retro.learned || e.retro.improve)) || false);
+      return '<button type="button" class="rec-exam-row" data-id="' + escapeHtml(e.id) + '" onclick="recOpenExam(this.dataset.id)"><span class="d">' + escapeHtml(e.date || "") + '</span><span class="t">' + ((e.category || "mock") === "naeshin" ? '<em>내신</em>' : "") + escapeHtml([e.subject, e.title].filter(Boolean).join(" · ")) + '</span><span class="s">' + score + '</span><span class="r' + (has ? " on" : "") + '">' + (has ? "회고 있음" : "회고 없음") + '</span><span class="a">›</span></button>';
+    }).join("");
+  }
+  function recOpenExam(id) {
+    const exam = mexLoadExams().find(e => e.id === id); if (!exam) return;
+    mexCategory = exam.category || "mock"; mexSubjectFilter = "all";
+    go("mexlist"); mexOpenDetail(id);
   }
   function selectYearMonth(ym) {
     document.querySelectorAll(".ym-month-col").forEach(b => b.classList.toggle("active", b.dataset.ym === ym));
@@ -19716,97 +19796,104 @@
     return "mexExams_" + (localStorage.getItem("holoStudentId") || "guest");
   }
 
-  // ── [임시] 디자인 점검용 예시 데이터: 테스트 계정(holo-test)으로 로그인했을 때만, 모의고사 기록 3개를 한 번 자동으로 넣는다.
-  // 디자인 · 퀄리티 점검이 끝나면 이 블록(mexDemoSeedOnce)과 mexLoadExams 안의 호출 한 줄을 지운다. 내용은 모두 지어낸 것이다.
-  function mexDemoSeedOnce() {
-    let sid = "";
-    try { sid = localStorage.getItem("holoStudentId") || ""; } catch (e) { return; }
-    if (sid !== "holo-test") return;
-    const flag = "mexDemoSeeded_v3_" + sid;
-    try { if (localStorage.getItem(flag)) return; } catch (e) { return; }
-    const at = d => new Date(d + "T21:30:00+09:00").getTime();
-    const mkAnswers = (n, wrong) => Array.from({ length: n }, (_, i) => wrong.indexOf(i + 1) >= 0 ? "wrong" : "correct");
-    const korTitles = ["화법과 언어 (10문항)", "독서와 작문 (20문항)", "문학 (15문항)"];
-    const korSecs = [[120, 95, 140, 110, 100, 115], [560, 520, 610, 470, 540], [330, 390, 360, 420]];
-    const korGroups = korTitles.map((ti, g) => ({ title: ti, cols: 2, items: korSecs[g].map((s, i) => ({ label: "지문 " + (i + 1), sec: s })) }));
-    const korTimes = []; korGroups.forEach(g => g.items.forEach(it => korTimes.push({ label: g.title.replace(/\s*\(\d+문항\)\s*$/, "").trim() + " " + it.label, sec: it.sec })));
-    const mathSecs = [35, 40, 52, 48, 60, 75, 70, 85, 90, 110, 95, 120, 140, 130, 150, 210, 190, 230, 260, 245, 300, 340, 410, 380, 450, 520, 480, 560, 600, 540];
-    const mathGroups = [{ title: "수학 (30문항)", cols: 4, items: mathSecs.map((s, i) => ({ label: "문제 " + (i + 1), sec: s })) }];
-    const mathTimes = mathGroups[0].items.map(it => ({ label: "수학 " + it.label, sec: it.sec }));
-
-    const exMath = {
-      id: "mex_demo_math_sep", title: "9월 모평 수학 (집에서 풀기)", periodLabel: "9월 모평", subject: "수학", count: 30, date: "2026-09-02", category: "mock",
-      scoreMax: "100", scoreMine: "84", answers: mkAnswers(30, [15, 21, 22, 29]),
-      passageTimes: mathTimes, passageTimeGroups: mathGroups,
-      wrongNotes: {
-        15: { kind: "wrong", reason: "mistake", reasonCustom: "", q1: "삼각함수 그래프의 주기를 구한 뒤 대입하는 마지막 단계", q2: "주기를 2π/3으로 쓰고 식에 넣을 때 분모를 반대로 넣어 계산했다.", q3: "주기 = 2π/|b| 이므로 b=3이면 2π/3. 그래프에서 한 주기가 지나는 구간을 먼저 표시한 뒤 값을 읽는다.", q4: "공식에 대입하기 전에 그래프를 먼저 그려서 주기를 눈으로 확인한다." },
-        21: { kind: "wrong", reason: "concept", reasonCustom: "", q1: "미분계수의 정의와 접선의 기울기를 연결하는 부분", q2: "접점의 x좌표를 모르는 상태에서 바로 기울기를 대입하려고 했다.", q3: "접점을 (t, f(t))로 두고 f'(t)=기울기 조건을 세운 뒤 t를 구한다.", q4: "접선 문제는 접점을 문자로 놓는 것부터 시작한다." },
-        22: { kind: "wrong", reason: "time", reasonCustom: "", q1: "", q2: "앞 문제에서 시간을 많이 써서 풀이를 끝까지 하지 못했다.", q3: "", q4: "21번 이후는 7분 안에 못 풀면 표시만 하고 넘어간다." },
-        18: { kind: "extra", reason: "comprehension", reasonCustom: "", q1: "조건 (가), (나)를 동시에 써야 하는 문제", q2: "찍어서 맞힌 문제라 풀이 과정이 불확실했다.", q3: "(가)에서 함수의 형태를 정하고 (나)로 상수를 정하는 순서였다.", q4: "조건이 두 개일 때는 번호를 붙여 하나씩 처리한다." },
-      },
-      reflectionExtraNums: [18],
-      feedback: {
-        q1: "계산 실수가 몇 개 있었지만 전체적으로 6월보다 안정적이었다. 시험 중간에 손이 떨리는 느낌은 없었다.",
-        q2: "21, 22번에서 시간이 가장 부족했다. 21번을 너무 오래 붙잡아서 22번을 풀 시간이 없었다.",
-        q3: "객관식 앞부분(1~14번)을 빠르게 푼 전략이 잘 맞았다. 12분 정도 남겨서 검산할 수 있었다.",
-        q4: "고난도 문제를 붙잡는 시간 한도를 정하고, 쉬운 문제의 계산 검산 습관을 들이고 싶다.",
-        free: "다음 모의고사까지 계산 실수 노트를 따로 만들어 보려고 한다.",
-      },
-      feedbackSubmitted: null, reflectionSubmitted: null,
-    };
-    exMath.feedbackSubmitted = { at: at("2026-09-04"), data: JSON.parse(JSON.stringify(exMath.feedback)) };
-    exMath.reflectionSubmitted = { at: at("2026-09-04"), wrongNotes: JSON.parse(JSON.stringify(exMath.wrongNotes)), extraNums: [18] };
-
-    const exKorSep = {
-      id: "mex_demo_kor_sep", title: "9월 모평 국어 (학원 모의)", periodLabel: "9월 모평", subject: "국어", count: 45, date: "2026-09-02", category: "mock",
-      scoreMax: "100", scoreMine: "86", answers: mkAnswers(45, [14, 19, 27, 33, 41]),
-      passageTimes: korTimes, passageTimeGroups: korGroups,
-      wrongNotes: {
-        14: { kind: "wrong", reason: "comprehension", reasonCustom: "", q1: "화법 지문에서 발표자의 의도와 청중 반응을 구분하는 문제", q2: "청중이 한 말을 발표자의 입장으로 착각했다.", q3: "선지의 주어가 발표자인지 청중인지 먼저 표시하고 지문에서 해당 발화를 찾는다.", q4: "화법 문제는 누구의 말인지 동그라미 치고 시작한다." },
-        27: { kind: "wrong", reason: "concept", reasonCustom: "", q1: "독서 지문의 '전제'와 '결론'을 구분하는 부분", q2: "지문에서 근거로 쓰인 문장을 결론으로 보고 선지를 골랐다.", q3: "'따라서', '그러므로' 앞뒤를 나눠 전제와 결론을 표시하면 선지가 갈린다.", q4: "연결어에 밑줄을 긋고 글의 구조를 한 줄로 요약한 뒤 선지를 본다." },
-        33: { kind: "wrong", reason: "custom", reasonCustom: "보기 해석 오류", q1: "문학 〈보기〉를 작품에 적용하는 문제", q2: "〈보기〉의 관점을 기억하지 않고 작품의 느낌만으로 답을 골랐다.", q3: "〈보기〉에서 핵심 관점 한 줄을 뽑고, 선지가 그 관점과 맞는지만 확인한다.", q4: "〈보기〉를 읽고 한 줄로 요약해서 문제 옆에 적어 둔다." },
-        22: { kind: "extra", reason: "time", reasonCustom: "", q1: "", q2: "맞혔지만 시간이 너무 오래 걸렸다.", q3: "", q4: "독서 지문은 문단별 중심 문장에만 먼저 표시한다." },
-      },
-      reflectionExtraNums: [22],
-      feedback: {
-        q1: "6월보다 독서 지문이 훨씬 읽혔고 시간 배분도 안정적이었다. 문학이 끝나고 8분 남았다.",
-        q2: "독서 세 번째 지문(과학 기술)에서 가장 시간이 걸렸다. 용어가 낯설어서 문단을 두 번 읽었다.",
-        q3: "문단마다 중심 문장에 밑줄을 긋고 선지를 지문과 대응해서 확인한 전략이 잘 맞았다.",
-        q4: "〈보기〉가 있는 문학 문제의 정확도를 올리고 싶다. 화법 문제의 발화 주체 구분도 연습하겠다.",
-        free: "",
-      },
-      feedbackSubmitted: null, reflectionSubmitted: null,
-    };
-    exKorSep.feedbackSubmitted = { at: at("2026-09-03"), data: JSON.parse(JSON.stringify(exKorSep.feedback)) };
-    exKorSep.reflectionSubmitted = { at: at("2026-09-03"), wrongNotes: JSON.parse(JSON.stringify(exKorSep.wrongNotes)), extraNums: [22] };
-
-    const exKorJun = {
-      id: "mex_demo_kor_jun", title: "6월 모평 국어", periodLabel: "6월 모평", subject: "국어", count: 45, date: "2026-06-04", category: "mock",
-      scoreMax: "100", scoreMine: "78", answers: new Array(45).fill("unrated"), passageTimes: null, passageTimeGroups: null, manualEntry: true,
-      wrongNotes: {
-        31: { kind: "wrong", reason: "time", reasonCustom: "", q1: "", q2: "독서에서 시간을 너무 써서 문학을 급하게 풀었다.", q3: "", q4: "독서는 지문당 10분을 넘기지 않는다." },
-      },
-      reflectionExtraNums: [],
-      feedback: { q1: "독서 파트에서 시간이 부족해서 마지막 문학 지문을 거의 읽지 못했다.", q2: "독서 두 번째 지문(인문)에서 15분 넘게 사용했다.", q3: "화법과 언어는 빠르고 정확하게 풀었다.", q4: "독서 지문마다 시간 한도를 정하고 문학부터 푸는 순서도 시도해 보겠다.", free: "" },
-      feedbackSubmitted: null, reflectionSubmitted: null,
-    };
-    exKorJun.feedbackSubmitted = { at: at("2026-06-05"), data: JSON.parse(JSON.stringify(exKorJun.feedback)) };
-
-    try {
-      const key = "mexExams_" + sid;
-      const old = JSON.parse(localStorage.getItem(key) || "[]");
-      const keep = (Array.isArray(old) ? old : []).filter(e => !/^mex_demo_/.test(e.id));
-      localStorage.setItem(key, JSON.stringify([exMath, exKorSep, exKorJun].concat(keep)));
-      localStorage.setItem(flag, "1");
-    } catch (e) {}
-  }
-  function mexLoadExams() {
-    mexDemoSeedOnce(); // [임시] 디자인 점검용 예시 데이터(테스트 계정만)
-    try { return JSON.parse(localStorage.getItem(mexStorageKey()) || "[]"); } catch (e) { return []; }
-  }
+  // ── 모의고사 기록 보관 ──
+  // 이 기기에는 작업용 사본을 두고, 서버에 원본을 올려 둔다(기기를 바꿔도 보이고 선생님도 볼 수 있다).
+  // 서버로 올리는 건 쓴 뒤 잠깐 있다가 몰아서 하고, 실패하면 다음 기회(목록을 열 때 · 인터넷이 다시 연결될 때)에 다시 보낸다.
+  const mexSync = { busy: false, timer: null, lastPull: 0 };
+  function mexQueueKey() { return "mexQueue_" + (localStorage.getItem("holoStudentId") || "guest"); }
+  function mexQueueGet() { try { const q = JSON.parse(localStorage.getItem(mexQueueKey()) || "{}"); return { dels: Array.isArray(q.dels) ? q.dels : [] }; } catch (e) { return { dels: [] }; } }
+  function mexQueueSet(q) { try { localStorage.setItem(mexQueueKey(), JSON.stringify(q)); } catch (e) {} }
+  function mexRaw() { try { const a = JSON.parse(localStorage.getItem(mexStorageKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function mexLoadExams() { return mexRaw().filter(e => e && e.id && !/^mex_demo_/.test(e.id)); }
+  const mexComparable = e => { const c = Object.assign({}, e); delete c.updatedAt; delete c._srv; return JSON.stringify(c); };
   function mexSaveExams(list) {
+    const old = {}; mexRaw().forEach(e => { if (e && e.id) old[e.id] = e; });
+    const now = Date.now(), ids = {};
+    list.forEach(e => {
+      ids[e.id] = true;
+      const o = old[e.id];
+      if (!o) { e.updatedAt = now; return; }
+      e._srv = o._srv;
+      e.updatedAt = mexComparable(o) === mexComparable(e) ? (o.updatedAt || 0) : now; // 바뀐 것만 새로 올린다
+    });
+    const q = mexQueueGet();
+    Object.keys(old).forEach(id => { if (!ids[id] && old[id]._srv && q.dels.indexOf(id) < 0) q.dels.push(id); }); // 서버에 올라간 기록을 지웠으면 서버에서도 지운다
+    q.dels = q.dels.filter(id => !ids[id]);
+    mexQueueSet(q);
     localStorage.setItem(mexStorageKey(), JSON.stringify(list));
+    mexSyncSoon();
   }
+  function mexSyncSoon() {
+    clearTimeout(mexSync.timer);
+    mexSync.timer = setTimeout(mexSyncFlush, 1500);
+  }
+  async function mexSyncFlush() {
+    if (!localStorage.getItem("holoStudentId") || mexSync.busy) return;
+    mexSync.busy = true;
+    let progress = false;
+    try {
+      // 이전 버전에서 만든 기록에는 수정 시각이 없다 — 올리기 전에 한 번만 찍어 둔다(안 그러면 올릴 때마다 새 시각이 붙어 계속 다시 올라간다)
+      const raw = mexRaw();
+      if (raw.some(x => x && x.id && !x.updatedAt)) { raw.forEach(x => { if (x && x.id && !x.updatedAt) x.updatedAt = Date.now(); }); try { localStorage.setItem(mexStorageKey(), JSON.stringify(raw)); } catch (e) {} }
+      for (const id of mexQueueGet().dels.slice()) {
+        const r = await planApi({ action: "mex_exam_delete", examId: id });
+        if (!(r && r.ok)) break;
+        const q = mexQueueGet(); q.dels = q.dels.filter(x => x !== id); mexQueueSet(q); progress = true;
+      }
+      for (const e of mexLoadExams()) {
+        if (e._srv && e._srv >= (e.updatedAt || 0)) continue; // 이미 올라간 기록
+        const data = Object.assign({}, e); delete data._srv;
+        for (const k of ["wrongNotes", "reflectionExtraNums", "reflectionSubmitted", "feedbackSubmitted"]) delete data[k]; // 없앤 성찰 노트는 서버로 올리지 않는다
+        if (!data.retro && data.feedback && (data.feedback.q3 || data.feedback.q4)) data.retro = { learned: data.feedback.q3 || "", improve: data.feedback.q4 || "" }; // 예전 피드백은 회고로 옮겨서 올린다
+        const r = await planApi({ action: "mex_exam_save", examId: e.id, data: data, updatedAt: e.updatedAt });
+        if (!(r && r.ok)) continue;
+        progress = true;
+        const list = mexRaw(), x = list.find(y => y.id === e.id);
+        if (x && x.updatedAt === e.updatedAt) { x._srv = e.updatedAt; try { localStorage.setItem(mexStorageKey(), JSON.stringify(list)); } catch (err) {} }
+      }
+    } catch (err) { console.error(err); }
+    mexSync.busy = false;
+    if (progress && mexLoadExams().some(e => !e._srv || e._srv < (e.updatedAt || 0))) mexSyncSoon(); // 올리는 사이 또 바뀐 것
+  }
+  // 서버의 기록을 가져와 합친다: 이 기기에 없는 것은 추가, 서버가 더 새로우면 서버 것으로, 다른 기기에서 지운 것은 지운다
+  async function mexPull(force) {
+    if (!localStorage.getItem("holoStudentId")) return false;
+    if (!force && Date.now() - mexSync.lastPull < 60000) return false;
+    mexSync.lastPull = Date.now();
+    let r = null;
+    try { r = await planApi({ action: "mex_exam_list" }); } catch (e) { return false; }
+    if (!r || !r.ok || !Array.isArray(r.exams)) return false;
+    const q = mexQueueGet(), srv = {}, mine = {};
+    r.exams.forEach(x => { srv[x.id] = x; });
+    const local = mexLoadExams(), out = [];
+    let changed = false;
+    local.forEach(e => {
+      mine[e.id] = true;
+      const s = srv[e.id];
+      if (!s) { if (e._srv && !(e.updatedAt > e._srv)) { changed = true; return; } out.push(e); return; } // 다른 기기에서 지운 기록
+      if (s.updatedAt > (e.updatedAt || 0) && s.updatedAt > (e._srv || 0)) { const d = s.data; d.id = s.id; d.updatedAt = s.updatedAt; d._srv = s.updatedAt; out.push(d); changed = true; }
+      else out.push(e);
+    });
+    r.exams.forEach(s => {
+      if (mine[s.id] || q.dels.indexOf(s.id) >= 0) return;
+      const d = s.data; d.id = s.id; d.updatedAt = s.updatedAt; d._srv = s.updatedAt; out.push(d); changed = true;
+    });
+    if (changed) {
+      out.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0));
+      try { localStorage.setItem(mexStorageKey(), JSON.stringify(out)); } catch (e) {}
+    }
+    mexSyncSoon(); // 이 기기에만 있는 기록은 올린다
+    return changed;
+  }
+  function mexPullAndRefresh(force) {
+    mexPull(force).then(changed => {
+      if (!changed) return;
+      if (currentView === "mexlist" && !mexCurrentExam) mexRenderList();
+      if (currentView === "cumulative" && currentCumTab === "exam") recExamRender();
+      homeRecRender();
+    }).catch(err => console.error(err));
+  }
+  window.addEventListener("online", () => { mexSyncSoon(); });
 
   function initMockExam() {
     mexRenderDday();
@@ -19933,8 +20020,8 @@
   }
   function initMexlist() {
     const label = mexCategory === "naeshin" ? "내신" : "모의고사";
-    document.getElementById("mexlistTitle").textContent = label + " 관리하기";
-    document.getElementById("viewTitle").textContent = label + " 관리하기";
+    document.getElementById("mexlistTitle").textContent = label + " 기록";
+    document.getElementById("viewTitle").textContent = label + " 기록";
     document.getElementById("mexNewBtn").textContent = "+ 새 " + label + " 직접 입력하기";
     document.getElementById("mexSubjectFilterBtn").textContent = "과목 선택하기";
     document.getElementById("mexSubtabAnalysisBtn").textContent = "내 " + label + " 분석하기";
@@ -19946,7 +20033,7 @@
     mexCloseNewExamPopup();
     mexShowSubtab("analysis");
     mexRenderList();
-    mexRetryUnsyncedSubmissions();
+    mexPullAndRefresh(); mexSyncSoon();
   }
   // 모의고사 관리하기 안의 "분석하기"/"기록 살펴보기" 탭 전환 — 모의고사·내신 어느 카테고리든
   // 들어올 때마다 분석 탭을 기본으로 보여준다.
@@ -20168,10 +20255,6 @@
   function mexAnRemove(name) { mexAnSave(mexAnShown().filter(n => n !== name)); mexRenderAnalysis(); }
   function mexAnAdd(name) { const a = mexAnShown(); if (a.indexOf(name) < 0) a.push(name); mexAnSave(a); mexAnAddOpen = false; mexRenderAnalysis(); }
   function mexAnToggleAdd() { mexAnAddOpen = !mexAnAddOpen; mexRenderAnalysis(); }
-  function mexReasonLabel(note) {
-    if (note.reason === "custom" || note.reason === "etc") return (note.reasonCustom || "").trim() || "기타(직접 입력)";
-    return (MEX_WRONGNOTE_REASONS.find(r => r.value === note.reason) || {}).label || note.reason;
-  }
   function mexRenderAnalysis() {
     if (mexCategory === "naeshin") return mexRenderAnalysisLegacy();
     const el = document.getElementById("mexAnalysisCard");
@@ -20184,19 +20267,11 @@
       const list = exams.filter(e => e.subject === sub.name).slice().sort((a, b) => a.date.localeCompare(b.date));
       const pts = list.filter(e => e.scoreMine !== "" && e.scoreMine != null && Number(e.scoreMax) > 0)
         .map(e => ({ id: e.id, value: Math.round(Number(e.scoreMine) / Number(e.scoreMax) * sub.full * 10) / 10 }));
-      const cnt = {};
-      list.forEach(e => Object.values(e.wrongNotes || {}).forEach(n => {
-        if (!n || !n.reason) return;
-        const l = mexReasonLabel(n); cnt[l] = (cnt[l] || 0) + 1;
-      }));
-      const top = Object.keys(cnt).map(l => ({ l: l, c: cnt[l] })).sort((a, b) => b.c - a.c).slice(0, 3);
       const avg = pts.length ? Math.round(pts.reduce((s, p) => s + p.value, 0) / pts.length * 10) / 10 : null;
       return '<div class="mex-an5-box">' +
         '<div class="mex-an5-name"><b>' + sub.name + '</b><span>' + sub.full + '점 만점 환산</span></div>' +
         '<div class="mex-an5-avg">' + (avg === null ? '<em>기록 없음</em>' : avg + '<small>점 · 평균 ' + pts.length + '회</small>') + '</div>' +
         '<div class="mex-an5-chart">' + (pts.length ? mexScoreChartHtml(pts) : '') + '</div>' +
-        '<div class="mex-an5-lab">오답 원인 TOP 3</div>' +
-        '<ol class="mex-an5-reasons">' + (top.length ? top.map(t => '<li><span>' + escapeHtml(t.l) + '</span><b>' + t.c + '회</b></li>').join("") : '<li class="none">기록 없음</li>') + '</ol>' +
       '</div>';
     }).join("") + addCell + '</div>';
   }
@@ -20215,27 +20290,6 @@
       return { subject, scored };
     }).filter(t => t.scored.length >= MEX_ANALYSIS_MIN_COUNT);
 
-    // 미리 정해진 오답 원인(개념 부족 등)은 종류별로 묶고, "직접 입력"은 실제로 적은 문구별로
-    // 따로 세서 보여준다 — 뭉뚱그려 "기타"로 합치면 어떤 문제가 반복되는지 알 수 없기 때문.
-    const reasonCount = {};
-    exams.forEach(e => {
-      Object.values(e.wrongNotes || {}).forEach(note => {
-        if (!note || !note.reason) return;
-        let key, label;
-        if (note.reason === "custom" || note.reason === "etc") {
-          const text = (note.reasonCustom || "").trim();
-          key = "custom:" + (text || "(미입력)");
-          label = text || "기타(직접 입력)";
-        } else {
-          key = note.reason;
-          label = (MEX_WRONGNOTE_REASONS.find(r => r.value === note.reason) || {}).label || note.reason;
-        }
-        if (!reasonCount[key]) reasonCount[key] = { label, count: 0 };
-        reasonCount[key].count++;
-      });
-    });
-    const reasonEntries = Object.values(reasonCount).sort((a, b) => b.count - a.count);
-
     const timeTrends = Object.keys(bySubject).map(subject => {
       const timed = bySubject[subject]
         .slice().sort((a, b) => a.date.localeCompare(b.date))
@@ -20244,8 +20298,8 @@
       return { subject, timed };
     }).filter(t => t.timed.length >= MEX_ANALYSIS_MIN_COUNT);
 
-    if (!scoreTrends.length && !reasonEntries.length && !timeTrends.length) {
-      el.innerHTML = '<div class="mex-analysis-empty">모의고사를 기록하면 과목별 점수·풀이 시간과 자주 나오는 오답 원인을 여기서 분석해드려요.</div>';
+    if (!scoreTrends.length && !timeTrends.length) {
+      el.innerHTML = '<div class="mex-analysis-empty">모의고사를 기록하면 과목별 점수와 풀이 시간을 여기서 분석해드려요.</div>';
       return;
     }
 
@@ -20256,12 +20310,6 @@
           const avg = Math.round(t.scored.reduce((s, x) => s + x.value, 0) / t.scored.length);
           return mexTrendSubjectHtml(t.subject, t.scored, v => v + "점", "평균 " + avg + "점");
         }).join("") + '</div>';
-    }
-    if (reasonEntries.length) {
-      html += '<div class="mex-analysis-sec"><div class="mex-analysis-sec-title">⚠️ 나의 오답 원인 살펴보기</div>' +
-        '<div class="mex-analysis-reasons">' + reasonEntries.map(function (r) {
-          return '<div class="mex-analysis-reason-tile">' + escapeHtml(r.label) + '<span class="cnt">' + r.count + '회</span></div>';
-        }).join("") + '</div></div>';
     }
     if (timeTrends.length) {
       html += '<div class="mex-analysis-sec"><div class="mex-analysis-sec-title">⏱️ 과목별 풀이 시간 추이</div>' +
@@ -20281,6 +20329,7 @@
 
   let mexCurrentExam = null;
   function mexOpenDetail(examId) {
+    if (mexDraftTimer) mexPersistDraft();
     const exam = mexLoadExams().find(e => e.id === examId);
     if (!exam) return;
     mexCurrentExam = exam;
@@ -20312,14 +20361,7 @@
     const hasLap = !exam.manualEntry && groups.some(g => g.items.some(it => it.sec > 0));
     let totalSec = 0;
     groups.forEach(g => g.items.forEach(it => { if (it.sec > 0) totalSec += it.sec; }));
-    const fb = (exam.feedback && typeof exam.feedback === "object") ? exam.feedback : {};
-    const notes = exam.wrongNotes || {};
-    const nums = [...new Set([...(exam.reflectionExtraNums || []), ...Object.keys(notes).map(Number)])].sort((a, b) => a - b);
-    const reasonOf = note => {
-      if (note.reason === "custom" || note.reason === "etc") return note.reasonCustom || "직접 입력";
-      const r = MEX_WRONGNOTE_REASONS.find(x => x.value === note.reason);
-      return r ? r.label : "";
-    };
+    const retro = (exam.retro && typeof exam.retro === "object") ? exam.retro : {};
     const studentId = localStorage.getItem("holoStudentId") || "";
     const todayStr = getLocalDateKey();
     let html =
@@ -20335,7 +20377,7 @@
         '</div>' +
         '<div class="mexp-cover-footer">발급일 ' + esc(todayStr) + '</div>' +
       '</div>';
-    // 인쇄 구성: 표지 → 번호 구역(점수 추이 · 이번 시험 요약 · 전체 피드백 · 개별 문제 성찰 노트).
+    // 인쇄 구성: 표지 → 번호 구역(점수 추이 · 이번 시험 요약 · 시험 회고).
     // 구역은 중간에서 잘리지 않는다. 남은 자리에 안 들어가면 그 번호는 통째로 다음 쪽에서 시작한다.
     // 이전 기록이 없으면 점수 추이가 빠지고 번호는 1부터 이어진다.
     const sec = (no, text) => '<h2 class="mexp-sec"><i>' + no + '</i><span>' + esc(text) + '</span></h2>';
@@ -20352,26 +20394,8 @@
         '<div><span>응시 시간</span><b>' + (hasLap ? "총 " + formatDur(totalSec) : "기록 없음") + '</b></div>' +
       '</div>' +
       (hasLap ? '<div class="mexp-lapbox"><div class="mexp-lap-tab"><h3>랩타임</h3></div>' + mexPrintLapTableHtml(groups) + '</div>' : "")]);
-    sections.push([sec(++no, "이번 시험 전체 피드백") +
-      '<div class="mexp-fbbox">' +
-        qa("(1) 오늘 시험 전체적으로 어땠나요?", fb.q1) +
-        qa("(2) 시간이 가장 부족했거나 힘들었던 부분은 어디였고, 왜 그랬나요?", fb.q2) +
-        qa("(3) 이번 시험에서 잘 풀렸던 부분이나 전략은 무엇인가요?", fb.q3) +
-        qa("(4) 다음 시험까지 개선하고 싶은 부분은 무엇인가요?", fb.q4) +
-        qa("(5) 자유 기록", fb.free) +
-      '</div>']);
-    const noteBoxes = nums.map(n => {
-      const note = notes[n] || {};
-      const kind = note.kind === "wrong" ? "틀린 문제" : note.kind === "extra" ? "맞았지만 성찰 할 문제" : "";
-      const reason = reasonOf(note);
-      return '<div class="mexp-notebox"><div class="mexp-lap-tab"><h3>' + n + '번</h3><div class="mexp-tags">' +
-        (kind ? '<span>' + kind + '</span>' : '') + (reason ? '<span>오답 원인 <b>' + esc(reason) + '</b></span>' : '') + '</div></div>' +
-        qa("어떤 개념이나 포인트를 놓쳤나요?", note.q1) + qa("나의 잘못된 사고 과정", note.q2) +
-        qa("올바른 사고 과정", note.q3) + qa("다음엔 어떻게 접근할 건가요?", note.q4) + '</div>';
-    });
-    if (!noteBoxes.length) noteBoxes.push('<div class="mexp-notebox empty">작성된 성찰 노트가 없습니다.</div>');
-    noteBoxes[0] = sec(++no, "개별 문제 성찰 노트") + noteBoxes[0];
-    sections.push(noteBoxes);
+    sections.push([sec(++no, "시험 회고") +
+      '<div class="mexp-fbbox">' + qa("깨달은 점", retro.learned) + qa("보완할 점", retro.improve) + '</div>']);
     const pages = mexPaginate(sections);
     html += pages.map((page, i) => '<div class="' + (i < pages.length - 1 ? "mexp-page" : "mexp-last") + '">' + page + '</div>').join("");
     return html;
@@ -20444,9 +20468,6 @@
     if (list.filter(e => e.id !== exam.id).length === 0) return "";
     const pts = list.filter(e => e.scoreMine !== "" && e.scoreMine != null && Number(e.scoreMax) > 0)
       .map(e => ({ id: e.id, value: Math.round(Number(e.scoreMine) / Number(e.scoreMax) * sub.full * 10) / 10 }));
-    const cnt = {};
-    list.forEach(e => Object.values(e.wrongNotes || {}).forEach(n => { if (!n || !n.reason) return; const l = mexReasonLabel(n); cnt[l] = (cnt[l] || 0) + 1; }));
-    const top = Object.keys(cnt).map(l => ({ l: l, c: cnt[l] })).sort((a, b) => b.c - a.c).slice(0, 3);
     const avg = pts.length ? Math.round(pts.reduce((s, p) => s + p.value, 0) / pts.length * 10) / 10 : null;
     const mine = pts.find(p => p.id === exam.id);
     const num = (v, none) => v === null ? '<b class="none">' + none + '</b>' : '<b>' + v + '<em>점</em></b>';
@@ -20460,8 +20481,6 @@
       '<div class="mexp-tr-main">' +
         '<div class="mexp-tr-note">' + sub.full + '점 만점 환산 · 이 시험까지의 기록</div>' +
         (pts.length ? mexPrintChartHtml(pts, sub.full, dates) : '') +
-        '<div class="mexp-top3"><div class="mex-an5-lab">오답 원인 TOP 3</div>' +
-        '<ol class="mex-an5-reasons">' + (top.length ? top.map(t => '<li><span>' + escapeHtml(t.l) + '</span><b>' + t.c + '회</b></li>').join("") : '<li class="none">기록 없음</li>') + '</ol></div>' +
       '</div></div></div>';
   }
   // 인쇄용 그래프: 가로 눈금선 + 점수 눈금 + 점 위 점수 + 아래 날짜. 눈금 범위는 기록의 최저·최고 점수에 맞춘다.
@@ -20585,171 +20604,27 @@
   // 문제를 다시 베끼는 게 아니라 "왜 틀렸는지·어떻게 풀었어야 했는지"를 남기는 게 핵심이라는
   // 오답노트 작성법 리서치를 참고해 설계함. 한 번에 한 문제씩만 작성란을 보여주고(위쪽 번호
   // 칩에서 고르는 방식), 맞은 문제도 번호를 직접 추가해 성찰을 남길 수 있게 확장함.
-  // 피드백도 공부일기와 같은 구조화된 질문 방식 — 자유 서술(free)만 선택, 나머지 4문항은 필수.
-  const MEX_FEEDBACK_REQUIRED_FIELDS = [
-    { id: "mexFeedbackQ1", num: "1" },
-    { id: "mexFeedbackQ2", num: "2" },
-    { id: "mexFeedbackQ3", num: "3" },
-    { id: "mexFeedbackQ4", num: "4" },
-  ];
-  function mexLoadFeedbackFields(exam) {
-    const fb = (exam.feedback && typeof exam.feedback === "object") ? exam.feedback : {};
-    document.getElementById("mexFeedbackQ1").value = fb.q1 || "";
-    document.getElementById("mexFeedbackQ2").value = fb.q2 || "";
-    document.getElementById("mexFeedbackQ3").value = fb.q3 || "";
-    document.getElementById("mexFeedbackQ4").value = fb.q4 || "";
-    document.getElementById("mexFeedbackFree").value = fb.free || "";
+  // ── 시험 회고: 깨달은 점 · 보완할 점. 쓰는 대로 저장하고, 서버로도 올라간다 ──
+  function mexLoadRetro(exam) {
+    let r = (exam.retro && typeof exam.retro === "object") ? exam.retro : null;
+    if (!r) { // 예전 '시험 피드백'을 쓴 기록은 비슷한 두 문항(잘 풀린 부분 · 개선할 부분)을 옮겨서 보여 준다
+      const fb = (exam.feedback && typeof exam.feedback === "object") ? exam.feedback : {};
+      r = { learned: fb.q3 || "", improve: fb.q4 || "" };
+    }
+    document.getElementById("mexRetroLearned").value = r.learned || "";
+    document.getElementById("mexRetroImprove").value = r.improve || "";
   }
-  const MEX_WRONGNOTE_REASONS = [
-    { value: "concept", label: "개념 부족" },
-    { value: "mistake", label: "실수 (계산·표시 등)" },
-    { value: "time", label: "시간 부족" },
-    { value: "comprehension", label: "지문·조건 이해 부족" },
-    { value: "custom", label: "직접 입력하기" },
-  ];
-  let mexReflectionNums = [];    // 현재 보여줄 번호 칩 목록(틀린 문항 ∪ 직접 추가한 문항)
-  let mexReflectionDraft = {};   // 작업 중인 메모 — { 번호: {reason, memo} }, 저장 전까지는 여기서만 갱신
-  let mexReflectionCurrentNum = null;
-  let mexReflectionAddType = null;   // "성찰 할 문제 추가" 팝업에서 고른 문제 유형 — 틀린 문제/맞았지만 성찰할 문제, 고르기 전엔 추가 불가
-  function mexReflectionWrongNums() {
-    const exam = mexCurrentExam;
-    if (!exam) return [];
-    return (exam.answers || []).map((a, i) => a === "wrong" ? (i + 1) : null).filter(n => n !== null);
+  function mexRetroSay(text) {
+    const el = document.getElementById("mexRetroStatus");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("done", text === "저장됨");
   }
   function mexRenderReview() {
     const exam = mexCurrentExam;
     if (!exam) return;
-    const wrongNums = mexReflectionWrongNums();
-    const extraNums = (exam.reflectionExtraNums || []).filter(n => !wrongNums.includes(n));
-    mexReflectionNums = wrongNums.concat(extraNums).sort((a, b) => a - b);
-    mexReflectionDraft = JSON.parse(JSON.stringify(exam.wrongNotes || {}));
-    mexReflectionCurrentNum = null;
-    document.getElementById("mexReflectionForm").style.display = "none";
-    mexRenderReflectionChips();
-    mexLoadFeedbackFields(exam);
-    ["mexFeedbackSubmitBtn", "mexReflectionSubmitBtn"].forEach(id => { delete document.getElementById(id).dataset.flash; });
-    mexSyncSubmitStatus();
-  }
-  function mexReflectionNoteFilled(note) {
-    return !!(note && (note.reason || note.reasonCustom || note.q1 || note.q2 || note.q3 || note.q4));
-  }
-  // 별도 설명 문구 없이도 바로 알 수 있도록, 틀린 문제(자동)와 직접 추가한 문제를 소제목으로 나눠 보여준다.
-  function mexRenderReflectionChips() {
-    const el = document.getElementById("mexReflectionChips");
-    if (!mexReflectionNums.length) {
-      el.innerHTML = '<div class="mex-reflection-empty">번호를 추가해 성찰 노트를 시작해보세요.</div>';
-      return;
-    }
-    el.innerHTML = mexReflectionNums.map(n => {
-      const filled = mexReflectionNoteFilled(mexReflectionDraft[n]);
-      const cls = (n === mexReflectionCurrentNum ? " active" : "") + (filled ? " filled" : "");
-      return '<button type="button" class="mex-reflection-chip' + cls + '" onclick="mexSelectReflectionNum(' + n + ')">' + n + '번</button>';
-    }).join("");
-  }
-  // 칩을 바꾸기 전에, 지금 보고 있던 번호의 입력값을 먼저 mexReflectionDraft에 담아둔다
-  // (한 번에 한 문제의 작성란만 DOM에 떠 있는 방식이라, 안 담아두면 전환할 때 내용이 날아간다).
-  function mexCaptureReflectionForm() {
-    if (mexReflectionCurrentNum == null) return;
-    const prev = mexReflectionDraft[mexReflectionCurrentNum] || {};
-    const reason = document.getElementById("mexReflectionReason").value;
-    mexReflectionDraft[mexReflectionCurrentNum] = {
-      kind: prev.kind,
-      reason: reason,
-      reasonCustom: reason === "custom" ? document.getElementById("mexReflectionReasonCustom").value.trim() : "",
-      q1: document.getElementById("mexReflectionQ1").value.trim(),
-      q2: document.getElementById("mexReflectionQ2").value.trim(),
-      q3: document.getElementById("mexReflectionQ3").value.trim(),
-      q4: document.getElementById("mexReflectionQ4").value.trim(),
-    };
-  }
-  function mexToggleReasonCustom(focusIt) {
-    const isCustom = document.getElementById("mexReflectionReason").value === "custom";
-    const el = document.getElementById("mexReflectionReasonCustom");
-    el.style.display = isCustom ? "block" : "none";
-    if (isCustom && focusIt) el.focus();
-  }
-  function mexSelectReflectionNum(n) {
-    mexCaptureReflectionForm();
-    mexReflectionCurrentNum = n;
-    mexRenderReflectionChips();
-    const note = mexReflectionDraft[n] || {};
-    const reasonValue = note.reason === "etc" ? "custom" : note.reason;
-    document.getElementById("mexReflectionReason").innerHTML =
-      '<option value="">오답 원인 선택</option>' +
-      MEX_WRONGNOTE_REASONS.map(r => '<option value="' + r.value + '"' + (reasonValue === r.value ? " selected" : "") + '>' + r.label + '</option>').join("");
-    document.getElementById("mexReflectionReasonCustom").value = note.reasonCustom || "";
-    mexToggleReasonCustom();
-    document.getElementById("mexReflectionQ1").value = note.q1 || "";
-    document.getElementById("mexReflectionQ2").value = note.q2 || "";
-    document.getElementById("mexReflectionQ3").value = note.q3 || "";
-    document.getElementById("mexReflectionQ4").value = note.q4 || "";
-    document.getElementById("mexReflectionForm").style.display = "flex";
-  }
-  function mexOpenReflectionAddPopup() {
-    const input = document.getElementById("mexReflectionAddInput");
-    input.value = "";
-    mexReflectionAddType = null;
-    document.getElementById("mexReflectionTypeBtnWrong").classList.remove("on");
-    document.getElementById("mexReflectionTypeBtnExtra").classList.remove("on");
-    document.getElementById("mexReflectionAddOverlay").classList.add("on");
-    input.focus();
-  }
-  function mexCloseReflectionAddPopup() {
-    document.getElementById("mexReflectionAddOverlay").classList.remove("on");
-  }
-  function mexSelectReflectionAddType(type) {
-    mexReflectionAddType = type;
-    document.getElementById("mexReflectionTypeBtnWrong").classList.toggle("on", type === "wrong");
-    document.getElementById("mexReflectionTypeBtnExtra").classList.toggle("on", type === "extra");
-  }
-  function mexAddReflectionQuestion() {
-    const exam = mexCurrentExam;
-    if (!mexReflectionAddType) { showToast("문제 유형을 선택해주세요"); return; }
-    const input = document.getElementById("mexReflectionAddInput");
-    const raw = input.value.trim().replace(/^,+|,+$/g, "");
-    if (!exam || !raw) { showToast("문제 번호를 입력해주세요"); return; }
-    const validNums = raw.split(",").filter(Boolean).map(Number).filter(n => n >= 1 && n <= exam.count);
-    if (!validNums.length) { showToast("올바른 문제 번호를 입력해주세요"); return; }
-    input.value = "";
-    validNums.forEach(n => {
-      if (!mexReflectionNums.includes(n)) mexReflectionNums.push(n);
-      mexReflectionDraft[n] = Object.assign({}, mexReflectionDraft[n], { kind: mexReflectionAddType });
-    });
-    mexReflectionNums.sort((a, b) => a - b);
-    mexCloseReflectionAddPopup();
-    mexSelectReflectionNum(validNums[0]);
-    mexPersistDraft();
-  }
-  function mexRemoveReflectionQuestion() {
-    if (mexReflectionCurrentNum == null) return;
-    if (!confirm("이 번호를 정말 삭제할까요? 작성한 성찰 내용도 함께 사라져요.")) return;
-    mexReflectionNums = mexReflectionNums.filter(n => n !== mexReflectionCurrentNum);
-    delete mexReflectionDraft[mexReflectionCurrentNum];
-    mexReflectionCurrentNum = null;
-    document.getElementById("mexReflectionForm").style.display = "none";
-    mexRenderReflectionChips();
-    mexPersistDraft();
-  }
-  // 자동 임시저장 — 제출하기를 누르지 않아도 학생 본인 화면에는 쓴 내용이 그대로 남는다.
-  // "제출"은 별도로 feedbackSubmitted / reflectionSubmitted 스냅샷을 남기는 동작이라
-  // (관리자에게 보여줄 내용은 이 제출본 기준), 임시저장본과는 따로 관리한다.
-  function mexCollectReviewIntoExam(exam) {
-    mexCaptureReflectionForm();
-    const wrongNums = mexReflectionWrongNums();
-    const wrongNotes = {};
-    Object.keys(mexReflectionDraft).forEach(k => {
-      const note = mexReflectionDraft[k];
-      if (mexReflectionNoteFilled(note) || (note && note.kind)) wrongNotes[k] = note;
-    });
-    exam.wrongNotes = wrongNotes;
-    exam.reflectionExtraNums = mexReflectionNums.filter(n => !wrongNums.includes(n));
-    exam.feedback = {
-      q1: document.getElementById("mexFeedbackQ1").value.trim(),
-      q2: document.getElementById("mexFeedbackQ2").value.trim(),
-      q3: document.getElementById("mexFeedbackQ3").value.trim(),
-      q4: document.getElementById("mexFeedbackQ4").value.trim(),
-      free: document.getElementById("mexFeedbackFree").value.trim(),
-    };
+    mexLoadRetro(exam);
+    mexRetroSay("저장됨");
   }
   function mexSaveExamRecord(exam) {
     const list = mexLoadExams();
@@ -20759,6 +20634,7 @@
   }
   let mexDraftTimer = null;
   function mexScheduleDraftSave() {
+    mexRetroSay("저장 중…");
     clearTimeout(mexDraftTimer);
     mexDraftTimer = setTimeout(mexPersistDraft, 500);
   }
@@ -20767,156 +20643,16 @@
     mexDraftTimer = null;
     const exam = mexCurrentExam;
     if (!exam) return;
-    mexCollectReviewIntoExam(exam);
+    exam.retro = { learned: document.getElementById("mexRetroLearned").value.trim(), improve: document.getElementById("mexRetroImprove").value.trim() };
     mexSaveExamRecord(exam);
-    mexSyncSubmitStatus();
+    mexRetroSay("저장됨");
   }
-  function mexReflectionPayload(source) {
-    return JSON.stringify({ n: source.wrongNotes || {}, e: source.reflectionExtraNums || source.extraNums || [] });
-  }
-  // 제출한 뒤 내용을 고치면 "수정됨"으로 바뀌어서, 다시 제출해야 관리자에게 반영된다는 걸 알 수 있다.
-  function mexSyncSubmitStatus() {
-    const exam = mexCurrentExam;
-    if (!exam) return;
-    const fbSub = exam.feedbackSubmitted;
-    const rfSub = exam.reflectionSubmitted;
-    const fbState = !fbSub ? "none" : (JSON.stringify(fbSub.data) === JSON.stringify(exam.feedback || {}) ? "same" : "changed");
-    const rfState = !rfSub ? "none" : (JSON.stringify({ n: rfSub.wrongNotes || {}, e: rfSub.extraNums || [] }) === mexReflectionPayload(exam) ? "same" : "changed");
-    [["mexFeedbackSubmitStatus", "mexFeedbackSubmitBtn", fbState], ["mexReflectionSubmitStatus", "mexReflectionSubmitBtn", rfState]].forEach(([statusId, btnId, state]) => {
-      const statusEl = document.getElementById(statusId);
-      const btn = document.getElementById(btnId);
-      if (btn.dataset.flash === "1") return;
-      statusEl.textContent = state === "same" ? "제출완료" : state === "changed" ? "수정됨" : "미제출";
-      statusEl.classList.toggle("done", state === "same");
-      statusEl.classList.toggle("edited", state === "changed");
-      btn.textContent = state === "none" ? "제출하기" : "다시 제출하기";
-      btn.disabled = false;
-    });
-  }
-  // ── 제출본 서버 전송 (관리자 확인용) ──
-  function mexSubmissionRequest(exam, kindName) {
-    const sub = kindName === "feedback" ? exam.feedbackSubmitted : exam.reflectionSubmitted;
-    if (!sub) return null;
-    return {
-      action: "mex_submit",
-      examId: exam.id,
-      kind: kindName,
-      meta: {
-        title: exam.title, periodLabel: exam.periodLabel || "", subject: exam.subject, date: exam.date,
-        category: exam.category || "mock", scoreMax: exam.scoreMax || "", scoreMine: exam.scoreMine || "",
-      },
-      payload: kindName === "feedback"
-        ? sub.data
-        : { wrongNotes: sub.wrongNotes, extraNums: sub.extraNums, count: exam.count },
-    };
-  }
-  function mexMarkSynced(examId, kindName, at) {
-    const field = kindName === "feedback" ? "feedbackSubmitted" : "reflectionSubmitted";
-    const list = mexLoadExams();
-    const rec = list.find(e => e.id === examId);
-    if (rec && rec[field] && rec[field].at === at) {
-      rec[field].synced = true;
-      mexSaveExams(list);
-    }
-    if (mexCurrentExam && mexCurrentExam.id === examId && mexCurrentExam[field] && mexCurrentExam[field].at === at) {
-      mexCurrentExam[field].synced = true;
-    }
-  }
-  function mexSendSubmission(exam, kindName) {
-    const req = mexSubmissionRequest(exam, kindName);
-    if (!req) return Promise.resolve(false);
-    const at = (kindName === "feedback" ? exam.feedbackSubmitted : exam.reflectionSubmitted).at;
-    return planApi(req).then(res => {
-      if (!res || !res.ok) throw new Error((res && res.error) || "mex_submit failed");
-      mexMarkSynced(exam.id, kindName, at);
-      return true;
-    }).catch(err => {
-      console.error(err);
-      return false;
-    });
-  }
-  function mexRetryUnsyncedSubmissions() {
-    mexLoadExams().forEach(exam => ["feedback", "reflection"].forEach(kindName => {
-      const sub = kindName === "feedback" ? exam.feedbackSubmitted : exam.reflectionSubmitted;
-      if (sub && sub.synced !== true) mexSendSubmission(exam, kindName);
-    }));
-  }
-  window.addEventListener("online", mexRetryUnsyncedSubmissions);
-  ["input", "change"].forEach(evt => document.addEventListener(evt, e => {
+  document.addEventListener("input", e => {
     const id = e.target && e.target.id;
-    if (!id || !mexCurrentExam) return;
-    if (/^mexFeedback(Q\d|Free)$/.test(id) || /^mexReflection(Q\d|Reason|ReasonCustom)$/.test(id)) mexScheduleDraftSave();
-  }));
+    if (mexCurrentExam && (id === "mexRetroLearned" || id === "mexRetroImprove")) mexScheduleDraftSave();
+  });
   window.addEventListener("pagehide", () => { if (mexDraftTimer) mexPersistDraft(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && mexDraftTimer) mexPersistDraft(); });
-  // "오늘의 공부" 페이지의 미제출/제출하기(quickSubmit)와 같은 방식 — 누르면 저장하고 버튼이
-  // 잠깐 "제출완료 ✓"로 바뀌었다가 다시 눌러 고칠 수 있게 풀린다. 피드백·성찰노트는 같은 시험
-  // 기록 하나에 함께 저장되므로, 둘 중 어느 버튼을 눌러도 현재 화면의 내용을 전부 저장한다.
-  function mexSubmitReview(btn, statusId) {
-    if (btn.disabled) return;
-    const exam = mexCurrentExam;
-    if (!exam) return;
-    mexCaptureReflectionForm();
-    if (statusId === "mexFeedbackSubmitStatus") {
-      for (const field of MEX_FEEDBACK_REQUIRED_FIELDS) {
-        const el = document.getElementById(field.id);
-        if (!el.value.trim()) {
-          showToast(field.num + "번 질문에 대한 답변을 입력해주세요");
-          return;
-        }
-      }
-    }
-    if (statusId === "mexReflectionSubmitStatus") {
-      if (!mexReflectionNums.length) {
-        showToast("성찰 할 문제를 추가하고 작성해주세요");
-        return;
-      }
-      // 추가한 문제마다 "오답 원인"은 반드시 골라야 하고, 4가지 질문은 하나만 써도 제출할 수 있다 — 부족한 문제로 이동해서 알려준다.
-      for (const n of mexReflectionNums) {
-        const note = mexReflectionDraft[n] || {};
-        const needsCustom = note.reason === "custom" || note.reason === "etc";
-        if (!note.reason || (needsCustom && !(note.reasonCustom || "").trim())) {
-          mexSelectReflectionNum(n);
-          showToast(n + "번 문제의 오답 원인을 " + (note.reason ? "직접 입력" : "선택") + "해주세요");
-          const sel = document.getElementById("mexReflectionReason");
-          if (sel) sel.focus();
-          return;
-        }
-        if (!["q1", "q2", "q3", "q4"].some(k => (note[k] || "").trim())) {
-          mexSelectReflectionNum(n);
-          showToast(n + "번 문제의 질문 4개 중 하나 이상에 답변을 입력해주세요");
-          const ta = document.getElementById("mexReflectionQ1");
-          if (ta) ta.focus();
-          return;
-        }
-      }
-    }
-    mexCollectReviewIntoExam(exam);
-    const copy = obj => JSON.parse(JSON.stringify(obj));
-    const isFeedback = statusId === "mexFeedbackSubmitStatus";
-    if (isFeedback) {
-      exam.feedbackSubmitted = { at: Date.now(), data: copy(exam.feedback) };
-    } else {
-      exam.reflectionSubmitted = { at: Date.now(), wrongNotes: copy(exam.wrongNotes), extraNums: copy(exam.reflectionExtraNums) };
-    }
-    mexSaveExamRecord(exam);
-    // 관리자가 볼 수 있도록 제출본을 서버에도 저장한다. 서버 전송에 실패해도 학생 화면의 제출 상태는
-    // 그대로 두고, 아직 전송 안 된 제출본(synced 아님)은 목록 화면에 들어올 때 자동으로 다시 보낸다.
-    mexSendSubmission(exam, isFeedback ? "feedback" : "reflection").then(ok => {
-      if (!ok) showToast("서버 전송이 지연되고 있어요. 나중에 자동으로 다시 시도할게요");
-    });
-    mexRenderReflectionChips();
-    const statusEl = document.getElementById(statusId);
-    statusEl.textContent = "제출완료";
-    statusEl.classList.add("done");
-    btn.dataset.flash = "1";
-    btn.textContent = "제출완료 ✓";
-    btn.disabled = true;
-    setTimeout(() => {
-      delete btn.dataset.flash;
-      mexSyncSubmitStatus();
-    }, 1200);
-  }
   // 채점 팝업 — 문항 하나하나 누르는 대신 "점수"와 "틀린 문항 번호"만 입력하면, 나머지는
   // 전부 정답으로 자동 계산한다.
   function mexOpenGradingModal() {
@@ -20934,6 +20670,7 @@
     const scoreMax = document.getElementById("mexGradeMaxScoreInput").value.trim();
     const scoreMine = document.getElementById("mexGradeMyScoreInput").value.trim();
     if (!scoreMax || !scoreMine) { showToast("만점 점수와 내가 맞은 점수를 모두 입력해주세요"); return; }
+    if (mexDraftTimer) mexPersistDraft();
     mexCurrentExam.scoreMax = scoreMax;
     mexCurrentExam.scoreMine = scoreMine;
     const list = mexLoadExams();
@@ -22467,7 +22204,7 @@
     return astSec("학생이 직접 정한 공부 계획", rows ? '<dl class="adm-diary">' + rows + '</dl>' : astEmpty("아직 작성하지 않았어요."));
   }
   function astMexHtml(D) {
-    const li = D.mex.map(m => '<li><b>' + escapeHtml(m.date || String(m.submittedAt || "").slice(0, 10)) + '</b><span>' + escapeHtml([m.title, m.subject].filter(Boolean).join(" · ")) + (m.mine ? ' <strong>' + escapeHtml(m.mine + (m.max ? " / " + m.max : "") + "점") + '</strong>' : "") + '</span><em>' + (m.kind === "reflection" ? "오답 성찰" : "시험 피드백") + ' 제출</em></li>').join("");
+    const li = D.mex.map(m => '<li><b>' + escapeHtml(m.date || String(m.submittedAt || "").slice(0, 10)) + '</b><span>' + escapeHtml([m.title, m.subject].filter(Boolean).join(" · ")) + (m.mine ? ' <strong>' + escapeHtml(m.mine + (m.max ? " / " + m.max : "") + "점") + '</strong>' : "") + '</span><em>' + ((m.learned || m.improve) ? "회고 작성" : "회고 없음") + '</em></li>').join("");
     return astSec("모의고사 · 내신 제출 <small>최근 30건</small>", (li ? '<ul class="ast-lines wide">' + li + '</ul>' : astEmpty("제출한 기록이 없어요.")) +
       '<button type="button" class="adm-link" onclick="showAdminPanel(\'mex\', admNav(\'mex\'))">제출한 내용 자세히 보기 ›</button>');
   }
@@ -22699,20 +22436,6 @@
       list.innerHTML = '<div class="admin-empty">제출 현황을 불러오지 못했습니다. (' + escapeHtml(String(err.message || err)) + ')</div>';
     });
   }
-  const ADMIN_MEX_FEEDBACK_LABELS = [
-    ["q1", "1. 오늘 시험 전체적으로 어땠나요?"],
-    ["q2", "2. 시간이 가장 부족했거나 힘들었던 부분은 어디였고, 왜 그랬나요?"],
-    ["q3", "3. 이번 시험에서 잘 풀렸던 부분이나 전략은 무엇인가요?"],
-    ["q4", "4. 다음 시험까지 개선하고 싶은 부분은 무엇인가요?"],
-    ["free", "자유 기록"],
-  ];
-  const ADMIN_MEX_REFLECTION_LABELS = [
-    ["q1", "어떤 개념이나 포인트를 놓쳤나요?"],
-    ["q2", "나의 잘못된 사고 과정"],
-    ["q3", "올바른 사고 과정"],
-    ["q4", "다음엔 어떻게 접근할 건가요?"],
-  ];
-  const ADMIN_MEX_REASON_LABELS = { concept: "개념 부족", mistake: "실수 (계산·표시 등)", time: "시간 부족", comprehension: "지문·조건 이해 부족", etc: "직접 입력", custom: "직접 입력" };
   function adminMexQa(label, text) {
     return '<div class="admin-mex-qa"><div class="admin-mex-q">' + escapeHtml(label) + '</div><div class="admin-mex-a">' + (text ? escapeHtml(text) : '<span class="admin-mex-empty">(작성 안 함)</span>') + '</div></div>';
   }
@@ -22721,38 +22444,15 @@
     const empty = document.getElementById("adminMexEmptyMsg");
     const filter = document.getElementById("adminMexStudentFilter").value;
     const items = adminMexItems.filter(i => !filter || i.studentId === filter);
-    const groups = {};
-    items.forEach(i => {
-      const key = i.studentId + "" + i.examId;
-      (groups[key] = groups[key] || { info: i, feedback: null, reflection: null });
-      groups[key][i.kind] = i;
-    });
-    const cards = Object.values(groups);
-    empty.style.display = cards.length ? "none" : "block";
-    list.innerHTML = cards.map(g => {
-      const i = g.info;
+    empty.style.display = items.length ? "none" : "block";
+    list.innerHTML = items.map(i => {
       const score = i.scoreMine ? (escapeHtml(i.scoreMine) + (i.scoreMax ? "/" + escapeHtml(i.scoreMax) : "") + "점") : "채점 전";
-      const stamp = it => it ? new Date(it.submittedAt).toLocaleString("ko-KR") : "";
-      let html = '<div class="admin-mex-card"><div class="admin-mex-head"><b>' + escapeHtml(i.studentId) + '</b> · ' +
+      const r = i.retro || {};
+      return '<div class="admin-mex-card"><div class="admin-mex-head"><b>' + escapeHtml(i.studentId) + '</b> · ' +
         (i.category === "naeshin" ? "내신" : "모의고사") + ' · ' + escapeHtml((i.periodLabel ? i.periodLabel + " " : "") + i.subject) +
-        ' · ' + escapeHtml(i.title) + ' · ' + escapeHtml(i.date) + ' · ' + score + '</div>';
-      if (g.feedback) {
-        html += '<div class="admin-mex-sec"><div class="admin-mex-sec-title">피드백 <span>' + stamp(g.feedback) + ' 제출</span></div>' +
-          ADMIN_MEX_FEEDBACK_LABELS.map(([k, label]) => adminMexQa(label, g.feedback.payload[k])).join("") + '</div>';
-      }
-      if (g.reflection) {
-        const notes = g.reflection.payload.wrongNotes || {};
-        const nums = Object.keys(notes).map(Number).sort((a, b) => a - b);
-        html += '<div class="admin-mex-sec"><div class="admin-mex-sec-title">성찰 노트 <span>' + stamp(g.reflection) + ' 제출</span></div>' +
-          (nums.length ? nums.map(n => {
-            const note = notes[n];
-            const kindLabel = note.kind === "wrong" ? "틀린 문제" : note.kind === "extra" ? "맞았지만 성찰할 문제" : "";
-            const reason = note.reason === "custom" || note.reason === "etc" ? (note.reasonCustom || "직접 입력") : (ADMIN_MEX_REASON_LABELS[note.reason] || "");
-            return '<div class="admin-mex-note"><div class="admin-mex-note-head">' + n + '번' + (kindLabel ? ' · ' + kindLabel : '') + (reason ? ' · 오답 원인: ' + escapeHtml(reason) : '') + '</div>' +
-              ADMIN_MEX_REFLECTION_LABELS.map(([k, label]) => adminMexQa(label, note[k])).join("") + '</div>';
-          }).join("") : '<div class="admin-mex-empty">작성된 성찰 노트가 없습니다.</div>') + '</div>';
-      }
-      return html + '</div>';
+        ' · ' + escapeHtml(i.title) + ' · ' + escapeHtml(i.date) + ' · ' + score + '</div>' +
+        '<div class="admin-mex-sec"><div class="admin-mex-sec-title">시험 회고 <span>' + (i.updatedAt ? new Date(i.updatedAt).toLocaleString("ko-KR") + " 수정" : "") + '</span></div>' +
+        adminMexQa("깨달은 점", r.learned) + adminMexQa("보완할 점", r.improve) + '</div></div>';
     }).join("");
   }
   function renderAdminTable() {
