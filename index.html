@@ -2100,7 +2100,7 @@
   .consult-nav-sep { width: 1px; height: 16px; background: #B9C0CE; flex: none; }
 
   /* ── 아카데미(Study Addict) 홈: 왼쪽 선생님 소개 / 오른쪽 학습 성향 MBTI 버튼 + 공부중독 AI 챗봇 / 아래 목차 + 스크롤하면 하나씩 나타나는 내용 ── */
-  .ch2-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .ch2-hero { display: grid; grid-template-columns: minmax(0, 490px) 232px; justify-content: center; gap: 8px; align-items: stretch; }
   .ch2-intro { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; }
   .ch2-intro-top { display: flex; align-items: center; gap: 14px; }
   .ch2-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--green-deep); color: #fff; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
@@ -2130,13 +2130,15 @@
   .ch2-mbti.ch2-inq:hover { background: #E8912F; border-color: #E8912F; }
   .ch2-mbti.ch2-inq .ch2-mbti-ico, .ch2-mbti.ch2-inq .ch2-mbti-text b { color: #1B2440; }
   .ch2-mbti.ch2-inq .ch2-mbti-text span { color: rgba(27,36,64,0.78); }
-  .ch2-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ch2-row2 { display: grid; grid-template-columns: 1fr; gap: 10px; width: 232px; max-width: 100%; align-self: flex-start; } /* 아래 카드(232px)와 같은 폭 */
   .ch2-stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .ch2-stack .ch2-mini { flex: 1 1 0; padding: 4px 12px; gap: 8px; border-radius: 10px; }
   .ch2-stack .ch2-mini .ch2-mbti-ico { width: 22px; height: 22px; }
   .ch2-stack .ch2-mini .ch2-mbti-ico svg { width: 16px; height: 16px; }
   .ch2-stack .ch2-mini .ch2-mbti-text b { font-size: 0.74rem; }
-  .ch2-row2 .ch2-mbti { padding: 7px 14px; gap: 10px; min-width: 0; }
+  .ch2-row2 .ch2-mbti { padding: 14px 16px; gap: 10px; min-width: 0; }
+  .ch2-solo { flex: none; display: flex; align-items: flex-start; justify-content: flex-start; }
+  .pcar-card.pc-solo { position: relative; left: auto; top: auto; margin: 0; transform: none; opacity: 1; filter: none; z-index: auto; flex: none; box-shadow: none; }
   .ch2-row2 .ch2-mbti-ico { width: 30px; height: 30px; }
   .ch2-row2 .ch2-mbti-ico svg { width: 20px; height: 20px; }
   .ch2-row2 .ch2-mbti-text b { font-size: 0.86rem; }
@@ -10710,7 +10712,7 @@
           <div class="rv-bubbles">
             <div class="rv-bubble left">
               <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
-              <p class="rv-q">“막연한 불안감이 많이 줄었습니다”</p>
+              <p class="rv-q">“합리적인 이유와 해답으로 불안감이 많이 줄었습니다”</p>
               <p class="rv-b">인강이나 유튜브는 무조건 이렇게 하라는 답뿐이라 혼란스러웠는데, 합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다.</p>
               <p class="rv-b">“오답을 어떻게 정리해야 하는지, 개념을 어떤 식으로 반복해야 하는지 같은 실질적인 방법”</p>
               <p class="rv-b">“각 과목 공부법 커리큘럼과 함께 자세하게 방법을 설명”</p>
@@ -10871,13 +10873,6 @@
                 <ul class="pc-list"><li>수업 직후 1시간 이내 총정리 복습</li><li>숙제 이행 독서실에서 매일 점검</li></ul>
                 <button type="button" class="pcar-btn" onclick="go('consult-programs');progShowSection('flow')">관리 과정 보기 &rarr;</button>
               </article>
-              <article class="pcar-card pc-blue">
-                <span class="pc-kicker">어떤 수업이 맞을지 모르겠다면</span>
-                <h4>상담 문의부터<br>남겨 주세요</h4>
-                <p class="pc-sub">학생에게 맞는 수업을<br>찾아드립니다.</p>
-                <ul class="pc-list"><li>공부 컨설팅</li><li>수학 클리닉</li><li>국어 독해력 클리닉</li></ul>
-                <button type="button" class="pcar-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
-              </article>
               <article class="pcar-card pc-sand">
                 <span class="pc-kicker">수업 비용이 궁금하다면</span>
                 <h4>비용 확인부터<br>신청까지 한 번에</h4>
@@ -10892,37 +10887,22 @@
         </div>
         <div class="ch2-side">
           <div class="ch2-row2">
-          <button type="button" class="ch2-mbti ch2-inq" onclick="go('consult-inquiry')">
-            <span class="ch2-mbti-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 8.7 3.9 8.4 8.4 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/></svg>
-            </span>
-            <span class="ch2-mbti-text"><b>상담 문의하기</b><span>적합한 수업을 찾아드립니다</span></span>
-          </button>
-          <div class="ch2-stack">
-          <button type="button" class="ch2-mbti ch2-mini" onclick="mbtiOpen()">
-            <span class="ch2-mbti-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
-            </span>
-            <span class="ch2-mbti-text"><b>학습 성향 MBTI 검사하기</b></span>
-          </button>
-          <button type="button" class="ch2-mbti ch2-mini" onclick="columnGo()">
-            <span class="ch2-mbti-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5v-13z"/></svg>
-            </span>
-            <span class="ch2-mbti-text"><b>선배들의 공부법 칼럼</b></span>
-          </button>
+            <button type="button" class="ch2-mbti" onclick="mbtiOpen()">
+              <span class="ch2-mbti-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+              </span>
+              <span class="ch2-mbti-text"><b>학습 성향 MBTI 검사하기</b></span>
+            </button>
           </div>
+          <div class="ch2-solo">
+          <article class="pcar-card pc-blue pc-solo">
+            <span class="pc-kicker">어떤 수업이 맞을지 모르겠다면</span>
+            <h4>상담 문의부터<br>남겨 주세요</h4>
+            <p class="pc-sub">학생에게 맞는 수업을<br>찾아드립니다.</p>
+            <ul class="pc-list"><li>공부 컨설팅</li><li>수학 클리닉</li><li>국어 독해력 클리닉</li></ul>
+            <button type="button" class="pcar-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
+          </article>
           </div>
-          <!-- 학습 프로그램 안내 (대화형 AI 아님): 질문 버튼을 누르면 다른 목차에 정리된 내용을 요약해 보여 주고, 원문 페이지로 보낸다. 내용은 스크립트의 PROG_GUIDE -->
-          <section class="ch2-chat">
-            <div class="record-chat-pane ln-chat">
-              <div class="chat-pane-title-row">
-                <h3 class="record-pane-title pg-title"><span class="pg-ai">AI</span>무엇이든 물어보세요</h3>
-                <button type="button" class="chat-new-btn" onclick="pgReset()">처음으로</button>
-              </div>
-              <div class="chat-wrap" id="chat-consult" aria-live="polite"></div>
-            </div>
-          </section>
         </div>
       </div>
     </div>
