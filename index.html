@@ -4815,6 +4815,7 @@
   html.phone-home #view-home .home-brand-actions { grid-area: act; margin: 0; gap: 10px; }
   html.phone-home #view-home .hb-logo-mark { width: 38px; height: 38px; }
   html.phone-home #view-home .hb-logo-main { font-size: 1.3rem; }
+  html.phone-home .hd-viewport { flex: none; } /* 화면 높이로 눌려 줄어들지 않게 — 내용 키만큼 커지고 화면 전체가 스크롤된다 */
   html.phone-home .hd-viewport .home-dash { gap: 32px; padding: 0 16px 96px; }
   html.phone-home .hd-left, html.phone-home .hd-right { gap: 12px; }
   html.phone-home .home-dash .home-top-row { min-height: 0; }
@@ -15719,6 +15720,20 @@
     const page = vp.querySelector(vp.dataset.page === "1" ? ".hd-right" : ".hd-left");
     if (page) vp.style.height = (page.offsetHeight + 100) + "px";
   }
+  // 상자 내용이 늦게 채워져 키가 바뀌어도 틀 높이를 다시 맞춘다(안 맞추면 아래가 잘리고 스크롤이 안 된다)
+  (function hdWatchHeight() {
+    if (!window.ResizeObserver) return;
+    const vp = document.getElementById("hdViewport"); if (!vp) return;
+    let t = 0;
+    const fit = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => {
+      if (window.innerWidth > 900 || vp.dataset.page === "all") { vp.style.height = ""; return; }
+      const page = vp.querySelector(vp.dataset.page === "1" ? ".hd-right" : ".hd-left");
+      if (page) vp.style.height = (page.offsetHeight + 100) + "px";
+    }); };
+    const ro = new ResizeObserver(fit);
+    vp.querySelectorAll(".hd-left, .hd-right").forEach(el => ro.observe(el));
+    window.addEventListener("resize", fit);
+  })();
   (function hdSwipeInit() {
     const vp = document.getElementById("hdViewport"); if (!vp) return;
     let sx = null, sy = null;
