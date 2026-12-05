@@ -7864,6 +7864,8 @@
   .ph-photo { width: 220px; height: auto; display: block; }
   /* 수강후기(.rv-*는 수강후기 페이지와 공용) */
   .ph-rv .rv-head { margin-bottom: 30px; }
+  .ph-merge .prog-merge, .ph-merge .prog-merge-eq { margin-top: 0; padding-top: 0; }
+  .ph-rv .rv-bubbles { max-width: 900px; margin-left: auto; margin-right: auto; }
   /* 카드 2장 + 상담 문의(한 줄) */
   .ph-row { margin-top: 30px; display: flex; gap: 22px; justify-content: center; align-items: stretch; }
   .ph-card { width: 232px; min-height: 316px; border-radius: 20px; padding: 22px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(13,33,85,0.12); }
@@ -7906,7 +7908,7 @@
   .ph-note { margin-top: 18px; font-size: 0.8rem; }
   .ph-bar { margin: 0 -24px; background: #14213F; color: #fff; display: flex; justify-content: center; align-items: center; gap: 22px; padding: 14px; font-size: 0.85rem; border-radius: 16px 16px 0 0; }
   /* "최고의 1:1 수업" 상자: 수업 안내 페이지와 같은 디자인 · 크기(홈 전체 0.84배 축소를 되돌림) */
-  .ph-merge { zoom: 1.19; width: max-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding-left: 40px !important; padding-right: 40px !important; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; padding: 18px 24px 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); }
+  .ph-merge { margin-top: 30px !important; zoom: 1.19; width: max-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding-left: 40px !important; padding-right: 40px !important; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; padding: 18px 24px 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); }
   /* 오른쪽 아래에 떠 있는 상담 문의 박스 */
   .ph-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 236px; box-sizing: border-box; border-radius: 18px; padding: 16px 16px 14px; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(13,33,85,0.18); }
   .ph-float .pc-kicker { font-size: 0.66rem; font-weight: 700; margin-bottom: 6px; }
@@ -8374,6 +8376,10 @@
   .ts-contact-btn.solid { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
   .ts-contact-btn.solid:hover { background: #0a1a44; }
   .teacher-content .ts-sec.in { opacity: 1; transform: none; }
+  #view-consult-teacher[data-tmode="reviews"] #teacherPane-profile, #view-consult-teacher[data-tmode="reviews"] #teacherPane-preview, #view-consult-teacher[data-tmode="reviews"] #teacherPane-criteria, #view-consult-teacher[data-tmode="reviews"] #teacherPane-intro,
+  #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-profile), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-preview), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-criteria),
+  #view-consult-teacher[data-tmode="teacher"] #teacherPane-reviews, #view-consult-teacher[data-tmode="teacher"] .ts-group:has(#tsLink-reviews) { display: none; }
+  #view-consult-teacher[data-tmode="reviews"] .teacher-sidebar { display: none; } /* 수강후기 화면은 목차 항목이 하나뿐이라 목차 상자를 숨기고 상담 박스만 둔다 */
   .teacher-content .ts-sec:last-child { margin-bottom: 24px; }
   @media (prefers-reduced-motion: reduce) { .teacher-content .ts-sec { opacity: 1; transform: none; transition: none; } }
   @media (max-width: 760px) {
@@ -9505,10 +9511,8 @@
       </div>
     </div>
     <nav class="consult-nav-row">
-      <button type="button" class="consult-nav-link" id="consultNav-home" onclick="go('consult-home')">홈</button>
-      <button type="button" class="consult-nav-link" id="consultNav-purpose" onclick="go('consult-purpose')">운영 목적</button>
-      <span class="consult-nav-sep" aria-hidden="true"></span>
-      <button type="button" class="consult-nav-link" id="consultNav-teachers" onclick="go('consult-teacher')">수강후기</button>
+      <button type="button" class="consult-nav-link" id="consultNav-tprofile" onclick="teacherGo('teacher')">선생님</button>
+      <button type="button" class="consult-nav-link" id="consultNav-teachers" onclick="teacherGo('reviews')">수강후기</button>
       <button type="button" class="consult-nav-link" id="consultNav-programs" onclick="go('consult-programs')">수업 안내</button>
       <button type="button" class="consult-nav-link" id="consultNav-fee" onclick="go('consult-fee')">수업 비용 및 신청</button>
     </nav>
@@ -10951,6 +10955,7 @@
         <h1>집중해서 앉아 있는 것과 <em>제대로 공부하는 것</em>은<br>전혀 다른 이야기입니다.</h1>
         <p class="ph-p2">하루 종일 독서실에서 열심히 공부해도<br>성적이 나오지 않는 학생을 너무 많이 봤습니다.<br>성실한 학생일수록 학생도, 저희도 더 괴로웠습니다.</p>
         <p class="ph-p3">그래서 상담과 수업을 독서실 안으로 들여왔습니다.<br><b>메타인지 향상</b>을 목적으로 하여<br>학생 스스로 올바른 공부를 할 수 있도록 돕는 것이 저희의 목표입니다.</p>
+        <p class="ph-c"><button type="button" class="ph-link" onclick="go('consult-purpose')">운영 목적 자세히 보기 →</button></p>
       </div>
 
       <div class="ph-sec">
@@ -10985,15 +10990,15 @@
               <p class="rv-b">“방법대로 논리적이고 꼼꼼하게 문제를 바라보려고 하니 놓쳤던 조건들도 더 잘 보이는 것 같아”</p>
             </div>
           </div>
-        <p class="ph-c"><button type="button" class="ph-link" onclick="go('consult-teacher')">수강후기 전체 보기 →</button></p>
+        <p class="ph-c"><button type="button" class="ph-link" onclick="teacherGo('reviews')">수강후기 전체 보기 →</button></p>
       </div>
 
       <div class="ph-sec">
+        <div class="ph-eyebrow">WHY ROADMAP</div>
+        <h2 class="ph-h2">과외와 독서실의 단점은 없애고 <em>장점만</em> 합쳤습니다</h2>
         <div class="ph-merge">
-        <h3 class="prog-top">최고의 1:1 수업을 제공합니다</h3>
         <div class="prog-merge">
         <div class="prog-merge-eq"><span><b>고퀄리티 과외</b><small>노베이스 출신<br>수능 상위 0.8% 선생님</small></span><i>+</i><span><b>관리형 독서실</b><small>로드맵의<br>철저한 학습 관리</small></span></div>
-        <p>과외와 독서실의 단점은 없애고 <em class="pp-em">장점만</em> 합쳤습니다</p>
       </div>
       <div class="prog-vs">
         <div class="prog-vs-box cut">
@@ -11005,7 +11010,7 @@
         <div class="prog-vs-box keep">
           <h4>합친 장점</h4>
           <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
-          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후, 독서실에서 <em class="pp-em">'과외 수업 총정리 복습' 시간</em>을 가짐<small>로드맵 독서실 관리 선생님이 직접 검사</small></li><li><em class="pp-em">숙제 이행 현황</em>을 매일 독서실에서 점검</li></ul></div>
+          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후 1시간 = '수업 복습 시간'<small>송의준 선생님이 직접 복습 내용을 검사합니다</small></li><li>숙제는 하루 단위로 제시되며, 매일 독서실에서 검사합니다.</li></ul></div>
         </div>
       </div>
         </div>
@@ -11093,7 +11098,7 @@
         <div class="prog-vs-box keep">
           <h4>합친 장점</h4>
           <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
-          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후, 독서실에서 <em class="pp-em">'과외 수업 총정리 복습' 시간</em>을 가짐<small>로드맵 독서실 관리 선생님이 직접 검사</small></li><li><em class="pp-em">숙제 이행 현황</em>을 매일 독서실에서 점검</li></ul></div>
+          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후 1시간 = '수업 복습 시간'<small>송의준 선생님이 직접 복습 내용을 검사합니다</small></li><li>숙제는 하루 단위로 제시되며, 매일 독서실에서 검사합니다.</li></ul></div>
         </div>
       </div>
         </div>
@@ -12818,7 +12823,7 @@
     // "선생님 연결하기 / To Do List / 연결된 선생님" 아카데미 홈 페이지는 없앴다 — 아카데미(Study Addict)로 들어오는 모든 길은 학습 상담 홈(consult-home)으로 간다.
     if (view === "academyHome") view = "consult-home";
     if (view === "consult") view = "consult-teacher"; // 선생님 목록 페이지는 없앴다 — 선생님 소개는 바로 프로필 페이지
-    if (view === "consult-teacher" && typeof teacherSetMode === "function") teacherSetMode("intro"); // 선생님 소개를 누르면 늘 소개 화면부터
+    if (view === "consult-teacher" && typeof teacherSetMode === "function") { teacherSetMode(window.TEACHER_NEXT || "reviews"); window.TEACHER_NEXT = null; } // 선생님 / 수강후기 중 어느 화면으로 들어갈지
     if (!MEX_PAGES_READY && (view === "mockexam" || view === "mexlist")) { showToast("준비중입니다"); return; }
     if (view === "mockexam") { mexGoList("mock"); return; } // "누적된 기록" 중간 페이지는 없앴다 — 홈의 모의고사 디데이 등에서는 바로 모의고사 관리하기로 간다
     if (currentView && currentView !== view && !navGoingBack) { if (view === "home") navStack = []; else { navStack.push(currentView); if (navStack.length > 30) navStack.shift(); } }
@@ -12841,8 +12846,8 @@
     document.querySelector(".main > .topbar").style.display = isConsultSection ? "none" : "";
     document.getElementById("consultHeader").classList.toggle("on", isConsultSection && view !== "consult-inquiry" && view !== "consult-mbti"); // 상담 문의 페이지는 로고 · 목차 없이 양식만
     if (isConsultSection) {
-      const activeNav = (view === "consult-home") ? "home" : (view === "consult-purpose") ? "purpose" : (view === "consult-inquiry") ? "inquiry" : (view === "consult-programs" || view === "consult-1" || view === "consult-2" || view === "consult-3" || view === "consult-4") ? "programs" : (view === "consult-column") ? "column" : (view === "consult-fee") ? "fee" : "teachers";
-      ["home", "purpose", "teachers", "programs", "fee", "column", "inquiry"].forEach(n =>
+      const activeNav = (view === "consult-home") ? "home" : (view === "consult-purpose") ? "purpose" : (view === "consult-inquiry") ? "inquiry" : (view === "consult-programs" || view === "consult-1" || view === "consult-2" || view === "consult-3" || view === "consult-4") ? "programs" : (view === "consult-column") ? "column" : (view === "consult-fee") ? "fee" : (view === "consult-teacher" && window.TEACHER_MODE === "teacher") ? "tprofile" : "teachers";
+      ["home", "purpose", "tprofile", "teachers", "programs", "fee", "column", "inquiry"].forEach(n =>
         { const el = document.getElementById("consultNav-" + n); if (el) el.classList.toggle("on", n === activeNav); });
     }
     renderConsultDday(); // Manager 홈 상단(.home-brand-inner)에도 같은 .consult-dday가 있어서 매번 같이 갱신
@@ -18314,10 +18319,17 @@
   function teacherSetActive(tab) {
     TEACHER_DETAIL.forEach(t => { const l = document.getElementById("tsLink-" + t); if (l) l.classList.toggle("on", t === tab); });
   }
+  // 위쪽 목차 "선생님" / "수강후기"는 같은 페이지(view-consult-teacher)를 두 화면으로 나눠 보여준다.
+  //  · 선생님: 선생님 프로필 → 미리보기 → 선생님 선택 기준 → 선생님 소개
+  //  · 수강후기: 말풍선 후기 · AI 요약 · 후기 사진
+  function teacherGo(mode) { window.TEACHER_NEXT = mode; go("consult-teacher"); }
   function teacherSetMode(mode) {
-    // 한 화면에 수강후기 · 프로필 · 미리보기 · 선택 기준이 차례로 이어진다. 들어오면 늘 맨 위(수강후기)부터.
-    teacherSetActive("reviews");
-    const first = document.getElementById("teacherPane-reviews"); if (first) first.classList.add("in");
+    mode = mode === "teacher" ? "teacher" : "reviews";
+    window.TEACHER_MODE = mode;
+    const v = document.getElementById("view-consult-teacher"); if (v) v.dataset.tmode = mode;
+    const firstTab = mode === "teacher" ? "profile" : "reviews";
+    teacherSetActive(firstTab);
+    const first = document.getElementById("teacherPane-" + firstTab); if (first) first.classList.add("in");
     window.scrollTo(0, 0); const m = document.querySelector(".main"); if (m) m.scrollTop = 0;
   }
   function teacherShowSection(tab) {
