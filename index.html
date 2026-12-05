@@ -7948,6 +7948,9 @@
   .cd-gain-h { font-size: 0.78rem; font-weight: 800; color: #A8884F; letter-spacing: 0.02em; margin-bottom: 10px; }
   .prog-detail .ci-reco-label.ci-reco-num { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; } /* 수학 · 국어 "1. 이런 학생이라면" 제목 크게 */
   .cd-gain-panel { margin-top: 14px; } /* 수학 · 국어 "얻어가는 것" 독립 흰 박스 */
+  .cd-gain-list { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 10px; } /* 수학 "얻어갈 수 있는 것" 3가지 — 숫자 동그라미 */
+  .cd-gain-list li { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; font-weight: 800; color: #14213F; }
+  .cd-gain-list li i { font-style: normal; width: 21px; height: 21px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
   .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
@@ -11434,25 +11437,12 @@
       </div>
       <div class="consult-panel on cd-gain-panel">
         <div class="ci-reco-label ci-reco-num">3. 얻어갈 수 있는 것</div>
-        <!-- 2026-12-05: "3. 문제 풀이 클리닉을 통해 얻어가는 것"은 버튼에서 빼서 늘 보이는 단독 박스로 -->
-        <div class="cd-section">
-          <div class="cd-faq-answer on cd-gain" id="m3-ans">
-            <div class="cd-faq-answer-inner">
-              <div class="cd-faq-answer-body">
-                <div class="cd-section">
-                  <div class="gpt-lead">
-                    <span class="ef-hl">문제 풀이 절차와 조건을 해석하는 체계</span> —
-                    이 두 가지를 만드는 것이 목표입니다.
-                  </div>
-                  <p class="gpt-p">문제를 많이 풀며 풀이를 경험적으로 쌓는 것이 아니라,<br>
-                  <span class="gpt-quote">문제를 마주했을 때 무엇부터 확인하고, 조건을 어떻게 해석하며, 어떤 순서로 풀이를 전개해야 하는지를 명확한 언어와 체계로 배우게 됩니다.</span></p>
-                  <p class="gpt-p gpt-p-last">궁극적으로는 처음 보는 문제를 만나더라도 스스로 풀이의 방향을 설정하고,<br>
-                  막혔을 때는 <span class="gpt-quote">어떤 과정에서 왜 막혔는지 스스로 진단할 수 있는 재현 가능한 수학 문제 풀이 체계</span>를 만들어드립니다.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- 2026-12-05: 수학 "얻어갈 수 있는 것"은 설명 박스 없이 3가지만 (숫자 동그라미) -->
+        <ol class="cd-gain-list">
+          <li><i>1</i>어떤 상황에도 통하는 일관된 논리 체계</li>
+          <li><i>2</i>조건을 해석하는 일관적인 체계</li>
+          <li><i>3</i>스스로 진단하고 해결하는 메타인지 능력</li>
+        </ol>
       </div>
 
     </div>
@@ -11491,10 +11481,6 @@
             <div class="cd-pullquote">“문학과 비문학은 결국 똑같습니다. 어떤 글을 만나더라도 적용할 수 있는 <span class="ef-hl">하나의 일관된 독해 체계</span>를 알려드립니다.”</div>
             <div class="cd-pullquote">“처음 보는 문제도 스스로 설명할 수 있는 <span class="ef-hl">선지 판단 체계</span>를 알려드립니다.”</div>
           </div>
-        </div>
-
-        <div class="cd-section">
-          <p class="gpt-p gpt-p-last">국어 성적을 올리기 위해 무작정 많은 지문을 읽을 필요는 없습니다. 중요한 것은 <span class="gpt-quote">글을 읽는 나만의 체계</span>와 <span class="gpt-quote">선지를 판단하는 나만의 기준</span>을 만드는 것입니다.</p>
         </div>
 
         <div class="cd-section" id="korFaqGroup">
