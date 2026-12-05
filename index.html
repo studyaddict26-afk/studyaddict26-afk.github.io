@@ -7834,9 +7834,12 @@
   .ph-intro { text-align: center; padding: 8px 0 40px; }
   .ph-intro h1 { margin: 0; font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif; font-size: 2.1rem; font-weight: 700; line-height: 1.38; letter-spacing: -0.035em; color: #14213F; }
   .ph-intro h1 em, .ph-intro .ph-p3 b { font-style: normal; box-shadow: inset 0 -0.45em 0 #FFE27A; }
-  .ph-intro .ph-p2 { margin: 20px 0 0; font-size: 0.98rem; line-height: 1.85; color: #4B5570; }
-  .ph-intro .ph-p3 { margin: 16px 0 0; font-size: 0.98rem; line-height: 1.85; color: #14213F; }
-  .ph-intro .ph-p3 b { font-weight: 800; box-shadow: inset 0 -0.5em 0 #FFE27A; }
+  /* 첫 문구 본문: 흰 카드 하나 — 문제는 회색, 해결은 굵게 (2026-12-05 시안 3) */
+  .ph-icard { max-width: 860px; margin: 34px auto 0; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); padding: 34px 48px 32px; box-sizing: border-box; word-break: keep-all; }
+  .ph-intro .ph-p2 { margin: 0; font-size: 1.08rem; line-height: 1.9; color: #6B7280; }
+  .ph-iline { display: block; width: 1px; height: 26px; background: #CDBB93; margin: 20px auto; }
+  .ph-intro .ph-p3 { margin: 0; font-size: 1.24rem; line-height: 1.8; font-weight: 700; letter-spacing: -0.02em; color: #14213F; }
+  .ph-intro .ph-p3 b { font-weight: 700; padding: 0 2px; box-shadow: inset 0 -0.45em 0 #FFE27A; }
   .ph-sec { border-top: 1px solid #E2DED2; padding: 56px 0 60px; }
   .ph-eyebrow { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 0.72rem; letter-spacing: 0.36em; color: #A8884F; margin-bottom: 10px; }
   .ph-h2 { margin: 0; text-align: center; font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; color: #14213F; }
@@ -8394,6 +8397,7 @@
   #view-consult-teacher[data-tmode="reviews"] #teacherPane-profile, #view-consult-teacher[data-tmode="reviews"] #teacherPane-preview, #view-consult-teacher[data-tmode="reviews"] #teacherPane-criteria, #view-consult-teacher[data-tmode="reviews"] #teacherPane-intro,
   #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-profile), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-preview), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-criteria),
   #view-consult-teacher[data-tmode="teacher"] #teacherPane-reviews, #view-consult-teacher[data-tmode="teacher"] .ts-group:has(#tsLink-reviews) { display: none; }
+  #view-consult-teacher .prog-side { display: none; } /* 2026-12-05 왼쪽 목차 · 상담 박스 삭제 */
   #view-consult-teacher[data-tmode="reviews"] .teacher-sidebar { display: none; } /* 수강후기 화면은 목차 항목이 하나뿐이라 목차 상자를 숨기고 상담 박스만 둔다 */
   .teacher-content .ts-sec:last-child { margin-bottom: 24px; }
   @media (prefers-reduced-motion: reduce) { .teacher-content .ts-sec { opacity: 1; transform: none; transition: none; } }
@@ -10849,6 +10853,18 @@
           </div>
         </div>
 
+        <div class="cx-block ts-sec" id="teacherPane-criteria">
+          <div class="ts-crit-title"><h3>로드맵 독서실이 선생님을 선택하는 기준</h3></div>
+          <p class="ts-crit-lead">공부는 기술이기 전에, 사람과 사람 사이의 일이라고 생각합니다.<br>그래서 로드맵 독서실은 이런 선생님을 선택합니다.</p>
+          <div class="ts-crit">
+            <div class="ts-crit-row"><span class="num">01</span><div><b>먼저 걸어 본 사람</b><p>하위권의 막막함도, 상위권의 조급함도<br>직접 지나 와 본 사람.<br>그래서 학생이 지금 어디서 막혀 있는지 알아봅니다.</p></div></div>
+            <div class="ts-crit-row"><span class="num">02</span><div><b>이유를 말해 주는 사람</b><p>“그냥 해”라고 하지 않고,<br>왜 그렇게 하는지 끝까지 설명해 주는 사람.<br>납득이 되어야 공부가 오래 갑니다.</p></div></div>
+            <div class="ts-crit-row"><span class="num">03</span><div><b>눈높이를 낮출 줄 아는 사람</b><p>노베이스여도, 중위권이어도 괜찮습니다.<br>학생이 서 있는 바로 그 자리에서<br>함께 출발해 주는 사람.</p></div></div>
+            <div class="ts-crit-row"><span class="num">04</span><div><b>끝까지 곁에 있는 사람</b><p>상담이 끝난 뒤에도 질문을 받아 주고,<br>잘 해 나가고 있는지 함께 확인해 주는 사람.<br>혼자가 아니라는 느낌을 주는 사람.</p></div></div>
+          </div>
+          <p class="ts-crit-end">학생이 올바른 방향으로 공부할 마음을 갖도록 돕는 선생님</p>
+        </div>
+
         <div class="cx-block ts-sec" id="teacherPane-profile">
           <div class="cx-title">선생님 프로필</div>
                   <div class="spec-box">
@@ -10906,18 +10922,6 @@
           </div>
         </div>
 
-        <div class="cx-block ts-sec" id="teacherPane-criteria">
-          <div class="ts-crit-title"><h3>로드맵 독서실이 선생님을 선택하는 기준</h3></div>
-          <p class="ts-crit-lead">공부는 기술이기 전에, 사람과 사람 사이의 일이라고 생각합니다.<br>그래서 로드맵 독서실은 이런 선생님을 선택합니다.</p>
-          <div class="ts-crit">
-            <div class="ts-crit-row"><span class="num">01</span><div><b>먼저 걸어 본 사람</b><p>하위권의 막막함도, 상위권의 조급함도<br>직접 지나 와 본 사람.<br>그래서 학생이 지금 어디서 막혀 있는지 알아봅니다.</p></div></div>
-            <div class="ts-crit-row"><span class="num">02</span><div><b>이유를 말해 주는 사람</b><p>“그냥 해”라고 하지 않고,<br>왜 그렇게 하는지 끝까지 설명해 주는 사람.<br>납득이 되어야 공부가 오래 갑니다.</p></div></div>
-            <div class="ts-crit-row"><span class="num">03</span><div><b>눈높이를 낮출 줄 아는 사람</b><p>노베이스여도, 중위권이어도 괜찮습니다.<br>학생이 서 있는 바로 그 자리에서<br>함께 출발해 주는 사람.</p></div></div>
-            <div class="ts-crit-row"><span class="num">04</span><div><b>끝까지 곁에 있는 사람</b><p>상담이 끝난 뒤에도 질문을 받아 주고,<br>잘 해 나가고 있는지 함께 확인해 주는 사람.<br>혼자가 아니라는 느낌을 주는 사람.</p></div></div>
-          </div>
-          <p class="ts-crit-end">학생이 올바른 방향으로 공부할 마음을 갖도록 돕는 선생님</p>
-        </div>
-
         <div class="cx-block ts-sec" id="teacherPane-intro">
           <div class="ts-intro-card">
           <div class="ts-crit-title"><h3>송의준 선생님</h3></div>
@@ -10966,9 +10970,12 @@
     <div class="consult-page ph-page">
       <!-- 학습 프로그램 홈(2026-12 개편): 첫 문구 → 선생님 프로필 → 수강후기 → 카드 2장 + 상담 문의 → 수업 · 관리 과정 → 수업 비용 -->
       <div class="ph-intro">
-        <h1>집중해서 앉아 있는 것과 <em>제대로 공부하는 것</em>은<br>전혀 다른 이야기입니다.</h1>
-        <p class="ph-p2">하루 종일 독서실에서 열심히 공부해도<br>성적이 나오지 않는 학생을 너무 많이 봤습니다.<br>성실한 학생일수록 학생도, 저희도 더 괴로웠습니다.</p>
-        <p class="ph-p3">그래서 상담과 수업을 독서실 안으로 들여왔습니다.<br><b>메타인지 향상</b>을 목적으로 하여<br>학생 스스로 올바른 공부를 할 수 있도록 돕는 것이 저희의 목표입니다.</p>
+        <h1>집중해서 앉아 있는 것과<br><em>제대로 공부하는 것</em>은 전혀 다른 이야기입니다.</h1>
+        <div class="ph-icard">
+          <p class="ph-p2">하루 종일 독서실에서 열심히 공부해도 성적이 나오지 않는 학생을 너무 많이 봤습니다.<br>성실한 학생일수록 학생도, 저희도 더 괴로웠습니다.</p>
+          <span class="ph-iline" aria-hidden="true"></span>
+          <p class="ph-p3">그래서 상담과 수업을 독서실 안으로 들여왔습니다.<br><b>메타인지 향상</b>으로, 학생 스스로 올바른 공부를 하도록 돕습니다.</p>
+        </div>
         <p class="ph-c"><button type="button" class="ph-link" onclick="go('consult-purpose')">운영 목적 자세히 보기 →</button></p>
       </div>
 
@@ -18335,7 +18342,7 @@
     mode = mode === "teacher" ? "teacher" : "reviews";
     window.TEACHER_MODE = mode;
     const v = document.getElementById("view-consult-teacher"); if (v) v.dataset.tmode = mode;
-    const firstTab = mode === "teacher" ? "profile" : "reviews";
+    const firstTab = mode === "teacher" ? "criteria" : "reviews"; // 선생님 화면은 "선생님 선택 기준"부터
     teacherSetActive(firstTab);
     const first = document.getElementById("teacherPane-" + firstTab); if (first) first.classList.add("in");
     window.scrollTo(0, 0); const m = document.querySelector(".main"); if (m) m.scrollTop = 0;
