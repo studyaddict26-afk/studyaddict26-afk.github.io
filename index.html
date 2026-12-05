@@ -8398,6 +8398,7 @@
   #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-profile), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-preview), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-criteria),
   #view-consult-teacher[data-tmode="teacher"] #teacherPane-reviews, #view-consult-teacher[data-tmode="teacher"] .ts-group:has(#tsLink-reviews) { display: none; }
   #view-consult-teacher .prog-side { display: none; } /* 2026-12-05 왼쪽 목차 · 상담 박스 삭제 */
+  @media (min-width: 761px) { #view-consult-teacher .teacher-layout { justify-content: center; } #view-consult-teacher .teacher-content { max-width: calc(100% - 174px); } } /* 목차(142px)+간격(32px)이 빠진 만큼 넓어지지 않게, 원래 폭으로 가운데 */
   #view-consult-teacher[data-tmode="reviews"] .teacher-sidebar { display: none; } /* 수강후기 화면은 목차 항목이 하나뿐이라 목차 상자를 숨기고 상담 박스만 둔다 */
   .teacher-content .ts-sec:last-child { margin-bottom: 24px; }
   @media (prefers-reduced-motion: reduce) { .teacher-content .ts-sec { opacity: 1; transform: none; transition: none; } }
