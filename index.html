@@ -2085,6 +2085,9 @@
      디자인을 그대로 쓴다. */
   .home-brand-actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 14px; }
   .home-brand-actions .consult-header-switch { grid-column: auto; justify-self: auto; }
+  /* Road Map 버튼 오른쪽 끝을 아래 본문 상자 오른쪽 끝(세로 라인)에 맞춤 — 머리줄 안쪽 폭 944px 기준: 수업 안내 · 수업 비용 상자 720px → 112px */
+  #consultHeader[data-v="consult-programs"] .home-brand-actions { margin-right: 112px; }
+  #consultHeader[data-v="consult-fee"] .home-brand-actions { margin-right: 112px; }
   .home-brand-actions .hba-divider { width: 1px; height: 14px; background: var(--line); flex: none; }
   .consult-nav-row {
     display: flex; align-items: center; justify-content: center; gap: 32px;
@@ -10690,9 +10693,8 @@
               <div class="fp-p">40만원</div>
             </div>
             <div class="fee-plan trial">
-              <div class="fp-l">시범 수업 · 1회성 특강</div>
+              <div class="fp-l">시범 수업 · 1회성 특강 90분</div>
               <div class="fp-p">7만원</div>
-              <div class="fp-c">1회 90분</div>
             </div>
           </div>
           <div class="fee-cmp lab2">
@@ -10728,9 +10730,8 @@
               <div class="fp-p">40만원</div>
             </div>
             <div class="fee-plan trial">
-              <div class="fp-l">시범 수업 · 1회성 특강</div>
+              <div class="fp-l">시범 수업 · 1회성 특강 90분</div>
               <div class="fp-p">7만원</div>
-              <div class="fp-c">1회 90분</div>
             </div>
           </div>
           <div class="fee-cmp lab2">
@@ -12894,6 +12895,7 @@
     // "나가기"로 나간다. 목차 중 현재 있는 곳과 관련된 항목만 강조 표시한다.
     const isConsultSection = document.getElementById("view-" + view).classList.contains("dark-consult");
     document.querySelector(".main > .topbar").style.display = isConsultSection ? "none" : "";
+    document.getElementById("consultHeader").dataset.v = view; // 페이지별로 Road Map 버튼 오른쪽 끝을 본문 상자에 맞추려고
     document.getElementById("consultHeader").classList.toggle("on", isConsultSection && view !== "consult-inquiry" && view !== "consult-mbti"); // 상담 문의 페이지는 로고 · 목차 없이 양식만
     if (isConsultSection) {
       const activeNav = (view === "consult-home") ? "home" : (view === "consult-purpose") ? "purpose" : (view === "consult-inquiry") ? "inquiry" : (view === "consult-programs" || view === "consult-1" || view === "consult-2" || view === "consult-3" || view === "consult-4") ? "programs" : (view === "consult-column") ? "column" : (view === "consult-fee") ? "fee" : (view === "consult-teacher" && window.TEACHER_MODE === "teacher") ? "tprofile" : "teachers";
