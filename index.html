@@ -7938,6 +7938,8 @@
   /* 오른쪽 아래에 떠 있는 상담 문의 박스 */
   .ph-adv { zoom: 0.84; } /* 수업 안내 "로드맵의 장점": 홈과 같은 크기 */
   .ph-adv .ph-sec:first-child { border-top: none; padding-top: 34px; }
+  #view-consult-programs .prog-detail:not(.ph-adv) { max-width: 720px; margin-left: auto; margin-right: auto; } /* 위 탭 바와 같은 가로 폭 */
+  #view-consult-programs .prog-more-inline { margin-top: 48px; }
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
   .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
@@ -18289,14 +18291,13 @@
       const more = document.createElement("div"); more.id = "progMore-" + n; more.className = "prog-detail"; more.style.display = "none";
       const headClone = head ? head.cloneNode(true) : null, splitClone = split ? split.cloneNode(true) : null;
       if (head) {
-        const b = document.createElement("button"); b.type = "button"; b.className = "prog-more-btn"; b.textContent = "자세히 알아보기 \u2192"; b.onclick = () => progShowMore(n);
-        head.appendChild(b); ov.appendChild(head);
+        ov.appendChild(head); // "자세히 알아보기" 버튼은 2026-12-05 뺌 — 자세한 설명은 아래로 스크롤하면 바로 이어진다
       }
       if (split) ov.appendChild(split);
       if (promo) ov.appendChild(promo);
       ov.insertAdjacentHTML("beforeend", feeSumHtml(n));
-      // 수학 · 국어: 요약 박스 아래에 화살표와 수업 진행 과정(수업 전 · 중 · 후) 박스
-      if (n !== 1) {
+      // 수학 · 국어: 요약 박스 아래에 붙이던 화살표 + 수업 진행 과정(수업 전 · 중 · 후) 박스는 2026-12-05 뺌
+      if (false) {
         const flow = document.querySelector("#progSec-flow .prog-flow"), sum = ov.querySelector(".fee-sum");
         if (flow && sum) {
           const c = flow.cloneNode(true); c.style.margin = "0";
@@ -18312,7 +18313,9 @@
       more.appendChild(back);
       if (headClone) more.appendChild(headClone);
       if (splitClone) more.appendChild(splitClone);
-      rest.forEach(c => more.appendChild(c));
+      // 자세한 설명(옛 "자세히 알아보기" 화면)을 요약 바로 아래에 이어 붙인다
+      const inl = document.createElement("div"); inl.className = "prog-more-inline";
+      rest.forEach(c => inl.appendChild(c)); ov.appendChild(inl);
       host.appendChild(ov); host.appendChild(more);
     });
   })();
@@ -18341,7 +18344,8 @@
     progShowDetail(0);
   }
   function progShowDetail(n) { progHideAll(); const e = document.getElementById("progDetail-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
-  function progShowMore(n) { progHideAll(); const e = document.getElementById("progMore-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
+  function progShowMore(n) { progShowDetail(n); } // 자세한 설명이 요약 아래로 합쳐졌다
+  function progShowMoreOld(n) { progHideAll(); const e = document.getElementById("progMore-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
   progShowSection("intro");
   // 선생님 소개 페이지는 두 화면으로 나뉜다.
   //  · 소개 화면(처음): 독서실이 선생님을 선택하는 기준 + 송의준 선생님 소개 + "프로필 확인하기" 버튼
