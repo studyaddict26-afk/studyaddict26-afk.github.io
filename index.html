@@ -8066,11 +8066,11 @@
   .ph-bar button { font-family: inherit; background: #F0A04B; color: #1B2440; font-weight: 800; border: none; border-radius: 999px; padding: 9px 22px; cursor: pointer; font-size: 0.85rem; }
   @media (max-width: 900px) { .ph-pf { flex-direction: column; } .ph-pf-ph { display: none; } .ph-row, .ph-flow, .ph-price { flex-direction: column; align-items: center; } .ph-flow > div, .ph-price > div { width: 100%; box-sizing: border-box; } .ph-loop { flex-wrap: wrap; gap: 18px 0; } .ph-loop > div { flex: 0 0 33%; } .ph-loop > div::after { display: none; } }
   @media (max-width: 760px) { .rv-bubbles { grid-template-columns: 1fr; } .rv-bubble.right { margin-top: 0; } }
-  .ts-ai-sum { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 18px 4px; margin: 0 0 14px; }
+  .ts-ai-sum { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 18px 4px; margin: 0 0 26px; } /* 아래 후기 사진들과 간격 */
   .ts-ai-sum-head { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
   .ts-ai-sum-head svg { color: #4C6BD6; flex: none; }
   .ts-ai-sum-head em { font-style: normal; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--line-dark); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
-  .ts-ai-row { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid #E6EAF0; }
+  .ts-ai-row { display: grid; grid-template-columns: 96px 1fr; gap: 10px; /* 제목 칸을 가장 긴 제목(방향 · 불안 해소)에 맞춰 좁혀 내용이 한 줄에 들어가게 */ padding: 10px 0; border-bottom: 1px solid #E6EAF0; }
   .ts-ai-k b { display: block; font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.4; }
   .ts-ai-k i { display: block; font-style: normal; font-size: 0.74rem; font-weight: 700; color: #4C6BD6; margin-top: 2px; }
   .ts-ai-row p { margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--ink-soft); }
@@ -10943,7 +10943,7 @@
           <div class="rv-bubbles">
             <div class="rv-bubble left">
               <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
-              <p class="rv-q">“합리적인 이유와 해답으로 불안감이 많이 줄었습니다”</p>
+              <p class="rv-q">“합리적인 이유와 해답으로<br>불안감이 많이 줄었습니다”</p>
               <p class="rv-b">인강이나 유튜브는 무조건 이렇게 하라는 답뿐이라 혼란스러웠는데, 합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다.</p>
               <p class="rv-b">“오답을 어떻게 정리해야 하는지, 개념을 어떤 식으로 반복해야 하는지 같은 실질적인 방법”</p>
               <p class="rv-b">“각 과목 공부법 커리큘럼과 함께 자세하게 방법을 설명”</p>
@@ -11459,7 +11459,7 @@
                     수학 성적이 정체되는 가장 큰 이유 중 하나는
                     <span class="ef-hl">문제 풀이에 체계성이 없기 때문</span>입니다.
                   </div>
-                  <p class="gpt-p">상위권에서 최상위권으로 올라가기 위해서는 <span class="gpt-quote">본인만의 확고한 문제 풀이 절차</span>가 있어야 하고,
+                  <p class="gpt-p">최상위권으로 올라가기 위해서는 <span class="gpt-quote">본인만의 확고한 문제 풀이 절차</span>가 있어야 하고,
                   <span class="gpt-quote">본인만의 확고한 조건 해석 체계</span>가 있어야 합니다.</p>
                   <p class="gpt-p">체계 없이 그때그때 문제를 풀고 오답하는 공부는 <span class="gpt-quote">모래성을 쌓는 것</span>과 같습니다.</p>
                   <div class="gpt-turn">“저번에 비슷한 문제 풀 때 이렇게 했었는데, 이번에도 해볼까? 왜 안 되지?”</div>
@@ -11479,7 +11479,7 @@
                   <div class="gpt-turn">“분명 개념을 공부했는데 예제도 안 풀리고, 유형서 문제도 잘 안 풀려. 나는 수학에 재능이 없나 봐. 스트레스 받아.”</div>
                   <p class="gpt-p">이는 재능이 부족해서가 아니라, <span class="gpt-quote">현재 단계에서 무엇을 목표로 공부해야 하는지 모른 채 공부하고 있기 때문</span>에 발생하는 경우가 많습니다.</p>
                   <p class="gpt-p">수학 공부에는 분명히 <span class="ef-hl">정해진 과정과 순서</span>가 있습니다.</p>
-                  <p class="gpt-p">아직 충분한 지식이 쌓이지 않은 상태라면 문제를 스스로 풀어내는 '출력'에 집착하기보다,
+                  <p class="gpt-p">아직 충분한 지식이 쌓이지 않은 상태라면 문제를 스스로 풀어내는 '출력'에 집착하기보다<br>
                   <span class="gpt-quote">필요한 개념과 문제 풀이 방법을 제대로 쌓는 '입력'에 집중해야 합니다.</span></p>
                   <p class="gpt-p">저 역시 축구선수 출신의 노베이스에서 시작해 최상위권까지 올라오는 과정을 직접 경험했습니다.</p>
                   <p class="gpt-p">어디서 막히는지, 왜 공부해도 문제가 풀리지 않는지, 그리고 그 단계를 어떻게 넘어가야 하는지 직접 겪어봤습니다.</p>
@@ -11597,7 +11597,7 @@
                   <p class="gpt-p">특히 국어 성적이 불안정한 학생들에게는 공통점이 있습니다.</p>
                   <div class="gpt-turn">“둘 다 맞는 것 같은데…”<br>“이게 조금 더 맞는 것 같아서 골랐어요.”<br>“맞히긴 했는데 왜 맞는지는 잘 모르겠어요.”</div>
                   <p class="gpt-p">이런 식으로 선지를 판단하고 있다면 시험의 난이도에 따라 성적이 크게 흔들릴 수밖에 없습니다.</p>
-                  <p class="gpt-p">선지는 느낌으로 고르는 것이 아니라 <span class="gpt-quote">명확한 근거</span>를 가지고 판단해야 합니다. 기출문제를 단순히 풀고 채점하는 것이 아니라, 다음을 분석합니다.</p>
+                  <p class="gpt-p">선지는 느낌으로 고르는 것이 아니라 <span class="gpt-quote">명확한 근거</span>를 가지고 판단해야 합니다.<br>기출문제를 단순히 풀고 채점하는 것이 아니라, 다음을 분석합니다.</p>
                   <div class="cd-points">
                     <div class="cd-point">내가 이 선지를 왜 맞다고 생각했는지</div>
                     <div class="cd-point">어떤 표현을 근거로 판단했는지</div>
@@ -11624,8 +11624,8 @@
                   <ol class="cd-gain-list in-box"> <li><i>1</i>글을 일관된 구조로 논리적으로 읽는 방법</li> <li><i>2</i>선지를 판단하는 일관적인 체계</li> <li><i>3</i>처음 보는 글을 스스로 분석할 수 있게 해드립니다</li> </ol>
                   <p class="gpt-p">국어를 잘하는 학생의 감각을 따라 하는 것이 아니라, 잘하는 학생이
                   <span class="gpt-quote">어떤 근거로 답을 결정하는지를 명확한 언어와 체계로 배우게 됩니다.</span></p>
-                  <p class="gpt-p gpt-p-last">궁극적으로는 새로운 지문과 새로운 작품을 만나더라도 스스로 읽고, 스스로 판단할 수 있는
-                  <span class="gpt-quote">재현 가능한 국어 문제 풀이 체계</span>를 만들어드립니다.</p>
+                  <p class="gpt-p gpt-p-last">궁극적으로는 새로운 지문과 새로운 작품을 만나더라도 스스로 읽고<br>
+                  스스로 판단할 수 있는 <span class="gpt-quote">재현 가능한 국어 문제 풀이 체계</span>를 만들어드립니다.</p>
                 </div>
               </div>
             </div>
