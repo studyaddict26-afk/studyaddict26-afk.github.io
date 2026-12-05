@@ -11114,22 +11114,12 @@
       <div class="teacher-layout">
         <div class="prog-side">
         <nav class="teacher-sidebar">
-          <div class="ts-group"><button type="button" class="ts-link on" id="progLink-intro" onclick="progShowSection('intro')">프로그램 소개</button></div>
-          <div class="ts-group"><div class="ts-group-label">수업 프로그램</div>
+          <div class="ts-group ts-group-last"><div class="ts-group-label">수업 프로그램</div>
             <button type="button" class="ts-link ts-sub" id="progLink-d1" onclick="progShowDetail(1)">① 공부 컨설팅</button>
             <button type="button" class="ts-link ts-sub" id="progLink-d2" onclick="progShowDetail(2)">② 수학 클리닉</button>
             <button type="button" class="ts-link ts-sub" id="progLink-d3" onclick="progShowDetail(3)">③ 국어 클리닉</button>
           </div>
-          <div class="ts-group ts-group-last"><button type="button" class="ts-link" id="progLink-notice" onclick="progShowSection('notice')">유의 사항</button></div>
         </nav>
-          <div class="prog-ask">
-            <p>적합한 수업을<br>추천해드립니다</p>
-            <button type="button" class="ts-ask-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
-          </div>
-          <div class="prog-ask prog-apply">
-            <p>수업 비용 확인하고<br>바로 신청하세요</p>
-            <button type="button" class="ts-ask-btn" onclick="go('consult-fee')">수업 신청하기 &rarr;</button>
-          </div>
         </div>
         <div class="teacher-content">
         <div class="prog-sec" id="progSec-intro">
@@ -18353,9 +18343,8 @@
     [1, 2, 3].forEach(n => { ["progDetail-", "progMore-"].forEach(pf => { const e = document.getElementById(pf + n); if (e) e.style.display = "none"; }); });
   }
   function progShowSection(k) {
-    if (PROG_SECS.indexOf(k) < 0) k = "intro"; // 옛 항목(수업 진행 과정 · 수업 프로그램)은 프로그램 소개로
-    progHideAll(); const el = document.getElementById("progSec-" + k); if (el) el.style.display = "";
-    progSetActive(k); progTop();
+    // 2026-12-05: 프로그램 소개 · 유의 사항 화면을 없앴다 — 수업 안내는 늘 ① 공부 컨설팅부터
+    progShowDetail(1);
   }
   function progShowDetail(n) { progHideAll(); const e = document.getElementById("progDetail-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
   function progShowMore(n) { progHideAll(); const e = document.getElementById("progMore-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
