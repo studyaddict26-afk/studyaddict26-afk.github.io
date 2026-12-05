@@ -17,6 +17,10 @@
     var want = phoneHome ? "width=device-width, initial-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
+    // 아이패드 · 핸드폰(노트북 폭으로 줄여 보여 줄 때): 글자가 노트북보다 넓게 그려져 줄바꿈이 늘어나는 걸 막으려고 글자만 9% 줄인다(상자 크기는 그대로)
+    var ua = navigator.userAgent || "";
+    var mobileOS = /iPad|iPhone|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.classList.toggle("mobile-text", mobileOS && !phoneHome);
   }
   setViewportFor("home");
   window.addEventListener("orientationchange", function () { setTimeout(function () { setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); }, 120); });
@@ -58,6 +62,10 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
+  /* 아이패드 · 아이폰 사파리는 넓은 화면을 줄여 보여 줄 때(특히 가로) 글자를 제멋대로 키운다 → 노트북보다 줄바꿈이 많아짐.
+     자동 키우기를 꺼서 노트북과 같은 글자 크기 · 같은 줄바꿈으로 보이게 한다 */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html.mobile-text { font-size: 91%; } /* 글자 크기는 모두 rem이라 이것 하나로 글자만 줄어든다 */
   body {
     font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
     background: var(--cream);
@@ -270,6 +278,8 @@
   .mp-meter.full i { background: #B3261E; }
   /* ───────── 마이페이지 (읽기 쉽게: 글씨는 크게, 보조 글씨는 진한 회색, 구역은 선이 아니라 여백과 카드로) ───────── */
   .mpx { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 12px; max-width: 760px; margin-top: 8px; align-items: stretch; }
+  #view-mypage .consult-page { max-width: calc(548px + 48px); } /* 페이지 폭 = 실제로 보이는 상자 폭(왼쪽 236 + 간격 12 + 오른쪽 300) + 좌우 여백 → 화면 가운데 */
+  #view-mypage .mpx-main > .mpx-card { width: 100%; }
   .mpx-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .mpx-side { position: relative; min-width: 0; display: flex; flex-direction: column; } /* 왼쪽 개인정보 박스가 오른쪽 두 박스 전체 높이와 같아지게(아래 약관 링크는 박스 밖에 띄워 높이에 안 들어간다) */
   .mpx-side .mpx-me { flex: 1; }
@@ -8049,20 +8059,20 @@
   .cd-gain-list li { display: flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; color: #111111; }
   .cd-gain-list li i { font-style: normal; width: 12px; height: 12px; border-radius: 50%; background: #111111; color: #fff; font-size: 0.46rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
-  .ph-floats { position: fixed; right: 24px; top: var(--ph-float-top, 216px); /* 메뉴 줄 아래 가로선 바로 아래(스크립트가 맞춘다) */ z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
+  .ph-floats { position: fixed; right: 24px; top: var(--ph-float-top, 216px); /* 메뉴 줄 아래 가로선 바로 아래(스크립트가 맞춘다) */ z-index: 60; width: 198px; display: none; flex-direction: column; gap: 9px; } /* 카드 2개 크기 조금 키움(176→198) */
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
   body:has(#view-consult-inquiry.on) .ph-floats { display: none; } /* 상담 문의 페이지에서는 카드 숨김 */
   .ph-float-apply { background: #FFFFFF; border: 1px solid #E1E6F0; color: #17294F; }
   .ph-float-apply .pc-kicker { color: #8A6A2E; }
   .ph-float-apply .pc-sub { color: #4B5570; }
   .ph-float-apply .pcar-btn { background: #14213F; color: #FFFFFF; }
-  .ph-float { width: 100%; box-sizing: border-box; border-radius: 14px; padding: 11px 12px 10px; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(13,33,85,0.18); }
-  .ph-float .pc-kicker { font-size: 0.56rem; font-weight: 700; margin-bottom: 3px; }
-  .ph-float-h { font-size: 0.8rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: #17294F; }
-  .ph-float .pc-sub { margin: 3px 0 0; font-size: 0.6rem; line-height: 1.5; }
+  .ph-float { width: 100%; box-sizing: border-box; border-radius: 15px; padding: 13px 14px 12px; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(13,33,85,0.18); }
+  .ph-float .pc-kicker { font-size: 0.63rem; font-weight: 700; margin-bottom: 3px; }
+  .ph-float-h { font-size: 0.9rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: #17294F; }
+  .ph-float .pc-sub { margin: 3px 0 0; font-size: 0.67rem; line-height: 1.5; }
   .ph-float .pc-list { list-style: none; margin: 10px 0 0; padding: 10px 0 0; display: flex; gap: 4px; border-top: 1px solid #B7C5E0; }
   .ph-float .pc-list li { padding: 4px 6px; font-size: 0.6rem; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,0.75); border: 1px solid #B7C5E0; border-radius: 999px; line-height: 1.2; }
-  .ph-float .pcar-btn { margin-top: 8px; padding: 7px 10px; font-size: 0.66rem; border-radius: 9px; }
+  .ph-float .pcar-btn { margin-top: 9px; padding: 8px 11px; font-size: 0.74rem; border-radius: 10px; }
   .ph-bar button { font-family: inherit; background: #F0A04B; color: #1B2440; font-weight: 800; border: none; border-radius: 999px; padding: 9px 22px; cursor: pointer; font-size: 0.85rem; }
   @media (max-width: 900px) { .ph-pf { flex-direction: column; } .ph-pf-ph { display: none; } .ph-row, .ph-flow, .ph-price { flex-direction: column; align-items: center; } .ph-flow > div, .ph-price > div { width: 100%; box-sizing: border-box; } .ph-loop { flex-wrap: wrap; gap: 18px 0; } .ph-loop > div { flex: 0 0 33%; } .ph-loop > div::after { display: none; } }
   @media (max-width: 760px) { .rv-bubbles { grid-template-columns: 1fr; } .rv-bubble.right { margin-top: 0; } }
@@ -10951,7 +10961,7 @@
             <div class="rv-bubble right">
               <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
               <p class="rv-q">“논리적으로 문제를 푸는 방식을 평가원 기출을 통해 직접 보여주시고”</p>
-              <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서 좋았습니다”</p>
+              <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서<br>좋았습니다”</p>
               <p class="rv-b">“방법대로 논리적이고 꼼꼼하게 문제를 바라보려고 하니 놓쳤던 조건들도 더 잘 보이는 것 같아”</p>
             </div>
           </div>
@@ -11124,7 +11134,7 @@
             <div class="rv-bubble right">
               <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
               <p class="rv-q">“논리적으로 문제를 푸는 방식을 평가원 기출을 통해 직접 보여주시고”</p>
-              <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서 좋았습니다”</p>
+              <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서<br>좋았습니다”</p>
               <p class="rv-b">“방법대로 논리적이고 꼼꼼하게 문제를 바라보려고 하니 놓쳤던 조건들도 더 잘 보이는 것 같아”</p>
             </div>
           </div>
