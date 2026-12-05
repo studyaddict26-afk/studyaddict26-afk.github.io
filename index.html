@@ -7940,10 +7940,10 @@
   .ph-adv .ph-sec:first-child { border-top: none; padding-top: 34px; }
   #view-consult-programs .prog-detail:not(.ph-adv) { max-width: 720px; margin-left: auto; margin-right: auto; } /* 위 탭 바와 같은 가로 폭 */
   #view-consult-programs .prog-more-inline { margin-top: 48px; }
-  /* 수업 안내: "이런 학생이라면" 카드는 한 줄로 (좁은 폭에서 두 줄로 넘어가지 않게 — 한 칸씩 세로로, 글씨 작게) */
-  #view-consult-programs .prog-more-inline .reco-grid { grid-template-columns: 1fr; gap: 8px; }
-  #view-consult-programs .prog-more-inline .reco-card { font-size: 0.8rem; padding: 11px 16px; white-space: nowrap; align-items: center; }
-  #view-consult-programs .prog-more-inline .reco-card-ico { width: 20px; height: 20px; margin-top: 0; }
+  /* 수업 안내: "이런 학생이라면" 카드는 한 줄에 2개, 글씨를 작게 해서 줄바꿈 없이 */
+  #view-consult-programs .prog-more-inline .reco-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  #view-consult-programs .prog-more-inline .reco-card { font-size: var(--reco-fs, 0.7rem); padding: 9px 10px; gap: 6px; white-space: nowrap; align-items: center; letter-spacing: -0.03em; }
+  #view-consult-programs .prog-more-inline .reco-card-ico { width: 16px; height: 16px; margin-top: 0; font-size: 0.56rem; }
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
   .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
@@ -10761,7 +10761,7 @@
       </div>
       <div class="split"></div>
       <div class="cd-promo">
-        <div class="cd-promo-head"><span class="ef-hl ef-red">이번에도 흐지부지 시간을 보낼 건가요?<br>실제로 이행 가능한 입시 전략, 공부 방법을 알려드립니다.</span></div>
+        <div class="cd-promo-head"><span class="ef-hl ef-red">이번에도 흐지부지 시간을 보낼 건가요?</span></div>
       </div>
       <div class="consult-panel on">
         <div class="cd-section">
@@ -10784,7 +10784,7 @@
           </div>
           <p class="gpt-p"><span class="gpt-quote">학생의 현재 성적, 공부 시간, 과목별 학습 상태, 사용하고 있는 교재와 강의, 공부 습관과 생활 패턴을 함께 살펴보며</span><br>
           지금 공부에서 무엇이 잘되고 있고 무엇이 성적 상승을 막고 있는지부터 진단합니다.</p>
-          <p class="gpt-p gpt-p-last">이후 각 과목을 앞으로 어떤 순서와 방식으로 공부해야 하는지 정리하고,
+          <p class="gpt-p gpt-p-last">이후 각 과목을 앞으로 어떤 순서와 방식으로 공부해야 하는지 정리하고<br>
           <span class="gpt-quote">학생이 실제로 실행할 수 있는 구체적인 학습 방향과 우선순위</span>를 함께 설계합니다.</p>
         </div>
 
