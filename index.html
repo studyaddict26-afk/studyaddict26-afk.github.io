@@ -7904,6 +7904,16 @@
   .ph-go { display: block; width: 100%; margin-top: 18px; font-family: inherit; text-align: center; background: #14213F; color: #fff; border: none; border-radius: 12px; padding: 13px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
   .ph-note { margin-top: 18px; font-size: 0.8rem; }
   .ph-bar { margin: 0 -24px; background: #14213F; color: #fff; display: flex; justify-content: center; align-items: center; gap: 22px; padding: 14px; font-size: 0.85rem; border-radius: 16px 16px 0 0; }
+  /* "최고의 1:1 수업" 상자: 수업 안내 페이지와 같은 디자인 · 크기(홈 전체 0.84배 축소를 되돌림) */
+  .ph-merge { zoom: 1.19; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; padding: 18px 24px 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); }
+  /* 오른쪽 아래에 떠 있는 상담 문의 박스 */
+  .ph-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 236px; box-sizing: border-box; border-radius: 18px; padding: 16px 16px 14px; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(13,33,85,0.18); }
+  .ph-float .pc-kicker { font-size: 0.66rem; font-weight: 700; margin-bottom: 6px; }
+  .ph-float-h { font-size: 1.02rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: #17294F; }
+  .ph-float .pc-sub { margin: 6px 0 0; font-size: 0.74rem; line-height: 1.5; }
+  .ph-float .pc-list { list-style: none; margin: 10px 0 0; padding: 10px 0 0; display: flex; gap: 4px; border-top: 1px solid #B7C5E0; }
+  .ph-float .pc-list li { padding: 4px 6px; font-size: 0.6rem; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,0.75); border: 1px solid #B7C5E0; border-radius: 999px; line-height: 1.2; }
+  .ph-float .pcar-btn { margin-top: 12px; padding: 10px 12px; font-size: 0.8rem; }
   .ph-bar button { font-family: inherit; background: #F0A04B; color: #1B2440; font-weight: 800; border: none; border-radius: 999px; padding: 9px 22px; cursor: pointer; font-size: 0.85rem; }
   @media (max-width: 900px) { .ph-pf { flex-direction: column; } .ph-pf-ph { display: none; } .ph-row, .ph-flow, .ph-price { flex-direction: column; align-items: center; } .ph-flow > div, .ph-price > div { width: 100%; box-sizing: border-box; } .ph-loop { flex-wrap: wrap; gap: 18px 0; } .ph-loop > div { flex: 0 0 33%; } .ph-loop > div::after { display: none; } }
   @media (max-width: 760px) { .rv-bubbles { grid-template-columns: 1fr; } .rv-bubble.right { margin-top: 0; } }
@@ -10979,30 +10989,25 @@
       </div>
 
       <div class="ph-sec">
-        <div class="ph-eyebrow">WHY ROADMAP</div>
-        <h2 class="ph-h2">과외와 독서실을 한 번에</h2>
-        <div class="ph-row">
-          <article class="ph-card pc-ivory">
-            <span class="pc-kicker">과외 + 관리형 독서실</span>
-            <h4>과외 따로,<br>독서실 따로?</h4>
-            <p class="pc-sub">둘의 아쉬운 점은 없애고<br>장점만 합쳤습니다.</p>
-            <ul class="pc-list"><li>매주 1:1 대면 수업</li><li>매일 독서실에서 숙제 검사</li></ul>
-            <button type="button" class="pcar-btn" onclick="go('consult-programs');progShowSection('intro')">무엇이 다른지 보기 &rarr;</button>
-          </article>
-          <article class="ph-card pc-navy">
-            <span class="pc-kicker">수업 끝나면 끝일까요?</span>
-            <h4>수업 후 1시간,<br>복습 확인까지</h4>
-            <p class="pc-sub">숙제를 했는지 안 했는지<br>매일 독서실에서 점검해요.</p>
-            <ul class="pc-list"><li>수업 직후 1시간 이내 총정리 복습</li><li>숙제 이행 독서실에서 매일 점검</li></ul>
-            <button type="button" class="pcar-btn" onclick="go('consult-programs');progShowSection('flow')">관리 과정 보기 &rarr;</button>
-          </article>
-          <article class="ph-card ph-ask pc-blue">
-            <span class="pc-kicker">수업이 고민된다면</span>
-            <h4>상담 문의부터<br>남겨 주세요</h4>
-            <p class="pc-sub">적합한 방법을 함께 고민해드립니다.</p>
-            <ul class="pc-list"><li>학습 컨설팅</li><li>수학 클리닉</li><li>국어 클리닉</li></ul>
-            <button type="button" class="pcar-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
-          </article>
+        <div class="ph-merge">
+        <h3 class="prog-top">최고의 1:1 수업을 제공합니다</h3>
+        <div class="prog-merge">
+        <div class="prog-merge-eq"><span><b>고퀄리티 과외</b><small>노베이스 출신<br>수능 상위 0.8% 선생님</small></span><i>+</i><span><b>관리형 독서실</b><small>로드맵의<br>철저한 학습 관리</small></span></div>
+        <p>과외와 독서실의 단점은 없애고 <em class="pp-em">장점만</em> 합쳤습니다</p>
+      </div>
+      <div class="prog-vs">
+        <div class="prog-vs-box cut">
+          <h4>없앤 단점</h4>
+          <div class="prog-vs-group"><span>과외</span><ul><li>수업 시간 외에는 관리가 없음</li><li>과외 수업 직전에 숙제를 몰아서 해치움</li><li>수업 끝나면 보상 심리로 놀게 되고 수업 내용을 까먹음</li></ul></div>
+          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>앉아 있게만 할 뿐, 공부 방법은 알려 주지 않음</li><li>학생에게 맞춘 수업이 없음</li></ul></div>
+        </div>
+        <span class="prog-vs-arrow" aria-hidden="true">&rarr;</span>
+        <div class="prog-vs-box keep">
+          <h4>합친 장점</h4>
+          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
+          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후, 독서실에서 <em class="pp-em">'과외 수업 총정리 복습' 시간</em>을 가짐<small>로드맵 독서실 관리 선생님이 직접 검사</small></li><li><em class="pp-em">숙제 이행 현황</em>을 매일 독서실에서 점검</li></ul></div>
+        </div>
+      </div>
         </div>
       </div>
 
@@ -11041,6 +11046,13 @@
 
       <div class="ph-bar">궁금한 점은 먼저 상담으로 물어보세요 <button type="button" onclick="go('consult-inquiry')">상담 문의하기</button></div>
     </div>
+    <aside class="ph-float pc-blue" aria-label="상담 문의">
+      <span class="pc-kicker">수업이 고민된다면</span>
+      <b class="ph-float-h">상담 문의부터 남겨 주세요</b>
+      <p class="pc-sub">적합한 방법을 함께 고민해드립니다.</p>
+      <ul class="pc-list"><li>학습 컨설팅</li><li>수학 클리닉</li><li>국어 클리닉</li></ul>
+      <button type="button" class="pcar-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
+    </aside>
   </section>
 
 
