@@ -7865,6 +7865,21 @@
   /* 수강후기(.rv-*는 수강후기 페이지와 공용) */
   .ph-rv .rv-head { margin-bottom: 30px; }
   .ph-merge .prog-merge, .ph-merge .prog-merge-eq { margin-top: 0; padding-top: 0; }
+  /* 수업 과정과 관리 과정: STEP 01~05 카드 */
+  .ph-steps { max-width: 960px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .ph-st { grid-column: span 2; background: #fff; border: 1px solid #E1E6F0; border-radius: 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); padding: 24px 24px 22px; word-break: keep-all; }
+  .ph-st:nth-child(2) { grid-column: span 4; background: #14213F; border: none; }
+  .ph-st-hd { display: flex; align-items: baseline; gap: 10px; font-size: 19px; font-weight: 800; color: #14213F; letter-spacing: .02em; padding-bottom: 12px; border-bottom: 1px solid #E8E3D6; }
+  .ph-st-hd em { font-style: normal; }
+  .ph-st:nth-child(2) .ph-st-hd { color: #fff; border-bottom-color: #2A3B66; }
+  .ph-st h5 { margin: 16px 0 12px; font-size: 17px; font-weight: 800; line-height: 1.4; white-space: nowrap; letter-spacing: -0.02em; color: #14213F; }
+  .ph-st-gap { height: 18px; }
+  .ph-st ul { list-style: none; margin: 0; padding: 0; }
+  .ph-st li { position: relative; padding: 2px 0 2px 20px; font-size: 14px; line-height: 1.65; color: #36405A; }
+  .ph-st li::before { content: "✓"; position: absolute; left: 0; color: #2F5BD3; font-weight: 700; }
+  .ph-st:nth-child(2) li { color: #D5DCEB; font-size: 15px; line-height: 1.9; }
+  .ph-st:nth-child(2) li::before { color: #CDBB93; }
+  .ph-pill { display: inline-block; padding: 3px 11px; border: 1px solid #BFD3F5; border-radius: 999px; font-size: 13px; font-weight: 700; color: #1F4FB8; background: #E8F0FD; line-height: 1.5; }
   .ph-rv .rv-bubbles { max-width: 900px; margin-left: auto; margin-right: auto; }
   /* 카드 2장 + 상담 문의(한 줄) */
   .ph-row { margin-top: 30px; display: flex; gap: 22px; justify-content: center; align-items: stretch; }
@@ -11020,17 +11035,12 @@
         <div class="ph-eyebrow">CLASS &amp; CARE</div>
         <h2 class="ph-h2">수업 과정과 관리 과정</h2>
         <p class="ph-sub">과외의 수업 품질과 관리형 독서실의 매일 관리를 하나로 합쳤습니다</p>
-        <div class="ph-flow">
-          <div><small>BEFORE</small><h5>수업 전</h5><ul><li>상담으로 학생의 문제 상황 분석</li><li>수업으로 도울 수 있는 학생인지 판단</li><li>맞춤형 수업을 학생과 함께 설계</li></ul></div>
-          <div><small>CLASS</small><h5>수업 중</h5><ul><li>학생 수준 맞춤 1:1 대면 수업</li><li>풀이 전략을 기출로 직접 시연</li><li>자체 교재 제공</li></ul></div>
-          <div><small>AFTER</small><h5>수업 후</h5><ul><li>수업 직후 1시간 이내 총정리 복습 제출</li><li>수업 외 카카오톡 질의응답</li></ul></div>
-        </div>
-        <div class="ph-loop">
-          <div><i>1</i><b>주 1회 3시간 수업</b><p>4주 정기 수업</p></div>
-          <div><i>2</i><b>하루 단위 숙제</b><p>오늘 할 양을<br>날짜별로 제시</p></div>
-          <div><i>3</i><b>매일 독서실 검사</b><p>관리 선생님이<br>직접 확인</p></div>
-          <div><i>4</i><b>숙제 완료 후 귀가</b><p>미루는 날 없이<br>매일 끝내기</p></div>
-          <div class="hl"><i>5</i><b>6일 분석지</b><p>전반적인<br>학습 상황 점검</p></div>
+        <div class="ph-steps">
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 01</em>상담</div><h5>학습 상담으로 수업 계획 수립</h5><ul><li>학생의 학습 상황을 구체적으로 분석</li><li><span class="ph-pill">학습 상황 분석지</span> 제공</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 02</em>1:1 맞춤형 수업</div><div class="ph-st-gap"></div><ul><li>노베이스부터 상위권까지 수준 별 수업</li><li>실행 가능한, 명확한 공부 방법 - 풀이 체계 제시</li><li>기출로 풀이 전략 직접 시연</li><li>자유로운 질의응답</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 03</em>복습</div><h5>수업 직후 1시간 복습</h5><ul><li>수업 직후 독서실 필수 입실</li><li>1시간 동안 내용 복습 후 정리본 제출</li><li>정리본 내용을 선생님이 직접 평가</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 04</em>숙제</div><h5>하루 단위 숙제 검사</h5><ul><li>숙제는 하루 단위로 제공</li><li>독서실에서 매일 숙제 검사 진행</li><li>숙제 완료해야 귀가 가능</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 05</em>분석</div><h5>6일 분석지로 수업 방향 보완</h5><ul><li>학습 현황을 파악해 다음 수업 방향 수정 · 보완</li></ul></div>
         </div>
       </div>
 
