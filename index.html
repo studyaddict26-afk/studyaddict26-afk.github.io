@@ -9768,7 +9768,6 @@
       <!-- 홈 두 페이지 전환 버튼 (손가락으로 옆으로 밀어도 넘어간다) -->
       <div class="hd-tabs" role="tablist" aria-label="홈 화면 전환">
         <button type="button" role="tab" id="hdTab0" onclick="hdPage(0)">학습 관리</button>
-        <button type="button" role="tab" id="hdTabAll" onclick="hdPage('all')">Home</button>
         <button type="button" role="tab" id="hdTab1" onclick="hdPage(1)">생활 관리</button>
       </div>
     </div>
@@ -15642,7 +15641,7 @@
       hdPage(dx < 0 ? 1 : 0);
     }, { passive: true });
     window.addEventListener("resize", hdSyncHeight);
-    hdPage("all"); // 로그인 직후·새로 열 때는 항상 Home(함께 보기)
+    hdPage(0); // 로그인 직후·새로 열 때는 학습 관리부터 (함께 보기 "Home" 버튼은 2026-12-05 뺌)
   })();
 
   // ── 홈: 고정 · 돌발 스케줄 박스 ──
