@@ -7936,12 +7936,16 @@
   /* "최고의 1:1 수업" 상자: 수업 안내 페이지와 같은 디자인 · 크기(홈 전체 0.84배 축소를 되돌림) */
   .ph-merge { margin-top: 30px !important; zoom: 1.19; width: max-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding-left: 40px !important; padding-right: 40px !important; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; padding: 18px 24px 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); }
   /* 오른쪽 아래에 떠 있는 상담 문의 박스 */
+  .ph-adv { zoom: 0.84; } /* 수업 안내 "로드맵의 장점": 홈과 같은 크기 */
+  .ph-adv .ph-sec:first-child { border-top: none; padding-top: 34px; }
+  .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
   .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
   .ph-float-apply { background: #FFFFFF; border: 1px solid #E1E6F0; color: #17294F; }
   .ph-float-apply .pc-kicker { color: #8A6A2E; }
   .ph-float-apply .pc-sub { color: #4B5570; }
   .ph-float-apply .pcar-btn { background: #14213F; color: #FFFFFF; }
+  .ph-float-group .pcar-btn { background: #FFFFFF; color: #14213F; border: 1px solid #14213F; } /* 그룹 수업 문의: 진한 버튼은 하나만 */
   .ph-float { width: 100%; box-sizing: border-box; border-radius: 14px; padding: 11px 12px 10px; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(13,33,85,0.18); }
   .ph-float .pc-kicker { font-size: 0.56rem; font-weight: 700; margin-bottom: 3px; }
   .ph-float-h { font-size: 0.8rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: #17294F; }
@@ -9501,12 +9505,6 @@
           </div>
         </div>
       </div>
-      <div class="apply-step"><span>3</span>유의 사항 확인</div>
-      <ul class="apply-notice">
-        <li>공부에 열의가 없는 학생은 받지 않습니다.</li>
-        <li>수업 직후, 오늘 수업에서 배운 내용을 총정리해서 제출해야 합니다.<br><em>이를 지키지 않을 시 수업은 자동으로 종료되며, 환불은 불가능합니다.</em></li>
-      </ul>
-      <label class="apply-agree"><input type="checkbox" id="apply-agree" required><span class="apply-check-box"></span>위 유의 사항을 모두 확인했습니다 <span class="apply-req">*</span></label>
       <div class="apply-actions">
         <button type="button" class="apply-cancel-btn" onclick="closeApplyModal()">취소</button>
         <button type="submit" class="apply-submit-btn" id="applySubmitBtn">신청하기</button>
@@ -11064,22 +11062,14 @@
         <div class="ph-kinds">
           <button type="button" class="ph-kind" onclick="go('consult-1')"><span><b>학습 컨설팅</b><small>공부 방법 · 계획 전반 점검</small></span><i aria-hidden="true">&rarr;</i></button>
           <button type="button" class="ph-kind" onclick="go('consult-2')"><span><b>수학 문제 풀이 클리닉</b><small>문제 풀이 전략</small></span><i aria-hidden="true">&rarr;</i></button>
-          <button type="button" class="ph-kind" onclick="go('consult-3')"><span><b>국어 클리닉</b><small>독해력 · 선지 판단</small></span><i aria-hidden="true">&rarr;</i></button>
+          <button type="button" class="ph-kind" onclick="go('consult-3')"><span><b>국어 독해력 클리닉</b><small>독해력 · 선지 판단</small></span><i aria-hidden="true">&rarr;</i></button>
         </div>
       </div>
 
       <div class="ph-sec">
         <div class="ph-eyebrow">PRICE</div>
         <h2 class="ph-h2">수업 비용 안내</h2>
-        <p class="ph-sub">어떤 수업이 맞을지는 상담에서 함께 정합니다</p>
-        <div class="ph-price">
-          <div><small>ONE-TIME</small><h5>1회성 수업</h5><p class="ph-t">필요한 것만 한 번에 · 90분 1:1 대면</p>
-            <table><tr><td>학습 컨설팅</td><td>8만원</td></tr><tr><td>수학 문제 풀이 클리닉</td><td class="tbd">상담 후 안내</td></tr><tr><td>국어 클리닉</td><td class="tbd">상담 후 안내</td></tr></table>
-            <button type="button" class="ph-go" onclick="go('consult-fee')">1회성 수업 신청하기 →</button></div>
-          <div class="hl"><small>4 WEEKS</small><h5>4주 정기 수업</h5><p class="ph-t">매주 1회 3시간 · 매일 독서실 숙제 검사</p>
-            <table><tr><td>수학 문제 풀이 클리닉 (4회 · 총 12시간)</td><td class="tbd">상담 후 안내</td></tr><tr><td>국어 클리닉 (4회 · 총 12시간)</td><td class="tbd">상담 후 안내</td></tr><tr><td>포함</td><td>숙제 검사 · 6일 분석지 · 카톡 질문</td></tr></table>
-            <button type="button" class="ph-go" onclick="go('consult-fee')">4주 정기 수업 신청하기 →</button></div>
-        </div>
+        <div class="ph-price-go"><button type="button" class="ph-go" onclick="go('consult-fee')">수업 비용 및 신청 보기 →</button></div>
       </div>
     </div>
   </section>
@@ -11097,6 +11087,12 @@
       <p class="pc-sub">1회성 수업 · 4주 정기 수업</p>
       <button type="button" class="pcar-btn" onclick="go('consult-fee')">수업 신청하기 &rarr;</button>
     </aside>
+    <aside class="ph-float ph-float-apply ph-float-group" aria-label="그룹 수업 문의">
+      <span class="pc-kicker">함께 듣고 싶다면</span>
+      <b class="ph-float-h">그룹 수업 문의하기</b>
+      <p class="pc-sub">친구와 함께 듣는 소규모 수업</p>
+      <button type="button" class="pcar-btn" onclick="groupInquiry()">그룹 수업 문의하기 &rarr;</button>
+    </aside>
   </div>
 
 
@@ -11109,7 +11105,7 @@
           <div class="ts-group ts-group-last"><div class="ts-group-label">수업 프로그램</div>
             <button type="button" class="ts-link ts-sub" id="progLink-d1" onclick="progShowDetail(1)">① 학습 컨설팅</button>
             <button type="button" class="ts-link ts-sub" id="progLink-d2" onclick="progShowDetail(2)">② 수학 문제 풀이 클리닉</button>
-            <button type="button" class="ts-link ts-sub" id="progLink-d3" onclick="progShowDetail(3)">③ 국어 클리닉</button>
+            <button type="button" class="ts-link ts-sub" id="progLink-d3" onclick="progShowDetail(3)">③ 국어 독해력 클리닉</button>
           </div>
         </nav>
         </div>
@@ -11119,10 +11115,13 @@
       </div>
       <div class="split"></div>
       <div class="fee-tabs" id="progTabs" role="tablist">
-        <button type="button" class="fee-tab on" onclick="progShowDetail(1)">학습 컨설팅</button>
-        <button type="button" class="fee-tab" onclick="progShowDetail(2)">수학 문제 풀이 클리닉</button>
-        <button type="button" class="fee-tab" onclick="progShowDetail(3)">국어 클리닉</button>
+        <button type="button" class="fee-tab" data-d="d0" onclick="progShowDetail(0)">로드맵의 장점</button>
+        <button type="button" class="fee-tab on" data-d="d1" onclick="progShowDetail(1)">학습 컨설팅</button>
+        <button type="button" class="fee-tab" data-d="d2" onclick="progShowDetail(2)">수학 문제 풀이 클리닉</button>
+        <button type="button" class="fee-tab" data-d="d3" onclick="progShowDetail(3)">국어 독해력 클리닉</button>
       </div>
+      <!-- 로드맵의 장점: 홈의 WHY ROADMAP · CLASS & CARE 두 칸을 그대로 복사해서 보여준다 (홈을 고치면 여기도 같이 바뀐다) -->
+      <div class="prog-detail ph-adv" id="progDetail-0" style="display:none"></div>
         <div class="prog-sec" id="progSec-intro">
         <h3 class="prog-top">최고의 1:1 수업을 제공합니다</h3>
         <div class="prog-merge">
@@ -12857,7 +12856,7 @@
   function go(view) {
     if (view === "examhub") view = exsimLastTab;
     if (view === "examSuneung" || view === "examNaeshin") exsimLastTab = view;
-    const dm = /^consult-([123])$/.exec(view); // 학습 상담 · 수학 · 국어 클리닉은 독립 페이지가 아니라 "수업 비용 및 신청" 목차의 오른쪽에 열린다
+    const dm = /^consult-([123])$/.exec(view); // 학습 상담 · 수학 · 국어 독해력 클리닉은 독립 페이지가 아니라 "수업 비용 및 신청" 목차의 오른쪽에 열린다
     if (dm) { go("consult-programs"); progShowDetail(+dm[1]); return; }
     if (view === "consult-fee" && typeof feeTab === "function") feeTab(0); // 들어오면 학습 컨설팅부터
     if (view === "consult-programs" && typeof progShowSection === "function") progShowSection("intro"); // 수업 안내에 들어오면 늘 프로그램 소개부터
@@ -12922,6 +12921,8 @@
     if (view === "examSuneung") initExamSuneung();
     if (view === "examNaeshin") initExamNaeshin();
     if (view === "mexlist") initMexlist();
+    // 학습 프로그램 페이지끼리 이동하면 늘 새 페이지의 맨 위부터 보여준다 (이전 페이지의 스크롤 위치가 남아 중간이 나오던 문제)
+    if (isConsultSection) { window.scrollTo(0, 0); const m = document.querySelector(".main"); if (m) m.scrollTop = 0; const v = document.getElementById("view-" + view); if (v) v.scrollTop = 0; }
   }
 
   // ══ 아카데미(Study Addict) 홈 ══
@@ -12980,7 +12981,7 @@
     { q: "비용이 궁금해요", lead: "시중 과외보다 저렴하고, 학습 관리는 더 철저해요.",
       secs: [
         { h: "학습 컨설팅", p: "1회 90분, 1:1 대면으로 8만 원이에요. 타 업체 평균(온라인 60분, 15만 원)보다 30분 길고 47% 저렴해요." },
-        { h: "수학 · 국어 클리닉", p: "시범 수업(1회 90분)은 7만 원이에요. 4주 8회(총 16시간)는 64만 원, 4주 4회(총 10시간)는 40만 원이에요." },
+        { h: "수학 · 국어 독해력 클리닉", p: "시범 수업(1회 90분)은 7만 원이에요. 4주 8회(총 16시간)는 64만 원, 4주 4회(총 10시간)는 40만 원이에요." },
         { h: "비용 외에 달라지는 점", p: "로드맵 관리 선생님이 매일 공부 현황을 점검하고, 수업 직후 1시간 이내에 복습 과제를 제출 · 검사해요." },
       ],
       note: "신청은 위의 '자세히 알아보기'에서 할 수 있어요.",
@@ -18264,7 +18265,7 @@
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") progVsClose(); });
   const PROG_SECS = ["intro", "notice"];
-  function progSetActive(k) { PROG_SECS.concat(["d1", "d2", "d3"]).forEach(x => { const l = document.getElementById("progLink-" + x); if (l) l.classList.toggle("on", x === k); }); document.querySelectorAll("#progTabs .fee-tab").forEach((b, i) => b.classList.toggle("on", k === "d" + (i + 1))); }
+  function progSetActive(k) { PROG_SECS.concat(["d1", "d2", "d3"]).forEach(x => { const l = document.getElementById("progLink-" + x); if (l) l.classList.toggle("on", x === k); }); document.querySelectorAll("#progTabs .fee-tab").forEach(b => b.classList.toggle("on", b.dataset.d === k)); }
   // 상세 화면(학습 컨설팅 · 수학 · 국어)의 핵심 3가지 — 어떤 경우에 필요한지 / 수업이 어떻게 진행되는지 / 무엇을 배우는지
   const FEE_SUM = {
     1: [["어떤 경우에 필요한가요?", ["공부 방향이 맞는지 점검받고 싶을 때", "열심히 하는데 성적이 오르지 않을 때", "과목별로 무엇부터 어떻게 할지 모를 때"]],
@@ -18329,11 +18330,21 @@
   }
   // (수학 · 국어 아래에 붙이던 "최고의 1:1 수업" 박스 복사본은 2026-12-05 뺌)
   feeTab(0);
+  // 오른쪽 아래 "그룹 수업 문의하기": 상담 문의 페이지로 가서 고민 칸에 그룹 수업 문의라고 미리 적어 둔다
+  function groupInquiry() { go("consult-inquiry"); const f = document.getElementById("inq-topic"); if (f && !f.value.trim()) { f.value = "[그룹 수업 문의] "; } if (f) setTimeout(() => f.focus(), 100); }
   function progTop() { window.scrollTo(0, 0); const m = document.querySelector(".main"); if (m) m.scrollTop = 0; const v = document.getElementById("view-consult-programs"); if (v) v.scrollTop = 0; }
   function progHideAll() {
     PROG_SECS.forEach(k => { const e = document.getElementById("progSec-" + k); if (e) e.style.display = "none"; });
-    [1, 2, 3].forEach(n => { ["progDetail-", "progMore-"].forEach(pf => { const e = document.getElementById(pf + n); if (e) e.style.display = "none"; }); });
+    [0, 1, 2, 3].forEach(n => { ["progDetail-", "progMore-"].forEach(pf => { const e = document.getElementById(pf + n); if (e) e.style.display = "none"; }); });
   }
+  // 수업 안내 "로드맵의 장점" 탭: 홈의 두 칸(WHY ROADMAP · CLASS & CARE)을 복사해 넣는다
+  (function progAdvCopy() {
+    const box = document.getElementById("progDetail-0"); if (!box) return;
+    document.querySelectorAll("#view-consult-home .ph-sec").forEach(s => {
+      const eb = s.querySelector(".ph-eyebrow"); if (!eb) return;
+      const k = eb.textContent.trim(); if (k === "WHY ROADMAP" || k === "CLASS & CARE") box.appendChild(s.cloneNode(true));
+    });
+  })();
   function progShowSection(k) {
     // 2026-12-05: 프로그램 소개 · 유의 사항 화면을 없앴다 — 수업 안내는 늘 ① 학습 컨설팅부터
     progShowDetail(1);
