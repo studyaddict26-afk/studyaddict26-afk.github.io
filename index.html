@@ -7944,6 +7944,10 @@
   #view-consult-programs .prog-more-inline .reco-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
   #view-consult-programs .prog-more-inline .reco-card { font-size: var(--reco-fs, 0.7rem); padding: 9px 10px; gap: 6px; white-space: nowrap; align-items: center; letter-spacing: -0.03em; }
   #view-consult-programs .prog-more-inline .reco-card-ico { width: 16px; height: 16px; margin-top: 0; font-size: 0.56rem; }
+  .cd-gain { margin-top: 0 !important; } /* 수학 · 국어 "얻어가는 것" 단독 박스 */
+  .cd-gain-h { font-size: 0.78rem; font-weight: 800; color: #A8884F; letter-spacing: 0.02em; margin-bottom: 10px; }
+  .prog-detail .ci-reco-label.ci-reco-num { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; } /* 수학 · 국어 "1. 이런 학생이라면" 제목 크게 */
+  .cd-gain-panel { margin-top: 14px; } /* 수학 · 국어 "얻어가는 것" 독립 흰 박스 */
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
   .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
@@ -11170,7 +11174,7 @@
             <span class="prog-go">자세히 보기 <i>&rarr;</i></span>
           </button>
           <button type="button" class="prog-card" onclick="go('consult-2')">
-            <b><span class="subj-tag">수학</span>문제 풀이 전략 클리닉</b>
+            <b><span class="subj-tag">수학</span>문제 풀이 클리닉</b>
             <span class="prog-go">자세히 보기 <i>&rarr;</i></span>
           </button>
           <button type="button" class="prog-card" onclick="go('consult-3')">
@@ -11342,13 +11346,13 @@
     </div>
   </section>
 
-  <!-- ─── 상담 상세: (수학) 문제 풀이 전략 클리닉 ─── -->
+  <!-- ─── 상담 상세: (수학) 문제 풀이 클리닉 ─── -->
   <section class="view dark-consult" id="view-consult-2">
     <div class="consult-page">
       <button type="button" class="cd-back-btn" onclick="go('consult-programs')">&larr; 이전으로</button>
       <div class="cd-page-head">
         <div>
-          <h2><span class="subj-tag lg">수학</span>문제 풀이 전략 클리닉<small class="cd-scope">과외 범위: 대수, 미적분I</small></h2>
+          <h2><span class="subj-tag lg">수학</span>문제 풀이 클리닉<small class="cd-scope">과외 범위: 대수, 미적분I</small></h2>
         </div>
       </div>
       <div class="split"></div>
@@ -11358,7 +11362,7 @@
       </div>
       <div class="consult-panel on">
         <div class="cd-section">
-          <div class="ci-reco-label">이런 학생이라면 꼭 신청하세요</div>
+          <div class="ci-reco-label ci-reco-num">1. 이런 학생이라면 꼭 신청하세요</div>
           <div class="reco-grid">
             <div class="reco-card"><span class="reco-card-ico">✓</span>문제를 풀 때, 어떤 과정에서 왜 막혔는지 설명하지 못하는 학생</div>
             <div class="reco-card"><span class="reco-card-ico">✓</span>비슷한 문제를 풀어봤는데 조건이 조금만 달라지면 다시 막히는 학생</div>
@@ -11369,10 +11373,11 @@
       </div>
 
       <div class="consult-panel on">
+        <div class="ci-reco-label ci-reco-num">2. 수업 핵심 내용</div>
         <div class="cd-section">
           <div class="cd-pullquotes">
             <div class="cd-pullquote">“<span class="ef-hl">수학 문제는 아는 문제와 모르는 문제만 있어야 합니다</span>. 헷갈리는 문제가 있다면 잘못 공부하고 있는 것입니다.”</div>
-            <div class="cd-pullquote">“문제를 풀다 막혔을 때, <span class="ef-hl">어떤 과정에서 왜 막힌 건지 설명할 수 없다면 꼭 문제 풀이 전략 클리닉을 신청하세요.</span>”</div>
+            <div class="cd-pullquote">“문제를 풀다 막혔을 때, <span class="ef-hl">어떤 과정에서 왜 막힌 건지 설명할 수 없다면 꼭 문제 풀이 클리닉을 신청하세요.</span>”</div>
           </div>
         </div>
 
@@ -11383,9 +11388,6 @@
             </button>
             <button class="cd-faq-btn" id="m2-btn" onclick="toggleCdFaq('m2','mathFaqGroup')">
               <span>2. 중하위권 학생</span> <span class="arrow">›</span>
-            </button>
-            <button class="cd-faq-btn" id="m3-btn" onclick="toggleCdFaq('m3','mathFaqGroup')">
-              <span>3. 문제 풀이 전략 클리닉을 통해 얻어가는 것</span> <span class="arrow">›</span>
             </button>
           </div>
 
@@ -11427,7 +11429,14 @@
             </div>
           </div>
 
-          <div class="cd-faq-answer" id="m3-ans">
+        </div>
+
+      </div>
+      <div class="consult-panel on cd-gain-panel">
+        <div class="ci-reco-label ci-reco-num">3. 얻어갈 수 있는 것</div>
+        <!-- 2026-12-05: "3. 문제 풀이 클리닉을 통해 얻어가는 것"은 버튼에서 빼서 늘 보이는 단독 박스로 -->
+        <div class="cd-section">
+          <div class="cd-faq-answer on cd-gain" id="m3-ans">
             <div class="cd-faq-answer-inner">
               <div class="cd-faq-answer-body">
                 <div class="cd-section">
@@ -11444,7 +11453,6 @@
             </div>
           </div>
         </div>
-
       </div>
 
     </div>
@@ -11466,7 +11474,7 @@
       </div>
       <div class="consult-panel on">
         <div class="cd-section">
-          <div class="ci-reco-label">이런 학생이라면 꼭 신청하세요</div>
+          <div class="ci-reco-label ci-reco-num">1. 이런 학생이라면 꼭 신청하세요</div>
           <div class="reco-grid">
             <div class="reco-card"><span class="reco-card-ico">✓</span>지문을 다 읽었는데 무슨 내용인지 정리가 되지 않는 학생</div>
             <div class="reco-card"><span class="reco-card-ico">✓</span>답을 맞혀도 왜 정답인지 명확하게 설명하지 못하는 학생</div>
@@ -11477,6 +11485,7 @@
       </div>
 
       <div class="consult-panel on">
+        <div class="ci-reco-label ci-reco-num">2. 수업 핵심 내용</div>
         <div class="cd-section">
           <div class="cd-pullquotes">
             <div class="cd-pullquote">“문학과 비문학은 결국 똑같습니다. 어떤 글을 만나더라도 적용할 수 있는 <span class="ef-hl">하나의 일관된 독해 체계</span>를 알려드립니다.”</div>
@@ -11495,9 +11504,6 @@
             </button>
             <button class="cd-faq-btn" id="k2-btn" onclick="toggleCdFaq('k2','korFaqGroup')">
               <span>2. 선지를 판단하는 체계</span> <span class="arrow">›</span>
-            </button>
-            <button class="cd-faq-btn" id="k3-btn" onclick="toggleCdFaq('k3','korFaqGroup')">
-              <span>3. 국어 독해력 클리닉을 통해 얻어가는 것</span> <span class="arrow">›</span>
             </button>
           </div>
 
@@ -11551,7 +11557,14 @@
             </div>
           </div>
 
-          <div class="cd-faq-answer" id="k3-ans">
+        </div>
+
+      </div>
+      <div class="consult-panel on cd-gain-panel">
+        <div class="ci-reco-label ci-reco-num">3. 얻어갈 수 있는 것</div>
+        <!-- 2026-12-05: "3. 국어 독해력 클리닉을 통해 얻어가는 것"은 버튼에서 빼서 늘 보이는 단독 박스로 -->
+        <div class="cd-section">
+          <div class="cd-faq-answer on cd-gain" id="k3-ans">
             <div class="cd-faq-answer-inner">
               <div class="cd-faq-answer-body">
                 <div class="cd-section">
@@ -11568,7 +11581,6 @@
             </div>
           </div>
         </div>
-
       </div>
 
     </div>
@@ -12629,7 +12641,7 @@
 
 <script>
   // ── 뷰 전환 ──
-  const titles = { home: "홀로", vocabpick: "어휘력 Test", vocab: "영어", consult: "학습 상담 안내", "consult-1": "학습 컨설팅", "consult-teacher": "학습 컨설팅 송의준 선생님", "consult-korean": "국어 선생님 소개", "consult-math": "수학 선생님 소개", "consult-english": "영어 선생님 소개", "consult-materials": "공부자료", "consult-community": "커뮤니티", "consult-column": "선배들의 공부법 칼럼", "consult-home": "Holo Study", privacy: "개인정보 처리방침", terms: "이용약관", "consult-myclass": "나의 수업", "consult-programs": "수업 안내", "consult-fee": "수업 비용 및 신청", "consult-inquiry": "상담 문의", "consult-mbti": "학습 성향 MBTI", "consult-purpose": "운영 목적", "consult-2": "문제 풀이 전략 클리닉", "consult-3": "국어 독해력 클리닉", "consult-5": "'고1 · 예비 고1'을 위한 학습 상담 프로그램 및 비용", "consult-6": "'고2 · 예비 고2'을 위한 학습 상담 프로그램 및 비용", "consult-7": "'고3 · 예비 고3'을 위한 학습 상담 프로그램 및 비용", "consult-8": "'N수생'을 위한 학습 상담 프로그램 및 비용", todayrecord: "오늘의 학습 기록", plannerPage: "공부 계획 세우기", cumulative: "학습 기록", dayDetail: "그날의 학습 기록", reports: "내 분석지", mathexam: "수학 기출", engexam: "영어 기출", howto: "학습 관리 시스템 사용 방법", recordhub: "6일 분석지 확인하기", scheduleManage: "독서실 스케줄", schedFixed: "고정 스케줄", schedAdhoc: "돌발 스케줄", examhub: "시험 시뮬레이션", examSuneung: "수능 시뮬레이션", examNaeshin: "내신 시뮬레이션", mockexam: "모의고사·내신 관리하기", mexlist: "모의고사 관리하기", mypage: "마이페이지", studymusic: "공부 음악", community: "공부중독 커뮤니티", academyHome: "Academy", academyTeacher: "선생님 수업 현황", teacherHome: "내 학생 관리", admin: "관리자", form: "학습 상담 신청서" };
+  const titles = { home: "홀로", vocabpick: "어휘력 Test", vocab: "영어", consult: "학습 상담 안내", "consult-1": "학습 컨설팅", "consult-teacher": "학습 컨설팅 송의준 선생님", "consult-korean": "국어 선생님 소개", "consult-math": "수학 선생님 소개", "consult-english": "영어 선생님 소개", "consult-materials": "공부자료", "consult-community": "커뮤니티", "consult-column": "선배들의 공부법 칼럼", "consult-home": "Holo Study", privacy: "개인정보 처리방침", terms: "이용약관", "consult-myclass": "나의 수업", "consult-programs": "수업 안내", "consult-fee": "수업 비용 및 신청", "consult-inquiry": "상담 문의", "consult-mbti": "학습 성향 MBTI", "consult-purpose": "운영 목적", "consult-2": "문제 풀이 클리닉", "consult-3": "국어 독해력 클리닉", "consult-5": "'고1 · 예비 고1'을 위한 학습 상담 프로그램 및 비용", "consult-6": "'고2 · 예비 고2'을 위한 학습 상담 프로그램 및 비용", "consult-7": "'고3 · 예비 고3'을 위한 학습 상담 프로그램 및 비용", "consult-8": "'N수생'을 위한 학습 상담 프로그램 및 비용", todayrecord: "오늘의 학습 기록", plannerPage: "공부 계획 세우기", cumulative: "학습 기록", dayDetail: "그날의 학습 기록", reports: "내 분석지", mathexam: "수학 기출", engexam: "영어 기출", howto: "학습 관리 시스템 사용 방법", recordhub: "6일 분석지 확인하기", scheduleManage: "독서실 스케줄", schedFixed: "고정 스케줄", schedAdhoc: "돌발 스케줄", examhub: "시험 시뮬레이션", examSuneung: "수능 시뮬레이션", examNaeshin: "내신 시뮬레이션", mockexam: "모의고사·내신 관리하기", mexlist: "모의고사 관리하기", mypage: "마이페이지", studymusic: "공부 음악", community: "공부중독 커뮤니티", academyHome: "Academy", academyTeacher: "선생님 수업 현황", teacherHome: "내 학생 관리", admin: "관리자", form: "학습 상담 신청서" };
   const GROUP_OF = { mathexam: "exam", engexam: "exam" };
   // 학습 상담 AI(홈 대화)를 잠시 꺼 둔다(2026-11-11). 다시 켜려면 true로 바꾸고, 서버 main.ts의 PAUSED_SUBJECTS에서 "chat"을 빼면 된다.
   const HOLO_CHAT_ENABLED = false;
@@ -12950,7 +12962,7 @@
     { q: "어떤 프로그램이 있나요?", lead: "1:1 대면 수업이 3가지 있어요.",
       secs: [
         { h: "학습 컨설팅", p: "성적, 공부 시간, 과목별 상태, 쓰는 교재와 강의, 생활 패턴을 함께 보고 지금 공부에서 무엇이 문제인지부터 진단해요. 그다음 과목별로 어떤 순서와 방식으로 공부할지, 실제로 해낼 수 있는 방향을 같이 정해요." },
-        { h: "수학 문제 풀이 전략 클리닉", p: "문제를 만났을 때 무엇부터 확인하고, 조건을 어떻게 해석하고, 어떤 순서로 풀지를 하나의 체계로 배워요. 막혔을 때 어느 과정에서 왜 막혔는지 스스로 짚을 수 있게 되는 게 목표예요. 범위는 대수, 미적분I이에요." },
+        { h: "수학 문제 풀이 클리닉", p: "문제를 만났을 때 무엇부터 확인하고, 조건을 어떻게 해석하고, 어떤 순서로 풀지를 하나의 체계로 배워요. 막혔을 때 어느 과정에서 왜 막혔는지 스스로 짚을 수 있게 되는 게 목표예요. 범위는 대수, 미적분I이에요." },
         { h: "국어 독해력 클리닉", p: "문학과 비문학을 따로 배우지 않고, 어떤 글에도 쓸 수 있는 하나의 독해 체계를 배워요. 선지도 느낌이 아니라 근거를 갖고 판단하는 기준을 만들어요." },
       ],
       note: "어떤 수업이 맞는지 모르겠다면 상담 문의로 추천을 받을 수 있어요.",
@@ -18299,7 +18311,7 @@
       }
       if (split) ov.appendChild(split);
       if (promo) ov.appendChild(promo);
-      ov.insertAdjacentHTML("beforeend", feeSumHtml(n));
+      if (n !== 1) ov.insertAdjacentHTML("beforeend", feeSumHtml(n)); // 학습 컨설팅은 핵심 3칸 박스를 2026-12-05 뺌
       // 수학 · 국어: 요약 박스 아래에 붙이던 화살표 + 수업 진행 과정(수업 전 · 중 · 후) 박스는 2026-12-05 뺌
       if (false) {
         const flow = document.querySelector("#progSec-flow .prog-flow"), sum = ov.querySelector(".fee-sum");
