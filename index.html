@@ -2,7 +2,25 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=1280" id="vpMeta">
+<script>
+  // 화면 폭: 기본은 노트북 폭(1280)으로 그려서 줄여 보여 준다.
+  // 단, 핸드폰을 세로로 들고 홈 화면에 있을 때만 핸드폰 폭으로 그린다(세로 핸드폰용 홈 배치).
+  function isPortraitPhone() {
+    var s = Math.min(screen.width, screen.height);
+    var portrait = (screen.orientation && screen.orientation.type) ? screen.orientation.type.indexOf("portrait") === 0 : window.matchMedia("(orientation: portrait)").matches;
+    return s < 600 && portrait;
+  }
+  function setViewportFor(view) {
+    var m = document.getElementById("vpMeta"); if (!m) return;
+    var phoneHome = isPortraitPhone() && (view || "home") === "home";
+    var want = phoneHome ? "width=device-width, initial-scale=1" : "width=1280";
+    if (m.getAttribute("content") !== want) m.setAttribute("content", want);
+    document.documentElement.classList.toggle("phone-home", phoneHome);
+  }
+  setViewportFor("home");
+  window.addEventListener("orientationchange", function () { setTimeout(function () { setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); }, 120); });
+</script>
 <title>학습 관리 시스템 | Instagram 공부중독</title>
 <!-- 홈 화면에 추가(앱 설치): 안드로이드 · 윈도우/맥 브라우저는 manifest, 아이패드(사파리)는 아래 apple 태그를 본다 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -4788,6 +4806,73 @@
     .hd-viewport[data-page="all"] .hd-left, .hd-viewport[data-page="all"] .hd-right { flex: none; width: 100%; }
   }
 
+  /* ── 세로 핸드폰 홈(html.phone-home, 맨 위 스크립트가 붙인다) ── 한 줄로 위에서 아래로 쌓는다 */
+  html.phone-home #view-home .home-brand-row, html.phone-home .hd-viewport { zoom: 1; }
+  html.phone-home #view-home .home-brand-row { margin: 0 0 14px; padding: 14px 0 10px; }
+  html.phone-home #view-home .home-brand-inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo logo" "dday act"; row-gap: 10px; align-items: center; max-width: none; padding: 0 16px; }
+  html.phone-home #view-home .home-brand-center { grid-area: logo; justify-self: center; }
+  html.phone-home #view-home .home-dday-group { grid-area: dday; margin: 0; font-size: 0.8rem; }
+  html.phone-home #view-home .home-brand-actions { grid-area: act; margin: 0; gap: 10px; }
+  html.phone-home #view-home .hb-logo-mark { width: 38px; height: 38px; }
+  html.phone-home #view-home .hb-logo-main { font-size: 1.3rem; }
+  html.phone-home .hd-viewport .home-dash { gap: 32px; padding: 0 16px 96px; }
+  html.phone-home .hd-left, html.phone-home .hd-right { gap: 12px; }
+  html.phone-home .home-dash .home-top-row { min-height: 0; }
+  html.phone-home .home-dash .home-week-overview { padding: 12px 14px; }
+  /* 매일 필수 루틴: 누런 바탕 안에 공부 전 · 중 · 후 카드를 위에서 아래로 */
+  html.phone-home .home-dash .home-promo-slot { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 40px auto auto auto; row-gap: 8px; height: auto; min-height: 0; }
+  html.phone-home .home-dash .hd-today-col, html.phone-home .home-dash .hd-stack { display: contents; }
+  html.phone-home .home-dash .home-promo-slot .home-daily-frame { display: block; grid-column: 1; grid-row: 1 / 5; border-radius: 16px; background: #ECE9DF; margin-bottom: -2px; }
+  html.phone-home .home-daily-frame h3 { margin: 0; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 0.86rem; font-weight: 800; color: #17294F; }
+  html.phone-home .home-dash .home-daily-steps { display: none; }
+  html.phone-home .home-dash .home-promo-slot > *, html.phone-home .home-dash .hd-today-col > *, html.phone-home .home-dash .hd-stack > * { grid-column: 1; min-width: 0; }
+  html.phone-home .home-dash .vring, html.phone-home .home-dash .hp-circle { width: 46px; height: 46px; }
+  html.phone-home .home-dash .vring b, html.phone-home .home-dash .vring strong { font-size: 0.9rem; }
+  html.phone-home .home-dash .hp-status-text { font-size: 0.66rem; white-space: nowrap; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1) { grid-row: 2; }
+  html.phone-home .home-dash .hd-stack .home-eng-test { grid-row: 3; }
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile { grid-row: 4; margin-bottom: 10px; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(2) { grid-row: 5; margin-top: 4px; }
+  html.phone-home .home-dash .home-promo-slot .home-tools-box { grid-row: 6; }
+  html.phone-home .home-dash .home-promo-slot .home-exam-links { grid-row: 7; }
+  /* 루틴 카드 세 장: 왼쪽에 단계 · 제목, 오른쪽에 상태 */
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1),
+  html.phone-home .home-dash .hd-stack .home-eng-test,
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile { margin-left: 10px; margin-right: 10px; min-height: 76px; height: auto; flex: none; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; box-sizing: border-box; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1)::before,
+  html.phone-home .home-dash .hd-stack .home-eng-test::before,
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile::before { flex: none; order: -1; padding: 0 9px; border-radius: 999px; background: #0D2155; color: #fff; font-size: 0.62rem; font-weight: 800; line-height: 18px; white-space: nowrap; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1)::before { content: "공부 전"; }
+  html.phone-home .home-dash .hd-stack .home-eng-test::before { content: "공부 중"; }
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile::before { content: "공부 후"; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1) .home-schedule-head,
+  html.phone-home .home-dash .hd-stack .home-eng-test .home-schedule-head,
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile-head { flex: 1 1 auto; min-width: 0; justify-content: flex-start; margin: 0; padding: 0; }
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile-head-btn { width: auto; }
+  html.phone-home .home-dash .home-promo-slot .rh-tile-head-right { position: static; transform: none; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1) .home-schedule-inner,
+  html.phone-home .home-dash .hd-stack .home-eng-test .home-schedule-inner { flex: none; background: none; padding: 0; min-height: 0; height: auto; }
+  html.phone-home .home-dash .hp-status { flex-direction: row; align-items: center; gap: 8px; }
+  html.phone-home .home-dash .home-promo-slot .rh-tile-status-wrap { flex: none; align-items: flex-end; }
+  html.phone-home .home-dash .home-promo-slot .rh-tile-status { gap: 4px; }
+  /* 6일 분석지: 한 칸 전체 폭 */
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(2) { height: auto; flex: none; padding: 10px 12px; }
+  html.phone-home .home-schedule-inner.hrp-inner { min-height: 118px; height: 118px; }
+  html.phone-home .home-dash .home-tools-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  html.phone-home .home-dash .home-week-overview { height: auto; min-height: 0; gap: 10px; }
+  html.phone-home .home-dash .home-top-row { height: auto; }
+  /* 학습 기록: 왼쪽 제목, 오른쪽 요약(아이콘은 뺀다) */
+  html.phone-home .home-dash .home-exam-links, html.phone-home .home-dash .hxl-rec { height: auto; min-height: 0; }
+  html.phone-home .home-dash .hxl-rec { flex: none; width: 100%; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; padding: 12px 14px; box-sizing: border-box; }
+  html.phone-home .home-dash .hxl-rec-mid { flex: none; flex-direction: row; gap: 0; }
+  html.phone-home .home-dash .hxl-rec-ico { display: none; }
+  html.phone-home .home-dash .hxl-rec-sum { align-items: flex-end; line-height: 1.5; }
+  /* 생활 관리 */
+  html.phone-home .hdk-desk { min-height: 420px; }
+  html.phone-home .hdk-pair { min-height: 0; }
+  html.phone-home .hdk-fixed .hdk-todayinner:has(.sched-sidebar-events:empty) { min-height: 60px; }
+  html.phone-home .hd-tabs { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
   /* 태블릿 · 모바일(1100px 이하): 홈이 답답하지 않게 제목 · 요일 · 날짜 글자를 한 단계 줄인다 */
   @media (max-width: 1100px) {
     #view-home .home-nav-btn .hn-title, #view-home .rh-tile-title, #view-home .hwo-title, #view-home .home-nav-btn .hn-arrow, #view-home .rh-tile-arrow, #view-home .hwo-title-arrow { font-size: 0.74rem; }
@@ -7311,10 +7396,10 @@
     background: var(--paper); border-left: 1px solid var(--line);
     padding: 56px 22px 24px 22px; overflow-y: auto; z-index: 200;
     display: flex; flex-direction: column;
-    transform: translateX(100%); transition: transform 0.25s ease;
-    box-shadow: -8px 0 24px rgba(20,20,16,0.08);
+    transform: translateX(100%); transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: none; /* 닫혀 있을 때 그림자가 화면 오른쪽 끝에 비치지 않게 */
   }
-  .photo-panel.on { transform: translateX(0); }
+  .photo-panel.on { transform: translateX(0); box-shadow: -8px 0 24px rgba(20,20,16,0.08); }
   .photo-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
   .photo-panel h3 { font-size: 0.94rem; font-weight: 800; }
   .photo-panel-close { background: none; border: none; font-size: 1.15rem; color: var(--ink-soft); cursor: pointer; padding: 2px 6px; line-height: 1; }
@@ -12841,6 +12926,7 @@
     if (currentView && currentView !== view && !navGoingBack) { if (view === "home") navStack = []; else { navStack.push(currentView); if (navStack.length > 30) navStack.shift(); } }
     if (currentView === "consult-home" && view !== "consult-home") chomeStopAuto();
     currentView = view;
+    if (typeof setViewportFor === "function") setViewportFor(view); // 세로 핸드폰은 홈에서만 핸드폰 폭
     document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
     document.getElementById("view-" + view).classList.add("on");
     document.querySelectorAll(".sb-item").forEach(b =>
