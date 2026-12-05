@@ -7949,6 +7949,8 @@
   .prog-detail .ci-reco-label.ci-reco-num { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; } /* 수학 · 국어 "1. 이런 학생이라면" 제목 크게 */
   .cd-gain-panel { margin-top: 14px; } /* 수학 · 국어 "얻어가는 것" 독립 흰 박스 */
   .cd-gain-list { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 6px; } /* 수학 "얻어갈 수 있는 것" 3가지 — 숫자 동그라미 */
+  .cd-gain-list.in-box { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 10px; } /* 3가지를 가로 한 줄로 */
+  .cd-gain-list.in-box li { white-space: nowrap; font-size: var(--gain-fs, 0.72rem); letter-spacing: -0.02em; }
   .cd-gain-list.in-box { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid #E6E1D3; }
   .cd-gain-list li { display: flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; color: #111111; }
   .cd-gain-list li i { font-style: normal; width: 12px; height: 12px; border-radius: 50%; background: #111111; color: #fff; font-size: 0.46rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -11364,7 +11366,7 @@
       </div>
       <div class="split"></div>
       <div class="cd-promo">
-        <div class="cd-promo-pre">학생이 스스로 수학 문제를 분석하고 공부할 수 있도록 만들어드립니다.</div>
+        <div class="cd-promo-pre"><span class="ef-hl ef-red">학생이 스스로 수학 문제를 분석하고 공부할 수 있도록 만들어드립니다.</span></div>
         <div class="cd-promo-head"><span class="cd-plain">모든 유형을 하나의 일관된 논리 체계로 푸는 방법을 알려드립니다.</span></div>
       </div>
       <div class="consult-panel on">
@@ -11473,7 +11475,7 @@
       </div>
       <div class="split"></div>
       <div class="cd-promo">
-        <div class="cd-promo-pre">학생 스스로 지문을 분석하고 공부할 수 있도록 만들어 드립니다.</div>
+        <div class="cd-promo-pre"><span class="ef-hl ef-red">학생 스스로 지문을 분석하고 공부할 수 있도록 만들어 드립니다.</span></div>
         <div class="cd-promo-head"><span class="cd-plain">공감은 부수적인 것입니다. 문학을 비문학처럼 읽게 만들어 드립니다.</span></div>
       </div>
       <div class="consult-panel on">
