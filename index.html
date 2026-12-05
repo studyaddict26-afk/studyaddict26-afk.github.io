@@ -8049,7 +8049,7 @@
   .cd-gain-list li { display: flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; color: #111111; }
   .cd-gain-list li i { font-style: normal; width: 12px; height: 12px; border-radius: 50%; background: #111111; color: #fff; font-size: 0.46rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
-  .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
+  .ph-floats { position: fixed; right: 24px; top: var(--ph-float-top, 216px); /* 메뉴 줄 아래 가로선 바로 아래(스크립트가 맞춘다) */ z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
   body:has(#view-consult-inquiry.on) .ph-floats { display: none; } /* 상담 문의 페이지에서는 카드 숨김 */
   .ph-float-apply { background: #FFFFFF; border: 1px solid #E1E6F0; color: #17294F; }
@@ -12914,6 +12914,16 @@
   // 시험 시뮬레이션은 한 화면의 두 탭(수능 · 내신)이다. 탭 전환은 "이전으로" 기록에 남기지 않는다.
   let exsimLastTab = "examSuneung";
   function exsimTab(view) { navGoingBack = true; try { go(view); } finally { navGoingBack = false; } }
+  // 상담 페이지 오른쪽 카드 2개: 메뉴 줄 아래 가로선 바로 밑에 두고, 내리면 화면 맨 위에 붙어 따라온다
+  function phFloatPlace() {
+    const nav = document.querySelector("#consultHeader .consult-nav-row");
+    const fl = document.querySelector(".ph-floats");
+    if (!nav || !fl) return;
+    const b = nav.getBoundingClientRect().bottom;
+    fl.style.setProperty("--ph-float-top", Math.max(16, Math.round(b + 16)) + "px");
+  }
+  document.addEventListener("scroll", phFloatPlace, true);
+  window.addEventListener("resize", phFloatPlace);
   function go(view) {
     if (view === "examhub") view = exsimLastTab;
     if (view === "examSuneung" || view === "examNaeshin") exsimLastTab = view;
@@ -12953,6 +12963,7 @@
       ["home", "purpose", "tprofile", "teachers", "programs", "fee", "column", "inquiry"].forEach(n =>
         { const el = document.getElementById("consultNav-" + n); if (el) el.classList.toggle("on", n === activeNav); });
     }
+    requestAnimationFrame(phFloatPlace);
     renderConsultDday(); // Manager 홈 상단(.home-brand-inner)에도 같은 .consult-dday가 있어서 매번 같이 갱신
     document.body.classList.toggle("mypage-bg-academy", view === "mypage" && localStorage.getItem("holoActiveProduct") === "academy");
     if (view === "consult-home") ch2Enter();
