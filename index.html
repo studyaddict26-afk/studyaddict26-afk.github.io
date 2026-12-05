@@ -11115,8 +11115,8 @@
       </div>
       <div class="split"></div>
       <div class="fee-tabs" id="progTabs" role="tablist">
-        <button type="button" class="fee-tab" data-d="d0" onclick="progShowDetail(0)">로드맵의 장점</button>
-        <button type="button" class="fee-tab on" data-d="d1" onclick="progShowDetail(1)">학습 컨설팅</button>
+        <button type="button" class="fee-tab on" data-d="d0" onclick="progShowDetail(0)">로드맵의 장점</button>
+        <button type="button" class="fee-tab" data-d="d1" onclick="progShowDetail(1)">학습 컨설팅</button>
         <button type="button" class="fee-tab" data-d="d2" onclick="progShowDetail(2)">수학 문제 풀이 클리닉</button>
         <button type="button" class="fee-tab" data-d="d3" onclick="progShowDetail(3)">국어 독해력 클리닉</button>
       </div>
@@ -18346,8 +18346,8 @@
     });
   })();
   function progShowSection(k) {
-    // 2026-12-05: 프로그램 소개 · 유의 사항 화면을 없앴다 — 수업 안내는 늘 ① 학습 컨설팅부터
-    progShowDetail(1);
+    // 2026-12-05: 프로그램 소개 · 유의 사항 화면을 없앴다 — 수업 안내는 늘 "로드맵의 장점"부터
+    progShowDetail(0);
   }
   function progShowDetail(n) { progHideAll(); const e = document.getElementById("progDetail-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
   function progShowMore(n) { progHideAll(); const e = document.getElementById("progMore-" + n); if (e) e.style.display = ""; progSetActive("d" + n); progTop(); }
