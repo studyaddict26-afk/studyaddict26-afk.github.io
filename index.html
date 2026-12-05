@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=1280">
 <title>학습 관리 시스템 | Instagram 공부중독</title>
 <!-- 홈 화면에 추가(앱 설치): 안드로이드 · 윈도우/맥 브라우저는 manifest, 아이패드(사파리)는 아래 apple 태그를 본다 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -2168,7 +2168,7 @@
   .pp-three span { font-size: 0.93rem; line-height: 1.8; color: var(--green-deep); font-weight: 600; }
   .pp-end b { display: block; font-size: 1.02rem; font-weight: 700; color: var(--green-deep); line-height: 1.7; }
   .pp-sign { display: block; margin-top: 18px; font-size: 0.8rem; color: #8A94A6; }
-  .inq-wrap { max-width: 940px; margin: 10px auto 0; }
+  .inq-wrap { max-width: 560px; margin: 10px auto 0; }
   .vocab-callout.inq-callout { width: fit-content; max-width: 100%; margin: 8px auto 0; padding: 7px 14px; border-radius: 10px; gap: 9px; align-items: center; justify-content: center; }
   .inq-callout p { margin: 0; font-size: 0.76rem; line-height: 1.5; color: var(--ink); }
   .inq-callout .vc-ico { margin-top: 0; }
@@ -3857,7 +3857,9 @@
     #view-home:not([data-home-view="all"]) .home-brand-inner { max-width: 700px; padding: 0; }    #view-home .home-dday-group { margin-left: 0; }       /* 함께 보기에서도 박스 양끝과 맞춘다 */
     #view-home .home-brand-actions { margin-right: 0; }
   }
-  #view-home .home-brand-row, .hd-viewport { zoom: 0.94; } 
+  #view-home .home-brand-row, .hd-viewport { zoom: 0.94; }
+  /* 세로 화면(핸드폰 · 아이패드 세로)에서는 가운데로 띄우지 않고 위에 붙인다 */
+  @media (orientation: portrait) { #view-home .home-brand-row { margin-top: 0; } }
   .hd-topleft { display: contents; } /* 점수 박스는 윗줄, 버튼 3개는 아랫줄 맨 위(= 공부중독 AI 박스 윗선과 같은 높이) */
   .home-dash .home-top-row,
   .home-dash .home-nav-grid,
@@ -7960,6 +7962,7 @@
   .ph-price-go { max-width: 360px; margin: 28px auto 0; } /* 홈 PRICE: 가격 카드 대신 수업 비용 및 신청 페이지로 가는 버튼 하나 (2026-12-05) */
   .ph-floats { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 176px; display: none; flex-direction: column; gap: 8px; }
   body:has(.view.dark-consult.on) .ph-floats { display: flex; }
+  body:has(#view-consult-inquiry.on) .ph-floats { display: none; } /* 상담 문의 페이지에서는 카드 숨김 */
   .ph-float-apply { background: #FFFFFF; border: 1px solid #E1E6F0; color: #17294F; }
   .ph-float-apply .pc-kicker { color: #8A6A2E; }
   .ph-float-apply .pc-sub { color: #4B5570; }
@@ -8370,7 +8373,7 @@
   .inq-promo-tags + .inq-promo-btn { margin-top: 22px; }
   .inq-box { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 16px 14px; }
   .inq-box .ts-contact-text { margin: 0 0 10px; font-size: 0.68rem; line-height: 1.6; color: var(--ink-soft); }
-  .inq-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .inq-form { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
   .inq-colL, .inq-colR { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
   .inq-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .inq-grid2.inq-contact > .inq-f:last-child { grid-column: 1 / -1; }
@@ -11068,7 +11071,7 @@
         <p class="ph-sub">과외의 수업 품질과 관리형 독서실의 매일 관리를 하나로 합쳤습니다</p>
         <div class="ph-steps">
           <div class="ph-st"><div class="ph-st-hd"><em>STEP 01</em>상담</div><h5>학습 상담으로 수업 계획 수립</h5><ul><li>학생의 학습 상황을 구체적으로 분석</li><li><span class="ph-pill">학습 상황 분석지</span> 제공</li></ul></div>
-          <div class="ph-st"><div class="ph-st-hd"><em>STEP 02</em>1:1 맞춤형 수업</div><div class="ph-st-gap"></div><ul><li>노베이스부터 상위권까지 수준 맞춤형 수업</li><li>바로 실행 가능한 효과적인 공부 방법 &amp; 명확하고 논리적인 문제 풀이 체계를 알려드립니다.</li><li>학생의 교재 또는 평가원 기출을 활용해 가르친 내용을 적용하는 과정을 직접 보여드립니다.</li><li>국어, 수학 제한 없이 원하는 과목으로 자유로운 질의 응답이 가능합니다.</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 02</em>1:1 맞춤형 수업</div><div class="ph-st-gap"></div><ul><li>노베이스부터 상위권까지 수준 맞춤형 수업</li><li>바로 실행 가능한 효과적인 공부 방법 &amp; 명확하고 논리적인 문제 풀이 체계를 알려드립니다.</li><li>학생의 교재 또는 평가원 기출을 활용해 가르친 내용을 적용하는 과정을 직접 보여드립니다.</li></ul></div>
           <div class="ph-st"><div class="ph-st-hd"><em>STEP 03</em>복습</div><h5>수업 직후 1시간 복습</h5><ul><li>수업 직후 독서실 필수 입실</li><li>1시간 동안 내용 복습 후 정리본 제출</li><li>정리본 내용을 선생님이 직접 평가</li></ul></div>
           <div class="ph-st"><div class="ph-st-hd"><em>STEP 04</em>숙제</div><h5>하루 단위 숙제 검사</h5><ul><li>숙제는 하루 단위로 제공</li><li>독서실에서 매일 숙제 검사 진행</li><li>숙제 완료해야 귀가 가능</li></ul></div>
           <div class="ph-st"><div class="ph-st-hd"><em>STEP 05</em>분석</div><h5>6일 분석지로 수업 방향 보완</h5><ul><li>6일간의 공부 기록을 한 장으로 정리</li><li>선생님이 <span class="ph-pill">6일 분석지</span> 내용 직접 확인</li><li>그에 맞게 다음 수업 방향 수정 · 보완</li></ul></div>
@@ -11304,48 +11307,6 @@
               </div>
             </div>
               </div>
-            </section>
-            </div>
-            <div class="inq-colR">
-            <section class="inq-ch">
-              <h5 class="inq-ch-h"><i>4</i>입시 정보</h5>
-              <div class="inq-f">
-              <span>입시 방향성 <em>중복 선택 가능</em></span>
-<div class="inq-radios" data-group="dir" data-multi="1">
-                <button type="button" class="inq-pill" data-v="정시" aria-pressed="false">정시</button>
-                <button type="button" class="inq-pill" data-v="학종" aria-pressed="false">학종</button>
-                <button type="button" class="inq-pill" data-v="교과" aria-pressed="false">교과</button>
-                <button type="button" class="inq-pill" data-v="논술" aria-pressed="false">논술</button>
-              </div>
-            </div>
-              <div class="inq-f">
-              <span>내신 평균 성적</span>
-              <div class="inq-radios" data-group="scale" data-multi="0">
-                <button type="button" class="inq-pill" data-v="9등급제" aria-pressed="false">9등급제</button>
-                <button type="button" class="inq-pill" data-v="5등급제" aria-pressed="false">5등급제</button>
-                <button type="button" class="inq-pill" data-v="모름" aria-pressed="false">모름</button>
-              </div>
-<div class="inq-radios" data-group="naesin" data-multi="0">
-                <button type="button" class="inq-pill" data-v="1.0~1.6" aria-pressed="false">1.0~1.6</button>
-                <button type="button" class="inq-pill" data-v="1.7~1.9" aria-pressed="false">1.7~1.9</button>
-                <button type="button" class="inq-pill" data-v="2.0~2.5" aria-pressed="false">2.0~2.5</button>
-                <button type="button" class="inq-pill" data-v="2.6~3.0" aria-pressed="false">2.6~3.0</button>
-                <button type="button" class="inq-pill" data-v="3.1 이상" aria-pressed="false">3.1 이상</button>
-              </div>
-            </div>
-              <div class="inq-f">
-              <span>모의고사 성적</span>
-              <div class="inq-radios" data-group="mock" data-multi="1">
-                <button type="button" class="inq-pill" data-v="모름" aria-pressed="false">모름</button>
-              </div>
-              <div class="inq-mock" id="inqMock">
-                <label><b>국어</b><input type="text" id="inq-m-korean" inputmode="numeric" maxlength="1" pattern="[1-9]" placeholder="등급" aria-label="국어 등급"></label>
-                <label><b>수학</b><input type="text" id="inq-m-math" inputmode="numeric" maxlength="1" pattern="[1-9]" placeholder="등급" aria-label="수학 등급"></label>
-                <label><b>영어</b><input type="text" id="inq-m-english" inputmode="numeric" maxlength="1" pattern="[1-9]" placeholder="등급" aria-label="영어 등급"></label>
-                <label><b>통사</b><input type="text" id="inq-m-tongsa" inputmode="numeric" maxlength="1" pattern="[1-9]" placeholder="등급" aria-label="통사 등급"></label>
-                <label><b>통과</b><input type="text" id="inq-m-tonggwa" inputmode="numeric" maxlength="1" pattern="[1-9]" placeholder="등급" aria-label="통과 등급"></label>
-              </div>
-            </div>
             </section>
             <div class="inq-actions"><button type="submit" id="inqSubmit">제출하기</button></div>
             <div class="inq-msg" id="inqMsg"></div>
@@ -21168,16 +21129,6 @@
     const pick = g => Array.from(document.querySelectorAll('.inq-radios[data-group="' + g + '"] .inq-pill.on')).map(b => b.dataset.v);
     const to = pick("to")[0] ? { value: pick("to")[0] } : null;
     if (!to) { msg.textContent = "어디로 연락드릴지 선택해주세요."; msg.className = "inq-msg error"; return; }
-    const dirs = pick("dir");
-    if (!dirs.length) { msg.textContent = "입시 방향성을 하나 이상 선택해주세요."; msg.className = "inq-msg error"; return; }
-    const scale = pick("scale")[0];
-    if (!scale) { msg.textContent = "내신 등급제(9등급제 / 5등급제 / 모름)를 선택해주세요."; msg.className = "inq-msg error"; return; }
-    const naesinUnknown = scale === "모름";
-    const naesin = naesinUnknown ? { value: "모름" } : (pick("naesin")[0] ? { value: pick("naesin")[0] } : null);
-    if (!naesin) { msg.textContent = "내신 평균 성적을 선택해주세요."; msg.className = "inq-msg error"; return; }
-    const mock = {};
-    const mockUnknown = !!pick("mock").length;
-    ["korean", "math", "english", "tongsa", "tonggwa"].forEach(k => { mock[k] = mockUnknown ? "모름" : val("inq-m-" + k); });
     const data = {
       types: ["상담 문의"],
       name: val("inq-name"),
@@ -21188,10 +21139,6 @@
       studentPhone: val("inq-sphone"),
       parentPhone: val("inq-pphone"),
       contactTo: to.value,
-      direction: dirs,
-      naesinScale: scale,
-      naesinGrade: naesin ? naesin.value : "",
-      mockGrades: mock,
       topic: val("inq-topic"),
       mbti: inqMbti ? (inqMbti.names + " (" + inqMbti.code + ") — " + inqMbti.nick) : "",
       source: "선생님 소개",
