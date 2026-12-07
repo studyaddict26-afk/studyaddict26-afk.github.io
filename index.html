@@ -2254,7 +2254,8 @@
   .inq-callout .vc-ico { margin-top: 0; }
   .inq-lead { margin: 6px 0 0; text-align: center; font-size: 0.84rem; line-height: 1.7; color: var(--ink-soft); }
   #view-consult-inquiry, #view-consult-mbti, #view-consult-column, #view-consult-purpose, #view-consult-4 { overflow-y: auto; } /* 스크롤 되는 화면 목록에 빠져 있어서 아래가 잘렸다 */
-  #view-consult-inquiry .consult-page { padding-top: 28px; padding-bottom: 120px; }
+  /* 제목 + 상자를 화면 가운데(가로 · 세로)에. 화면보다 길면 위에서부터 스크롤 */
+  #view-consult-inquiry .consult-page { position: relative; flex: none; width: 100%; box-sizing: border-box; margin: auto; padding-top: 28px; padding-bottom: 28px; }
   #view-consult-inquiry .cd-page-head { justify-content: center; text-align: center; }
   #view-consult-mbti .consult-page { padding-top: 28px; padding-bottom: 120px; }
   #view-consult-mbti .cd-page-head { justify-content: center; text-align: center; }
@@ -3246,7 +3247,9 @@
   .hp-circle.loading { background: var(--cream); }
   #view-home .hp-circle.done.timed { flex-direction: column; gap: 2px; background: #fff; border: 3px solid #0D2155; box-sizing: border-box; }
   .hp-circle.timed small { font-size: 0.54rem; font-weight: 700; color: #6B7487; }
-  .hp-circle.timed b { font-size: 0.86rem; font-weight: 800; line-height: 1.25; text-align: center; color: #0D2155; }
+  .hp-circle.timed b { font-size: 0.74rem; font-weight: 800; line-height: 1.25; text-align: center; color: #0D2155; white-space: nowrap; letter-spacing: -0.02em; } /* "2시간 30분" 한 줄 */
+  html.phone-home .home-dash .hp-circle.timed { width: 64px; height: 64px; }
+  html.phone-home .home-dash .hp-circle.timed b { font-size: 0.64rem; }
   .hp-status-text { flex: none; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); }
   .hp-status-text.done { color: var(--ink); }
   .hps-block { display: flex; flex-direction: column; gap: calc(4px * var(--hs, 1)); flex: none; }
@@ -3410,6 +3413,16 @@
   .pgx-flabel em { font-style: normal; font-size: 0.62rem; color: #7B87A6; overflow: hidden; text-overflow: ellipsis; }
   .pgx-field .ppg-input { flex: 1; min-height: 26px; overflow-y: auto; background: #fff; border: 1px solid #E3E8F3; border-radius: 12px; padding: 7px 10px; font-size: 0.66rem; line-height: 1.45; box-shadow: 0 1px 2px rgba(23,41,79,0.05); }
   .pgx .ppg-input:focus { outline: none; border-color: #5B7BC8; box-shadow: 0 0 0 2px rgba(91,123,200,0.25); }
+  /* 목표 설정 C안: 상자 없이 위 선 + 글씨, 입력칸은 학습 프로그램 페이지 배경색 */
+  .pp-guide-col.pgx { background: #fff; border-color: #E4E4E7; border-radius: 12px; }
+  .pgx .pgx-gcard, .pgx .pgx-card { background: #fff; border: 0; border-top: 2px solid #14213F; border-radius: 0; box-shadow: none; padding-left: 2px; padding-right: 2px; }
+  .pgx .pgx-glabel { justify-content: flex-start; color: #17181A; }
+  .pgx .pgx-card-head, .pgx .pgx-flabel b { color: #17181A; }
+  .pgx .pgx-flabel b { background: none; padding: 0; }
+  .pgx .pgx-flabel em { color: #8E8E93; }
+  .pgx .ppg-input { background: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 8px; box-shadow: none; color: #17181A; }
+  .pgx .ppg-input::placeholder { color: #8E8E93; }
+  .pgx .ppg-input:focus { border-color: #14213F; box-shadow: 0 0 0 2px rgba(20,33,63,0.15); }
   @media (max-width: 640px) { .pgx-goals, .pgx-cols2 { grid-template-columns: 1fr; } .pgx-head-side { display: none; } }
   /* 한눈에 보기: 플래너 월간 · 주간 팝업 */
   .pp-ov-btn { grid-column: 1; justify-self: start; font-family: inherit; font-size: 0.68rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line-dark); border-radius: 8px; padding: 5px 9px; cursor: pointer; white-space: nowrap; }
@@ -4065,14 +4078,14 @@
   .hdk-desk-hello, .hdk-sys { display: flex; align-items: flex-start; gap: 9px; align-self: flex-start; max-width: 92%; font-size: 0.74rem; line-height: 1.55; color: var(--ink); background: none; border-radius: 0; padding: 0; }
   .hdk-desk-hello span, .hdk-sys > span { padding-top: 4px; }
   .hdk-av { flex: none; width: 26px; height: 26px; border-radius: 8px; object-fit: cover; }
-  .hdk-m { align-self: flex-end; max-width: 86%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .hdk-m-b { background: #252525; color: #F0F0F0; font-size: 0.7rem; line-height: 1.5; border-radius: 12px 12px 4px 12px; padding: 6px 10px; word-break: break-all; }
-  .hdk-m-meta { font-size: 0.58rem; color: var(--ink-soft); white-space: nowrap; }
-  .hdk-m-meta b { font-weight: 700; }
-  .hdk-reply-flash > span { animation: hdkReplyFlash 1.8s ease; border-radius: 6px; }
-  @keyframes hdkReplyFlash { 0% { background: #FFF3C4; } 100% { background: transparent; } }
-  .hdk-reply.s-new > span, .hdk-reply.s-doing > span, .hdk-reply.s-done > span { color: inherit; font-weight: 500; }
-  .hdk-m-meta b.s-new, .hdk-m-meta b.s-doing, .hdk-m-meta b.s-done { color: var(--ink-soft); }
+  .hdk-m { align-self: flex-end; max-width: 86%; display: flex; align-items: flex-end; justify-content: flex-end; gap: 5px; }
+  .hdk-m.them { align-self: flex-start; justify-content: flex-start; max-width: 92%; }
+  .hdk-m.them .hdk-av { align-self: flex-start; margin-right: 4px; }
+  .hdk-m-b { min-width: 0; background: #252525; color: #F0F0F0; font-size: 0.7rem; line-height: 1.5; border-radius: 12px 12px 4px 12px; padding: 6px 10px; word-break: break-all; }
+  .hdk-m.them .hdk-m-b { background: #F0F1F4; color: var(--ink); border-radius: 4px 12px 12px 12px; }
+  .hdk-m-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; font-size: 0.58rem; color: var(--ink-soft); white-space: nowrap; }
+  .hdk-m.them .hdk-m-meta { align-items: flex-start; }
+  .hdk-m-meta b { font-size: 0.62rem; font-weight: 800; color: #D99A00; }
   .hdk-sys b { color: #0D2155; }
   .hdk-sys button { display: block; margin-top: 6px; font-family: inherit; font-size: 0.66rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #0D2155; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   .hdk-sys .done { display: block; margin-top: 4px; font-weight: 700; color: inherit; }
@@ -6161,6 +6174,7 @@
     padding: 5px 11px; border-radius: 999px; margin-bottom: 12px;
   }
   .consult-page h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; }
+  #view-todayrecord .consult-page h2, #view-plannerPage .consult-page h2 { font-size: 1.4rem; } /* 어휘력 Test 제목과 같은 크기 */
   .cd-back-link {
     display: inline-flex; align-items: center; gap: 4px;
     font-size: 0.8rem; font-weight: 700; color: var(--ink-soft);
@@ -6590,6 +6604,10 @@
     white-space: nowrap;
   }
   .cd-point::before { content: "✓"; flex: none; color: var(--green); }
+  /* 체크 3개를 한 줄로(글씨를 조금 줄임). 핸드폰처럼 아주 좁은 화면에서만 줄바꿈 */
+  .cd-points.cd-points-row { flex-wrap: nowrap; justify-content: space-between; gap: 8px 12px; padding: 14px 14px; }
+  .prog-detail .cd-points-row .cd-point, .cd-points-row .cd-point { font-size: 0.7rem; gap: 5px; }
+  @media (max-width: 640px) { .cd-points.cd-points-row { flex-wrap: wrap; } }
   .cd-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .cd-flow-step {
     background: var(--green-soft);
@@ -7685,6 +7703,13 @@
   #view-todayrecord .record-split { width: min(580px, calc(94 * var(--vw, 1vw))); max-width: 580px; }
   #view-todayrecord .consult-page.rf-head { flex: none; width: min(580px, calc(94 * var(--vw, 1vw))); max-width: 580px; margin: auto auto 0; padding: 16px 20px 6px; }
   #view-todayrecord .rf-see-btn { white-space: nowrap; }
+  /* 상자 아래에 빈 공간이 남도록 제목 부분과 칸 높이를 줄인다 */
+  #view-todayrecord .consult-page.rf-head { padding-top: 6px; padding-bottom: 0; }
+  #view-todayrecord .rf-head .eyebrow { margin-bottom: 6px; }
+  #view-todayrecord .rf-head .split { margin: 8px 0 8px; }
+  #view-todayrecord .record-diary-col .diary-q-field:not(.diary-self-row) textarea { height: 48px !important; min-height: 48px !important; }
+  #view-todayrecord .record-diary-col .diary-q-field.diary-self-row:last-child { margin-top: 10px; }
+  #view-todayrecord .record-split { margin-bottom: auto; padding-bottom: 0; }
   #view-todayrecord .record-diary-col { border-left: 0; border-top: 0; padding-left: 0; }
   #view-todayrecord .record-diary-col .today-title-row { border-radius: 12px 12px 0 0; }
   .rf-see-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #0D2155; background: #fff; color: #0D2155; border-radius: 6px; padding: 5px 11px; font-family: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
@@ -7699,28 +7724,79 @@
   .pg-go-btn { display: flex; justify-content: center; text-align: center; width: 100%; border: 0; border-radius: 8px; padding: 13px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; }
   .pg-go small { display: block; margin-top: 12px; font-size: 0.68rem; color: #8A8F99; }
   /* 플래너 확인하기(보기 전용) */
-  .plan-gate-modal.pv-modal { max-width: 460px; padding: 20px 24px; }
-  .pv-head { display: flex; align-items: baseline; gap: 10px; }
-  .pv-head b { font-size: 1rem; }
-  .pv-head span { font-size: 0.74rem; color: var(--ink-soft); }
-  .pv-head button { margin-left: auto; border: 0; background: none; font-size: 1.15rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
-  .pv-note { margin: 8px 0 14px; font-size: 0.74rem; font-weight: 700; color: #C62828; }
-  .pv-block { display: flex; border-top: 1px solid var(--line); min-height: 38px; }
-  .pv-block > b { flex: none; width: 50px; display: flex; align-items: center; font-size: 0.62rem; }
-  .pv-block > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 7px 0 7px 12px; border-left: 1px solid var(--line); }
-  .pv-item { display: flex; align-items: flex-start; gap: 7px; font-size: 0.62rem; line-height: 1.45; word-break: break-word; }
-  .pv-item i { flex: none; width: 11px; height: 11px; margin-top: 1px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #A9B1C4; color: #fff; font-style: normal; font-size: 8px; font-weight: 800; line-height: 8px; text-align: center; }
-  .pv-item.done i { background: #0D2155; border-color: #0D2155; }
-  .pv-item.done span { color: #8A8F99; text-decoration: line-through; }
-  .pv-memo { border-top: 1px solid var(--line); padding-top: 9px; font-size: 0.62rem; line-height: 1.55; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
-  .pv-memo b { margin-right: 8px; color: var(--ink); }
-  .pv-empty { border-top: 1px solid var(--line); padding: 16px 0; text-align: center; font-size: 0.64rem; color: var(--ink-soft); }
-  .pv-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
-  .pv-foot a { font-size: 0.76rem; font-weight: 800; color: #0D2155; text-decoration: none; }
-  .pv-foot button { border: 0; border-radius: 8px; padding: 9px 28px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+  /* 플래너 확인하기 팝업: 학습 기록의 플래너 상자와 같은 모양 (날짜는 글자만, 왼쪽 위는 "수정하기") */
+  #planViewOverlay .pv-card { flex: none; width: min(600px, calc(100% - 24px)); max-width: 600px; height: var(--rec-box-h); display: flex; flex-direction: column; box-sizing: border-box; text-align: left; box-shadow: 0 18px 48px rgba(13,33,85,0.22); }
+  .pv-date { grid-column: 2; font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+  .pv-x { grid-column: 3; justify-self: end; border: 0; background: none; font-size: 1.15rem; line-height: 1; color: var(--ink-soft); cursor: pointer; padding: 2px 4px; }
   /* 공부 계획 세우기: 플래너 제목 줄 · 체크 · 사유 안내 */
   .pp-today-head { flex: none; display: flex; align-items: center; gap: 8px; margin: -14px -14px 10px; padding: 10px 16px; background: var(--cream); border-radius: 12px 12px 0 0; font-size: 0.84rem; }
   .pp-today-head [hidden] { display: none; }
+  /* 학습 기록 › 플래너 · 공부일기 하루 보기: 쓸 때의 상자 모양 + 가운데 날짜 + 양옆 화살표 */
+  .recv-stage { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+  .recv-stage[hidden] { display: none; }
+  .recv-arrow { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 1.1rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(23,24,26,0.08); position: sticky; top: 45%; }
+  .recv-arrow:disabled { opacity: 0.3; cursor: default; }
+  .recv-card { flex: 1; min-width: 0; max-width: 640px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .recv-date { background: var(--cream); text-align: center; font-size: 0.95rem; font-weight: 800; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  .recv-body { padding: 18px 20px 20px; min-height: 360px; }
+  .recv-q { font-size: 0.82rem; font-weight: 700; margin: 0 0 7px; }
+  .recv-box { min-height: 56px; border: 1px solid var(--line-dark); border-radius: 9px; padding: 9px 12px; font-size: 0.8rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 16px; }
+  .recv-self { display: flex; gap: 10px; align-items: stretch; }
+  .recv-self-score { flex: none; width: 112px; border-radius: 9px; background: #0D2155; color: #fff; text-align: center; padding: 10px 0; }
+  .recv-self-score span { display: block; font-size: 0.64rem; font-weight: 700; color: rgba(255,255,255,0.75); }
+  .recv-self-score b { font-size: 1.25rem; } .recv-self-score i { font-style: normal; font-size: 0.72rem; margin-left: 4px; }
+  .recv-self-why { flex: 1; min-width: 0; border-radius: 9px; background: #EEF1F8; padding: 10px 12px; }
+  .recv-self-why span { font-size: 0.66rem; font-weight: 800; color: #0D2155; }
+  .recv-self-why p { margin: 4px 0 0; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .recv-total { text-align: center; font-size: 0.74rem; color: var(--ink-soft); margin-bottom: 10px; } .recv-total b { color: var(--ink); font-size: 0.82rem; margin-left: 6px; }
+  .recv-block { display: flex; border-bottom: 1px solid var(--line); min-height: 52px; }
+  .recv-block-h { flex: none; width: 66px; border-right: 1px solid var(--line); font-size: 0.78rem; font-weight: 800; text-align: center; padding-top: 14px; }
+  .recv-tasks { flex: 1; min-width: 0; padding: 8px 4px 8px 12px; }
+  .recv-task { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: 0.8rem; }
+  .recv-check { flex: none; width: 16px; height: 16px; border: 1.5px solid var(--line-dark); border-radius: 4px; font-size: 0.68rem; font-weight: 800; line-height: 13px; text-align: center; color: #fff; }
+  .recv-task.done .recv-check { background: #0D2155; border-color: #0D2155; }
+  .recv-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .recv-time { flex: none; font-size: 0.68rem; font-weight: 700; background: #EEF1F8; color: #0D2155; border-radius: 6px; padding: 3px 9px; }
+  .recv-note-h { text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--ink-soft); margin: 18px 0 6px; }
+  .recv-note { background: var(--cream); border-color: var(--line); margin-bottom: 0; min-height: 44px; text-align: center; }
+  .recv-empty { text-align: center; font-size: 0.76rem; color: var(--ink-soft); padding: 14px 0 0; }
+  .recv-stage .recv-arrow { z-index: 1; }
+  /* 공부 계획 세우기: 시험 시뮬레이션과 같은 전환 버튼 2개 → 누른 쪽 상자만 아래에 보인다 */
+  #view-plannerPage .consult-page { max-width: 808px; margin: 0 auto; width: 100%; box-sizing: border-box; } /* 제목 · 버튼 · 상자를 같은 폭으로 가운데 */
+  #view-plannerPage .pp-tabs { flex: none; align-self: stretch; margin-bottom: 14px; }
+  #view-plannerPage .consult-page > .eyebrow, #view-plannerPage .consult-page > h2, #view-plannerPage .consult-page > .split { flex: none; } /* 제목 밑줄이 눌려 사라지지 않게 */
+  .mex-subtabs .pp-tab { flex: 1; font-family: inherit; font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); background: none; border: none; border-radius: 8px; padding: 9px 0; cursor: pointer; }
+  .mex-subtabs .pp-tab.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
+  #view-plannerPage .pp-layout .sched-left-col { flex: 1 1 auto; min-width: 0; }
+  #view-plannerPage .pp-layout[data-tab="plan"] .pp-guide-col { display: none; }
+  #view-plannerPage .pp-layout[data-tab="goal"] .sched-left-col { display: none; }
+  /* 2026-12-07: 플래너 · 목표 상자와 학습 기록 상자는 같은 크기(가로 600 · 세로 540, 낮은 화면에서는 화면에 맞게 420까지), 넘치면 상자 안에서만 스크롤 */
+  #view-plannerPage, #view-cumulative, #planViewOverlay { --rec-box-h: clamp(420px, calc(100 * var(--vh, 1vh) - 260px), 540px); }
+  #view-plannerPage .consult-page { max-width: 648px; }
+  #view-plannerPage .sched-manage-layout { flex: none; height: var(--rec-box-h); min-height: 0; }
+  #view-plannerPage .pp-layout .sched-sidebar { flex: 1 1 0; min-height: 0; }
+  #view-plannerPage .pp-layout .pp-plan-blocks { flex: 1 1 0; height: auto; min-height: 0; overflow-y: auto; }
+  #view-cumulative .chat-head, #view-cumulative .rec-wrap { max-width: 640px; }
+  #view-cumulative .recv-stage { position: relative; margin: 0 -50px; }
+  #view-cumulative .recv-card { flex: 0 0 600px; height: var(--rec-box-h); display: flex; flex-direction: column; box-sizing: border-box; }
+  .recv-head { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 14px 14px 0; }
+  .recv-head .pp-date-btn { grid-column: 2; }
+  :is(#view-cumulative, #planViewOverlay) .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 12px 14px; }
+  :is(#view-cumulative, #planViewOverlay) .recv-body > * { flex-shrink: 0; }
+  :is(#view-cumulative, #planViewOverlay) .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  :is(#view-cumulative, #planViewOverlay) .recv-note-h { margin-top: 10px; }
+  :is(#view-cumulative, #planViewOverlay) .recv-q { margin-bottom: 5px; }
+  :is(#view-cumulative, #planViewOverlay) .recv-body > .recv-box:not(.recv-note) { flex: 1 0 auto; min-height: 46px; margin-bottom: 18px; padding: 8px 11px; } /* 공부 일기: 남는 높이를 답 칸 4개가 나눠 가져 아래에 빈 곳이 안 남는다 */
+  .pp-cal-cell.disabled:hover { background: none; }
+  /* 학습 프로그램 "홈으로 →": 앱의 "← 이전으로"와 같은 모양 */
+  .consult-home-link { align-self: flex-start; font-family: inherit; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+  .consult-home-link:hover { color: var(--ink); }
+  #consultHeader { position: relative; z-index: 6; }
+  #consultHeader .ch-home { position: absolute; top: calc(100% + 10px); left: 34px; }
+  #consultHeader[data-v="consult-home"] .ch-home { display: none; }
+  #view-consult-mbti .consult-home-link { position: fixed; top: 18px; left: 34px; z-index: 6; }
+  /* 상담 문의: "홈으로"는 제목 줄에서 상자(560px) 왼쪽 세로선에 맞춘다 */
+  #view-consult-inquiry .consult-home-link { position: absolute; top: 31px; left: max(24px, calc(50% - 280px)); z-index: 6; }
   #ppPlanBlocks .planner-task-row .planner-task-check { flex: none; cursor: pointer; }
   .pp-layout .pp-plan-inner { position: relative; }
   .pt-total { flex: none; display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: -2px 0 2px; font-size: 0.56rem; color: var(--ink-soft); }
@@ -7738,9 +7814,6 @@
   .pt-foot { display: flex; align-items: center; justify-content: space-between; }
   .pt-clear { border: 0; background: none; padding: 3px 0; font-family: inherit; font-size: 0.56rem; color: #8A8F99; cursor: pointer; }
   .pt-done { border: 0; border-radius: 5px; padding: 4px 14px; background: #0D2155; font-family: inherit; font-size: 0.58rem; font-weight: 800; color: #fff; cursor: pointer; }
-  .pv-item em { margin-left: auto; flex: none; padding-left: 8px; font-style: normal; font-weight: 800; color: #0D2155; white-space: nowrap; }
-  .pv-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 7px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.58rem; color: var(--ink-soft); }
-  .pv-total b { font-size: 0.68rem; color: #0D2155; }
   .apc-plan li em { margin-left: auto; flex: none; padding-left: 6px; font-style: normal; font-weight: 800; color: #0D2155; white-space: nowrap; }
   .apc-time { margin-top: 6px; text-align: right; font-size: 0.7rem; color: #7A7F8C; }
   .apc-time b { margin-left: 6px; color: #0D2155; }
@@ -7927,6 +8000,7 @@
   .teacher-tagline { display: inline-block; vertical-align: middle; margin-left: 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0; color: var(--green-deep); background: #E9EDF4; border: 1px solid #DDE2EA; border-radius: 999px; padding: 4px 12px; }
   .teacher-layout { display: flex; gap: 32px; align-items: flex-start; margin-top: 30px; }
   /* 선생님 소개: 스크롤 없이 한 화면에 보이도록 위아래 여백을 줄인다 */
+  /* 운영 목적: 왼쪽 위 "홈으로 →"(글씨만) */
   #view-consult-teacher .consult-page { padding-top: 28px; padding-bottom: 120px; }
   #view-consult-teacher .teacher-layout { margin-top: 16px; }
   .spec-box .cd-page-head { margin-bottom: 12px; }
@@ -9721,6 +9795,7 @@
       <button type="button" class="consult-nav-link" id="consultNav-programs" onclick="go('consult-programs')">수업 안내</button>
       <button type="button" class="consult-nav-link" id="consultNav-fee" onclick="go('consult-fee')">수업 비용 및 신청</button>
     </nav>
+    <button type="button" class="consult-home-link ch-home" onclick="go('consult-home')">홈으로 &rarr;</button>
   </div>
 
   <!-- ─── 홈 ─── -->
@@ -9849,9 +9924,7 @@
         <button type="button" class="hxl-card hxl-rec" onclick="go('cumulative')">
           <span class="hxl-rec-title">학습 기록<i>›</i></span>
           <span class="hxl-rec-mid">
-            <span class="hxl-rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>
-            <span class="hxl-rec-sum"><span>이번 주 일기 <b id="homeRecDiary">–</b></span><span>최근 모의고사 <b id="homeRecExam">–</b></span></span>
-          </span>
+            <span class="hxl-rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>          </span>
         </button>
       </div>
     </div>
@@ -10270,7 +10343,12 @@
       <h2>공부 계획 세우기</h2>
       <div class="split"></div>
 
-      <div class="sched-manage-layout pp-layout">
+      <div class="mex-subtabs pp-tabs">
+        <button type="button" class="pp-tab on" data-tab="plan" onclick="ppSetTab('plan')">플래너 작성하기</button>
+        <button type="button" class="pp-tab" data-tab="goal" onclick="ppSetTab('goal')">목표 설정하기</button>
+      </div>
+
+      <div class="sched-manage-layout pp-layout" id="ppLayout" data-tab="plan">
         <div class="sched-left-col">
           <aside class="sched-sidebar">
             <div class="sched-sidebar-inner pp-plan-inner">
@@ -10280,7 +10358,6 @@
                 <span class="record-submit-status" id="planSubmitStatus" role="status">미제출</span>
               </div>
               <div class="pp-plan-date-row">
-                <button type="button" class="pp-ov-btn" onclick="ovOpen()">한눈에 보기</button>
                 <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true)" aria-label="날짜 선택">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                   <span id="ppSidebarDate">-</span>
@@ -10337,6 +10414,10 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- 한눈에 보기 · 날짜 달력 팝업: 공부 계획 세우기와 학습 기록이 같이 쓴다 -->
       <div class="ov-pop" id="ovPop" onclick="ovClose()">
         <div class="ov-card" onclick="event.stopPropagation()">
           <button type="button" class="sched-modal-close" onclick="ovClose()" aria-label="닫기">×</button>
@@ -10356,8 +10437,6 @@
           <div class="pp-calendar" id="ppCalendar"></div>
         </div>
       </div>
-    </div>
-  </section>
 
   <!-- ─── 영어 단어: 클래스카드(공부) + 테스트 ─── -->
   <section class="view" id="view-vocab">
@@ -10834,7 +10913,7 @@
         </div>
         <div class="fee-chap">
         <div class="fee-box">
-          <div class="fee-h"><i>2</i>수학 문제 풀이 클리닉<em>문제 풀이 전략</em><span class="fee-hchips"><span class="fee-chip sm">1:1 대면 수업</span><span class="fee-chip sm">범위: 대수, 미적분1</span></span></div>
+          <div class="fee-h"><i>2</i>수학 문제 풀이 클리닉<em>문제 풀이 체계</em><span class="fee-hchips"><span class="fee-chip sm">1:1 대면 수업</span><span class="fee-chip sm">범위: 대수, 미적분1</span></span></div>
                     <div class="fee-plans">
             <div class="fee-plan">
               <div class="fp-l">4주 8회 (총 16시간)</div>
@@ -10916,7 +10995,6 @@
   <!-- ─── 상담 상세: 전반적인 학습 컨설팅 ─── -->
   <section class="view dark-consult" id="view-consult-1">
     <div class="consult-page">
-      <button type="button" class="cd-back-btn" onclick="go('consult-programs')">&larr; 이전으로</button>
       <div class="cd-page-head">
         <div>
           <h2><span class="subj-tag lg">학습 상담</span>학습 컨설팅</h2>
@@ -11232,7 +11310,7 @@
         <h2 class="ph-h2">수업 종류</h2>
         <div class="ph-kinds">
           <button type="button" class="ph-kind" onclick="go('consult-1')"><span><b>학습 컨설팅</b><small>공부 방법 · 계획 전반 점검</small></span><i aria-hidden="true">&rarr;</i></button>
-          <button type="button" class="ph-kind" onclick="go('consult-2')"><span><b>수학 문제 풀이 클리닉</b><small>문제 풀이 전략</small></span><i aria-hidden="true">&rarr;</i></button>
+          <button type="button" class="ph-kind" onclick="go('consult-2')"><span><b>수학 문제 풀이 클리닉</b><small>문제 풀이 체계</small></span><i aria-hidden="true">&rarr;</i></button>
           <button type="button" class="ph-kind" onclick="go('consult-3')"><span><b>국어 독해력 클리닉</b><small>독해력 · 선지 판단</small></span><i aria-hidden="true">&rarr;</i></button>
         </div>
       </div>
@@ -11405,7 +11483,7 @@
   <!-- ─── 학습 성향 MBTI (홈의 "학습 성향 MBTI 검사하기" 버튼으로 오는 페이지 — 상담 문의 페이지처럼 로고 · 목차 없이 이 화면만) ─── -->
   <section class="view dark-consult" id="view-consult-mbti">
     <div class="consult-page">
-      <button type="button" class="cd-back-btn" onclick="goBack()">&larr; 이전으로</button>
+      <button type="button" class="consult-home-link" onclick="go('consult-home')">홈으로 &rarr;</button>
       <div class="cd-page-head">
         <div>
           <h2>학습 성향 MBTI</h2>
@@ -11418,7 +11496,7 @@
   <!-- ─── 상담 문의 (홈의 "상담 문의하기" 버튼으로 오는 페이지) ─── -->
   <section class="view dark-consult" id="view-consult-inquiry">
     <div class="consult-page">
-      <button type="button" class="cd-back-btn" onclick="goBack()">&larr; 이전으로</button>
+      <button type="button" class="consult-home-link" onclick="go('consult-home')">홈으로 &rarr;</button>
       <div class="cd-page-head">
         <div>
           <h2>상담 문의</h2>
@@ -11469,7 +11547,6 @@
   <!-- ─── 상담 상세: (수학) 문제 풀이 클리닉 ─── -->
   <section class="view dark-consult" id="view-consult-2">
     <div class="consult-page">
-      <button type="button" class="cd-back-btn" onclick="go('consult-programs')">&larr; 이전으로</button>
       <div class="cd-page-head">
         <div>
           <h2><span class="subj-tag lg">수학</span>문제 풀이 클리닉<small class="cd-scope">과외 범위: 대수, 미적분I</small></h2>
@@ -11562,7 +11639,7 @@
                 <div class="cd-section">
                   <ol class="cd-gain-list in-box"> <li><i>1</i>어떤 상황에도 통하는 일관된 논리 체계</li> <li><i>2</i>조건을 해석하는 일관적인 체계</li> <li><i>3</i>스스로 진단하고 해결하는 메타인지 능력</li> </ol>
                   <p class="gpt-p">문제를 많이 풀며 풀이를 경험적으로 쌓는 것이 아니라,<br>
-                  <span class="gpt-quote">문제를 마주했을 때 무엇부터 확인하고, 조건을 어떻게 해석하며, 어떤 순서로 풀이를 전개해야 하는지를 명확한 언어와 체계로 배우게 됩니다.</span></p>
+                  <span class="gpt-quote">문제를 마주했을 때 무엇부터 확인하고, 조건을 어떻게 해석하며, 어떤 순서로 풀이를 전개해야 하는지를<br>명확한 언어와 체계로 배우게 됩니다.</span></p>
                   <p class="gpt-p gpt-p-last">궁극적으로는 처음 보는 문제를 만나더라도 스스로 풀이의 방향을 설정하고,<br>
                   막혔을 때는 <span class="gpt-quote">어떤 과정에서 왜 막혔는지 스스로 진단할 수 있는 재현 가능한 수학 문제 풀이 체계</span>를 만들어드립니다.</p>
                 </div>
@@ -11578,7 +11655,6 @@
   <!-- ─── 상담 상세: 국어 독해력 클리닉 ─── -->
   <section class="view dark-consult" id="view-consult-3">
     <div class="consult-page">
-      <button type="button" class="cd-back-btn" onclick="go('consult-programs')">&larr; 이전으로</button>
       <div class="cd-page-head">
         <div>
           <h2><span class="subj-tag lg">국어</span>독해력 클리닉<small class="cd-scope">두루뭉실한 공부법에 지친 학생들 여기로 모이세요</small></h2>
@@ -11658,7 +11734,7 @@
                   <div class="gpt-turn">“둘 다 맞는 것 같은데…”<br>“이게 조금 더 맞는 것 같아서 골랐어요.”<br>“맞히긴 했는데 왜 맞는지는 잘 모르겠어요.”</div>
                   <p class="gpt-p">이런 식으로 선지를 판단하고 있다면 시험의 난이도에 따라 성적이 크게 흔들릴 수밖에 없습니다.</p>
                   <p class="gpt-p">선지는 느낌으로 고르는 것이 아니라 <span class="gpt-quote">명확한 근거</span>를 가지고 판단해야 합니다.<br>기출문제를 단순히 풀고 채점하는 것이 아니라, 다음을 분석합니다.</p>
-                  <div class="cd-points">
+                  <div class="cd-points cd-points-row">
                     <div class="cd-point">내가 이 선지를 왜 맞다고 생각했는지</div>
                     <div class="cd-point">어떤 표현을 근거로 판단했는지</div>
                     <div class="cd-point">틀린 선지는 정확히 어느 부분에서 틀렸는지</div>
@@ -11682,8 +11758,8 @@
               <div class="cd-faq-answer-body">
                 <div class="cd-section">
                   <ol class="cd-gain-list in-box"> <li><i>1</i>글을 일관된 구조로 논리적으로 읽는 방법</li> <li><i>2</i>선지를 판단하는 일관적인 체계</li> <li><i>3</i>처음 보는 글을 스스로 분석할 수 있게 해드립니다</li> </ol>
-                  <p class="gpt-p">국어를 잘하는 학생의 감각을 따라 하는 것이 아니라, 잘하는 학생이
-                  <span class="gpt-quote">어떤 근거로 답을 결정하는지를 명확한 언어와 체계로 배우게 됩니다.</span></p>
+                  <p class="gpt-p">국어를 잘하는 학생의 감각을 따라 하는 것이 아니라<br>
+                  잘하는 학생이 <span class="gpt-quote">어떤 근거로 답을 결정하는지를 명확한 언어와 체계로 배우게 됩니다.</span></p>
                   <p class="gpt-p gpt-p-last">궁극적으로는 새로운 지문과 새로운 작품을 만나더라도 스스로 읽고<br>
                   스스로 판단할 수 있는 <span class="gpt-quote">재현 가능한 국어 문제 풀이 체계</span>를 만들어드립니다.</p>
                 </div>
@@ -11769,11 +11845,13 @@
 
       <!-- 플래너 확인하기: 보기 전용 -->
       <div class="plan-gate-overlay" id="planViewOverlay" onclick="if(event.target===this)planViewClose()">
-        <div class="plan-gate-modal pv-modal" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
-          <div class="pv-head"><b id="pvTitle">오늘의 플래너</b><span id="pvDate"></span><button type="button" onclick="planViewClose()" aria-label="닫기">×</button></div>
-          <p class="pv-note">수정은 공부 계획 세우기 페이지에서만 가능해요.</p>
-          <div id="pvBody"></div>
-          <div class="pv-foot"><a href="#" onclick="ppGoWrite();return false;">수정하러 가기 →</a><button type="button" onclick="planViewClose()">닫기</button></div>
+        <div class="recv-card pv-card" role="dialog" aria-modal="true" aria-label="오늘의 플래너">
+          <div class="recv-head">
+            <button type="button" class="pp-ov-btn" onclick="ppGoWrite()">수정하기</button>
+            <span class="pv-date" id="pvDate"></span>
+            <button type="button" class="pv-x" onclick="planViewClose()" aria-label="닫기">×</button>
+          </div>
+          <div class="recv-body" id="pvBody"></div>
         </div>
       </div>
 
@@ -11791,11 +11869,27 @@
     </div>
     <div class="mex-wrap rec-wrap">
       <div class="rec-tabs" id="cumSubtabs" role="tablist">
-        <button type="button" class="rec-tab on" data-tab="diary" onclick="switchCumTab('diary')">공부 일기</button>
-        <button type="button" class="rec-tab" data-tab="memo" onclick="switchCumTab('memo')">과목별 메모</button>
-        <button type="button" class="rec-tab" data-tab="exam" onclick="switchCumTab('exam')">모의고사</button>
+        <button type="button" class="rec-tab on" data-tab="plan" onclick="switchCumTab('plan')">플래너</button>
+        <button type="button" class="rec-tab" data-tab="diary" onclick="switchCumTab('diary')">누적 공부일기</button>
+        <button type="button" class="rec-tab" data-tab="exam" onclick="switchCumTab('exam')">모의고사 성찰하기</button>
       </div>
-      <div id="recPaneDiary">
+      <!-- 플래너 · 공부일기: 하루치를 쓸 때의 모습 그대로 보여 주고, 화살표(또는 옆으로 밀기)로 날짜를 넘긴다 -->
+      <div id="recPaneView" class="recv-stage">
+        <button type="button" class="recv-arrow" id="rvPrev" onclick="rvStep(-1)" aria-label="이전 날">‹</button>
+        <div class="recv-card">
+          <div class="recv-head">
+            <button type="button" class="pp-ov-btn" onclick="ovOpen(rvDay)">한눈에 보기</button>
+            <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'rv')" aria-label="날짜 선택">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <span id="rvDate">-</span>
+              <span class="pp-date-caret">▾</span>
+            </button>
+          </div>
+          <div class="recv-body" id="rvBody"></div>
+        </div>
+        <button type="button" class="recv-arrow" id="rvNext" onclick="rvStep(1)" aria-label="다음 날">›</button>
+      </div>
+      <div id="recPaneDiary" hidden>
         <div class="ym-picker" id="ymPicker"></div>
         <div class="day-list" id="day-list-wrap">
           <div class="reports-empty">불러오는 중...</div>
@@ -12144,7 +12238,7 @@
             <div>
               <h2>플래너</h2>
               <div class="split"></div>
-              <p class="admin-page-sub">학생이 홀로에 작성한 그날의 플래너를 보고 점수와 코멘트를 남겨요. 코멘트는 <b>관리자 화면에만</b> 보이고, 점수는 6일 분석지에 평균으로만 들어가요.</p>
+              <p class="admin-page-sub">학생이 홀로에 작성한 그날의 플래너를 보고 점수와 코멘트를 남겨요. 코멘트는 <b>관리자 화면에만</b> 보이고, 점수는 학생 화면의 하루 점수로 그대로 보이고, 6일 분석지에는 평균이 들어가요.</p>
             </div>
           </div>
           <div class="apc-bar">
@@ -12187,7 +12281,7 @@
             <div>
               <h2>학생과의 채팅</h2>
               <div class="split"></div>
-              <p class="admin-page-sub">학생이 홈 화면 '데스크에 요청하기'로 보낸 요청이에요. 확인하면 '확인 완료, 처리 중', 끝나면 '처리 완료'를 눌러 주세요. 학생 화면에 그대로 표시돼요. 소음 신고는 신고한 학생 이름이 이 화면에만 보여요. 이 화면을 켜 두면 20초마다 새로 확인하고, 새 요청이 오면 소리가 나요.</p>
+              <p class="admin-page-sub">학생이 홈 화면 '데스크에 요청하기'로 보낸 요청이에요. 대화를 열면 학생 화면의 숫자 '1'이 사라지고, 답장은 학생 채팅에 바로 떠요. '확인 완료, 처리 중' · '처리 완료'는 선생님들끼리 보는 표시라 학생에게는 보이지 않아요. 소음 신고는 신고한 학생 이름이 이 화면에만 보여요. 이 화면을 켜 두면 20초마다 새로 확인하고, 새 요청이 오면 소리가 나요.</p>
             </div>
           </div>
           <div class="adkc" id="adkc">
@@ -12984,6 +13078,28 @@
   }
   document.addEventListener("scroll", phFloatPlace, true);
   window.addEventListener("resize", phFloatPlace);
+  // 학습 프로그램 "홈으로 →"의 왼쪽 끝을 지금 보이는 본문 상자의 왼쪽 세로선에 맞춘다 (높이는 CSS 그대로)
+  const CH_HOME_LINE = {
+    "consult-programs": ".fee-tabs, .ph-merge, .consult-panel.on",
+    "consult-fee": ".fee-box",
+    "consult-teacher": ".ts-crit-row, .ts-ai-sum",
+    "consult-purpose": ".pp-end",
+    "consult-column": ".cl-tabs, #colDetail",
+    "consult-mbti": ".mbti-card"
+  };
+  function chHomePlace() {
+    const sel = CH_HOME_LINE[currentView];
+    if (!sel) return;
+    const view = document.getElementById("view-" + currentView);
+    const lefts = [...view.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(r => r.left);
+    if (!lefts.length) return;
+    const mbti = currentView === "consult-mbti";
+    const btn = mbti ? view.querySelector(".consult-home-link") : document.querySelector("#consultHeader .ch-home");
+    const base = mbti ? 0 : document.getElementById("consultHeader").getBoundingClientRect().left;
+    btn.style.left = Math.max(8, (Math.min(...lefts) - base) / holoRectScale()) + "px";
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(chHomePlace));
+  document.addEventListener("click", () => requestAnimationFrame(chHomePlace)); // 페이지 안 탭 전환(수업 안내 · 칼럼 글 등)
   function go(view) {
     if (view === "examhub") view = exsimLastTab;
     if (view === "examSuneung" || view === "examNaeshin") exsimLastTab = view;
@@ -13000,6 +13116,7 @@
     if (currentView && currentView !== view && !navGoingBack) { if (view === "home") navStack = []; else { navStack.push(currentView); if (navStack.length > 30) navStack.shift(); } }
     if (currentView === "consult-home" && view !== "consult-home") chomeStopAuto();
     currentView = view;
+    ppToggleCalPop(false); ovClose(); // 화면을 옮기면 열려 있던 달력 · 한눈에 보기 팝업은 닫는다
     if (typeof setViewportFor === "function") setViewportFor(view); // 세로 핸드폰은 홈에서만 핸드폰 폭
     document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
     document.getElementById("view-" + view).classList.add("on");
@@ -13024,6 +13141,7 @@
         { const el = document.getElementById("consultNav-" + n); if (el) el.classList.toggle("on", n === activeNav); });
     }
     requestAnimationFrame(phFloatPlace);
+    requestAnimationFrame(chHomePlace); setTimeout(chHomePlace, 400); // 늦게 그려지는 내용까지
     renderConsultDday(); // Manager 홈 상단(.home-brand-inner)에도 같은 .consult-dday가 있어서 매번 같이 갱신
     document.body.classList.toggle("mypage-bg-academy", view === "mypage" && localStorage.getItem("holoActiveProduct") === "academy");
     if (view === "consult-home") ch2Enter();
@@ -13035,11 +13153,11 @@
     loadChatHistory(view);
     if (view === "todayrecord") initTodayRecord();
     if (view === "home" && HOLO_CHAT_ENABLED) { chatInit(); }
-    if (view === "plannerPage") initPlannerPage();
+    if (view === "plannerPage") { ppSetTab("plan"); initPlannerPage(); }
     if (view === "mypage") initMypage();
     if (view === "consult-column") colInit();
     if (view === "reports") loadReports();
-    if (view === "cumulative") { loadDayList(); switchCumTab("diary"); }
+    if (view === "cumulative") { loadDayList(); rvDay = ""; switchCumTab("plan"); }
     // "오늘의 학습 기록" 카드(계획/일기/AI 홀로 현황 + 점수)가 이제 홈 화면에 있어서, 홈에
     // 들어올 때도 recordhub와 똑같이 loadTodayTileStatus()로 채운다.
     if (view === "home") { homeRecRender(); mexPullAndRefresh(); syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
@@ -13550,22 +13668,12 @@
   const HWO_CHART_X = [8, 100, 192, 284, 376, 468];
   const HWO_CHART_W = 476;
   const HWO_CHART_BASE_Y = 22, HWO_CHART_TOP_Y = 7;
-  // 첫 기록한 날부터 오늘까지(일요일 제외) 모든 날의 점수 평균. 안 쓴 날은 0점. 기록이 하나도 없으면 0.
+  // 하루 점수 = 선생님이 관리자 페이지에서 넣은 점수(0~100) 그대로. 평균은 점수가 있는 날만 센다(안 넣은 날은 0점이 아니라 "-").
   function homeStartKey() { try { return localStorage.getItem("holoStudentStartDate") || ""; } catch (e) { return ""; } }
-  function homeAllTimeDailyAvg(byDate, todayKey) {
+  function homeAllTimeDailyAvg(scores, todayKey) {
     const sk = homeStartKey();
-    const keys = Object.keys(byDate).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k <= todayKey && (!sk || k >= sk)).sort();
-    const first = sk || keys[0]; // 등원 시작일이 있으면 그 날부터, 없으면 첫 기록한 날부터
-    if (!first || first > todayKey) return 0;
-    const d = new Date(first + "T00:00:00"), end = new Date(todayKey + "T00:00:00");
-    let days = 0, sum = 0;
-    for (; d <= end; d.setDate(d.getDate() + 1)) {
-      if (d.getDay() === 0) continue; // 일요일 제외
-      const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-      days++;
-      sum += byDate[k] ? (Number(byDate[k].score) || 0) : 0; // 하루 점수 = 계획 1 + 일기 1 + 자기평가 (선생님 점수는 넣지 않는다)
-    }
-    return days ? sum / days : 0;
+    const keys = Object.keys(scores).filter(k => /^d{4}-d{2}-d{2}$/.test(k) && k <= todayKey && (!sk || k >= sk) && new Date(k + "T00:00:00").getDay() !== 0);
+    return keys.length ? keys.reduce((a, k) => a + Number(scores[k]), 0) / keys.length : null;
   }
   function loadHomeWeeklyOverview() {
     const studentId = localStorage.getItem("holoStudentId");
@@ -13586,13 +13694,13 @@
         let total = 0, countedDays = 0;
         homeRecDiaryDays = weekDates.filter(d => d <= todayKey && byDate[d] && byDate[d].hasDiary).length; homeRecRender();
         const startKey = homeStartKey();
+        const scores = data.scores || {};
         const points = weekDates.map((dateStr, i) => {
           const isFuture = dateStr > todayKey || (startKey && dateStr < startKey); // 오지 않은 날 · 등원 시작일 전 날은 점수 없음("-")
-          const rec = byDate[dateStr];
-          const score = rec ? (Number(rec.score) || 0) : 0; // 하루 점수(자기평가 합산), 선생님 점수는 반영하지 않는다
-          if (!isFuture) { total += score; countedDays++; }
-          const y = HWO_CHART_BASE_Y - (Math.min(score, 100) / 100) * (HWO_CHART_BASE_Y - HWO_CHART_TOP_Y); // 하루 점수 100점 만점
-          return { x: HWO_CHART_X[i], y: y, score: score, isFuture: isFuture, isToday: dateStr === todayKey };
+          const score = !isFuture && typeof scores[dateStr] === "number" ? scores[dateStr] : null; // 선생님 점수
+          if (score !== null) { total += score; countedDays++; }
+          const y = HWO_CHART_BASE_Y - (Math.min(score || 0, 100) / 100) * (HWO_CHART_BASE_Y - HWO_CHART_TOP_Y); // 하루 점수 100점 만점
+          return { x: HWO_CHART_X[i], y: y, score: score, isFuture: score === null, isToday: dateStr === todayKey };
         });
         const knownPts = points.filter(p => !p.isFuture);
         svgEl.setAttribute("viewBox", "0 0 " + HWO_CHART_W + " 26");
@@ -13613,10 +13721,10 @@
         ).join("");
         const totalEl = document.getElementById("hwoWeekTotal");
         const avgEl = document.getElementById("hwoWeekAvg");
-        // 이번 주 누적 평균 = 이번 주 월요일부터 오늘까지(일요일 제외) 하루 점수의 평균. 기록 없는 날은 0점으로 센다
-        if (totalEl) totalEl.textContent = (countedDays ? total / countedDays : 0).toFixed(1) + "점";
-        // 전체 하루 평균 = 첫 기록한 날부터 오늘까지의 모든 날로 계산(안 쓴 날은 0점). 일요일은 점수 집계 대상이 아니라서(분석지가 나오는 날) 분모 · 분자 모두에서 뺀다.
-        if (avgEl) avgEl.textContent = homeAllTimeDailyAvg(byDate, todayKey).toFixed(1) + "점";
+        // 이번 주 · 전체 평균: 선생님이 점수를 넣은 날만 센다
+        if (totalEl) totalEl.textContent = countedDays ? (total / countedDays).toFixed(1) + "점" : "-";
+        const all = homeAllTimeDailyAvg(scores, todayKey);
+        if (avgEl) avgEl.textContent = all === null ? "-" : all.toFixed(1) + "점";
       })
       .catch(() => { /* 조회 실패 시 빈 상태로 둔다 */ });
   }
@@ -13647,10 +13755,10 @@
     if (!studentId || !el) return;
     planApi({ action: "week_score", date: getLocalDateKey(), joinDate: localStorage.getItem("holoStudentStartDate") || localStorage.getItem("holoStudentJoinDate") || null })
       .then(data => {
-        const avg = typeof data.avgScore === "number" ? data.avgScore : 0;
-        el.textContent = avg + "점";
+        const avg = typeof data.avgScore === "number" ? data.avgScore : null;
+        el.textContent = avg === null ? "-" : avg + "점";
         el.classList.remove("s0", "s1", "s2", "s3");
-        el.classList.add("s" + Math.min(3, Math.round(avg)));
+        if (avg !== null) el.classList.add("s" + Math.min(3, Math.round(avg)));
       })
       .catch(() => { /* 조회 실패 시 기본 표시(2.3점 예시)를 그대로 둔다 */ });
   }
@@ -14442,7 +14550,7 @@
     submitRefreshTimer = setTimeout(() => { try { loadHomeWeeklyOverview(); loadTodayTileStatus(); loadHomePlannerToday(); } catch (e) {} }, 600);
   }
 
-  // ── 자기평가(0~97점 + 이유 한 줄): 쓰면 자동 저장. 하루 점수 = 플래너 1 + 일기 1 + 영어 단어 Test 1 + 자기평가 ──
+  // ── 자기평가(0~97점 + 이유 한 줄): 쓰면 자동 저장. 하루 점수에는 안 들어가고, 선생님 채점 참고용 · 6일 분석지에 쓰인다 ──
   let selfTimer = null, selfDirty = false, selfDate = "";
   function selfSay(text, bad) { const el = document.getElementById("selfInMsg"); if (el) { el.textContent = text; el.classList.toggle("bad", !!bad); } }
   function selfLoad() {
@@ -14693,6 +14801,12 @@
     }).join("");
   }
   function togglePpPlanEditMode() { ppSetEditMode(!ppPlanEditMode); }
+  // 공부 계획 세우기의 전환 버튼: 'plan'(플래너 작성하기) · 'goal'(목표 설정하기)
+  function ppSetTab(t) {
+    const lay = document.getElementById("ppLayout"); if (!lay) return;
+    lay.dataset.tab = t;
+    document.querySelectorAll("#view-plannerPage .pp-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  }
   function showPpAddRow(block) {
     ppAddRowOpen[block] = true;
     renderPpPlanBlocks();
@@ -14902,9 +15016,10 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = ppCalYear + "-" + String(ppCalMonth).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       const isToday = dateStr === today;
-      const isSelected = dateStr === ppSelectedDate;
-      const cls = "pp-cal-cell" + (isToday ? " today" : "") + (isSelected ? " selected" : "");
-      cells += '<button type="button" class="' + cls + '" data-ymd="' + dateStr + '" onclick="loadPpDate(\'' + dateStr + '\');ppToggleCalPop(false)">' + d + '</button>';
+      const isSelected = dateStr === (ppCalFor === "rv" ? rvDay : ppSelectedDate);
+      const off = ppCalFor === "rv" && dateStr > today;
+      const cls = "pp-cal-cell" + (isToday ? " today" : "") + (isSelected ? " selected" : "") + (off ? " disabled" : "");
+      cells += '<button type="button" class="' + cls + '" data-ymd="' + dateStr + '"' + (off ? " disabled" : ' onclick="ppCalPick(\'' + dateStr + '\')"') + '>' + d + '</button>';
     }
     el.innerHTML =
       '<div class="pp-cal-head">' +
@@ -15405,7 +15520,7 @@
     circle.className = "hp-circle " + (submitted ? "done" : "empty") + (timed ? " timed" : "");
     if (timed) {
       const hh = Math.floor(hpMinutes / 60), mm = hpMinutes % 60;
-      circle.innerHTML = "<small>오늘 공부</small><b>" + [hh ? hh + "시간" : "", mm ? mm + "분" : ""].filter(Boolean).join("<br>") + "</b>";
+      circle.innerHTML = "<small>오늘 공부</small><b>" + [hh ? hh + "시간" : "", mm ? mm + "분" : ""].filter(Boolean).join(" ") + "</b>";
     } else circle.innerHTML = submitted ? HP_CHECK_SVG : "<span>미제출</span>";
     text.className = "hp-status-text " + (submitted ? "done" : "empty");
     text.textContent = submitted ? "오늘 플래너 제출 완료" : "오늘 계획을 세워 보세요";
@@ -15604,7 +15719,6 @@
   }
   const DESK_KIND_LABEL = { pdf: "PDF 프린트 요청", water: "얼음물 주세요", cold: "추워요", hot: "더워요", noise: "주변 소음 신고", etc: "" };
   const DESK_STATUS_LABEL = { new: "미확인", doing: "확인 완료, 처리 중", done: "처리 완료" }; // 관리자 화면용
-  const DESK_STATUS_STUDENT = { new: "아직 관리 선생님 확인 중입니다.", doing: "확인했습니다. 잠시만 기다려주세요.", done: "해결했습니다. 감사합니다." }; // 학생 채팅에 보이는 3단계
   // 운영 시간표(분 단위, 새벽 1시 같은 자정 넘는 시각은 24:00 이후로 센다). 쉬는시간 · 점심 · 저녁시간 = brk
   const SCHED_HOURS = {
     "하이엔드관|학기": {
@@ -15939,35 +16053,29 @@
     try { localStorage.setItem(hdkCutsKey(), JSON.stringify(cuts.slice(-200))); } catch (e) {}
     hdkSelKey = null; hdkRenderMsgs(); hdkToggleConv(false);
   }
-  // 새로 읽어 온 요청 목록을 반영한다. 요청 목록이 그대로이고 처리 상태만 바뀐 경우에는 화면을 다시 그리지 않고
-  // 그 답장 글만 바꿔서(스크롤 · 입력 중인 글 유지) 새로고침 없이 달라진 걸 볼 수 있게 한다.
+  // 새로 읽어 온 요청 목록을 반영한다. 새 답장이나 '읽음'이 생긴 경우에만 다시 그린다(입력 중인 글은 그대로)
+  const hdkSig = list => list.map(m => [m.id, m.pdf_sent, m.status, m.admin_read_at || "", (m.msgs || []).length].join(":")).join("|");
   function hdkApplyItems(items) {
     const old = hdkDeskItems, box = document.getElementById("hdkMsgs");
     hdkDeskItems = items;
-    const same = old.length === items.length && old.every((o, i) => String(o.id) === String(items[i].id) && String(o.pdf_sent) === String(items[i].pdf_sent) && (o.msgs || []).length === (items[i].msgs || []).length);
-    if (!same || !box || !box.children.length) { hdkRenderMsgs(); return; }
+    if (hdkSig(old) !== hdkSig(items) || !box || !box.children.length) hdkRenderMsgs();
+  }
+  // 선생님이 아직 안 읽은 내 글인가 ('1'). 읽음 시각이 없는 예전 요청은 '미확인'일 때만
+  function hdkUnreadAt(m, at) { return m.admin_read_at ? String(at) > String(m.admin_read_at) : m.status === "new"; }
+  // 내 요청 · 선생님 답장 · 내 답장을 보낸 시각 순서로 한 줄로 늘어놓는다
+  function hdkTimeline(items) {
+    const out = [];
     items.forEach(m => {
-      const el = box.querySelector('.hdk-reply[data-id="' + Number(m.id) + '"]');
-      if (!el || el.classList.contains("s-" + m.status)) return;
-      el.className = "hdk-sys hdk-reply s-" + m.status + " hdk-reply-flash";
-      const sp = el.querySelector("span"); if (sp) sp.textContent = DESK_STATUS_STUDENT[m.status] || "";
-      setTimeout(() => el.classList.remove("hdk-reply-flash"), 1800);
+      const label = DESK_KIND_LABEL[m.kind] || "";
+      out.push({ req: m, at: String(m.created_at || ""), me: true, first: true, text: label && m.text ? label + " · " + m.text : (m.text || label) });
+      (m.msgs || []).forEach(g => out.push({ req: m, at: String(g.created_at || ""), me: g.sender !== "admin", text: g.text }));
     });
+    return out.sort((a, b) => a.at.localeCompare(b.at)); // 같은 시각이면 넣은 순서 그대로
   }
-  // 관리 선생님이 보낸 질문(왼쪽) · 내 답장(오른쪽)
-  function hdkThreadHtml(m) {
-    return (m.msgs || []).map(g => g.sender === "admin"
-      ? '<div class="hdk-sys">' + hdkAv() + '<span>' + escapeHtml(g.text) + '</span></div>'
-      : '<div class="hdk-m"><div class="hdk-m-b">' + escapeHtml(g.text) + '</div></div>').join("");
-  }
-  // 선생님이 질문을 보내서 내 답장을 기다리는 요청(가장 최근 대화가 있는 요청의 마지막 글이 선생님 것일 때)
+  // 마지막 글이 선생님 것이면 다음에 보내는 글은 그 요청의 답장이 된다
   function hdkAskTarget() {
-    const items = hdkShown();
-    for (let i = items.length - 1; i >= 0; i--) {
-      const g = items[i].msgs || [];
-      if (g.length) return g[g.length - 1].sender === "admin" ? items[i] : null;
-    }
-    return null;
+    const last = hdkTimeline(hdkShown()).pop();
+    return last && !last.me ? last.req : null;
   }
   function hdkReply(id, text) {
     if (hdkBusy) return;
@@ -15982,25 +16090,23 @@
     const el = document.getElementById("hdkMsgs"); if (!el) return;
     const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
     const hello = '<div class="hdk-desk-hello">' + hdkAv() + '<span>최대한 구체적으로 요청 사항을 보내주세요.</span></div>';
-    el.innerHTML = hello + hdkShown().map(m => {
-      const label = DESK_KIND_LABEL[m.kind] || "";
-      const text = label && m.text ? label + " · " + m.text : (m.text || label);
-      const t = String(m.created_at || "");
-      const dt = new Date(t);
+    el.innerHTML = hello + hdkTimeline(hdkShown()).map(x => {
+      const m = x.req, dt = new Date(x.at);
       const hm = isNaN(dt) ? "" : (dt.getHours() + ":" + String(dt.getMinutes()).padStart(2, "0"));
-      let h = '<div class="hdk-m"><div class="hdk-m-b">' + escapeHtml(text) + '</div><div class="hdk-m-meta">' + hm + '</div></div>' +
-        // 처리 상태는 관리 선생님의 답장처럼 왼쪽에 보여 준다
-        '<div class="hdk-sys hdk-reply s-' + m.status + '" data-id="' + Number(m.id) + '">' + hdkAv() + '<span>' + (DESK_STATUS_STUDENT[m.status] || "") + '</span></div>' + hdkThreadHtml(m);
-      if (m.kind === "pdf") {
+      const bubble = '<div class="hdk-m-b">' + escapeHtml(x.text) + '</div>';
+      let h = x.me
+        ? '<div class="hdk-m"><div class="hdk-m-meta">' + (hdkUnreadAt(m, x.at) ? '<b aria-label="선생님이 아직 안 읽음">1</b>' : "") + '<span>' + hm + '</span></div>' + bubble + '</div>'
+        : '<div class="hdk-m them">' + hdkAv() + bubble + '<div class="hdk-m-meta"><span>' + hm + '</span></div></div>';
+      if (x.first && m.kind === "pdf") {
         h += '<div class="hdk-sys">' + hdkAv() + '<span>프린트할 자료를 아래 메일로 보내 주세요.<br><b>' + deskPdfEmailHtml() + '</b><br>자료를 보낸 뒤에는 꼭 아래 버튼을 눌러 주세요.' +
           (Number(m.pdf_sent) ? '<span class="done">자료 전송 완료 ✓</span>' : '<button type="button" onclick="hdkPdfSent(' + Number(m.id) + ')">자료 전송 완료</button>') + '</span></div>';
       }
-      if (m.kind === "noise") h += '<div class="hdk-sys">' + hdkAv() + '<span>신고한 사람은 관리 선생님만 알 수 있어요.</span></div>';
+      if (x.first && m.kind === "noise") h += '<div class="hdk-sys">' + hdkAv() + '<span>신고한 사람은 관리 선생님만 알 수 있어요.</span></div>';
       return h;
     }).join("");
     if (atBottom || hdkBusy) el.scrollTop = el.scrollHeight;
     const inp = document.getElementById("hdkInput");
-    if (inp && !hdkNoise) inp.placeholder = hdkAskTarget() ? "선생님 질문에 답장해 주세요" : "요청 사항을 적어 주세요";
+    if (inp && !hdkNoise) inp.placeholder = hdkAskTarget() ? "답장을 적어 주세요" : "요청 사항을 적어 주세요";
   }
   function hdkQuick(kind) {
     if (kind === "noise") {
@@ -16035,12 +16141,14 @@
   function hdkPdfSent(id) {
     planApi({ action: "desk_pdf_sent", id: id }).then(() => hdkDeskLoad()).catch(() => {});
   }
-  // 홈을 보고 있는 동안만 20초마다 처리 상태를 새로 읽는다
+  // 홈을 보고 있는 동안: 처리가 안 끝난 요청이 있으면 5초마다, 모두 끝났으면 30초마다 새 답장 · 읽음을 읽는다
   function hdkStartPoll() {
     if (hdkPollTimer) return;
+    let tick = 0;
     hdkPollTimer = setInterval(() => {
-      if (document.hidden || currentView !== "home") return;
-      if (hdkDeskItems.some(m => m.status !== "done")) hdkDeskLoad();
+      if (document.hidden || currentView !== "home" || !hdkDeskItems.length) return;
+      tick++;
+      if (hdkDeskItems.some(m => m.status !== "done") || tick % 6 === 0) hdkDeskLoad();
     }, 5000);
   }
   function hdkStopPoll() { if (hdkPollTimer) { clearInterval(hdkPollTimer); hdkPollTimer = null; } }
@@ -16942,22 +17050,16 @@
   }
   function planViewOpen() {
     const box = document.getElementById("pvBody"), date = getLocalDateKey();
-    document.getElementById("pvDate").textContent = formatStudyDateShort();
-    box.innerHTML = '<div class="pv-empty">불러오는 중...</div>';
+    const d = new Date(date + "T00:00:00");
+    document.getElementById("pvDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일";
+    box.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
     document.getElementById("planViewOverlay").classList.add("on");
     Promise.all([planApi({ action: "plan_list", date: date }), planApi({ action: "special_note_get", date: date })])
       .then(([p, n]) => {
         if (!p || !Array.isArray(p.items)) throw new Error("plan load failed");
-        const items = p.items.filter(it => Number(it.active) === 1), memo = String((n && n.text) || "").trim();
-        box.innerHTML = (items.length
-          ? PLAN_BLOCKS.map(block => '<div class="pv-block"><b>' + block + '</b><div>' + items.filter(it => it.block === block).map(it =>
-              '<div class="pv-item' + (Number(it.done) ? ' done' : '') + '"><i aria-label="' + (Number(it.done) ? '완료' : '미완료') + '">' + (Number(it.done) ? '✓' : '') + '</i><span>' +
-              (it.subject ? '<b>[' + escapeHtml(it.subject) + ']</b> ' : '') + escapeHtml(it.text) + '</span>' + (Number(it.minutes) ? '<em>' + ptFmt(it.minutes) + '</em>' : '') + '</div>').join("") + '</div></div>').join("") +
-            '<div class="pv-total">오늘 공부한 시간<b>' + ptFmt(ptSum(items)) + '</b></div>'
-          : '<div class="pv-empty">오늘 적은 계획이 없어요.</div>') +
-          (memo ? '<div class="pv-memo"><b>특이사항 메모</b>' + escapeHtml(memo) + '</div>' : '');
+        box.innerHTML = rvPlanHtml(p, n || {}, "오늘 적은 계획이 없어요.");
       })
-      .catch(err => { console.error(err); box.innerHTML = '<div class="pv-empty">불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.</div>'; });
+      .catch(err => { console.error(err); box.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.</div>'; });
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") planViewClose(); });
 
@@ -17680,11 +17782,18 @@
     }).catch(() => showToast("지우지 못했어요. 잠시 후 다시 시도해주세요."));
   }
   // ── 공부 계획 세우기: 날짜 선택 달력 팝업 + 내 공부 계획 만들기(습관 · 5단계) ──
-  function ppToggleCalPop(on) {
+  let ppCalFor = "pp"; // 'pp' 공부 계획 세우기 · 'rv' 학습 기록
+  function ppCalPick(dateStr) {
+    if (ppCalFor === "rv") { rvDay = dateStr; rvLoad(); } else loadPpDate(dateStr);
+    ppToggleCalPop(false);
+  }
+  function ppToggleCalPop(on, who) {
     const pop = document.getElementById("ppCalPop");
     if (!pop) return;
-    if (on && ppSelectedDate) {
-      const [y, m] = ppSelectedDate.split("-").map(Number);
+    if (on) ppCalFor = who === "rv" ? "rv" : "pp";
+    const picked = ppCalFor === "rv" ? rvDay : ppSelectedDate;
+    if (on && picked) {
+      const [y, m] = picked.split("-").map(Number);
       ppCalYear = y; ppCalMonth = m;
       renderPpCalendar();
     }
@@ -17703,9 +17812,9 @@
     const first = new Date(ovAnchor.getFullYear(), ovAnchor.getMonth(), 1), last = new Date(ovAnchor.getFullYear(), ovAnchor.getMonth() + 1, 0);
     return [ovMonday(first), ovAdd(ovMonday(last), 6)];
   }
-  function ovOpen() {
+  function ovOpen(date) {
     ovCache = {};
-    ovAnchor = ovParse(ppSelectedDate || getLocalDateKey());
+    ovAnchor = ovParse(date || ppSelectedDate || getLocalDateKey());
     ovSel = ovFmt(ovAnchor);
     document.getElementById("ovPop").classList.add("on");
     ovLoad();
@@ -18182,7 +18291,7 @@
     if (!d) return "";
     const s = d.summary, n = s.periodDays || d.days.length;
     const cells = [
-      ["하루 점수 평균", typeof s.dayScoreAvg === "number" ? s.dayScoreAvg : 0, "점"],
+      ["하루 점수 평균", typeof s.dayScoreAvg === "number" ? s.dayScoreAvg : "-", typeof s.dayScoreAvg === "number" ? "점" : ""],
       ["플래너", s.plannerSubmitDays || 0, " / " + n + "일"],
       ["공부일기", s.diarySubmitDays || 0, " / " + n + "일"],
       ["영어 단어 Test", s.vocabWordDays || 0, " / " + n + "일"],
@@ -18201,7 +18310,7 @@
     const teacher = '<div class="rpt-teacher"><div class="rpt-teacher-h"><span>선생님 코멘트</span>' + score + '</div>' +
       (s.teacherComment ? '<p>' + escapeHtml(s.teacherComment).replace(/\n/g, "<br>") + '</p>' : '<p class="rpt-teacher-empty">선생님 코멘트를 준비하고 있어요.</p>') + '</div>';
     const startNote = s.startDate ? ' 등원 시작일(' + escapeHtml(s.startDate.slice(5).replace("-", "/")) + ') 이전 날은 점수와 평균에 넣지 않았어요.' : "";
-    return teacher + '<p class="rpt-rule">하루 점수(100점 만점) = 플래너 제출 1점 + 공부일기 완성 1점 + 영어 단어 Test 통과 1점 + 자기평가 0~97점.' + startNote + '</p>';
+    return teacher + '<p class="rpt-rule">하루 점수(100점 만점)는 선생님이 필수 루틴 이행 정도를 보고 매긴 점수예요.' + startNote + '</p>';
   }
   // 분석지 글 부분: "## 제목" 단위로 구역을 나눠서, 구역마다 어울리는 모양(요약 · 목록 · 한마디 · 제안)으로 보여준다.
   // 예전 분석지(지난 한 주 요약 / 반복되는 패턴 …)와 새 분석지(한 줄 요약 / 이번 6일에 한 일 …) 둘 다 같은 규칙으로 처리한다.
@@ -18541,17 +18650,63 @@
   // 점수를 보여주고, 플래너·일기는 allDaysData(이미 다 불러와 있음)를 이용해 클라이언트에서 바로
   // "작성한 날 수"를 계산해서 보여준다(별도 서버 호출 불필요). 시험 통계는 아직 오답노트 기능
   // 자체가 준비중이라 다른 시험 관련 페이지와 같은 "준비중입니다" 안내만 보여준다.
-  let currentCumTab = "diary";
+  let currentCumTab = "plan";
   function switchCumTab(tab) {
     currentCumTab = tab;
     document.querySelectorAll("#cumSubtabs .rec-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-    document.getElementById("recPaneDiary").hidden = tab !== "diary";
-    document.getElementById("recPaneMemo").hidden = tab !== "memo";
+    document.getElementById("recPaneView").hidden = tab === "exam";
     document.getElementById("recPaneExam").hidden = tab !== "exam";
-    if (tab === "diary" && currentCumYm) renderCumWeekList(currentCumYm);
-    if (tab === "memo") recMemoLoad();
+    if (tab === "plan" || tab === "diary") rvLoad();
     if (tab === "exam") { recExamRender(); mexPullAndRefresh(true); }
   }
+
+  // ── 학습 기록 › 플래너 · 공부일기: 하루씩 보기(읽기 전용) ──
+  let rvDay = "", rvSeq = 0;
+  function rvShift(key, n) { const d = new Date(key + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function rvStep(n) {
+    const next = rvShift(rvDay || getLocalDateKey(), n);
+    if (next > getLocalDateKey()) return;
+    rvDay = next; rvLoad();
+  }
+  function rvLoad() {
+    const body = document.getElementById("rvBody"); if (!body) return;
+    const today = getLocalDateKey(); if (!rvDay || rvDay > today) rvDay = today;
+    const d = new Date(rvDay + "T00:00:00");
+    document.getElementById("rvDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
+    document.getElementById("rvNext").disabled = rvDay >= today;
+    const seq = ++rvSeq, tab = currentCumTab, date = rvDay;
+    body.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
+    const req = tab === "plan"
+      ? Promise.all([planApi({ action: "plan_list", date: date }), planApi({ action: "special_note_get", date: date })])
+      : Promise.all([planApi({ action: "diary_get", date: date }), planApi({ action: "self_score_get", date: date })]);
+    req.then(res => {
+      if (seq !== rvSeq) return; // 그사이 다른 날짜로 넘어갔으면 버린다
+      body.innerHTML = tab === "plan" ? rvPlanHtml(res[0] || {}, res[1] || {}) : rvDiaryHtml(res[0] || {}, res[1] || {});
+    }).catch(err => { console.error(err); if (seq === rvSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }
+  function rvPlanHtml(list, note, emptyText) {
+    const items = (list.items || []).filter(it => Number(it.active) === 1);
+    const total = items.reduce((a, it) => a + (Number(it.minutes) || 0), 0);
+    const blocks = PLAN_BLOCKS.map(b => '<div class="recv-block"><div class="recv-block-h">' + b + '</div><div class="recv-tasks">' +
+      items.filter(it => it.block === b).map(it => '<div class="recv-task' + (Number(it.done) ? " done" : "") + '"><span class="recv-check">' + (Number(it.done) ? "✓" : "") + '</span><span class="recv-text">' + (it.subject ? '<b>[' + escapeHtml(it.subject) + ']</b> ' : "") + escapeHtml(it.text) + '</span>' + (Number(it.minutes) ? '<span class="recv-time">' + ptFmt(it.minutes) + '</span>' : "") + '</div>').join("") +
+      '</div></div>').join("");
+    return (total ? '<div class="recv-total">공부한 시간 <b>' + ptFmt(total) + '</b></div>' : "") +
+      '<div class="recv-scroll">' + blocks + (items.length || note.text ? "" : '<div class="recv-empty">' + (emptyText || "이날은 플래너를 쓰지 않았어요.") + '</div>') + '</div>' +
+      '<div class="recv-note-h">&lt;특이사항 메모&gt;</div><div class="recv-box recv-note">' + escapeHtml(note.text || "") + '</div>';
+  }
+  function rvDiaryHtml(diary, self) {
+    const Q = ["1. 오늘 하루 공부는 어땠나요? (컨디션·기분도 편하게 적어주세요)", "2. 오늘 집중이 안 됐던 순간은 언제였고, 왜 집중이 안 됐나요?", "3. 오늘 잘 풀렸던 부분은 무엇인가요?", "4. 오늘 공부하다가 막혔던 개념이나 문제가 있나요?"];
+    const score = typeof self.score === "number" ? self.score : "-";
+    return Q.map((q, i) => '<div class="recv-q">' + q + '</div><div class="recv-box">' + escapeHtml(diary["q" + (i + 1)] || "") + '</div>').join("") +
+      '<div class="recv-self"><div class="recv-self-score"><span>자기평가</span><b>' + score + '<i>점</i></b></div><div class="recv-self-why"><span>점수를 준 이유</span><p>' + escapeHtml(self.reason || diary.free || "") + '</p></div></div>';
+  }
+  // 옆으로 밀어서 넘기기(아이패드 · 핸드폰)
+  (function rvSwipe() {
+    const el = document.getElementById("recPaneView"); if (!el) return;
+    let x = 0, y = 0;
+    el.addEventListener("touchstart", e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) rvStep(dx > 0 ? -1 : 1); }, { passive: true });
+  })();
 
   // ── 학습 기록 › 과목별 메모: 과목 이름은 학생이 정하고, 날짜 없이 쭉 쌓는다(서버에 저장) ──
   const recMemo = { loaded: false, subjects: [], active: "", adding: false };
@@ -18719,7 +18874,7 @@
           '<div class="day-row">' +
             '<button type="button" class="day-row-main" onclick="selectWeek(' + w.week + ')">' +
               '<span class="day-row-date">' + y + '년 ' + m + '월 ' + w.week + '주차</span>' +
-              '<span class="day-row-score">평균 ' + w.avgScore + '점</span>' +
+              '<span class="day-row-score">' + (w.avgScore == null ? '-' : '평균 ' + w.avgScore + '점') + '</span>' +
               '<span class="day-row-arrow">›</span>' +
             '</button>' +
           '</div>'
@@ -18760,7 +18915,7 @@
           '<span class="day-row-flag ' + (d.hasPlan ? "yes" : "no") + '">플래너 ' + (d.hasPlan ? "O" : "X") + '</span>' +
           '<span class="day-row-flag ' + (d.hasDiary ? "yes" : "no") + '">일기 ' + (d.hasDiary ? "O" : "X") + '</span>' +
           '<span class="day-row-flag ' + (d.selfScore != null ? "yes" : "no") + '">자기평가 ' + (d.selfScore != null ? d.selfScore + "점" : "X") + '</span>' +
-          '<span class="day-row-score">' + (Number(d.score) || 0) + '점</span>' +
+          '<span class="day-row-score">' + (d.score == null ? '-' : Number(d.score) + '점') + '</span>' +
           '<span class="day-row-arrow">›</span>' +
         '</button>' +
       '</div>'
@@ -22144,6 +22299,7 @@
       '<div class="apc-plans">' + apcPlanColumn("최초 계획", initial, false) + apcPlanColumn("공부하면서 고친 계획 · 완료 체크", act, true) + '</div>' +
       (D.notes[sid] ? '<div class="apc-note"><b>특이사항 메모</b> ' + escapeHtml(D.notes[sid]) + '</div>' : "") +
       '<div class="apc-facts">' + facts + '</div>' +
+      apcSelfHtml((D.selfs || {})[sid]) +
       '<details class="apc-diary"' + (diary ? "" : " data-empty") + '><summary>이날 공부 일기' + (diary ? "" : " · 없음") + '</summary>' + admDiaryHtml(diary) + '</details>' +
       '<div class="apc-grade">' +
         '<div class="apc-grade-h"><b>점수</b><span>' + (saved ? "저장된 점수예요" : auto ? "자동 제안이에요. 확인하고 저장해야 남아요" : "계획이 없어 자동 제안이 없어요") + '</span>' + (d.touched ? '<button type="button" onclick="apcReset()">' + (saved ? "저장된 내용으로" : "자동 제안으로") + ' 되돌리기</button>' : "") + '</div>' +
@@ -22158,6 +22314,7 @@
           '<span></span><button type="button" class="adk-btn" onclick="apcSave(false)">저장</button><button type="button" class="adk-btn adk-btn-ok" onclick="apcSave(true)">저장하고 다음 학생</button></div>' +
       '</div>';
   }
+  const apcSelfHtml = x => '<div class="apc-note"><b>학생 자기평가</b> ' + (x ? x.score + "점 (0~97)" + (x.reason ? " · " + escapeHtml(x.reason) : "") : "미입력") + '</div>';
   const apcSumHtml = score => score === null ? '<b>-</b><span>항목을 모두 골라 주세요</span>' : '<b>' + score + '점</b><span>' + apcBand(score) + '</span>';
   function apcPick(k, v) { apcTouch().items[k] = v; apcRenderMain(); apcRenderList(); }
   function apcManual(on) { const d = apcTouch(); d.manual = on; if (on && d.score === "") { const s = apcScoreOf(Object.assign({}, d, { manual: false })); d.score = s === null ? "" : String(s); } apcRenderMain(); }
@@ -23035,12 +23192,21 @@
     const atBottom = first || msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
     msgsEl.innerHTML = '<div class="adkc-day">' + adkTime(x.created_at) + ' 요청</div>' +
       row("stu", '<span class="adkc-kind k-' + escapeHtml(x.kind) + '">' + escapeHtml(DESK_KIND_LABEL[x.kind] || "요청") + '</span>' + (x.text ? " · " + escapeHtml(x.text) : ""), x.created_at) +
-      // 선생님이 누른 처리 상태는 학생 화면과 똑같이 '답장'으로 보인다
-      row("me adkc-sts-" + x.status, escapeHtml(DESK_STATUS_STUDENT[x.status] || ""), x.updated_at || x.created_at) +
       (x.msgs || []).map(g => row(g.sender === "admin" ? "me" : "stu", escapeHtml(g.text), g.created_at)).join("");
     if (atBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
+    adkMarkRead(x, box);
     const st = (v, t) => '<button type="button" class="adkc-st' + (x.status === v ? " on s-" + v : "") + '" onclick="adkSetStatus(' + Number(x.id) + ',' + "'" + v + "'" + ')">' + t + '</button>';
     document.getElementById("adkChSts").innerHTML = st("new", "미확인") + st("doing", "확인 완료, 처리 중") + st("done", "처리 완료");
+  }
+  // 대화창이 실제로 보이면 읽음: 학생 화면의 '1'이 사라진다
+  function adkMarkRead(x, box) {
+    if (document.hidden || !box.offsetParent) return;
+    const stu = [x.created_at].concat((x.msgs || []).filter(g => g.sender === "student").map(g => g.created_at));
+    const upto = stu.map(String).sort().pop();
+    if (x.admin_read_at ? upto <= x.admin_read_at : x.status !== "new") return;
+    const before = x.admin_read_at;
+    x.admin_read_at = upto;
+    adminAuthPost({ action: "admin_desk_read", id: Number(x.id), upto: upto }).then(r => { if (!r || !r.ok) x.admin_read_at = before; }).catch(() => { x.admin_read_at = before; });
   }
   function adkInputChange() { const i = document.getElementById("adkChIn"), b = document.getElementById("adkChSend"); if (i && b) b.hidden = !i.value.trim(); }
   function adkAskKey(e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); adkAsk(); } }
