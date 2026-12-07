@@ -7820,9 +7820,11 @@
   .consult-home-link { align-self: flex-start; font-family: inherit; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); background: none; border: 0; padding: 4px 0; cursor: pointer; }
   .consult-home-link:hover { color: var(--ink); }
   #consultHeader { position: relative; z-index: 6; }
-  #consultHeader .ch-home { position: absolute; top: calc(100% + 10px); left: 34px; }
-  #consultHeader[data-v="consult-home"] .ch-home { display: none; }
-  #view-consult-mbti .consult-home-link { position: fixed; top: 18px; left: 34px; z-index: 6; }
+  .ch-home-row { position: relative; flex: none; height: 0; width: 100%; align-self: stretch; z-index: 6; }
+  .ch-home-row[hidden] { display: none; }
+  .ch-home-row .ch-home { position: absolute; top: 10px; left: 34px; white-space: nowrap; }
+  #view-consult-mbti { position: relative; }
+  #view-consult-mbti .consult-home-link { position: absolute; top: 18px; left: 34px; z-index: 6; }
   /* 상담 문의: "홈으로"는 제목 줄에서 상자(560px) 왼쪽 세로선에 맞춘다 */
   #view-consult-inquiry .consult-home-link { position: absolute; top: 31px; left: max(24px, calc(50% - 280px)); z-index: 6; }
   #ppPlanBlocks .planner-task-row .planner-task-check { flex: none; cursor: pointer; }
@@ -8025,6 +8027,8 @@
      팔레트). 흰 박스 안에 위쪽엔 "프로필" 알약 버튼, 그 아래는 그룹마다 구분선이 있는 목차
      — 자료실 그룹만 라벨 아래에 무료/유료 두 하위 항목이 들여쓰기로 붙는다. */
   #view-consult-teacher .consult-page h2 { font-size: 1.15rem; }
+  #view-consult-teacher #teacherPane-profile { zoom: 0.84; padding-top: 42px; } /* 학습 프로그램 홈의 선생님 카드와 같은 크기(홈이 0.84배) */
+  #view-consult-teacher .consult-page h2.ph-h2 { font-size: 1.55rem; margin: 0; }
   .teacher-tagline { display: inline-block; vertical-align: middle; margin-left: 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0; color: var(--green-deep); background: #E9EDF4; border: 1px solid #DDE2EA; border-radius: 999px; padding: 4px 12px; }
   .teacher-layout { display: flex; gap: 32px; align-items: flex-start; margin-top: 30px; }
   /* 선생님 소개: 스크롤 없이 한 화면에 보이도록 위아래 여백을 줄인다 */
@@ -9823,8 +9827,9 @@
       <button type="button" class="consult-nav-link" id="consultNav-programs" onclick="go('consult-programs')">수업 안내</button>
       <button type="button" class="consult-nav-link" id="consultNav-fee" onclick="go('consult-fee')">수업 비용 및 신청</button>
     </nav>
-    <button type="button" class="consult-home-link ch-home" onclick="go('consult-home')">홈으로 &rarr;</button>
   </div>
+  <!-- 학습 프로그램 "홈으로": 화면을 옮길 때 지금 페이지 맨 위로 옮겨 담는다(chHomeMount) -->
+  <div class="ch-home-row" id="chHomeRow" hidden><button type="button" class="consult-home-link ch-home" onclick="go('consult-home')">홈으로 &rarr;</button></div>
 
   <!-- ─── 홈 ─── -->
   <section class="view on" id="view-home">
@@ -11084,51 +11089,20 @@
           <p class="ts-crit-end">학생이 올바른 방향으로 공부할 마음을 갖도록 돕는 선생님</p>
         </div>
 
+        <!-- 선생님 소개: 학습 프로그램 홈의 선생님 카드와 같은 내용 · 모양 (고칠 때 두 곳을 같이) -->
         <div class="cx-block ts-sec" id="teacherPane-profile">
-          <div class="cx-title">선생님 프로필</div>
-                  <div class="spec-box">
-            <svg class="spec-photo" viewBox="0 0 215 277" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#8A8A8A" d="M84.7 8.8Q79.6 8.9 76.3 9.9Q73 10.9 71.5 12Q70.1 13.2 69 13.6Q67.9 13.9 64.5 17.6Q61 21.3 58.8 24.6Q56.6 27.8 55.8 30.4Q55 32.9 54.3 36.8Q53.6 40.7 53.7 44.2Q53.7 47.7 54.4 51.8Q55 56 56 59.3Q57.1 62.6 56.4 66.3Q55.7 69.9 56.3 73.1Q57 76.2 57.5 77.3Q58.1 78.3 58.6 80.7Q59.2 83.1 60.1 84.6Q61 86.2 61.5 86.7Q62 87.3 63.9 88.2Q65.9 89.2 66.3 89.7Q66.8 90.3 68.3 93.7Q69.7 97 71.8 100.3Q73.8 103.6 74 105.9Q74.2 108.2 73.8 108.7Q73.4 109.2 66.6 112Q59.8 114.9 56.5 116.9Q53.2 119 50.2 122.6Q47.2 126.3 45.9 130.3Q44.5 134.3 44.4 137.4Q44.3 140.4 44.4 143.1Q44.6 145.8 45.4 147.8Q46.2 149.7 46.7 152.4Q47.2 155.1 40.9 161Q34.7 167 33.5 167.6Q32.4 168.2 31 170.2Q29.5 172.2 26.6 177.7Q23.6 183.1 21 193.1Q18.3 203.2 17.8 207.2Q17.2 211.2 17.6 217.2Q18 223.2 19.7 230.6Q21.3 238.1 22.4 244.6Q23.5 251.2 25.8 260.9Q28.1 270.7 28.2 273.3Q28.2 276 29.3 276.2Q30.3 276.5 120.2 276.3Q210.1 276.2 210 274.7Q209.9 273.1 208.9 268.6Q207.9 264 207.5 258.5Q207.2 252.9 206.7 251.1Q206.1 249.3 204.8 237.3Q203.4 225.2 202.9 223.4Q202.4 221.7 202.1 216.2Q201.7 210.7 200.7 204.5Q199.8 198.3 199.3 196.7Q198.8 195.2 197.4 187.1Q196 179 194.5 173.4Q193 167.8 192 165.5Q190.9 163.1 188.5 158.8Q186.1 154.5 184.2 152.6Q182.2 150.7 173.8 144.9Q165.4 139.1 165.3 136.8Q165.2 134.6 165.6 130.8Q166 127 165.5 125.5Q165 124.1 162 120.5Q159.1 117 156.6 114.4Q154.1 111.8 153.2 111.3Q152.4 110.8 151.9 109.8Q151.3 108.8 147 105.5Q142.7 102.2 140.4 101.4Q138 100.5 137.2 99.2Q136.5 97.9 134.8 96.2Q133.2 94.6 131.3 94.3Q129.4 94.1 126.9 94.7Q124.4 95.3 123.7 94.7Q122.9 94.2 123 92.6Q123 91.1 123.5 90Q123.9 88.9 126.4 87.9Q128.9 86.9 129.9 85.5Q131 84 131.4 81.5Q131.9 78.9 133.2 73.9Q134.5 68.9 133.6 65.8Q132.7 62.6 133.1 59.1Q133.6 55.6 133.5 47.4Q133.5 39.3 131.6 33.8Q129.6 28.2 126.2 23.8Q122.8 19.5 121 17.5Q119.2 15.6 118.1 14.8Q117.1 13.9 114.8 12.8Q112.4 11.6 109.1 11Q105.7 10.5 100.9 11.5Q96.2 12.4 95.1 11.4Q94 10.4 91.9 9.6Q89.8 8.8 84.7 8.8Z"/></svg>
-            <div class="cd-page-head">
-              <div>
-                <h2><span class="ef-hl">송의준 선생님</span><span class="teacher-tagline">노베이스부터 최상위권까지</span></h2>
-              </div>
-            </div>
-            <div class="spec-header">
-              <div class="spec-header-text">
-                <div class="spec-now">
-                  現 인스타그램 &lt;공부중독&gt; 채널 운영자
-                  <span class="sep">·</span>
-                  現 로드맵 독서실 학습 컨설턴트
-                </div>
-              </div>
-            </div>
-
-          <div class="spec-body">
-            <div class="spec-items">
-              <div class="spec-item">
-                <div class="spec-head"><span class="num">1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</div>
-                <ul class="spec-sub">
-                  <li>초중등 축구선수 출신으로, 노베이스에서 과학중점고등학교 전교 6등 달성</li>
-                </ul>
-              </div>
-
-              <div class="spec-item">
-                <div class="spec-head"><span class="num">2</span>부족한 공부 재능을, 공부 전략과 공부 방법으로 직접 극복했습니다.</div>
-                <ul class="spec-sub">
-                  <li>현역 수능 33156 → 3수 수능 전과목 1등급 <span class="spec-em">총 13등급 상승</span><span class="spec-em">수능 성적 전국 상위 0.8%</span></li>
-                </ul>
-              </div>
-
-              <div class="spec-item">
-                <div class="spec-head"><span class="num">3</span>4년간 800회 이상, 학생들의 공부 방향을 함께 잡아왔습니다.</div>
-                <ul class="spec-sub">
-                  <li><span class="spec-tag">오프라인 수업</span>로드맵 입시 관리형 독서실<span class="spec-tag spec-tag-2">온라인 학습 컨설팅</span><a class="spec-link" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></li>
-                </ul>
-              </div>
-            </div>
+        <div class="ph-eyebrow">TEACHER</div>
+        <h2 class="ph-h2">노베이스부터 최상위권까지 직접 경험한 선생님</h2>
+        <div class="ph-pf">
+          <div class="ph-pf-txt">
+            <div class="ph-nm"><b>송의준 선생님</b></div>
+            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i>·</i>現 로드맵 독서실 학습 컨설턴트</p>
+            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로, 노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
+            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을, 공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
+            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상, 학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
           </div>
-
-          </div>
+          <div class="ph-pf-ph"><svg class="ph-photo" viewBox="0 0 215 277" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#8A8A8A" d="M84.7 8.8Q79.6 8.9 76.3 9.9Q73 10.9 71.5 12Q70.1 13.2 69 13.6Q67.9 13.9 64.5 17.6Q61 21.3 58.8 24.6Q56.6 27.8 55.8 30.4Q55 32.9 54.3 36.8Q53.6 40.7 53.7 44.2Q53.7 47.7 54.4 51.8Q55 56 56 59.3Q57.1 62.6 56.4 66.3Q55.7 69.9 56.3 73.1Q57 76.2 57.5 77.3Q58.1 78.3 58.6 80.7Q59.2 83.1 60.1 84.6Q61 86.2 61.5 86.7Q62 87.3 63.9 88.2Q65.9 89.2 66.3 89.7Q66.8 90.3 68.3 93.7Q69.7 97 71.8 100.3Q73.8 103.6 74 105.9Q74.2 108.2 73.8 108.7Q73.4 109.2 66.6 112Q59.8 114.9 56.5 116.9Q53.2 119 50.2 122.6Q47.2 126.3 45.9 130.3Q44.5 134.3 44.4 137.4Q44.3 140.4 44.4 143.1Q44.6 145.8 45.4 147.8Q46.2 149.7 46.7 152.4Q47.2 155.1 40.9 161Q34.7 167 33.5 167.6Q32.4 168.2 31 170.2Q29.5 172.2 26.6 177.7Q23.6 183.1 21 193.1Q18.3 203.2 17.8 207.2Q17.2 211.2 17.6 217.2Q18 223.2 19.7 230.6Q21.3 238.1 22.4 244.6Q23.5 251.2 25.8 260.9Q28.1 270.7 28.2 273.3Q28.2 276 29.3 276.2Q30.3 276.5 120.2 276.3Q210.1 276.2 210 274.7Q209.9 273.1 208.9 268.6Q207.9 264 207.5 258.5Q207.2 252.9 206.7 251.1Q206.1 249.3 204.8 237.3Q203.4 225.2 202.9 223.4Q202.4 221.7 202.1 216.2Q201.7 210.7 200.7 204.5Q199.8 198.3 199.3 196.7Q198.8 195.2 197.4 187.1Q196 179 194.5 173.4Q193 167.8 192 165.5Q190.9 163.1 188.5 158.8Q186.1 154.5 184.2 152.6Q182.2 150.7 173.8 144.9Q165.4 139.1 165.3 136.8Q165.2 134.6 165.6 130.8Q166 127 165.5 125.5Q165 124.1 162 120.5Q159.1 117 156.6 114.4Q154.1 111.8 153.2 111.3Q152.4 110.8 151.9 109.8Q151.3 108.8 147 105.5Q142.7 102.2 140.4 101.4Q138 100.5 137.2 99.2Q136.5 97.9 134.8 96.2Q133.2 94.6 131.3 94.3Q129.4 94.1 126.9 94.7Q124.4 95.3 123.7 94.7Q122.9 94.2 123 92.6Q123 91.1 123.5 90Q123.9 88.9 126.4 87.9Q128.9 86.9 129.9 85.5Q131 84 131.4 81.5Q131.9 78.9 133.2 73.9Q134.5 68.9 133.6 65.8Q132.7 62.6 133.1 59.1Q133.6 55.6 133.5 47.4Q133.5 39.3 131.6 33.8Q129.6 28.2 126.2 23.8Q122.8 19.5 121 17.5Q119.2 15.6 118.1 14.8Q117.1 13.9 114.8 12.8Q112.4 11.6 109.1 11Q105.7 10.5 100.9 11.5Q96.2 12.4 95.1 11.4Q94 10.4 91.9 9.6Q89.8 8.8 84.7 8.8Z"/></svg></div>
+        </div>
         </div>
 
         <div class="cx-block ts-sec" id="teacherPane-preview">
@@ -13074,7 +13048,7 @@
   const CH_HOME_LINE = {
     "consult-programs": ".fee-tabs, .ph-merge, .consult-panel.on",
     "consult-fee": ".fee-box",
-    "consult-teacher": ".ts-crit-row, .ts-ai-sum",
+    "consult-teacher": "#teacherPane-profile .ph-pf, .ts-ai-sum",
     "consult-purpose": ".pp-end",
     "consult-column": ".cl-tabs, #colDetail",
     "consult-mbti": ".mbti-card"
@@ -13086,9 +13060,16 @@
     const lefts = [...view.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(r => r.left);
     if (!lefts.length) return;
     const mbti = currentView === "consult-mbti";
-    const btn = mbti ? view.querySelector(".consult-home-link") : document.querySelector("#consultHeader .ch-home");
-    const base = mbti ? 0 : document.getElementById("consultHeader").getBoundingClientRect().left;
+    const btn = mbti ? view.querySelector(".consult-home-link") : document.querySelector("#chHomeRow .ch-home");
+    const base = (mbti ? view : document.getElementById("chHomeRow")).getBoundingClientRect().left;
     btn.style.left = Math.max(8, (Math.min(...lefts) - base) / holoRectScale()) + "px";
+  }
+  // 머리글이 있는 학습 프로그램 페이지(홈 제외)에서만, 그 페이지 안 맨 위에 놓는다
+  function chHomeMount(name) {
+    const row = document.getElementById("chHomeRow"), view = document.getElementById("view-" + name);
+    const on = document.getElementById("consultHeader").classList.contains("on") && name !== "consult-home";
+    row.hidden = !on;
+    if (on && view && row.parentElement !== view) view.prepend(row);
   }
   window.addEventListener("resize", () => requestAnimationFrame(chHomePlace));
   document.addEventListener("click", () => requestAnimationFrame(chHomePlace)); // 페이지 안 탭 전환(수업 안내 · 칼럼 글 등)
@@ -13133,6 +13114,7 @@
         { const el = document.getElementById("consultNav-" + n); if (el) el.classList.toggle("on", n === activeNav); });
     }
     requestAnimationFrame(phFloatPlace);
+    chHomeMount(view);
     requestAnimationFrame(chHomePlace); setTimeout(chHomePlace, 400); // 늦게 그려지는 내용까지
     renderConsultDday(); // Manager 홈 상단(.home-brand-inner)에도 같은 .consult-dday가 있어서 매번 같이 갱신
     document.body.classList.toggle("mypage-bg-academy", view === "mypage" && localStorage.getItem("holoActiveProduct") === "academy");
