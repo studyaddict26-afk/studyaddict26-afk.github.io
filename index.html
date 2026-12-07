@@ -5539,17 +5539,6 @@
   .rec-x:hover { color: #C23B3B; }
   .rec-subdel { margin-top: 12px; text-align: right; }
   .rec-subdel button { border: 0; background: none; padding: 0; font-family: inherit; font-size: 0.66rem; color: #8A8F99; cursor: pointer; text-decoration: underline; }
-  .rec-exam-top { display: flex; justify-content: flex-end; margin-bottom: 4px; }
-  .rec-exam-top button { border: 0; background: none; font-family: inherit; font-size: 0.74rem; font-weight: 800; color: #0D2155; cursor: pointer; }
-  .rec-exam-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 2px; border: 0; border-bottom: 1px solid #F0EEE6; background: none; font-family: inherit; text-align: left; cursor: pointer; }
-  .rec-exam-row:hover { background: #FAF9F4; }
-  .rec-exam-row .d { flex: none; width: 82px; font-size: 0.7rem; color: #8A8F99; font-weight: 600; }
-  .rec-exam-row .t { flex: 1; min-width: 0; font-size: 0.82rem; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rec-exam-row .t em { margin-right: 6px; font-style: normal; font-size: 0.62rem; font-weight: 700; color: #8A8F99; }
-  .rec-exam-row .s { flex: none; font-size: 0.78rem; font-weight: 800; color: #0D2155; }
-  .rec-exam-row .r { flex: none; font-size: 0.62rem; font-weight: 700; color: #8A8F99; }
-  .rec-exam-row .r.on { color: #0D2155; }
-  .rec-exam-row .a { flex: none; color: var(--green); font-weight: 800; }
   .mex-reflection-hint { font-size: 0.68rem; font-weight: 600; color: var(--ink-soft); }
   /* 시험 회고: 헤더 띠는 카드 전체 폭, 입력칸은 가운데 좁게 */
   .mex-retro-wrap { width: 100%; box-sizing: border-box; max-width: 620px; margin: 0 auto; padding: 4px 0 8px; display: flex; flex-direction: column; gap: 18px; }
@@ -10553,102 +10542,8 @@
     </div>
   </section>
 
-  <!-- ─── 모의고사 관리하기 / 내신 관리하기: mexCategory로 같은 화면을 구분해서 사용 ─── -->
+  <!-- ─── 모의고사 한 건: 점수 · 랩타임 · 회고 (목록은 학습 기록 › 모의고사 성찰하기) ─── -->
   <section class="view" id="view-mexlist">
-    <div class="chat-head" id="mexlistHead">
-      <span class="eyebrow">MOCK EXAM</span>
-      <h2 id="mexlistTitle">모의고사 기록</h2>
-      <div class="split"></div>
-      <p class="mex-hint" id="mexlistHint">수능 시뮬레이션을 통해 기록하거나, 직접 입력할 수 있습니다.</p>
-    </div>
-
-    <div class="mex-wrap" id="mexHomeWrap">
-      <div class="mex-subtabs">
-        <button type="button" class="reports-subtab-btn on" id="mexSubtabAnalysisBtn" onclick="mexShowSubtab('analysis')">내 모의고사 분석하기</button>
-        <button type="button" class="reports-subtab-btn" id="mexSubtabRecordsBtn" onclick="mexShowSubtab('records')">내 모의고사 기록 살펴보기</button>
-      </div>
-      <div id="mexAnalysisTab">
-        <div class="mex-analysis-card" id="mexAnalysisCard"></div>
-      </div>
-      <div id="mexRecordsTab" style="display:none;">
-        <div class="mex-top-row">
-          <button type="button" class="mex-new-btn" id="mexSubjectFilterBtn" onclick="mexOpenSubjectFilterPopup()">과목 선택하기</button>
-          <button type="button" class="mex-new-btn" id="mexNewBtn" onclick="mexOpenNewExamPopup()">+ 새 모의고사 직접 입력하기</button>
-        </div>
-
-        <div class="mex-list" id="mexList"></div>
-      </div>
-    </div>
-
-    <!-- ─── 새 모의고사 기록하기 팝업 (직접 입력) ─── -->
-    <div class="exsim-picker-overlay" id="mexNewExamOverlay" onclick="if(event.target===this) mexCloseNewExamPopup()">
-      <div class="exsim-picker-box" style="max-width:440px;">
-        <div class="exsim-picker-head">
-          <span>새 모의고사 기록하기</span>
-          <span class="exsim-picker-head-actions">
-            <button type="button" class="exsim-picker-submit-btn" id="mexNewExamSubmitBtn" onclick="mexCreateExam()">기록하기</button>
-            <button type="button" class="exsim-picker-close" onclick="mexCloseNewExamPopup()" aria-label="닫기">×</button>
-          </span>
-        </div>
-        <div class="mex-grading-modal-body">
-          <div class="mex-field">
-            <label>응시 날짜</label>
-            <input type="date" id="mexFormDate">
-          </div>
-          <div class="mex-field" id="mexFormExamFieldMock">
-            <label>과목명</label>
-            <button type="button" class="mex-form-period-btn" id="mexFormPeriodLabel" onclick="mexOpenExamPeriodPicker()">선택해주세요</button>
-          </div>
-          <div class="mex-field-row" id="mexFormExamFieldNaeshin" style="display:none;">
-            <div class="mex-field">
-              <label>과목명</label>
-              <input type="text" id="mexFormNaeshinSubject" placeholder="예: 수학 내신">
-            </div>
-            <div class="mex-field">
-              <label>문항 수</label>
-              <input type="number" id="mexFormCount" min="1" max="60" value="20">
-            </div>
-          </div>
-          <div class="mex-field">
-            <label id="mexFormTitleLabel">모의고사 이름</label>
-            <input type="text" id="mexFormTitle" placeholder="예: 2027학년도 9월 모의평가">
-          </div>
-          <div class="mex-field-row">
-            <div class="mex-field">
-              <label>만점 점수</label>
-              <input type="text" id="mexFormScoreMax" placeholder="예: 100">
-            </div>
-            <div class="mex-field">
-              <label>내가 맞은 점수</label>
-              <input type="text" id="mexFormScoreMine" placeholder="예: 88">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ─── 시험 선택 팝업 (새 모의고사 기록하기 팝업 내부에서 사용) ─── -->
-    <div class="exsim-picker-overlay" id="mexExamPeriodPickerOverlay" onclick="if(event.target===this) mexCloseExamPeriodPicker()">
-      <div class="exsim-picker-box" style="max-width:360px;">
-        <div class="exsim-picker-head">
-          <span>시험 선택</span>
-          <button type="button" class="exsim-picker-close" onclick="mexCloseExamPeriodPicker()" aria-label="닫기">×</button>
-        </div>
-        <div class="exsim-picker-list" id="mexExamPeriodPickerList"></div>
-      </div>
-    </div>
-
-    <!-- ─── 과목 선택 팝업 ─── -->
-    <div class="exsim-picker-overlay" id="mexSubjectFilterOverlay" onclick="if(event.target===this) mexCloseSubjectFilterPopup()">
-      <div class="exsim-picker-box" style="max-width:360px;">
-        <div class="exsim-picker-head">
-          <span>과목 선택</span>
-          <button type="button" class="exsim-picker-close" onclick="mexCloseSubjectFilterPopup()" aria-label="닫기">×</button>
-        </div>
-        <div class="exsim-picker-list" id="mexSubjectFilterList"></div>
-      </div>
-    </div>
-
     <div class="mex-detail-wrap" id="mexDetailWrap" style="display:none;">
       <div class="mex-detail-box-row">
         <div class="mex-detail-box"><div class="mex-detail-box-label">날짜</div><div class="mex-detail-box-value" id="mexDetailBoxDate">-</div></div>
@@ -10684,6 +10579,75 @@
       </div>
     </div>
   </section>
+
+  <!-- ─── 새 모의고사 기록하기 팝업 (직접 입력) ─── -->
+  <div class="exsim-picker-overlay" id="mexNewExamOverlay" onclick="if(event.target===this) mexCloseNewExamPopup()">
+    <div class="exsim-picker-box" style="max-width:440px;">
+      <div class="exsim-picker-head">
+        <span>새 모의고사 기록하기</span>
+        <span class="exsim-picker-head-actions">
+          <button type="button" class="exsim-picker-submit-btn" id="mexNewExamSubmitBtn" onclick="mexCreateExam()">기록하기</button>
+          <button type="button" class="exsim-picker-close" onclick="mexCloseNewExamPopup()" aria-label="닫기">×</button>
+        </span>
+      </div>
+      <div class="mex-grading-modal-body">
+        <div class="mex-field">
+          <label>응시 날짜</label>
+          <input type="date" id="mexFormDate">
+        </div>
+        <div class="mex-field" id="mexFormExamFieldMock">
+          <label>과목명</label>
+          <button type="button" class="mex-form-period-btn" id="mexFormPeriodLabel" onclick="mexOpenExamPeriodPicker()">선택해주세요</button>
+        </div>
+        <div class="mex-field-row" id="mexFormExamFieldNaeshin" style="display:none;">
+          <div class="mex-field">
+            <label>과목명</label>
+            <input type="text" id="mexFormNaeshinSubject" placeholder="예: 수학 내신">
+          </div>
+          <div class="mex-field">
+            <label>문항 수</label>
+            <input type="number" id="mexFormCount" min="1" max="60" value="20">
+          </div>
+        </div>
+        <div class="mex-field">
+          <label id="mexFormTitleLabel">모의고사 이름</label>
+          <input type="text" id="mexFormTitle" placeholder="예: 2027학년도 9월 모의평가">
+        </div>
+        <div class="mex-field-row">
+          <div class="mex-field">
+            <label>만점 점수</label>
+            <input type="text" id="mexFormScoreMax" placeholder="예: 100">
+          </div>
+          <div class="mex-field">
+            <label>내가 맞은 점수</label>
+            <input type="text" id="mexFormScoreMine" placeholder="예: 88">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 시험 선택 팝업 (새 모의고사 기록하기 팝업 내부에서 사용) ─── -->
+  <div class="exsim-picker-overlay" id="mexExamPeriodPickerOverlay" onclick="if(event.target===this) mexCloseExamPeriodPicker()">
+    <div class="exsim-picker-box" style="max-width:360px;">
+      <div class="exsim-picker-head">
+        <span>시험 선택</span>
+        <button type="button" class="exsim-picker-close" onclick="mexCloseExamPeriodPicker()" aria-label="닫기">×</button>
+      </div>
+      <div class="exsim-picker-list" id="mexExamPeriodPickerList"></div>
+    </div>
+  </div>
+
+  <!-- ─── 과목 선택 팝업 ─── -->
+  <div class="exsim-picker-overlay" id="mexSubjectFilterOverlay" onclick="if(event.target===this) mexCloseSubjectFilterPopup()">
+    <div class="exsim-picker-box" style="max-width:360px;">
+      <div class="exsim-picker-head">
+        <span>과목 선택</span>
+        <button type="button" class="exsim-picker-close" onclick="mexCloseSubjectFilterPopup()" aria-label="닫기">×</button>
+      </div>
+      <div class="exsim-picker-list" id="mexSubjectFilterList"></div>
+    </div>
+  </div>
 
   <!-- ─── 채점하기 팝업 ─── -->
   <div class="exsim-picker-overlay" id="mexGradingOverlay" onclick="if(event.target===this) mexCloseGradingModal()">
@@ -11900,7 +11864,11 @@
         <div class="rec-card" id="recMemoBody"></div>
       </div>
       <div id="recPaneExam" hidden>
-        <div class="rec-card" id="recExamBody"></div>
+        <div class="mex-top-row">
+          <button type="button" class="mex-new-btn" id="mexSubjectFilterBtn" onclick="mexOpenSubjectFilterPopup()">과목 선택하기</button>
+          <button type="button" class="mex-new-btn" id="mexNewBtn" onclick="mexCategory='mock';mexOpenNewExamPopup()">+ 새 모의고사 직접 입력하기</button>
+        </div>
+        <div class="mex-list" id="mexList"></div>
       </div>
     </div>
   </section>
@@ -13112,6 +13080,7 @@
     if (view === "consult") view = "consult-teacher"; // 선생님 목록 페이지는 없앴다 — 선생님 소개는 바로 프로필 페이지
     if (view === "consult-teacher" && typeof teacherSetMode === "function") { teacherSetMode(window.TEACHER_NEXT || "reviews"); window.TEACHER_NEXT = null; } // 선생님 / 수강후기 중 어느 화면으로 들어갈지
     if (!MEX_PAGES_READY && (view === "mockexam" || view === "mexlist")) { showToast("준비중입니다"); return; }
+    if (view === "mexlist" && !mexOpening) { mexGoList(mexCategory); return; } // 목록 페이지는 없앴다 — 채점 · 회고 화면만 mexOpenDetail()로 연다
     if (view === "mockexam") { mexGoList("mock"); return; } // "누적된 기록" 중간 페이지는 없앴다 — 홈의 모의고사 디데이 등에서는 바로 모의고사 관리하기로 간다
     if (currentView && currentView !== view && !navGoingBack) { if (view === "home") navStack = []; else { navStack.push(currentView); if (navStack.length > 30) navStack.shift(); } }
     if (currentView === "consult-home" && view !== "consult-home") chomeStopAuto();
@@ -18657,7 +18626,7 @@
     document.getElementById("recPaneView").hidden = tab === "exam";
     document.getElementById("recPaneExam").hidden = tab !== "exam";
     if (tab === "plan" || tab === "diary") rvLoad();
-    if (tab === "exam") { recExamRender(); mexPullAndRefresh(true); }
+    if (tab === "exam") { mexRenderList(); mexPullAndRefresh(true); mexSyncSoon(); }
   }
 
   // ── 학습 기록 › 플래너 · 공부일기: 하루씩 보기(읽기 전용) ──
@@ -18792,23 +18761,6 @@
     }).catch(err => { console.error(err); showToast("지우지 못했어요"); });
   }
 
-  // ── 학습 기록 › 모의고사: 기록 목록(누르면 점수 · 랩타임 · 회고) ──
-  function recExamRender() {
-    const el = document.getElementById("recExamBody"); if (!el) return;
-    const list = mexLoadExams().slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0));
-    const top = '<div class="rec-exam-top"><button type="button" onclick="mexGoList(\'mock\')">점수 추이 · 새로 기록하기 ›</button></div>';
-    if (!list.length) { el.innerHTML = top + '<div class="rec-empty">아직 모의고사 기록이 없어요.<br>시험 시뮬레이션을 마치고 기록하면 여기에 쌓여요.</div>'; return; }
-    el.innerHTML = top + list.map(e => {
-      const score = e.scoreMine ? escapeHtml(e.scoreMine) + (e.scoreMax ? " / " + escapeHtml(e.scoreMax) : "") + "점" : "미채점";
-      const has = !!((e.retro && (e.retro.learned || e.retro.improve)) || false);
-      return '<button type="button" class="rec-exam-row" data-id="' + escapeHtml(e.id) + '" onclick="recOpenExam(this.dataset.id)"><span class="d">' + escapeHtml(e.date || "") + '</span><span class="t">' + ((e.category || "mock") === "naeshin" ? '<em>내신</em>' : "") + escapeHtml([e.subject, e.title].filter(Boolean).join(" · ")) + '</span><span class="s">' + score + '</span><span class="r' + (has ? " on" : "") + '">' + (has ? "회고 있음" : "회고 없음") + '</span><span class="a">›</span></button>';
-    }).join("");
-  }
-  function recOpenExam(id) {
-    const exam = mexLoadExams().find(e => e.id === id); if (!exam) return;
-    mexCategory = exam.category || "mock"; mexSubjectFilter = "all";
-    go("mexlist"); mexOpenDetail(id);
-  }
   function selectYearMonth(ym) {
     document.querySelectorAll(".ym-month-col").forEach(b => b.classList.toggle("active", b.dataset.ym === ym));
     currentCumYm = ym;
@@ -20411,8 +20363,7 @@
   function mexPullAndRefresh(force) {
     mexPull(force).then(changed => {
       if (!changed) return;
-      if (currentView === "mexlist" && !mexCurrentExam) mexRenderList();
-      if (currentView === "cumulative" && currentCumTab === "exam") recExamRender();
+      if (currentView === "cumulative" && currentCumTab === "exam") mexRenderList();
       homeRecRender();
     }).catch(err => console.error(err));
   }
@@ -20535,36 +20486,17 @@
   let mexCategory = "mock";
   let mexSubjectFilter = "all";
   let mexNewFormPeriod = null;
+  let mexOpening = false;
   function mexGoList(category) {
     if (!MEX_PAGES_READY) { showToast("준비중입니다"); return; }
     mexCategory = category;
-    mexSubjectFilter = "all";
-    go("mexlist");
+    mexSetSubjectFilter("all");
+    go("cumulative");
+    switchCumTab("exam");
   }
   function initMexlist() {
-    const label = mexCategory === "naeshin" ? "내신" : "모의고사";
-    document.getElementById("mexlistTitle").textContent = label + " 기록";
-    document.getElementById("viewTitle").textContent = label + " 기록";
-    document.getElementById("mexNewBtn").textContent = "+ 새 " + label + " 직접 입력하기";
-    document.getElementById("mexSubjectFilterBtn").textContent = "과목 선택하기";
-    document.getElementById("mexSubtabAnalysisBtn").textContent = "내 " + label + " 분석하기";
-    document.getElementById("mexSubtabRecordsBtn").textContent = "내 " + label + " 기록 살펴보기";
-    document.getElementById("mexlistHint").textContent = "수능 시뮬레이션을 통해 기록하거나, 직접 입력할 수 있습니다.";
-    document.getElementById("mexlistHead").style.display = "";
-    document.getElementById("mexDetailWrap").style.display = "none";
-    document.getElementById("mexHomeWrap").style.display = "flex";
+    document.getElementById("viewTitle").textContent = (mexCategory === "naeshin" ? "내신" : "모의고사") + " 기록";
     mexCloseNewExamPopup();
-    mexShowSubtab("analysis");
-    mexRenderList();
-    mexPullAndRefresh(); mexSyncSoon();
-  }
-  // 모의고사 관리하기 안의 "분석하기"/"기록 살펴보기" 탭 전환 — 모의고사·내신 어느 카테고리든
-  // 들어올 때마다 분석 탭을 기본으로 보여준다.
-  function mexShowSubtab(tab) {
-    document.getElementById("mexAnalysisTab").style.display = tab === "analysis" ? "block" : "none";
-    document.getElementById("mexRecordsTab").style.display = tab === "records" ? "block" : "none";
-    document.getElementById("mexSubtabAnalysisBtn").classList.toggle("on", tab === "analysis");
-    document.getElementById("mexSubtabRecordsBtn").classList.toggle("on", tab === "records");
   }
   // 목록 위 "과목 선택하기" 버튼 — 카테고리(모의고사/내신) 안에 실제로 기록된 과목만 팝업으로 골라 필터링.
   function mexSetSubjectFilter(subject) {
@@ -20575,9 +20507,8 @@
   function mexOpenSubjectFilterPopup() {
     // 모의고사는 수능 시뮬레이션에 있는 과목 그대로(아직 기록이 없어도 미리 고를 수 있게),
     // 내신은 과목명을 학생이 직접 자유롭게 적으니 실제로 기록된 과목만 보여준다.
-    const subjects = mexCategory === "mock"
-      ? [...new Set(EXAM_PERIODS.map(p => p.subject))]
-      : [...new Set(mexLoadExams().filter(e => (e.category || "mock") === mexCategory).map(e => e.subject))];
+    // 내신 기록도 같은 목록에 있으니, 직접 적은 과목도 뒤에 붙인다
+    const subjects = [...new Set(EXAM_PERIODS.map(p => p.subject).concat(mexLoadExams().map(e => e.subject).filter(Boolean)))];
     if (mexSubjectFilter !== "all" && !subjects.includes(mexSubjectFilter)) mexSetSubjectFilter("all");
     const options = [{ value: "all", label: "전체" }].concat(subjects.map(s => ({ value: s, label: s })));
     document.getElementById("mexSubjectFilterList").innerHTML = options.map(o =>
@@ -20672,10 +20603,10 @@
     mexRenderAnalysis();
     const el = document.getElementById("mexList");
     if (!el) return;
-    let list = mexLoadExams().filter(exam => (exam.category || "mock") === mexCategory);
+    let list = mexLoadExams().slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0));
     if (mexSubjectFilter !== "all") list = list.filter(exam => exam.subject === mexSubjectFilter);
     if (!list.length) {
-      const label = mexCategory === "naeshin" ? "내신" : "모의고사";
+      const label = "모의고사";
       el.innerHTML = mexSubjectFilter !== "all"
         ? '<div class="mex-list-empty">' + escapeHtml(mexSubjectFilter) + ' 과목으로 기록된 ' + label + ' 시험이 없어요.</div>'
         : '<div class="mex-list-empty">아직 기록된 ' + label + ' 시험이 없어요. 위 버튼으로 첫 기록을 시작해보세요!</div>';
@@ -20683,7 +20614,7 @@
     }
     el.innerHTML = list.map(exam => {
       const scoreText = exam.scoreMine ? escapeHtml(exam.scoreMine) + '점' : '채점 전';
-      const rowText = escapeHtml(exam.subject) + ' · ' + escapeHtml(exam.date) + '<span class="mex-list-row-divider"></span><span class="mex-list-row-gray">' + scoreText + ' · ' + escapeHtml(exam.title) + '</span>';
+      const rowText = (exam.category === "naeshin" ? '<span class="mex-list-row-gray">내신 </span>' : "") + escapeHtml(exam.subject) + ' · ' + escapeHtml(exam.date) + '<span class="mex-list-row-divider"></span><span class="mex-list-row-gray">' + scoreText + ' · ' + escapeHtml(exam.title) + '</span>';
       return '<div class="mex-list-row">' +
         '<button type="button" class="mex-list-row-main" onclick="mexOpenDetail(\'' + exam.id + '\')">' + rowText + '</button>' +
         '<button type="button" class="mex-list-print-btn" onclick="mexPrintExam(\'' + exam.id + '\')">PDF 다운받기</button>' +
@@ -20855,9 +20786,9 @@
     if (mexDraftTimer) mexPersistDraft();
     const exam = mexLoadExams().find(e => e.id === examId);
     if (!exam) return;
+    mexCategory = exam.category || "mock";
+    if (currentView !== "mexlist") { mexOpening = true; try { go("mexlist"); } finally { mexOpening = false; } }
     mexCurrentExam = exam;
-    document.getElementById("mexlistHead").style.display = "none";
-    document.getElementById("mexHomeWrap").style.display = "none";
     document.getElementById("mexDetailWrap").style.display = "flex";
     mexRenderDetail();
   }
@@ -21051,10 +20982,9 @@
   function mexBackToList() {
     if (mexDraftTimer) mexPersistDraft();
     mexCurrentExam = null;
-    document.getElementById("mexlistHead").style.display = "";
-    document.getElementById("mexDetailWrap").style.display = "none";
-    document.getElementById("mexHomeWrap").style.display = "flex";
-    mexRenderList();
+    if (navStack[navStack.length - 1] === "cumulative") navStack.pop();
+    navGoingBack = true;
+    try { mexGoList(mexCategory); } finally { navGoingBack = false; }
   }
   function mexRenderDetail() {
     mexRenderDetailBoxes();
