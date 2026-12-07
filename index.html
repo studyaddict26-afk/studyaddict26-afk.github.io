@@ -3165,6 +3165,23 @@
   .home-poster-rot .home-poster:has(.hp-tags) .hp-tags > span { padding: 0.34em 0.8em; }
   .hp-bullets { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; line-height: 1.4; color: rgba(255,255,255,0.92); }
   .hp-bullets > span::before { content: "•"; margin-right: 6px; color: #FFD44D; }
+  /* 홈 포스터 2종(2026-12-07): 위 줄 = 작은 말 + 버튼, 아래 = 큰 글씨 */
+  .home-poster-rot .home-poster.hp2 { flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: 10px 12px 11px 16px; text-align: left; border-radius: 12px; }
+  .hp2-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .hp2-k { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 10.5px; font-weight: 700; }
+  .hp2-b { flex: none; font-size: 10px; font-weight: 800; line-height: 1.5; border-radius: 6px; padding: 3px 9px; white-space: nowrap; }
+  .hp2-h { display: block; width: 100%; overflow: hidden; white-space: nowrap; font-size: 17px; font-weight: 800; line-height: 1.32; letter-spacing: -0.02em; }
+  .hp2-h.one { font-size: 15.5px; line-height: 1.35; }
+  .hp2-h em { font-style: normal; }
+  .hp2 > span:last-child { display: block; width: 100%; }
+  .hp2-chips { display: flex; gap: 4px; margin-top: 5px; width: 100%; overflow: hidden; font-size: 9.5px; }
+  .hp2-chips > span { font-size: inherit; font-weight: 700; line-height: 1.5; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 1px 7px; color: rgba(255,255,255,0.92); white-space: nowrap; }
+  .home-poster.hp2.light { background: #fff; color: #14213F; border: 1px solid #E3E1DA; }
+  .hp2.light .hp2-k { color: #6B7487; }
+  .hp2.light .hp2-h em { background: linear-gradient(transparent 60%, #FFE08A 60%); }
+  .hp2.light .hp2-b { background: #14213F; color: #fff; }
+  .hp2.navy .hp2-k, .hp2.navy .hp2-h em { color: #FFD44D; }
+  .hp2.navy .hp2-b { background: #FFD44D; color: #0D2155; }
   @media (prefers-reduced-motion: reduce) { .hp-dot { transition: none; } }
   /* 홈 모의고사 관리 · 시험 시뮬레이션: 왼쪽 아이콘 + 제목 · 설명 두 줄 + › */
   .home-daily-frame, .home-daily-steps { display: none; }
@@ -13455,12 +13472,9 @@
   // kicker는 위에 작게 붙는 상대방 상황 한 줄(없어도 됨). on:false로 두면 순환에서 빠진다. go는 이동할 화면 이름이고 "chat"은 홈 AI 입력칸으로 바로 이동.
   // 원칙: 지금 실제로 있는 것만 쓴다(거짓 · 과장 · 보장 · 가짜 마감 금지). 소개가 필요 없는 포스터는 상황 · 고민을 정확히 짚는 쪽으로 만든다.
   const HOME_POSTERS = [
-    // ── 지금 돌아가는 5장(선생님이 고른 것). 칼럼 포스터가 연달아 나오지 않게 사이사이에 끼웠다. 칼럼은 전용 페이지가 없어서 선생님 소개로 연결해 둔 상태 ──
-    // tags: 오른쪽 아래에 붙는 작은 알약 문구(빈 자리를 채우는 용도, 선택). ※ 로드맵 독서실 프로그램의 실제 내용(기간 · 대상 · 구성)을 확정하면 그에 맞게 고칠 것
-    { head: "입시 관리형 로드맵 독서실", headQuiet: true, sub: "겨울방학 1:1 학습 프로그램", subAccent: true, tags: ["학습 컨설팅", "수학 문제 풀이 클리닉", "국어 독해력 클리닉"], cta: "살펴보기", go: "consult-programs" },
-    { kicker: "공부법 칼럼", kickerLow: true, head: "수능 국어, 수학\n*3등급*에서 *1등급*으로 올린 방법", cta: "읽어보기", go: "consult-column" },
-    { kicker: "양치기 공부의 함정", kickerLow: true, head: "*100000문제* 풀어도", headMid: true, sub: "수학 성적이 안 오르는 이유를 알려드립니다.", cta: "바로 알아보기", go: "consult-column" },
-    { kicker: "겨울방학 또 흐지부지 보낼 건가요?", kickerLow: true, head: "실제로 이행 가능한\n*공부 전략*을 세워드립니다", cta: "상담해보기", go: "consult-teacher" },
+    // ── 지금 돌아가는 2장(2026-12-07 선생님이 시안에서 고른 것). card: "light"(흰 바탕) · "navy"(남색), chips가 있으면 제목 한 줄 + 알약 ──
+    { card: "light", kicker: "공부는 하는데 제자리라면", head: "*공부 방법*부터\n같이 점검해 드려요", cta: "상담하기", go: "consult-inquiry" },
+    { card: "navy", kicker: "로드맵 독서실", head: "겨울방학 *1:1 학습 프로그램*", chips: ["학습 컨설팅", "수학 클리닉", "국어 클리닉"], cta: "신청하기", go: "consult-fee" },
     // ── 아래는 꺼 둔 후보(on:false를 지우면 돌아가는 포스터에 들어간다) ──
     { head: "만년 *3등급* → *1등급* 만들기", sub: "구체적인 방법 살펴보기", cta: "살펴보기", go: "consult-1", on: false },
     { head: "수포자 · 국포자", sub: "해결해드립니다. 들어오세요.", cta: "들어가기", go: "consult", on: false },
@@ -13476,7 +13490,7 @@
   ];
   // 포스터 글이 칸보다 길면 한 줄을 유지한 채 글자를 조금씩 줄여 맞춘다(줄바꿈 · 겹침 방지)
   function homePosterFit() {
-    document.querySelectorAll("#hpTrack .hp-headline, #hpTrack .hp-sub, #hpTrack .hp-eyebrow, #hpTrack .hp-tags").forEach(el => {
+    document.querySelectorAll("#hpTrack .hp-headline, #hpTrack .hp-sub, #hpTrack .hp-eyebrow, #hpTrack .hp-tags, #hpTrack .hp2-h, #hpTrack .hp2-chips, #hpTrack .hp2-k").forEach(el => {
       el.style.fontSize = "";
       if (!el.clientWidth) return; // 화면에 없으면 다음에 맞춘다
       let fs = parseFloat(getComputedStyle(el).fontSize);
@@ -13505,7 +13519,7 @@
     if (dest === "chat") { const t = document.getElementById("q-chat"); if (t) { t.scrollIntoView({ block: "center", behavior: "smooth" }); t.focus(); } return; }
     // 스터디 홀로(Manager)에서 아카데미(학습 상담 · 수업 프로그램 · 선생님 소개 쪽 페이지)로 넘어갈 때는 "Study Holo Academy" 전환 화면을 거친다
     if (dest === "consult-column") { columnGo(); return; } // 칼럼: 전환 화면을 거쳐 학습 프로그램의 "선배들의 공부법 칼럼" 페이지로
-    if (/^consult/.test(dest)) { showProductSplash("academy", "consult-home"); return; } // 그 밖의 포스터는 어디를 눌러도 Study Addict 홈으로
+    if (/^consult/.test(dest)) { showProductSplash("academy", dest); return; } // 전환 화면을 거쳐 버튼 문구에 맞는 학습 프로그램 페이지로
     go(dest);
   }
   function renderHomePosters() {
@@ -13515,7 +13529,12 @@
     const posters = list.map(p => {
       const head = escapeHtml(p.head).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/__(.+?)__/g, "<u>$1</u>").replace(/\n/g, "<br>"); // *노란 강조* · __밑줄__ · 줄바꿈
       const big = String(p.head).replace(/\*/g, "").length <= 16; // 짧은 첫 줄은 크게
-      return '<button type="button" class="home-poster" onclick="homePosterGo(\'' + p.go + '\')" aria-label="' + escapeHtml(String(p.head).replace(/\*/g, "").replace(/\n/g, " ")) + '">' +
+      const open = '<button type="button" class="home-poster' + (p.card ? " hp2 " + p.card : "") + '" onclick="homePosterGo(\'' + p.go + '\')" aria-label="' + escapeHtml(String(p.head).replace(/\*/g, "").replace(/\n/g, " ")) + '">';
+      if (p.card) return open +
+        '<span class="hp2-top"><span class="hp2-k">' + escapeHtml(p.kicker) + '</span><span class="hp2-b">' + escapeHtml(p.cta) + ' <span class="hp-arrow">→</span></span></span>' +
+        (p.chips ? '<span><span class="hp2-h one">' + head + '</span><span class="hp2-chips">' + p.chips.map(c => '<span>' + escapeHtml(c) + '</span>').join("") + '</span></span>' : '<span class="hp2-h">' + head + '</span>') +
+        '</button>';
+      return open +
         '<span class="hp-text">' + (p.kicker ? '<span class="hp-eyebrow' + (p.kickerQuiet ? " quiet" : "") + (p.kickerLow ? " low" : "") + '">' + escapeHtml(p.kicker) + '</span>' : "") +
         '<span class="hp-headline' + (big ? " big" : "") + (p.headQuiet ? " quiet" : "") + (p.headMid ? " mid" : "") + '">' + head + '</span>' +
         (p.sub ? '<span class="hp-sub' + (p.subAccent ? " accent" : "") + (p.subSmall ? " small" : "") + '">' + escapeHtml(p.sub).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/__(.+?)__/g, "<u>$1</u>") + '</span>' : "") + '</span>' +
