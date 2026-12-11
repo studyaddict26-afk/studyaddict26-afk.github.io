@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280" id="vpMeta">
 <script>
+  // 포트폴리오 체험판(?demo=…): 실제 서버 대신 브라우저 안의 가짜 서버와 예시 데이터를 쓴다. 주소에 demo가 없으면 아무 일도 하지 않는다.
+  if (/[?&]demo=/.test(location.search)) document.write('<meta http-equiv="Content-Security-Policy" content="connect-src \'self\'"><script src="demo/demo-data.js"><\/script><script src="demo/demo-server.js"><\/script><script src="demo/demo-ui.js"><\/script>');
+</script>
+<script>
   // 화면 폭 규칙
   // · 노트북(컴퓨터): 그대로.
   // · 아이패드 · 핸드폰: 자기 화면 폭 그대로 그리고(사파리가 줄여 보여 주지 않게 → 글자 자동 키우기가 안 생김),
@@ -13593,7 +13597,7 @@
   }
   // ── 홈 공지사항: 공지가 없으면 안내 한 칸만 보이고, 여러 개가 생기면 옆으로 넘겨 볼 수 있다(아래 점 표시는 포스터와 같은 모양) ──
   // 공지를 올리려면 이 목록에 { title: "제목", text: "내용(선택)" }을 넣으면 된다.
-  const HOME_NOTICES = [];
+  const HOME_NOTICES = window.HOLO_DEMO_NOTICES || []; // 체험판은 예시 공지를 보여준다
   function renderHomeNotices() {
     const box = document.getElementById("homeNoticeRot");
     if (!box) return;
@@ -13647,7 +13651,7 @@
   function homeStartKey() { try { return localStorage.getItem("holoStudentStartDate") || ""; } catch (e) { return ""; } }
   function homeAllTimeDailyAvg(scores, todayKey) {
     const sk = homeStartKey();
-    const keys = Object.keys(scores).filter(k => /^d{4}-d{2}-d{2}$/.test(k) && k <= todayKey && (!sk || k >= sk) && new Date(k + "T00:00:00").getDay() !== 0);
+    const keys = Object.keys(scores).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k <= todayKey && (!sk || k >= sk) && new Date(k + "T00:00:00").getDay() !== 0);
     return keys.length ? keys.reduce((a, k) => a + Number(scores[k]), 0) / keys.length : null;
   }
   function loadHomeWeeklyOverview() {
