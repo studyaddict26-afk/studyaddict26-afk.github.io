@@ -11821,7 +11821,7 @@
         <button type="button" class="recv-arrow" id="rvPrev" onclick="rvStep(-1)" aria-label="이전 날">‹</button>
         <div class="recv-card">
           <div class="recv-head">
-            <button type="button" class="pp-ov-btn" onclick="ovOpen(rvDay)">한눈에 보기</button>
+            <button type="button" class="pp-ov-btn" onclick="ovOpen(rvDay, currentCumTab)">한눈에 보기</button>
             <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'rv')" aria-label="날짜 선택">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
               <span id="rvDate">-</span>
@@ -17791,8 +17791,11 @@
     const first = new Date(ovAnchor.getFullYear(), ovAnchor.getMonth(), 1), last = new Date(ovAnchor.getFullYear(), ovAnchor.getMonth() + 1, 0);
     return [ovMonday(first), ovAdd(ovMonday(last), 6)];
   }
-  function ovOpen(date) {
-    ovCache = {};
+  // kind: "diary"면 공부일기를, 그 밖에는 플래너를 보여 준다(학습 기록의 '누적 공부일기' 탭이 "diary"로 연다)
+  let ovKind = "plan", ovDiaryDays = {};
+  function ovOpen(date, kind) {
+    ovKind = kind === "diary" ? "diary" : "plan";
+    ovCache = {}; ovDiaryDays = {};
     ovAnchor = ovParse(date || ppSelectedDate || getLocalDateKey());
     ovSel = ovFmt(ovAnchor);
     document.getElementById("ovPop").classList.add("on");
@@ -17814,9 +17817,10 @@
     document.getElementById("ovTitle").textContent = ovMode === "week"
       ? (s.getMonth() + 1) + "월 " + s.getDate() + "일 ~ " + (e.getMonth() + 1) + "월 " + e.getDate() + "일"
       : ovAnchor.getFullYear() + "년 " + (ovAnchor.getMonth() + 1) + "월";
+    if (ovKind === "diary") { ovLoadDiary(s, e, my); return; }
     if (ovCache[key]) { ovRender(ovCache[key]); return; }
     document.getElementById("ovBody").innerHTML = '<div class="ov-empty">불러오는 중...</div>';
-    planApi({ action: "plan_range", start: ovFmt(s), end: ovFmt(e) }).then(d => {
+    planApi({ action: "plan_range",start: ovFmt(s), end: ovFmt(e) }).then(d => {
       if (my !== ovToken) return;
       const by = {};
       (d.items || []).forEach(it => { (by[it.plan_date] || (by[it.plan_date] = [])).push(it); });
@@ -17824,6 +17828,55 @@
       ovRender(ovCache[key]);
     }).catch(() => { if (my === ovToken) document.getElementById("ovBody").innerHTML = '<div class="ov-empty">불러오지 못했어요.</div>'; });
   }
+  // 공부일기는 하루씩 불러온다. 월 보기는 작성 여부만 필요해서 이 달의 지난 날짜 일기만, 주 보기는 자기평가까지 함께.
+  function ovLoadDiary(s, e, my) {
+    const today = getLocalDateKey(), week = ovMode === "week", need = [];
+    for (let d = new Date(s); d <= e; d = ovAdd(d, 1)) {
+      const k = ovFmt(d);
+      if (k > today || (!week && d.getMonth() !== ovAnchor.getMonth())) continue;
+      const have = ovDiaryDays[k];
+      if (!have || (week && have.self === undefined)) need.push(k);
+    }
+    const body = document.getElementById("ovBody");
+    document.getElementById("ovDetail").innerHTML = "";
+    if (need.length) body.innerHTML = '<div class="ov-empty">불러오는 중...</div>';
+    const get = (action, date) => planApi({ action: action, date: date }).then(r => { if (!r || r.error) throw new Error((r && r.error) || action); return r; });
+    Promise.all(need.map(k => Promise.all([get("diary_get", k), week ? get("self_score_get", k) : undefined]).then(res => { ovDiaryDays[k] = { diary: res[0], self: res[1] }; })))
+      .then(() => { if (my === ovToken) ovRenderDiary(); })
+      .catch(err => { console.error(err); if (my === ovToken) body.innerHTML = '<div class="ov-empty">불러오지 못했어요.</div>'; });
+  }
+  const OV_DIARY_Q = [["q1", "하루 공부"], ["q2", "집중이 안 된 순간"], ["q3", "잘 풀린 부분"], ["q4", "막힌 개념 · 문제"], ["free", "자유 기록"]];
+  const ovDiaryText = (day, k) => String((day && day.diary && day.diary[k]) || "").trim();
+  const ovDiaryCount = day => ["q1", "q2", "q3", "q4"].filter(k => ovDiaryText(day, k)).length;
+  function ovRenderDiary() {
+    const [s, e] = ovRange(), today = getLocalDateKey(), body = document.getElementById("ovBody");
+    if (ovMode === "week") {
+      let h = '<div class="ov-week">', written = 0; const scores = [];
+      for (let i = 0; i < 7; i++) {
+        const d = ovAdd(s, i), k = ovFmt(d), day = ovDiaryDays[k], self = day && day.self;
+        const parts = OV_DIARY_Q.filter(q => ovDiaryText(day, q[0])).map(q => '<div class="ov-blk">' + q[1] + '</div><div class="ov-line">' + escapeHtml(ovDiaryText(day, q[0])).replace(/\n/g, "<br>") + "</div>");
+        if (self && typeof self.score === "number") {
+          scores.push(self.score);
+          parts.push('<div class="ov-blk">자기평가</div><div class="ov-line">' + self.score + "점" + (self.reason ? " · " + escapeHtml(self.reason) : "") + "</div>");
+        }
+        const full = ovDiaryCount(day) === 4;
+        if (ovDiaryCount(day)) written++;
+        h += '<div class="ov-wday' + (full ? " alldone" : "") + (k === today ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>" + (parts.length ? parts.join("") : '<div class="ov-empty">-</div>') + "</div>";
+      }
+      const avg = scores.length ? Math.round(scores.reduce((a, n) => a + n, 0) / scores.length) + "점" : "-";
+      h += '<div class="ov-wday"><b>이번 주 요약</b><div class="ov-blk">일기를 쓴 날</div><div class="ov-line">' + written + '일</div><div class="ov-blk">자기평가 평균</div><div class="ov-line">' + avg + "</div></div>";
+      body.innerHTML = h + "</div>";
+      return;
+    }
+    let h = '<div class="ov-grid">' + OV_DOW.map(n => '<div class="ov-dow">' + n + "</div>").join("");
+    for (let d = new Date(s); d <= e; d = ovAdd(d, 1)) {
+      const k = ovFmt(d), out = d.getMonth() !== ovAnchor.getMonth(), n = out ? 0 : ovDiaryCount(ovDiaryDays[k]);
+      const st = n === 4 ? "all" : n ? "some" : "", label = n === 4 ? "작성 완료" : n ? "일부 작성" : "";
+      h += '<div class="ov-cell' + (st ? " st-" + st : "") + (out ? " out" : "") + (k === today ? " today" : "") + '"><span class="ov-d">' + d.getDate() + "</span>" + (label ? '<span class="ov-st">' + label + "</span>" : "") + "</div>";
+    }
+    body.innerHTML = h + "</div>";
+  }
+
   function ovState(items) {
     if (!items || !items.length) return "empty";
     const done = items.filter(i => Number(i.done)).length;

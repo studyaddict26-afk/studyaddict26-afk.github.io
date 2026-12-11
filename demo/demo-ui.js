@@ -1,4 +1,4 @@
-// 홀로 체험판 — 아래쪽 안내 막대와 "저장 데이터 보기" 창.
+// 홀로 체험판 — 저장 알림과 "저장 데이터" 창.
 (function () {
   "use strict";
   const TABLE = {
@@ -47,15 +47,7 @@
   };
 
   const CSS = `
-#dmBar{position:fixed;right:14px;bottom:14px;z-index:2147483000;display:flex;flex-wrap:wrap;align-items:center;gap:14px;max-width:calc(100% - 28px);padding:8px 14px;background:#fff;border:1px solid #CFCBC0;box-shadow:0 4px 18px rgba(13,33,85,.14);font:600 13px/1.4 "Pretendard Variable",Pretendard,sans-serif;color:#17181A}
-#dmBar b{color:#0D2155;font-weight:800}
-#dmBar button{font:inherit;background:none;border:0;padding:3px 0;color:#5C5E58;cursor:pointer;text-decoration:none;border-bottom:2px solid transparent}
-#dmBar .dm-main{background:#0D2155;color:#fff;padding:6px 12px;border:0}
-#dmBar.mini>*:not(.dm-open){display:none}
-#dmBar.mini{padding:0;border:0}
-#dmBar .dm-open{display:none}
-#dmBar.mini .dm-open{display:block;background:#0D2155;color:#fff;padding:8px 14px;border:0}
-#dmToast{position:fixed;right:14px;bottom:66px;z-index:2147483000;background:#17181A;color:#fff;padding:9px 14px;font:500 12.5px/1.5 "Pretendard Variable",Pretendard,sans-serif;max-width:min(520px,calc(100% - 28px));cursor:pointer;display:none}
+#dmToast{position:fixed;right:14px;bottom:14px;z-index:2147483000;background:#17181A;color:#fff;padding:9px 14px;font:500 12.5px/1.5 "Pretendard Variable",Pretendard,sans-serif;max-width:min(520px,calc(100% - 28px));cursor:pointer;display:none}
 #dmBack{position:fixed;inset:0;z-index:2147483100;background:rgba(10,16,32,.45);display:flex;align-items:center;justify-content:center;font:500 13px/1.55 "Pretendard Variable",Pretendard,sans-serif;color:#17181A}
 #dmWin{background:#fff;width:min(1160px,94%);height:86%;display:flex;flex-direction:column}
 #dmWin header{display:flex;align-items:center;gap:20px;padding:14px 22px;border-bottom:1px solid #E6E3DB}
@@ -81,10 +73,10 @@
 .dm-log{border-bottom:1px solid #E6E3DB;padding:12px 0}
 .dm-log summary{cursor:pointer;color:#5C5E58;margin-top:4px}
 .dm-log pre{white-space:pre-wrap;word-break:break-all;background:#F7F5F0;padding:10px;margin:8px 0 0;font-size:12px}
-@media print{#dmBar,#dmToast,#dmBack{display:none!important}}
+@media print{#dmToast,#dmBack{display:none!important}}
 `;
 
-  let bar, toast, toastTimer, tab = "log", table = "holo_plans";
+  let toast, toastTimer, tab = "log", table = "holo_plans";
 
   function renderWin() {
     const main = document.getElementById("dmMain"), side = document.getElementById("dmSide");
@@ -164,22 +156,9 @@
     const st = document.createElement("style");
     st.textContent = CSS;
     document.head.appendChild(st);
-    bar = document.createElement("div");
-    bar.id = "dmBar";
-    bar.innerHTML = '<button type="button" class="dm-open">체험판 메뉴</button><b>체험판 · 예시 데이터</b>' +
-      '<button type="button" class="dm-main" data-act="data">저장 데이터 보기</button><button type="button" data-act="reset">처음 상태로</button><button type="button" data-act="mini">접기</button>';
-    bar.addEventListener("click", e => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      if (b.classList.contains("dm-open")) { bar.classList.remove("mini"); localStorage.removeItem("__barClosed"); }
-      else if (b.dataset.act === "data") openWin();
-      else if (b.dataset.act === "reset") { if (confirm("체험하면서 바꾼 내용을 지우고 처음 예시 데이터로 돌아갈까요?")) window.HOLO_DEMO.reset(); }
-      else if (b.dataset.act === "mini") { bar.classList.add("mini"); localStorage.setItem("__barClosed", "1"); }
-    });
-    if (localStorage.getItem("__barClosed")) bar.classList.add("mini");
     toast = document.createElement("div");
     toast.id = "dmToast";
     toast.onclick = () => { toast.style.display = "none"; tab = "log"; openWin(); };
-    document.body.append(bar, toast);
+    document.body.appendChild(toast);
   });
 })();
