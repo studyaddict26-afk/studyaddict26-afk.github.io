@@ -5007,10 +5007,11 @@
   html.phone-home .home-dash .hp-status-text { font-size: 0.68rem; }
   html.phone-home .home-dash .home-promo-slot .rh-tile-status-wrap { align-items: center; }
   /* 6일 분석지(왼쪽, 조금 좁게) + 학습 기록(오른쪽 빈자리, 높이 같게) */
-  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(2) { grid-column: 1 / 7; grid-row: 4; margin-top: 4px; align-self: stretch; }
-  html.phone-home .home-dash .home-promo-slot .home-exam-links { grid-column: 7 / 11; grid-row: 4; margin-top: 4px; align-self: stretch; display: flex; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(2) { grid-column: 1 / 6; grid-row: 4; margin-top: 4px; align-self: stretch; }
+  html.phone-home .home-dash .home-promo-slot .home-exam-links { grid-column: 6 / 11; grid-row: 4; margin-top: 4px; align-self: stretch; display: flex; }
   html.phone-home .home-dash .home-promo-slot .home-tools-box { grid-row: 5; grid-column: 1 / -1; }
   html.phone-home .home-dash .hxl-rec { flex: 1; height: auto; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 10px 8px; text-align: center; }
+  html.phone-home .home-dash .hrp-latest { font-size: 0.58rem; padding: 3px 6px; white-space: nowrap; }
   html.phone-home .home-dash .hxl-rec-title { font-size: 0.74rem; }
   html.phone-home .home-dash .hxl-rec-mid { flex: 1; flex-direction: column; justify-content: center; }
   html.phone-home .home-dash .hxl-rec-ico { display: flex; width: 56px; height: 56px; }
@@ -13533,7 +13534,7 @@
   // 원칙: 지금 실제로 있는 것만 쓴다(거짓 · 과장 · 보장 · 가짜 마감 금지). 소개가 필요 없는 포스터는 상황 · 고민을 정확히 짚는 쪽으로 만든다.
   const HOME_POSTERS = [
     // ── 지금 돌아가는 2장(2026-12-07 선생님이 시안에서 고른 것). card: "light"(흰 바탕) · "navy"(남색), chips가 있으면 제목 한 줄 + 알약 ──
-    { card: "light", kicker: "공부는 하는데 제자리라면", head: "*공부 방법*부터\n같이 점검해 드려요", cta: "상담하기", go: "consult-inquiry" },
+    { card: "navy", kicker: "공부는 하는데 제자리라면", head: "*공부 방법*부터\n같이 점검해 드려요", cta: "상담하기", go: "consult-inquiry" },
     { card: "navy", kicker: "로드맵 독서실", head: "겨울방학 *1:1 학습 프로그램*", chips: ["학습 컨설팅", "수학 클리닉", "국어 클리닉"], cta: "신청하기", go: "consult-fee" },
     // ── 아래는 꺼 둔 후보(on:false를 지우면 돌아가는 포스터에 들어간다) ──
     { head: "만년 *3등급* → *1등급* 만들기", sub: "구체적인 방법 살펴보기", cta: "살펴보기", go: "consult-1", on: false },
