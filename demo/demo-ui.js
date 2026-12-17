@@ -156,6 +156,17 @@
     const st = document.createElement("style");
     st.textContent = CSS;
     document.head.appendChild(st);
+    // 6일 분석지 내용은 반투명 막으로 가리고 설명 문구만 보여 준다(막은 오른쪽 내용 칸 위치를 따라간다)
+    const rep = document.querySelector(".rh2-reports"), det = document.getElementById("rh2Detail");
+    if (rep && det) {
+      rep.style.position = "relative";
+      const ov = document.createElement("div");
+      ov.style.cssText = "position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(247,245,240,0.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:24px;box-sizing:border-box;border-radius:0 0 18px 0;";
+      ov.innerHTML = '<div style="font-size:1.5rem;font-weight:800;line-height:1.5;color:#0D2155;letter-spacing:-0.01em;">6일 동안 공부한 내용을 분석하여<br>매주 Report를 제공합니다</div>';
+      rep.appendChild(ov);
+      const fit = () => { ov.style.left = det.offsetLeft + "px"; ov.style.top = det.offsetTop + "px"; ov.style.width = det.offsetWidth + "px"; ov.style.height = det.offsetHeight + "px"; };
+      new ResizeObserver(fit).observe(rep); new ResizeObserver(fit).observe(det); fit();
+    }
     toast = document.createElement("div");
     toast.id = "dmToast";
     toast.onclick = () => { toast.style.display = "none"; tab = "log"; openWin(); };
