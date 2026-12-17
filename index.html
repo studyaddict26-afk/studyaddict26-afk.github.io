@@ -14,6 +14,7 @@
   //   페이지 전체를 zoom으로 노트북 폭 1280px에 맞게 줄인다 → 글자와 상자가 같은 비율로 줄어 줄바꿈이 노트북과 똑같다.
   // · 핸드폰을 세로로 들고 홈 화면에 있을 때만 핸드폰용 배치(zoom 없음).
   var HOLO_W = 1280;
+  var HOLO_DEMO = /[?&]demo=/.test(location.search); // 학생 OT 체험판에서만 켜지는 규칙(진짜 홀로에는 영향 없음)
   window.holoZoom = 1;
   function holoMobileOS() { var ua = navigator.userAgent || ""; return /iPad|iPhone|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
   function holoIsLandscape() {
@@ -27,7 +28,7 @@
     if (iw > 0 && iw < w - 1) w = iw; // 화면 분할 등으로 창이 더 좁을 때
     return w;
   }
-  function isPortraitPhone() { return Math.min(screen.width, screen.height) < 600 && !holoIsLandscape(); }
+  function isPortraitPhone() { return (Math.min(screen.width, screen.height) < 600 || (HOLO_DEMO && holoMobileOS())) && !holoIsLandscape(); } // 2026-12-17: 아이패드 세로도 핸드폰 홈과 같은 모양
   // 화면 폭에 따라 배치를 바꾸는 CSS 규칙(@media)을 '실제 화면 폭'이 아니라 '노트북 폭 1280'으로 판단하게 바꾼다
   var holoMediaRules = null;
   function holoFixMedia() {
@@ -69,10 +70,12 @@
     var m = document.getElementById("vpMeta"); if (!m) return;
     var mobile = holoMobileOS();
     var phoneHome = isPortraitPhone() && (view || "home") === "home";
-    var want = (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
+    // 체험판: 핸드폰 홈이 아닌 화면은 CSS zoom 없이 노트북 폭 1280px 그대로 그리고 브라우저가 통째로 줄여 보여 준다(확대 · 축소해도 노트북과 같은 모양)
+    var demoFixed = HOLO_DEMO && mobile && !phoneHome;
+    var want = demoFixed ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
-    holoApplyZoom(mobile && !phoneHome);
+    holoApplyZoom(mobile && !phoneHome && !demoFixed);
   }
   setViewportFor("home");
   var holoReZoom = function () { setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); };
@@ -4939,6 +4942,15 @@
   html.phone-home .hd-viewport { flex: none; } /* 화면 높이로 눌려 줄어들지 않게 — 내용 키만큼 커지고 화면 전체가 스크롤된다 */
   html.phone-home .hd-viewport .home-dash { gap: 32px; padding: 0 16px 96px; }
   html.phone-home .hd-left, html.phone-home .hd-right { gap: 12px; }
+  /* 2026-12-17 아이패드 세로: 핸드폰 폭(430px)으로 가운데에 딱 맞춰 보여 준다(양옆 여백) */
+  @media (min-width: 600px) {
+    html.phone-home #view-home .home-brand-inner { max-width: 430px; margin: 0 auto; }
+    html.phone-home .hd-viewport { display: flex; flex-direction: column; min-height: calc(100 * var(--vh, 1vh) - 140px); }
+    /* 두 페이지 트랙(폭 2배)에서 각 페이지의 내용을 430px 폭으로 가운데에 둔다. 위아래도 가운데(margin: auto) */
+    html.phone-home .hd-viewport .home-dash { margin-top: auto; margin-bottom: auto; gap: calc(100vw - 430px); padding-left: calc(50% - 215px); padding-right: 0; justify-content: flex-start; }
+    html.phone-home .hd-viewport .hd-left, html.phone-home .hd-viewport .hd-right { flex: 0 0 430px; }
+    html.phone-home .hwo-body { flex-direction: column; align-items: stretch; }
+  }
   html.phone-home .home-dash .home-top-row { min-height: 0; }
   html.phone-home .home-dash .home-week-overview { padding: 12px 14px; }
   /* 매일 필수 루틴: 누런 바탕 안에 공부 전 · 중 · 후 카드를 위에서 아래로 */
