@@ -699,6 +699,11 @@
     if (url.indexOf(API) === 0) {
       let body = {};
       try { body = JSON.parse((init && init.body) || "{}"); } catch (e) {}
+      if (body.action === "fs_add" && body.collection === "reservations" && body.data && typeof body.data === "object") {
+        // 학생 OT에서 받는 상담 문의 · 수업 신청은 실제로 접수한다. 로그인 정보는 보내지 않고, 이 항목만 보낸다.
+        const data = Object.assign({}, body.data, { source: "학생 OT" });
+        return realFetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "fs_add", collection: "reservations", data }) });
+      }
       const r = await handle(body);
       return new Response(JSON.stringify(r.body), { status: r.status, headers: { "Content-Type": "application/json" } });
     }
