@@ -28,7 +28,7 @@
     if (iw > 0 && iw < w - 1) w = iw; // 화면 분할 등으로 창이 더 좁을 때
     return w;
   }
-  function isPortraitPhone() { return (Math.min(screen.width, screen.height) < 600 || (HOLO_DEMO && holoMobileOS())) && !holoIsLandscape(); } // 2026-12-17: 아이패드 세로도 핸드폰 홈과 같은 모양
+  function isPortraitPhone() { if (HOLO_DEMO) return false; /* 체험판은 폰 · 아이패드에서도 노트북과 똑같은 배치 */ return (Math.min(screen.width, screen.height) < 600 || (HOLO_DEMO && holoMobileOS())) && !holoIsLandscape(); } // 2026-12-17: 아이패드 세로도 핸드폰 홈과 같은 모양
   // 화면 폭에 따라 배치를 바꾸는 CSS 규칙(@media)을 '실제 화면 폭'이 아니라 '노트북 폭 1280'으로 판단하게 바꾼다
   var holoMediaRules = null;
   function holoFixMedia() {

@@ -722,6 +722,8 @@
   noAdmin();
   window.addEventListener("hashchange", noAdmin, true);
   load();
+  // 새로 들어올 때(탭을 새로 연 경우)는 진짜 앱처럼 "어디로 들어갈까요?"(Road MAP / 학습 프로그램) 선택 화면부터 보여 준다
+  try { if (!sessionStorage.getItem("holoDemoEntered")) { localStorage.removeItem("holoActiveProduct"); sessionStorage.setItem("holoDemoEntered", "1"); } } catch (e) {}
   localStorage.setItem("holoStudentId", "demo");
   localStorage.setItem("holoStudentToken", "demo-student.demo");
   localStorage.setItem("holoStudentLoginDate", ymd(new Date()));
