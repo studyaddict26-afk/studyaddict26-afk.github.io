@@ -1,6 +1,14 @@
 // 홀로 체험판 — 저장 알림과 "저장 데이터" 창.
 (function () {
   "use strict";
+  // 폰에서 핀치로 확대 · 축소할 때 흔들리거나 깨지지 않게(체험판 전용)
+  // ① 화면 폭이 그대로인 resize(핀치 · 주소창 접힘으로 높이만 바뀌는 경우)는 앱에 전달하지 않는다 → 자리 다시 계산 · 글자 줄이기가 도는 일이 없다
+  let lastW = window.innerWidth;
+  window.addEventListener("resize", e => { if (window.innerWidth === lastW) e.stopImmediatePropagation(); else lastW = window.innerWidth; }, true);
+  // ② 오른쪽 위 "상담 문의 · 수업 신청" 카드는 화면에 고정(fixed)하지 않고 페이지에 붙여 둔다(고정 요소는 핀치 중 흔들린다)
+  const fixCss = document.createElement("style");
+  fixCss.textContent = ".ph-floats { position: absolute !important; top: 216px !important; } html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } .hd-viewport, .pcar-stage { touch-action: auto !important; }";
+  (document.head || document.documentElement).appendChild(fixCss);
   const TABLE = {
     students: "학생 정보", holo_auth: "로그인 계정(비밀번호는 해시만)", holo_auth_reset_req: "비밀번호 재설정 요청", holo_student_meta: "좌석 번호",
     holo_plans: "공부 계획(플래너)", holo_plan_submissions: "플래너 제출", holo_diary_entries: "공부일기", holo_diary_submissions: "일기 제출", holo_submit_first: "최초 제출 시각",

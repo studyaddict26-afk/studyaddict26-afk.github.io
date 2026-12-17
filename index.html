@@ -65,7 +65,7 @@
   }
   // 화면 위치(getBoundingClientRect) → CSS px로 바꾸는 비율(엔진마다 zoom 처리 방식이 달라서 직접 잰다)
   function holoRectScale() { var b = document.body; if (!b || !b.offsetWidth) return 1; var r = b.getBoundingClientRect().width / b.offsetWidth; return r > 0 ? r : 1; }
-  function holoLayoutW() { return window.holoZoom !== 1 ? HOLO_W : window.innerWidth; }
+  function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return window.holoZoom !== 1 ? HOLO_W : window.innerWidth; }
   function setViewportFor(view) {
     var m = document.getElementById("vpMeta"); if (!m) return;
     var mobile = holoMobileOS();
