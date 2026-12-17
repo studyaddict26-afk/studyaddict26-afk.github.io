@@ -4932,6 +4932,8 @@
   html.phone-home #view-home .home-brand-center { grid-area: logo; justify-self: center; }
   html.phone-home #view-home .home-dday-group { grid-area: dday; margin: 0; font-size: 0.8rem; }
   html.phone-home #view-home .home-brand-actions { grid-area: act; margin: 0; gap: 10px; }
+  /* 2026-12-17 휴대폰 머리줄: 학습 프로그램 버튼만 조금 작게 */
+  html.phone-home #view-home .home-brand-actions .ch-switch-btn { font-size: 0.72rem; padding: 5px 10px; }
   html.phone-home #view-home .hb-logo-mark { width: 38px; height: 38px; }
   html.phone-home #view-home .hb-logo-main { font-size: 1.3rem; }
   html.phone-home .hd-viewport { flex: none; } /* 화면 높이로 눌려 줄어들지 않게 — 내용 키만큼 커지고 화면 전체가 스크롤된다 */
@@ -4987,9 +4989,45 @@
   html.phone-home .home-dash .hxl-rec-mid { flex: none; flex-direction: row; gap: 0; }
   html.phone-home .home-dash .hxl-rec-ico { display: none; }
   html.phone-home .home-dash .hxl-rec-sum { align-items: flex-end; line-height: 1.5; }
+  /* 2026-12-17 휴대폰 홈: 매일 필수 루틴 3가지 — 공부 전 · 공부 중은 가로로 나란히(세로로 긴 카드), 공부 후는 아래에 폭 전체 */
+  html.phone-home .home-dash .home-promo-slot { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: 40px auto auto auto; column-gap: 8px; }
+  html.phone-home .home-dash .home-promo-slot > *, html.phone-home .home-dash .hd-today-col > *, html.phone-home .home-dash .hd-stack > * { grid-column: 1 / -1; }
+  html.phone-home .home-dash .home-promo-slot .home-daily-frame { grid-column: 1 / -1; grid-row: 1 / 4; justify-self: stretch; width: auto; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1),
+  html.phone-home .home-dash .hd-stack .home-eng-test,
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile { justify-self: stretch; align-self: stretch; width: auto; margin-top: 0; margin-bottom: 0; min-height: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 14px 8px 16px; text-align: center; box-sizing: border-box; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1) { grid-column: 1 / 6; grid-row: 2; margin-left: 10px; margin-right: 0; }
+  html.phone-home .home-dash .hd-stack .home-eng-test { grid-column: 6 / 11; grid-row: 2; margin-left: 0; margin-right: 10px; }
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile { grid-column: 1 / -1; grid-row: 3; margin-left: 10px; margin-right: 10px; margin-top: 2px; margin-bottom: 10px; }
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(1) .home-schedule-head,
+  html.phone-home .home-dash .hd-stack .home-eng-test .home-schedule-head,
+  html.phone-home .home-dash .home-promo-slot .hd-today-col .rh-tile-head { flex: none; width: 100%; justify-content: center; }
+  html.phone-home .home-dash .hp-status { flex-direction: column; gap: 8px; }
+  html.phone-home .home-dash .vring, html.phone-home .home-dash .hp-circle { width: 78px; height: 78px; }
+  html.phone-home .home-dash .hp-status-text { font-size: 0.68rem; }
+  html.phone-home .home-dash .home-promo-slot .rh-tile-status-wrap { align-items: center; }
+  /* 6일 분석지(왼쪽, 조금 좁게) + 학습 기록(오른쪽 빈자리, 높이 같게) */
+  html.phone-home .home-dash .hd-stack .home-schedule-box:nth-child(2) { grid-column: 1 / 7; grid-row: 4; margin-top: 4px; align-self: stretch; }
+  html.phone-home .home-dash .home-promo-slot .home-exam-links { grid-column: 7 / 11; grid-row: 4; margin-top: 4px; align-self: stretch; display: flex; }
+  html.phone-home .home-dash .home-promo-slot .home-tools-box { grid-row: 5; grid-column: 1 / -1; }
+  html.phone-home .home-dash .hxl-rec { flex: 1; height: auto; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 10px 8px; text-align: center; }
+  html.phone-home .home-dash .hxl-rec-title { font-size: 0.74rem; }
+  html.phone-home .home-dash .hxl-rec-mid { flex: 1; flex-direction: column; justify-content: center; }
+  html.phone-home .home-dash .hxl-rec-ico { display: flex; width: 56px; height: 56px; }
+  html.phone-home .home-dash .hxl-rec-ico svg { width: 26px; height: 26px; }
   /* 생활 관리 */
   html.phone-home .hdk-desk { min-height: 420px; }
   html.phone-home .hdk-pair { min-height: 0; }
+  /* 2026-12-17 휴대폰 생활 관리 순서: 공지 → 포스터 → 오늘 스케줄 → 고정 · 돌발 수정(가로 두 칸) → 데스크 요청 */
+  html.phone-home .hdk .home-notice-rot { order: 1; }
+  html.phone-home .hdk .home-poster-rot { order: 2; }
+  html.phone-home .hdk .hdk-fixed { order: 3; }
+  html.phone-home .hdk .hdk-pair { order: 4; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; gap: 10px; align-content: start; }
+  html.phone-home .hdk .hdk-desk { order: 5; }
+  html.phone-home .hdk-pair .hdk-card, html.phone-home .hdk-pair .hdk-lfix, html.phone-home .hdk-pair .hdk-lad { min-width: 0; padding-left: 6px; padding-right: 6px; }
+  html.phone-home .hdk-pair .hdk-link { font-size: 0.7rem; gap: 4px; width: 100%; }
+  html.phone-home .hdk-pair .hdk-lt { white-space: nowrap; }
+  html.phone-home .hdk-pair .hdk-ls { font-size: 0.6rem; }
   html.phone-home .hdk-fixed .hdk-todayinner:has(.sched-sidebar-events:empty) { min-height: 60px; }
   html.phone-home .hd-tabs { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 
