@@ -7532,6 +7532,18 @@
   .fx-rh .d { margin-left: auto; font-weight: 600; color: #8A8F99; font-size: 0.74rem; }
   .fx-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #F3F5FA; color: #0D2155; }
   .fx-pill.ok { background: #E3F2E7; color: #2E7D4F; } .fx-pill.no { background: #FBE5E2; color: #B03A2E; } .fx-pill.wait { background: #FFF1D6; color: #A8700A; }
+  #rsDdType .stu-dd-btn { width: 96px; } #rsDdSort .stu-dd-btn { width: 84px; }
+  #adminPanelResView .stu-list-head, #adminPanelResView .stu-row { grid-template-columns: 1fr 0.9fr 1.35fr 0.6fr 0.65fr; }
+  #rsBox { display: flex; flex-direction: column; overflow: hidden; }
+  #rsBox > .stu-empty { margin: auto; }
+  .rs-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-top: 6px; }
+  .rs-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 11px 2px; border-bottom: 1px solid #ECEAE2; font-size: 0.82rem; line-height: 1.6; }
+  .rs-row:last-child { border-bottom: 0; }
+  .rs-row > span:first-child { color: #8A8F99; font-weight: 700; font-size: 0.74rem; padding-top: 1px; }
+  .rs-row > span:last-child { color: var(--ink); font-weight: 600; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+  .rs-row.rs-topic > span:last-child { font-weight: 500; }
+  .rs-st-ok { color: #17307A; font-weight: 800; } .rs-st-wait { color: #B03A2E; font-weight: 800; }
+  .stu-row .rs-st-ok, .stu-row .rs-st-wait { font-size: 0.7rem; }
   .fx-pop { position: absolute; inset: 0; z-index: 30; background: #fff; border: 0; border-radius: 16px; padding: 0 20px 18px; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
     box-shadow: 0 0 0 100vmax rgba(12, 14, 18, 0.5), 0 24px 70px rgba(0, 0, 0, 0.4); animation: fxPopIn .18s ease-out; }
   @keyframes fxPopIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
@@ -7553,7 +7565,7 @@
   .fx-pop .sfw-chips { margin-bottom: 12px; justify-content: center; }
   .fx-pop .sp-ta { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.78rem; border: 1px solid #D9D6CC; border-radius: 9px; padding: 8px 10px; resize: none; }
   .fxp-why { margin-top: 14px; padding-top: 12px; border-top: 1px solid #E3E0D6; display: flex; flex-direction: column; gap: 6px; }
-  .fxp-why label { font-size: 0.7rem; font-weight: 700; color: var(--ink-soft); margin-top: 4px; }
+  .fxp-why label { font-size: 0.76rem; font-weight: 800; color: var(--ink); margin-top: 4px; text-align: center; }
   .fxp-why .sft-reason { flex: none; width: 100%; height: 32px; font-size: 0.74rem; }
   .fx-day { border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 12px; background: #fff; min-width: 0; }
   .fx-day h5 { margin: 0 0 8px; font-size: 0.86rem; font-weight: 900; }
@@ -12842,6 +12854,26 @@
             </section>
             <section class="stu-right">
               <div class="stu-box" id="fxBox"></div>
+            </section>
+          </div>
+        </div>
+        <div class="admin-panel" id="adminPanelResView" style="display:none;">
+          <div class="admin-page-head">
+            <div>
+              <h2 class="stu-title"><span class="stu-title-ico" id="rsIco"></span><span id="rsTitle">상담 문의 현황</span></h2>
+            </div>
+          </div>
+          <div class="stu-wrap">
+            <section class="stu-left">
+              <div class="stu-seg"><button type="button" id="rsSegWait" onclick="rsTab('wait')">대기 <span class="stu-badge" id="rsWaitCount" style="display:none;"></span></button><button type="button" id="rsSegOk" onclick="rsTab('ok')">확정</button><button type="button" id="rsSegAll" onclick="rsTab('all')">전체</button></div>
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="rsSearch" placeholder="이름 · 학교 · 학년 · 연락처 검색" autocomplete="off" oninput="rsQ=this.value;rsRender()"><div class="stu-dd" id="rsDdType"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('type')"><span>상담 종류</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rsDdSort"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>접수일시</span><span>이름</span><span>학교</span><span>학년</span><span>상태</span></div>
+              <div class="stu-list" id="rsList"></div>
+              </div>
+            </section>
+            <section class="stu-right">
+              <div class="stu-box" id="rsBox"></div>
             </section>
           </div>
         </div>
@@ -22890,6 +22922,98 @@
     slInstShow(e.android ? "android" : "pc");
   }
   document.addEventListener("DOMContentLoaded", slInstInit);
+  // ── 상담 문의 · 수업 신청 현황 (왼쪽 접수 목록 · 오른쪽 신청서 내용 전체) ──
+  let rsKind = "inquiry", rsTabNow = "wait", rsSelId = "", rsQ = "", rsType = "all", rsSortKey = "new";
+  const RS_ICO = { inquiry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', apply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg>' };
+  const RS_TYPES = [["all", "전체"], ["전반적인 학습 컨설팅", "학습 컨설팅"], ["학습 컨설팅", "학습 컨설팅 (90분)"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]];
+  function rsInit(kind) {
+    if (kind !== rsKind) { rsKind = kind; rsSelId = ""; rsTabNow = "wait"; rsType = "all"; rsQ = ""; const q = document.getElementById("rsSearch"); if (q) q.value = ""; }
+    document.getElementById("rsTitle").textContent = kind === "inquiry" ? "상담 문의 현황" : "수업 신청 현황";
+    document.getElementById("rsIco").innerHTML = RS_ICO[kind];
+    document.getElementById("rsDdType").style.display = kind === "inquiry" ? "none" : "";
+    rsRender();
+  }
+  function rsTab(t) { rsTabNow = t; rsSelId = ""; rsRender(); }
+  function rsDdClose() { document.querySelectorAll("#rsDdType .stu-dd-menu, #rsDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function rsDdToggle(which) {
+    const box = document.getElementById(which === "type" ? "rsDdType" : "rsDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    rsDdClose(); stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "type"
+      ? [["all", "전체 종류"], ["컨설팅", "학습 컨설팅"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]].map(o => opt(rsType, o[0], o[1], "rsTypeBy")).join("")
+      : [["new", "최근 접수순"], ["old", "오래된 접수순"], ["name", "이름"], ["school", "학교"], ["grade", "학년"], ["sched", "상담 일정"]].map(o => opt(rsSortKey, o[0], o[1], "rsSortBy")).join("");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#rsDdType, #rsDdSort")) rsDdClose(); });
+  function rsTypeBy(k) { rsType = k; rsDdClose(); rsRender(); }
+  function rsSortBy(k) { rsSortKey = k; rsDdClose(); rsRender(); }
+  const rsTypes = r => r.types || (r.type ? [r.type] : []);
+  const rsMs = r => (r.createdAt && r.createdAt.toMillis) ? r.createdAt.toMillis() : 0;
+  const rsSchedKey = r => (r.scheduleDate || "9999") + " " + String(r.scheduleStart || "").padStart(6, "0");
+  const rsSchool = r => r.schoolName || r.school || "-";
+  const rsGrade = r => r.grade || (r.schoolName && r.school ? String(r.school).replace(r.schoolName, "").trim() : "") || "-";
+  function rsList() {
+    const kq = rsQ.trim().toLowerCase();
+    return (adminAllReservations || []).filter(r => {
+      if (resIsInquiry(r) !== (rsKind === "inquiry")) return false;
+      const st = statusLabel(r.status);
+      if (rsTabNow === "wait" && st !== "대기") return false;
+      if (rsTabNow === "ok" && st !== "확정") return false;
+      if (rsKind === "apply" && rsType !== "all" && !rsTypes(r).some(t => t.indexOf(rsType) >= 0)) return false;
+      if (kq && (String(r.name || "") + " " + rsSchool(r) + " " + rsGrade(r) + " " + (r.studentPhone || r.phone || "") + " " + (r.parentPhone || "")).toLowerCase().indexOf(kq) < 0) return false;
+      return true;
+    }).sort((a, b) => {
+      const c = rsSortKey === "old" ? rsMs(a) - rsMs(b) : rsSortKey === "name" ? String(a.name || "").localeCompare(String(b.name || ""), "ko") : rsSortKey === "school" ? rsSchool(a).localeCompare(rsSchool(b), "ko") : rsSortKey === "grade" ? stuGradeRank(rsGrade(a)) - stuGradeRank(rsGrade(b)) : rsSortKey === "sched" ? rsSchedKey(a).localeCompare(rsSchedKey(b)) : rsMs(b) - rsMs(a);
+      return c || rsMs(b) - rsMs(a);
+    });
+  }
+  function rsRender() {
+    const listEl = document.getElementById("rsList"); if (!listEl) return;
+    const rows = rsList(), sortLabel = { new: "최근 접수순", old: "오래된 접수순", name: "이름", school: "학교", grade: "학년", sched: "상담 일정" };
+    document.querySelector("#rsDdSort .stu-dd-btn span").textContent = rsSortKey === "new" ? "정렬 기준" : sortLabel[rsSortKey];
+    document.querySelector("#rsDdSort .stu-dd-btn").classList.toggle("on", rsSortKey !== "new");
+    document.querySelector("#rsDdType .stu-dd-btn span").textContent = rsType === "all" ? "상담 종류" : ({ 컨설팅: "학습 컨설팅", 수학: "수학 클리닉", 독해력: "독해력 클리닉" })[rsType] || rsType;
+    document.querySelector("#rsDdType .stu-dd-btn").classList.toggle("on", rsType !== "all");
+    [["rsSegWait", "wait"], ["rsSegOk", "ok"], ["rsSegAll", "all"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", rsTabNow === x[1]));
+    const wn = (adminAllReservations || []).filter(r => resIsInquiry(r) === (rsKind === "inquiry") && statusLabel(r.status) === "대기").length, bd = document.getElementById("rsWaitCount");
+    bd.textContent = wn; bd.style.display = wn ? "inline-block" : "none";
+    if (rsSelId && !rows.some(r => r.id === rsSelId)) rsSelId = "";
+    listEl.innerHTML = rows.length ? rows.map(r => { const st = statusLabel(r.status);
+      return '<button type="button" class="stu-row' + (r.id === rsSelId ? " on" : "") + '" onclick="rsSelect(\'' + escapeHtml(r.id).replace(/'/g, "&#39;") + '\')"><span>' + escapeHtml(fmtDate(r.createdAt)) + "</span><span>" + escapeHtml(r.name || "-") + "</span><span>" + escapeHtml(rsSchool(r)) + "</span><span>" + escapeHtml(rsGrade(r)) + '</span><span class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</span></button>"; }).join("")
+      : '<div class="stu-empty">' + (rsQ ? "검색 결과가 없어요." : rsTabNow === "wait" ? "대기 중인 신청이 없어요." : rsTabNow === "ok" ? "확정된 신청이 없어요." : "접수된 신청이 없어요.") + "</div>";
+    rsShow();
+  }
+  function rsSelect(id) { rsSelId = id; rsRender(); }
+  function rsShow() {
+    const box = document.getElementById("rsBox"); if (!box) return;
+    const r = (adminAllReservations || []).find(x => x.id === rsSelId);
+    if (!r) { box.innerHTML = '<div class="stu-empty">왼쪽 목록에서 신청을 선택하면 신청서 내용이 여기에 나와요.</div>'; return; }
+    const st = statusLabel(r.status), qid = escapeHtml(r.id).replace(/'/g, "&#39;");
+    const row = (k, v, cls) => (v === undefined || v === null || String(v).trim() === "") ? "" : '<div class="rs-row ' + (cls || "") + '"><span>' + escapeHtml(k) + "</span><span>" + (typeof v === "object" && v.html ? v.html : escapeHtml(String(v))) + "</span></div>";
+    let rows = "";
+    if (rsKind === "inquiry") {
+      rows += row("가장 고민되는 점", r.topic, "rs-topic");
+    } else {
+      rows += row("신청 프로그램", rsTypes(r).join("\n"));
+    }
+    rows += row("학생 이름", r.name) + row("학교", rsSchool(r) === "-" ? "" : rsSchool(r)) + row("학년", rsGrade(r) === "-" ? "" : rsGrade(r)) + row("생년월일", r.birth) + row("학생 연락처", r.studentPhone || r.phone) + row("학부모 연락처", r.parentPhone);
+    if (rsKind === "inquiry") {
+      rows += row("연락받을 곳", r.contactTo) + row("MBTI", r.mbti) + row("알게 된 경로", r.source);
+      rows += row("입시 방향", Array.isArray(r.direction) ? r.direction.join(", ") : r.direction);
+      if (r.naesinScale) rows += row("내신", r.naesinScale + (r.naesinGrade && r.naesinGrade !== "모름" ? " · 평균 " + r.naesinGrade : ""));
+      if (r.mockGrades && typeof r.mockGrades === "object") { const nm = { korean: "국어", math: "수학", english: "영어", tongsa: "통합사회", tonggwa: "통합과학" }; const p = Object.keys(nm).filter(k => r.mockGrades[k] !== undefined && String(r.mockGrades[k]).trim() !== "").map(k => nm[k] + " " + r.mockGrades[k]); if (p.length) rows += row("모의고사", p.join(" · ")); }
+    } else {
+      rows += row("연락 동의", r.noticeAgreed === true ? "동의함" : "");
+    }
+    rows += row("예약 상태", { html: '<b class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</b>" });
+    if (st === "확정" && r.scheduleDate) rows += row("상담 일정", r.scheduleDate + " " + r.scheduleStart + " ~ " + r.scheduleEnd);
+    if (rsKind === "apply" && st === "확정") rows += row("납부 현황", r.paymentStatus === "완료" ? "입금 완료" + (r.paymentDate ? " (" + r.paymentDate + ")" : "") : "입금 대기");
+    const bottom = st === "확정"
+      ? '<div class="stu-actions stu-bottom"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">일정 변경</button><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'확정\')">대기로 변경</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
+      : '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">상담 일정 확정하기</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>';
+    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span></h3>" + '<div class="rs-scroll">' + rows + "</div>" + bottom;
+  }
   // ── 고정 스케줄 (학생별 확정 스케줄 · 변경 대기 · 누적 기록) ──
   let fxSid = "", fxQ = "", fxBranch = "", fxSortKey = "name", fxTabNow = "ok", fxEdit = false, fxDraft = null, fxData = { fixed: {}, reqs: [] }, fxSeq = 0;
   function fxInit() { fxLoad(); fxRender(); }
@@ -23028,9 +23152,9 @@
     });
     if (d.outs.length < 3) flow += '<div class="sft-n sft-add"><s></s><button type="button" class="sft-addbtn" onclick="fxpOutAdd()">+ 외출 · 재입실 추가</button></div>';
     flow += node("sft-main", "최후 퇴실", inp("exit", d.exit));
-    return '<div class="sft">' + flow + '</div><div class="fxp-why"><div class="sfw-h2">입퇴실 사유 <small>의무 시간보다 늦게 입실하거나 일찍 퇴실할 때 적어요</small></div>' +
-      '<label>늦게 입실하는 사유</label><input type="text" id="fxpLate" class="sft-reason" maxlength="100" placeholder="예: 병원 정기 진료가 있어요" value="' + escapeHtml(d.late || "") + '">' +
-      '<label>일찍 퇴실하는 사유</label><input type="text" id="fxpEarly" class="sft-reason" maxlength="100" placeholder="예: 저녁에 수학 과외가 있어요" value="' + escapeHtml(d.early || "") + '"></div>';
+    return '<div class="sft">' + flow + '</div><div class="fxp-why">' +
+      '<label>의무 시간보다 늦게 입실하는 사유</label><input type="text" id="fxpLate" class="sft-reason" maxlength="100" placeholder="예: 병원 정기 진료가 있어요" value="' + escapeHtml(d.late || "") + '">' +
+      '<label>의무 시간보다 일찍 퇴실하는 사유</label><input type="text" id="fxpEarly" class="sft-reason" maxlength="100" placeholder="예: 저녁에 수학 과외가 있어요" value="' + escapeHtml(d.early || "") + '"></div>';
   }
   function fxpRender() {
     const pop = document.getElementById("fxPop"); if (!pop || !fxDraft) return;
@@ -23191,7 +23315,7 @@
         + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
         + row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone))
         + row("HOLO 등록일", ed ? inp("start", start, "", "date") : txt(start))
-        + (pend ? "" : row("탈퇴일", "-"))
+        + row("탈퇴일", "-")
         + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
         + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div>"
@@ -23413,6 +23537,7 @@
       .onSnapshot(snap => {
         adminAllReservations = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         renderAdminTable();
+        if (typeof rsRender === "function") rsRender();
         renderAdminSchedule();
         resBadges();
         ahmRender();
@@ -23445,7 +23570,7 @@
     // 목차 이름 → 실제 화면(상담 문의 · 수업 신청, 고정 · 돌발 스케줄은 화면 하나를 나눠 쓴다)
     if (name === "records") name = "students"; // 옛 "학생 현황"은 "학생 등록"으로 합쳤다
     const menu = name;
-    if (name === "resInq" || name === "resApp") name = "reservations";
+    if (name === "resInq" || name === "resApp") name = "resView";
     if (name === "schedAdh") name = "deskSched";
     if (name === "schedFix") name = "fixView";
     if (!btn) btn = document.querySelector('#adminDashboard [data-nav="' + (menu === "plannerScore" ? "planner" : menu) + '"]');
@@ -23456,6 +23581,7 @@
     document.getElementById("adminPanelHome").style.display = name === "home" ? "block" : "none";
     document.getElementById("adminPanelAvailability").style.display = name === "availability" ? "block" : "none";
     document.getElementById("adminPanelReservations").style.display = name === "reservations" ? "block" : "none";
+    document.getElementById("adminPanelResView").style.display = name === "resView" ? "block" : "none";
     document.getElementById("adminPanelSchedule").style.display = name === "schedule" ? "block" : "none";
     document.getElementById("adminPanelStudents").style.display = name === "students" ? "block" : "none";
     document.getElementById("adminPanelMex").style.display = name === "mex" ? "block" : "none";
@@ -23473,6 +23599,7 @@
     document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
+    if (name === "resView") { loadReservations(); rsInit(menu === "resInq" ? "inquiry" : "apply"); }
     if (menu === "schedAdh") adkSetSchedKind("adhoc");
     if (menu === "schedFix") { loadStudents(); adkStart(); fxInit(); }
     if (name === "diary") { loadStudents(); dvInit(); }
