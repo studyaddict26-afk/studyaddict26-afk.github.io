@@ -7556,6 +7556,14 @@
   .rs-row > span:first-child { color: #8A8F99; font-weight: 700; font-size: 0.74rem; padding-top: 1px; }
   .rs-row > span:last-child { color: var(--ink); font-weight: 600; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
   .rs-row.rs-topic > span:last-child { font-weight: 500; }
+  .rs-dl { margin-top: 10px; }
+  #rsBox .stu-note-wrap { margin: 14px 0 14px; }
+  #rsBox .stu-note-wrap label { font-size: 0.78rem; color: var(--ink); font-weight: 800; }
+  #rsBox .stu-note-in { font-size: 0.82rem; line-height: 1.6; padding: 10px 12px; }
+  #rsBox .stu-kv dt, #rsBox .stu-kv dd { min-height: 38px; padding: 6px 12px; font-size: 0.78rem; }
+  #rsBox .stu-dl { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+  #rsBox .rs-wide dd { grid-column: span 3; white-space: pre-wrap; align-items: flex-start; line-height: 1.6; padding-top: 9px; padding-bottom: 9px; font-weight: 700; overflow: visible; }
+  #rsBox .rs-wide dt { align-items: flex-start; padding-top: 9px; }
   .rs-st-ok { color: #17307A; font-weight: 800; } .rs-st-wait { color: #B03A2E; font-weight: 800; }
   .stu-row .rs-st-ok, .stu-row .rs-st-wait { font-size: 0.7rem; }
   .fx-pop { position: absolute; inset: 0; z-index: 30; background: #fff; border: 0; border-radius: 16px; padding: 0 20px 18px; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
@@ -23091,30 +23099,28 @@
     const r = (adminAllReservations || []).find(x => x.id === rsSelId);
     if (!r) { box.innerHTML = '<div class="stu-empty">왼쪽 목록에서 신청을 선택하면 신청서 내용이 여기에 나와요.</div>'; return; }
     const st = statusLabel(r.status), qid = escapeHtml(r.id).replace(/'/g, "&#39;");
-    const row = (k, v, cls) => (v === undefined || v === null || String(v).trim() === "") ? "" : '<div class="rs-row ' + (cls || "") + '"><span>' + escapeHtml(k) + "</span><span>" + (typeof v === "object" && v.html ? v.html : escapeHtml(String(v))) + "</span></div>";
+    const dash = v => (v === undefined || v === null || String(v).trim() === "" || v === "-") ? "-" : v;
+    const kv = (k, v) => '<div class="stu-kv"><dt>' + escapeHtml(k) + "</dt><dd>" + (v && typeof v === "object" && v.html ? v.html : escapeHtml(String(dash(v)))) + "</dd></div>";
+    const wide = (k, v) => (v === undefined || v === null || String(v).trim() === "") ? "" : '<div class="stu-kv rs-wide"><dt>' + escapeHtml(k) + "</dt><dd>" + escapeHtml(String(v)) + "</dd></div>";
+    const stHtml = { html: '<b class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</b>" };
     let rows = "";
+    if (rsKind === "apply") rows += wide("신청 프로그램", rsTypes(r).join("\n"));
+    rows += kv("학생 이름", r.name) + kv("생년월일", r.birth) + kv("학교", rsSchool(r)) + kv("학년", rsGrade(r)) + kv("학생 연락처", r.studentPhone || r.phone) + kv("학부모 연락처", r.parentPhone);
     if (rsKind === "inquiry") {
-      rows += row("가장 고민되는 점", r.topic, "rs-topic");
+      rows += kv("연락받을 곳", r.contactTo) + kv("MBTI", r.mbti) + kv("알게 된 경로", r.source) + kv("예약 상태", stHtml);
+      if (st === "확정" && r.scheduleDate) rows += wide("상담 일정", r.scheduleDate + " " + r.scheduleStart + " ~ " + r.scheduleEnd);
+      rows += wide("입시 방향", Array.isArray(r.direction) ? r.direction.join(", ") : r.direction);
+      if (r.naesinScale) rows += wide("내신", r.naesinScale + (r.naesinGrade && r.naesinGrade !== "모름" ? " · 평균 " + r.naesinGrade : ""));
+      if (r.mockGrades && typeof r.mockGrades === "object") { const nm = { korean: "국어", math: "수학", english: "영어", tongsa: "통합사회", tonggwa: "통합과학" }; const p = Object.keys(nm).filter(k => r.mockGrades[k] !== undefined && String(r.mockGrades[k]).trim() !== "").map(k => nm[k] + " " + r.mockGrades[k]); if (p.length) rows += wide("모의고사", p.join(" · ")); }
     } else {
-      rows += row("신청 프로그램", rsTypes(r).join("\n"));
+      rows += kv("연락 동의", r.noticeAgreed === true ? "동의함" : "-") + kv("예약 상태", stHtml);
     }
-    rows += row("학생 이름", r.name) + row("학교", rsSchool(r) === "-" ? "" : rsSchool(r)) + row("학년", rsGrade(r) === "-" ? "" : rsGrade(r)) + row("생년월일", r.birth) + row("학생 연락처", r.studentPhone || r.phone) + row("학부모 연락처", r.parentPhone);
-    if (rsKind === "inquiry") {
-      rows += row("연락받을 곳", r.contactTo) + row("MBTI", r.mbti) + row("알게 된 경로", r.source);
-      rows += row("입시 방향", Array.isArray(r.direction) ? r.direction.join(", ") : r.direction);
-      if (r.naesinScale) rows += row("내신", r.naesinScale + (r.naesinGrade && r.naesinGrade !== "모름" ? " · 평균 " + r.naesinGrade : ""));
-      if (r.mockGrades && typeof r.mockGrades === "object") { const nm = { korean: "국어", math: "수학", english: "영어", tongsa: "통합사회", tonggwa: "통합과학" }; const p = Object.keys(nm).filter(k => r.mockGrades[k] !== undefined && String(r.mockGrades[k]).trim() !== "").map(k => nm[k] + " " + r.mockGrades[k]); if (p.length) rows += row("모의고사", p.join(" · ")); }
-    } else {
-      rows += row("연락 동의", r.noticeAgreed === true ? "동의함" : "");
-    }
-    rows += row("예약 상태", { html: '<b class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</b>" });
-    if (rsKind === "inquiry" && st === "확정" && r.scheduleDate) rows += row("상담 일정", r.scheduleDate + " " + r.scheduleStart + " ~ " + r.scheduleEnd);
     const bottom = rsKind === "apply"
       ? '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="rsSetStatus(\'' + qid + "\',\'" + (st === "확정" ? "대기" : "확정") + "\')\">" + (st === "확정" ? "대기로 변경" : "확정하기") + '</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
       : st === "확정"
       ? '<div class="stu-actions stu-bottom"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">일정 변경</button><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'확정\')">대기로 변경</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
       : '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">상담 일정 확정하기</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>';
-    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span></h3>" + '<div class="rs-scroll">' + rows + "</div>" + bottom;
+    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span></h3>" + '<dl class="stu-dl rs-dl">' + rows + "</dl>" + (rsKind === "inquiry" ? '<div class="stu-note-wrap"><label>가장 고민되는 점</label><div class="stu-note-in" style="white-space:pre-wrap;overflow-y:auto;">' + escapeHtml(r.topic || "") + "</div></div>" : "") + bottom;
   }
   // ── 고정 스케줄 (학생별 확정 스케줄 · 변경 대기 · 누적 기록) ──
   let fxSid = "", fxQ = "", fxBranch = "", fxSortKey = "name", fxTabNow = "ok", fxEdit = false, fxDraft = null, fxData = { fixed: {}, reqs: [] }, fxSeq = 0;
