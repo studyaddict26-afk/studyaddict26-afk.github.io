@@ -7379,6 +7379,12 @@
   .pc-pop .pc-head span { font-size: 0.74rem; color: #7A7F8C; }
   .pc-pop .pc-head button { margin-left: auto; font-family: inherit; font-size: 1.1rem; line-height: 1; background: none; border: 0; cursor: pointer; color: #4B5563; }
   .pc-pop .apc-grade { margin-top: 4px; border-top: 0; padding-top: 0; }
+  /* 팝업 느낌: 고정 스케줄 수정 팝업과 같은 어두운 배경 · 큰 그림자 · 남색 제목줄 */
+  .pc-pop { border: 0; border-radius: 16px; padding: 0 18px 14px; box-shadow: 0 0 0 100vmax rgba(12, 14, 18, 0.5), 0 24px 70px rgba(0, 0, 0, 0.4); animation: fxPopIn .18s ease-out; }
+  .pc-pop .pc-head { position: relative; justify-content: center; align-items: baseline; margin: 0 -18px 14px; padding: 15px 18px; background: #0D2155; color: #fff; }
+  .pc-pop .pc-head b { color: #fff; font-size: 0.92rem; }
+  .pc-pop .pc-head span { color: rgba(255, 255, 255, 0.72); }
+  .pc-pop .pc-head button { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); margin-left: 0; color: #fff; opacity: 0.85; font-size: 1.2rem; }
   .pv-score-btn.need { background: #B03A2E; }
   .pv-score-btn { position: static; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--navy, #0E2255); border: 0; border-radius: 999px; padding: 0 14px; height: 28px; cursor: pointer; }
   .pv-score-btn-old { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--navy, #0E2255); border: 0; border-radius: 999px; padding: 0 14px; height: 28px; cursor: pointer; }
