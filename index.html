@@ -7424,7 +7424,16 @@
   #adminPanelTscore .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   #adminPanelTscore .recv-note-h { margin-top: 10px; }
 
-  #adminPanelVocab .recv-head { grid-template-columns: 1fr; justify-items: center; }
+  #adminPanelVocab .recv-body { padding-top: 10px; }
+  #adminPanelVocab .recv-card > .recv-head { display: flex; justify-content: center; align-items: center; }
+  #adminPanelVocab .recv-body { display: flex; flex-direction: column; }
+  #adminPanelVocab .vq-sect { flex: 1 0 auto; display: flex; flex-direction: column; }
+  #adminPanelVocab .vq-tests, #adminPanelVocab .vq-fill { flex: 1; display: flex; flex-direction: column; }
+  #adminPanelVocab .vq-test { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+  #adminPanelVocab .vq-test .vq-att { margin: auto 0; }
+  #adminPanelVocab .vq-fill > table.vq-g { height: 100%; }
+  #adminPanelVocab .vq-week { flex: 1; }
+  #adminPanelVocab .vq-d { display: flex; flex-direction: column; justify-content: center; }
   #adminPanelVocab .vq-sect { margin: 0 0 18px; }
   #adminPanelVocab .vq-sect > h4 { margin: 0 0 8px; font-size: 0.86rem; display: flex; align-items: center; gap: 8px; }
   #adminPanelVocab .vq-sect > h4 small { font-weight: 600; color: var(--muted, #888); font-size: 0.72rem; }
@@ -7438,11 +7447,18 @@
   #adminPanelVocab .vq-att { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
   #adminPanelVocab .vq-att::-webkit-scrollbar { height: 6px; }
   #adminPanelVocab .vq-att::-webkit-scrollbar-thumb { background: #D5D9E1; border-radius: 3px; }
-  #adminPanelVocab .vq-a { flex: none; width: 104px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: center; background: #fff; }
+  #adminPanelVocab .vq-n { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid currentColor; font-style: normal; font-size: 0.62rem; font-weight: 800; margin-right: 4px; vertical-align: middle; }
+  #adminPanelVocab .vq-boxed { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 8px; }
+  #adminPanelVocab .vq-boxed > h4 { justify-content: center; }
+  #adminPanelVocab .vq-none { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #888; padding: 14px 0; }
+  #adminPanelVocab .vq-nm { font-weight: 800; color: var(--ink); font-size: 0.74rem !important; margin-bottom: 2px; }
+  #adminPanelVocab .vq-tests > .vq-att { margin: auto 0; align-items: stretch; }
+  #adminPanelVocab .vq-a { flex: none; width: 124px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: center; background: #fff; }
   #adminPanelVocab .vq-a span { display: block; font-size: 0.68rem; color: #888; }
   #adminPanelVocab .vq-a b { display: block; font-size: 1.1rem; margin: 2px 0; }
   #adminPanelVocab .vq-a i { font-style: normal; font-size: 0.72rem; font-weight: 800; }
   #adminPanelVocab .vq-a small { display: block; font-size: 0.64rem; color: #999; margin-top: 2px; }
+  #adminPanelVocab .vq-a.nt { width: 150px; background: #F6F4EE; border-color: #E5E3DC; }
   #adminPanelVocab .vq-a.ok { background: #F3FAF5; border-color: #CFE8D8; } #adminPanelVocab .vq-a.ok i { color: #2E7D4F; }
   #adminPanelVocab .vq-a.no { background: #FDF5F4; border-color: #F0D3CF; } #adminPanelVocab .vq-a.no i { color: #B03A2E; }
   #adminPanelVocab table.vq-g { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
@@ -22589,29 +22605,18 @@
   const vqPct = a => Math.round(a.score / a.total * 100), vqOk = a => a.score / a.total >= 0.6;
   function vqSubject(sc) { sc = String(sc); return sc.indexOf("g:") === 0 ? "영어 문법" : /^nf-/.test(sc) ? "국어 비문학" : /^lit-/.test(sc) ? "국어 문학" : "영어 단어"; }
   function vqTime(iso) { const d = new Date(iso); if (isNaN(d)) return ""; const h = d.getHours(); return (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  const vqNo = n => '<em class="vq-n">' + n + "</em>";
   function vqHtml(r) {
     const day = r.day || [], week = r.week || [], gr = r.grammar || [];
-    const groups = {}; day.forEach(a => (groups[a.scope] = groups[a.scope] || []).push(a));
-    let h = '<div class="vq-sect"><h4>이 날 응시한 TEST <small>합격 기준: 정답률 60% 이상</small></h4>';
-    const keys = Object.keys(groups);
-    h += keys.length ? keys.map(k => {
-      const list = groups[k], pass = list.some(vqOk);
-      return '<div class="vq-test"><div class="vq-t">' + escapeHtml(vqSubject(k) + " · " + (list[0].label || k)) + ' <em>' + list[0].total + '문제</em><span class="vq-res ' + (pass ? "ok" : "no") + '">' + (pass ? "오늘 합격" : "아직 합격 못함") + '</span></div><div class="vq-att">' +
-        list.map((a, i) => '<div class="vq-a ' + (vqOk(a) ? "ok" : "no") + '"><span>' + (i + 1) + '번째</span><b>' + vqPct(a) + '%</b><i>' + (vqOk(a) ? "합격" : "탈락") + '</i><small>' + a.score + '/' + a.total + ' · ' + vqTime(a.created_at) + '</small></div>').join("") + '</div></div>';
-    }).join("") : '<div class="recv-empty" style="padding:18px 0">이 날 응시한 TEST가 없어요.</div>';
-    h += "</div>";
-    const gs = {}; gr.forEach(a => (gs[a.scope] = gs[a.scope] || []).push(a));
-    h += '<div class="vq-sect"><h4>영어 문법 응시 기록</h4>';
-    const gk = Object.keys(gs);
-    h += gk.length ? '<table class="vq-g"><tr><th>세트</th><th>응시</th><th>최고 점수</th><th>결과</th></tr>' + gk.map(k => {
-      const l = gs[k], best = Math.max.apply(null, l.map(vqPct)), pass = l.some(vqOk);
-      return "<tr><td>" + escapeHtml(l[0].label || k) + "</td><td>" + l.length + "회</td><td>" + best + '%</td><td><span class="vq-pill ' + (pass ? "ok" : "no") + '">' + (pass ? "합격" : "탈락") + "</span></td></tr>";
-    }).join("") + "</table>" : '<div class="recv-empty" style="padding:14px 0">문법 응시 기록이 없어요.</div>';
-    h += "</div>";
+    const opt = a => /^(g:|nf-|lit-)/.test(String(a.scope));
+    const box = (a, i, plain) => '<div class="vq-a ' + (plain ? "nt" : vqOk(a) ? "ok" : "no") + '"><span class="vq-nm">' + escapeHtml((plain ? ({ "영어 문법": "영문법", "국어 비문학": "비문학", "국어 문학": "문학" })[vqSubject(a.scope)] + " " : "") + (a.label || a.scope)) + '</span><b>' + vqPct(a) + '%</b>' + (plain ? "" : '<i>' + (vqOk(a) ? "합격" : "탈락") + "</i>") + '<small>' + vqNo(i + 1) + " " + vqTime(a.created_at) + "</small></div>";
+    const row = (title, list, plain, empty) => '<div class="vq-sect vq-boxed"><h4>' + title + "</h4>" + (list.length ? '<div class="vq-tests"><div class="vq-att">' + list.map((a, i) => box(a, i, plain)).join("") + "</div></div>" : '<div class="vq-none">' + empty + "</div>") + "</div>";
+    let h = row("금일 학습 현황", day.filter(a => !opt(a)), false, "이 날 응시한 TEST가 없어요.");
+    h += row("비필수 응시 현황", day.filter(opt), true, "이 날 응시한 기록이 없어요.");
     const end = new Date(vqDay + "T00:00:00"), cells = [];
     for (let i = 6; i >= 0; i--) { const d = new Date(end); d.setDate(d.getDate() - i); cells.push(d); }
     const f = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    h += '<div class="vq-sect"><h4>최근 7일 테스트 기록 <small>' + (cells[0].getMonth() + 1) + "/" + cells[0].getDate() + " ~ " + (end.getMonth() + 1) + "/" + end.getDate() + '</small></h4><div class="vq-week">' + cells.map(d => {
+    h += '<div class="vq-sect"><h4>최근 7일 영단어 테스트 기록 <small>' + (cells[0].getMonth() + 1) + "/" + cells[0].getDate() + " ~ " + (end.getMonth() + 1) + "/" + end.getDate() + '</small></h4><div class="vq-week">' + cells.map(d => {
       const l = week.filter(a => a.attempt_date === f(d)), cls = !l.length ? "x" : l.some(vqOk) ? "ok" : "no";
       return '<div class="vq-d ' + cls + '"><span>' + WEEKDAY_LABELS[d.getDay()] + " " + d.getDate() + "</span><b>" + (l.length ? l.length + "회" : "-") + "</b><i>" + (cls === "x" ? "미응시" : cls === "ok" ? "합격" : "탈락") + "</i></div>";
     }).join("") + "</div></div>";
