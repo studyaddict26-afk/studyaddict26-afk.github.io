@@ -7158,6 +7158,18 @@
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: 8px 10px; font-size: 0.8rem; }
   #adminDashboard .admin-side-logout { border-radius: 4px; }
   #adminDashboard .adk-badge { border-radius: 3px; }
+  /* 화면 높이에 맞춰 목차 간격을 줄여, 목차에 스크롤이 생기지 않게 한다 */
+  #adminDashboard .admin-sidebar { padding-top: clamp(14px, 4.5vh, 56px); padding-bottom: clamp(10px, 2vh, 22px); }
+  #adminDashboard .admin-sidebar-top { padding-bottom: clamp(8px, 1.6vh, 20px); margin-bottom: clamp(8px, 1.4vh, 16px); }
+  #adminDashboard .admin-nav { gap: clamp(1px, 0.3vh, 4px); }
+  #adminDashboard .admin-nav-group { gap: clamp(1px, 0.3vh, 4px); margin-top: clamp(2px, 0.7vh, 8px); }
+  #adminDashboard .admin-nav-group-title { padding: clamp(2px, 0.4vh, 4px) 12px; }
+  #adminDashboard .admin-nav-group-items { gap: 1px; }
+  #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
+  #adminDashboard .admin-nav-item.home-item { padding: clamp(6px, 1.2vh, 11px) 12px; }
+  #adminDashboard .admin-nav-item.home-item[data-nav="home"] { margin-top: clamp(8px, 2.2vh, 24px); margin-bottom: clamp(-8px, -0.6vh, -3px); }
+  #adminDashboard .admin-sidebar-bottom { padding-top: clamp(8px, 1.4vh, 16px); }
+  @media (max-height: 700px) { #adminDashboard .admin-nav-item, #adminDashboard .admin-nav-group-items .admin-nav-item { font-size: 0.76rem; } #adminDashboard .admin-nav-group-title { font-size: 0.68rem; } }
   #adminDashboard .admin-page-head { display: block; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E2E5EC; }
   #adminDashboard .admin-page-ico, #adminDashboard .admin-page-head .split { display: none; }
   #adminDashboard .admin-page-head h2 { font-size: 1.22rem; margin: 0; color: #17181A; }
@@ -7193,10 +7205,10 @@
   .stu-list { flex: 1; overflow-y: auto; }
   .stu-left { background: none; border: 0; border-radius: 0; overflow: visible; }
   .stu-lbox { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: visible; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-  .stu-tabs { height: 38px; box-sizing: border-box; }
-  .stu-tabs button { padding: 0 18px; }
-  .stu-seg { display: flex; gap: 4px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 10px; flex: none; height: 38px; box-sizing: border-box; }
-  .stu-seg button { flex: 1; font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--ink-soft); background: none; border: none; border-radius: 8px; padding: 0; cursor: pointer; }
+  .stu-tabs { height: 28px; box-sizing: border-box; margin-bottom: 8px; }
+  .stu-right .stu-tabs button { padding: 0 14px; font-size: 0.72rem; line-height: 1; height: 28px; }
+  .stu-seg { display: flex; gap: 4px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 8px; flex: none; height: 28px; box-sizing: border-box; }
+  .stu-seg button { flex: 1; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: var(--ink-soft); background: none; border: none; border-radius: 8px; padding: 0; cursor: pointer; }
   .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
   .stu-cum-col { display: none; }
   .stu-lbox.cum .stu-cum-col { display: block; }
@@ -7211,12 +7223,12 @@
   .stu-dd-btn i { font-style: normal; font-size: 0.7rem; color: var(--ink-soft); }
   .stu-dd-btn.on { background: #0D2155; border-color: #0D2155; color: #fff; }
   .stu-dd-btn.on i { color: #fff; }
-  .stu-dd-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 150px; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(23,24,26,0.14); padding: 6px; }
+  .stu-dd-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; box-sizing: border-box; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(23,24,26,0.14); padding: 6px; }
   .stu-dd-menu[hidden] { display: none; }
-  .stu-dd-menu button { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ink); background: none; border: 0; border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+  .stu-dd-menu button { display: block; width: 100%; text-align: left; white-space: nowrap; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: var(--ink); background: none; border: 0; border-radius: 6px; padding: 7px 9px; cursor: pointer; }
   .stu-dd-menu button:hover { background: #F4F2EC; }
   .stu-dd-menu button.on { background: #EEF1F8; color: #0D2155; }
-  .stu-dd-sep { margin: 6px 10px 2px; padding-top: 8px; border-top: 1px solid #E4E1D8; font-size: 0.7rem; font-weight: 800; color: var(--ink-soft); }
+  .stu-dd-sep { margin: 6px 6px 2px; padding-top: 8px; border-top: 1px solid #E4E1D8; white-space: nowrap; font-size: 0.64rem; font-weight: 800; color: var(--ink-soft); }
   .stu-sort { display: flex; gap: 4px; }
   .stu-sort button { font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1px solid #D5D9E1; border-radius: 999px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
   .stu-sort button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
@@ -7231,22 +7243,22 @@
   .stu-tabs button { background: #0D2155; border-color: #0D2155; color: #fff; }
   .stu-tabs button:hover { background: #16306F; }
   .stu-tabs button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
-  .stu-badge { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: #B03A2E; color: #fff; font-size: 0.7rem; line-height: 18px; text-align: center; }
+  .stu-badge { display: inline-block; min-width: 15px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: #B03A2E; color: #fff; font-size: 0.62rem; line-height: 15px; text-align: center; }
   .stu-right { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; }
-  .stu-box { flex: 1; overflow-y: auto; padding: 22px 24px 26px; }
-  .stu-h { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: var(--ink); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .stu-box { flex: 1; overflow-y: auto; padding: 16px 18px 16px; }
+  .stu-h { margin: 0 0 8px; font-size: 0.92rem; font-weight: 800; color: var(--ink); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
   /* 학생 정보 표: 라벨 칸(베이지) + 값 칸(흰색), 줄바꿈 없이 한 줄 */
   .stu-dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); border-top: 1px solid #E4E1D8; border-left: 1px solid #E4E1D8; border-radius: 4px; }
   .stu-kv { display: contents; }
-  .stu-kv dt, .stu-kv dd { margin: 0; display: flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 5px 9px; border-right: 1px solid #E4E1D8; border-bottom: 1px solid #E4E1D8; font-size: 0.78rem; white-space: nowrap; min-width: 0; }
+  .stu-kv dt, .stu-kv dd { margin: 0; display: flex; align-items: center; min-height: 28px; box-sizing: border-box; padding: 2px 8px; border-right: 1px solid #E4E1D8; border-bottom: 1px solid #E4E1D8; font-size: 0.68rem; white-space: nowrap; min-width: 0; }
   .stu-kv dt { background: #F5F2EA; color: #6B6E78; font-weight: 800; }
   .stu-kv dd { font-weight: 800; color: var(--ink); overflow: hidden; }
   .stu-kv dd > * { min-width: 0; }
-  .stu-kv dd .adk-branch, .stu-kv dd .adk-seat, .stu-kv dd .adk-start { width: 100%; box-sizing: border-box; font-size: 0.78rem; font-weight: 700; padding: 4px 6px; }
+  .stu-kv dd .adk-branch, .stu-kv dd .adk-seat, .stu-kv dd .adk-start { width: 100%; box-sizing: border-box; font-size: 0.68rem; font-weight: 700; padding: 2px 5px; }
   .stu-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .stu-h-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .stu-h-name .stu-in { font-size: 1rem; width: 180px; }
-  .stu-edit-btn, .stu-save-btn, .stu-cancel-btn { font-family: inherit; font-size: 0.8rem; font-weight: 800; border-radius: 999px; padding: 7px 16px; cursor: pointer; white-space: nowrap; }
+  .stu-h-name .stu-in { font-size: 0.9rem; width: 150px; }
+  .stu-edit-btn, .stu-save-btn, .stu-cancel-btn { font-family: inherit; font-size: 0.66rem; font-weight: 800; border-radius: 999px; padding: 3px 11px; cursor: pointer; white-space: nowrap; }
   .stu-edit-btn, .stu-cancel-btn { background: #fff; color: var(--ink); border: 1px solid #D5D9E1; }
   .stu-save-btn { background: #0D2155; color: #fff; border: 1px solid #0D2155; }
   .stu-modal-ov { position: fixed; inset: 0; z-index: 10050; background: rgba(23,24,26,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -7260,17 +7272,19 @@
   .stu-edit-btns { display: flex; gap: 6px; }
   .stu-ro { background: #FAF9F5; overflow-y: auto; white-space: pre-wrap; }
   #stuPaneDetail { height: 100%; display: flex; flex-direction: column; }
-  .stu-in { font-family: inherit; font-size: 0.78rem; font-weight: 700; width: 100%; box-sizing: border-box; padding: 4px 6px; border: 1px solid #D5D9E1; border-radius: 6px; color: var(--ink); }
-  .stu-note-wrap { margin-top: 12px; flex: 1; min-height: 70px; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+  .stu-in { font-family: inherit; font-size: 0.68rem; font-weight: 700; width: 100%; box-sizing: border-box; padding: 2px 5px; border: 1px solid #D5D9E1; border-radius: 6px; color: var(--ink); }
+  .stu-note-wrap { margin-top: 8px; flex: 1; min-height: 52px; display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; }
   .stu-note-wrap label { color: var(--ink-soft); font-weight: 700; }
-  .stu-note-in { font-family: inherit; font-size: 0.86rem; line-height: 1.5; flex: 1; min-height: 52px; resize: none; padding: 10px 12px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
+  .stu-note-in { font-family: inherit; font-size: 0.72rem; line-height: 1.45; flex: 1; min-height: 34px; resize: none; padding: 6px 9px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
   .stu-actions.stu-bottom { display: grid; }
-  .stu-actions.stu-bottom button { width: 100%; padding: 12px 0; }
-  .stu-bottom { margin-top: 0; padding-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .stu-bottom button { font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 12px 0; border-radius: 10px; cursor: pointer; background: #fff; border: 1px solid #D5D9E1; color: var(--ink); }
-  .stu-bottom button:hover { background: #F7F5F0; }
-  .stu-bottom .admin-delete-btn { color: #B03A2E; border-color: #E3B4AD; }
-  .stu-bottom .admin-delete-btn:hover { background: #FBEFED; }
+  .stu-actions.stu-bottom2 { grid-template-columns: repeat(2, 1fr); margin-top: auto; }
+  #adminDashboard .stu-actions.stu-bottom button { color: #fff; text-decoration: none; }
+  .stu-actions.stu-bottom button { width: 100%; padding: 3px 0; font-size: 0.68rem; line-height: 1.5; color: #fff; }
+  .stu-bottom { margin-top: 0; padding-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stu-bottom button { font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 12px 0; border-radius: 8px; cursor: pointer; background: #0D2155; border: 1px solid #0D2155; color: #fff; }
+  .stu-bottom button:hover { background: #16306F; }
+  .stu-bottom .admin-delete-btn { background: #B03A2E; border-color: #B03A2E; color: #fff; }
+  .stu-bottom .admin-delete-btn:hover { background: #962F25; }
   .stu-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .stu-note { margin: 0 0 12px; font-size: 0.8rem; color: var(--ink-soft); }
   .stu-pend-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
@@ -22032,8 +22046,8 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", active: "등록중", disabled: "이용 정지", withdrawn: "탈퇴" };
-    document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? "학습관 · " + stuBranch : "학습관";
-    document.querySelector("#stuDdSort .stu-dd-btn span").textContent = stuSortKey === "name" ? "정렬 기준" : "정렬 · " + sortLabel[stuSortKey];
+    document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? stuBranch : "학습관";
+    document.querySelector("#stuDdSort .stu-dd-btn span").textContent = stuSortKey === "name" ? "정렬 기준" : sortLabel[stuSortKey];
     document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch);
     document.querySelector("#stuDdSort .stu-dd-btn").classList.toggle("on", stuSortKey !== "name");
     document.querySelector(".stu-lbox").classList.toggle("cum", stuTab === "cum");
@@ -22068,7 +22082,7 @@
       det.innerHTML = '<h3 class="stu-h">' + escapeHtml(s.name || s.id) + ' <span class="admin-status-pill status-대기">승인 대기</span></h3>'
         + '<dl class="stu-dl">' + row("가입일", created) + row("아이디", escapeHtml(s.id)) + row("성별", stuGender(s.gender)) + row("생년월일", escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")") + row("학교", escapeHtml(s.school || "-")) + row("학년", escapeHtml(s.grade || "-")) + "</dl>"
         + '<p class="stu-note" style="margin-top:16px;">직접 가입한 학생은 승인해야 로그인할 수 있어요. 거절하면 계정이 삭제돼요.</p>'
-        + '<div class="stu-actions"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절</button></div>';
+        + '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절하기</button></div>';
     }
     else {
       const sid = q(s), disabled = s.status === "disabled", resetReq = adminResetReqs["student:" + s.id];
