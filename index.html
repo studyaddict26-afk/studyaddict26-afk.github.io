@@ -7214,9 +7214,9 @@
   .stu-lbox.cum .stu-cum-col { display: block; }
   .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: repeat(6, 1fr); }
   .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
-  .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 4px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
+  .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
   .stu-dd { position: relative; flex: none; }
-  .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 4px 9px; cursor: pointer; white-space: nowrap; }
+  .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 9px; cursor: pointer; white-space: nowrap; }
   #stuDdBranch .stu-dd-btn { width: 90px; }
   #stuDdStatus .stu-dd-btn { width: 84px; }
   #stuDdSort .stu-dd-btn { width: 84px; }
@@ -7270,6 +7270,9 @@
   @media (max-width: 640px) { .stu-modal-sub { white-space: normal; } }
   .stu-modal textarea, .stu-modal-reason { width: 100%; box-sizing: border-box; min-height: 110px; font-family: inherit; font-size: 0.9rem; line-height: 1.55; padding: 11px 13px; border: 1px solid #D5D9E1; border-radius: 10px; color: var(--ink); resize: vertical; }
   .stu-modal-reason { background: #FAF9F5; white-space: pre-wrap; resize: none; }
+  .stu-modal-in { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.9rem; padding: 10px 13px; border: 1px solid #D5D9E1; border-radius: 10px; color: var(--ink); }
+  .stu-modal-msg { white-space: pre-wrap; font-size: 0.86rem; line-height: 1.6; color: var(--ink); }
+  .stu-save-btn.danger { background: #B03A2E; border-color: #B03A2E; }
   .stu-modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
   .stu-edit-btns { display: flex; gap: 6px; }
   .stu-ro { background: #FAF9F5; overflow-y: auto; white-space: pre-wrap; }
@@ -7291,6 +7294,10 @@
   .stu-note { margin: 0 0 12px; font-size: 0.8rem; color: var(--ink-soft); }
   .stu-pend-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
   .stu-pend-row span { display: block; margin-top: 2px; font-size: 0.76rem; color: var(--ink-soft); }
+  #stuPaneAdd { height: 100%; }
+  .stu-actions.stu-bottom1 { grid-template-columns: 1fr; margin-top: auto; }
+  .stu-addform { height: 100%; display: flex; flex-direction: column; }
+  .stu-addform input[type=text].stu-in, .stu-addform input[type=tel].stu-in, .stu-addform input[type=date].stu-in, .stu-addform select.stu-in { margin: 0; }
   .stu-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
   .stu-f { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
   .stu-f input[type=text] { font-family: inherit; font-size: 0.88rem; padding: 9px 11px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
@@ -12700,32 +12707,29 @@
               </div>
               <div class="stu-box">
                 <div id="stuPaneDetail"></div>
-                                <div id="stuPaneAdd" style="display:none;">
-                  <h3 class="stu-h">학생 계정 등록하기</h3>
-                  <form id="studentAddForm" onsubmit="submitStudentAdd(event)" class="stu-form">
-                    <label class="stu-f"><span>학생 이름</span><input type="text" id="stu-name" required></label>
-                    <label class="stu-f"><span>생년월일</span><input type="text" id="stu-birth" placeholder="예: 2008-05-14" required></label>
-                    <label class="stu-f"><span>학교 (성인은 N수)</span><input type="text" id="stu-school" required></label>
-                    <label class="stu-f"><span>학년</span><input type="text" id="stu-grade" placeholder="예: 고2" required></label>
-                    <div class="stu-f"><span>성별</span>
-                      <div class="stu-gender-toggle">
-                        <label class="stu-gender-opt"><input type="radio" name="stu-gender" value="male" required> 남</label>
-                        <label class="stu-gender-opt"><input type="radio" name="stu-gender" value="female"> 여</label>
-                      </div>
-                    </div>
-                    <div class="stu-f"><span>관 유형</span>
-                      <div class="stu-gender-toggle">
-                        <label class="stu-gender-opt"><input type="radio" name="stu-branch" value="하이엔드관" required> 하이엔드관</label>
-                        <label class="stu-gender-opt"><input type="radio" name="stu-branch" value="N수관"> N수관</label>
-                      </div>
-                    </div>
-                    <label class="stu-f"><span>학생 연락처</span><input type="text" id="stu-phone" placeholder="010-0000-0000"></label>
-                    <label class="stu-f"><span>학부모 연락처</span><input type="text" id="stu-pphone" placeholder="010-0000-0000"></label>
-                    <label class="stu-f"><span>아이디</span><input type="text" id="stu-id" required></label>
-                    <label class="stu-f"><span>비밀번호</span><input type="text" id="stu-pw" required></label>
-                    <div class="stu-form-actions"><button type="submit" class="apply-submit-btn">+ 계정 추가</button></div>
+                <div id="stuPaneAdd" style="display:none;">
+                  <form id="studentAddForm" onsubmit="submitStudentAdd(event)" class="stu-addform">
+                    <h3 class="stu-h"><span class="stu-h-name"><input type="text" class="stu-in" id="stu-name" placeholder="이름" required></span></h3>
+                    <dl class="stu-dl">
+                      <div class="stu-kv"><dt>등록일</dt><dd><span id="stu-today">-</span></dd></div>
+                      <div class="stu-kv"><dt>아이디</dt><dd><input type="text" class="stu-in" id="stu-id" required autocomplete="off"></dd></div>
+                      <div class="stu-kv"><dt>성별</dt><dd><select class="stu-in" id="stu-gender" required><option value="">선택</option><option value="male">남</option><option value="female">여</option></select></dd></div>
+                      <div class="stu-kv"><dt>생년월일</dt><dd><input type="text" class="stu-in" id="stu-birth" placeholder="2008-05-14" required></dd></div>
+                      <div class="stu-kv"><dt>학교</dt><dd><input type="text" class="stu-in" id="stu-school" placeholder="성인은 N수" required></dd></div>
+                      <div class="stu-kv"><dt>학년</dt><dd><input type="text" class="stu-in" id="stu-grade" placeholder="고2" required></dd></div>
+                      <div class="stu-kv"><dt>관</dt><dd><select class="stu-in" id="stu-branch" required><option value="">선택</option><option value="하이엔드관">하이엔드관</option><option value="N수관">N수관</option></select></dd></div>
+                      <div class="stu-kv"><dt>좌석</dt><dd><input type="text" class="stu-in" id="stu-seat" placeholder="-"></dd></div>
+                      <div class="stu-kv"><dt>학생 연락처</dt><dd><input type="tel" class="stu-in" id="stu-phone" placeholder="010-0000-0000"></dd></div>
+                      <div class="stu-kv"><dt>학부모 연락처</dt><dd><input type="tel" class="stu-in" id="stu-pphone" placeholder="010-0000-0000"></dd></div>
+                      <div class="stu-kv"><dt>HOLO 등록일</dt><dd><input type="date" class="stu-in" id="stu-start"></dd></div>
+                      <div class="stu-kv"><dt>비밀번호</dt><dd><input type="text" class="stu-in" id="stu-pw" required autocomplete="off"></dd></div>
+                    </dl>
+                    <div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" id="stu-note" placeholder="특이사항을 적어 두세요"></textarea></div>
+                    <div class="stu-note-wrap"><label>성적</label><textarea class="stu-note-in" id="stu-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)"></textarea></div>
+                    <div class="apply-status-msg" id="studentAddMsg" style="margin-top:6px;"></div>
+                    <div class="stu-actions stu-bottom stu-bottom1"><button type="submit">+ 계정 추가</button></div>
                   </form>
-                  <div class="apply-status-msg" id="studentAddMsg" style="margin-top:10px;"></div>
+                </div>
                 </div>
               </div>
             </section>
@@ -21874,14 +21878,20 @@
   }
   // 관리자: 임시 비밀번호로 재설정 — 학생이 이미 로그인해 둔 기기도 바로 로그아웃된다
   function resetStudentPassword(id) {
-    const pw = prompt("'" + id + "' 학생의 새 임시 비밀번호를 입력하세요 (4자 이상).\n학생에게 알려주고, 로그인 후 마이페이지에서 바꾸도록 안내해 주세요.");
-    if (pw === null) return;
-    if (pw.length < 4) { alert("비밀번호는 4자 이상이어야 해요."); return; }
-    adminAuthPost({ action: "admin_auth_set", role: "student", id: id, pw: pw }).then(r => {
-      if (!r || !r.ok) { alert((r && r.error) || "재설정하지 못했어요."); return; }
-      alert("비밀번호를 재설정했어요. 학생의 기존 로그인은 모두 끊겼어요.");
-      loadResetRequests();
-    }).catch(() => alert("재설정 중 오류가 발생했어요."));
+    const st = (adminAllStudents || []).find(x => x.id === id);
+    const ov = stuModal('<h4>비밀번호 재설정</h4><p class="stu-modal-sub">' + escapeHtml((st && st.name) || id) + ' 학생의 새 임시 비밀번호를 입력하세요 (4자 이상). 학생에게 알려주고, 로그인 후 마이페이지에서 바꾸도록 안내해 주세요.</p>'
+      + '<input type="text" id="stuPwIn" class="stu-modal-in" placeholder="새 임시 비밀번호" autocomplete="off"><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="stuPwGo">재설정하기</button></div>');
+    const inp = ov.querySelector("#stuPwIn"); inp.focus();
+    const go = () => {
+      const pw = inp.value;
+      if (pw.length < 4) { showToast("비밀번호는 4자 이상이어야 해요"); inp.focus(); return; }
+      adminAuthPost({ action: "admin_auth_set", role: "student", id: id, pw: pw }).then(r => {
+        if (!r || !r.ok) { showToast((r && r.error) || "재설정하지 못했어요"); return; }
+        stuModalClose(); showToast("비밀번호를 재설정했어요. 기존 로그인은 모두 끊겼어요"); loadResetRequests();
+      }).catch(() => showToast("재설정 중 오류가 발생했어요"));
+    };
+    ov.querySelector("#stuPwGo").onclick = go;
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
   }
   // 관리자: 이용 중지 / 다시 이용 — 기록은 그대로 두고 로그인만 막거나 푼다
   function setStudentActive(id, active) {
@@ -21961,7 +21971,7 @@
       ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(stuBranch, o[0], o[1], "stuBranchBy")).join("")
       : which === "status"
       ? [["", "전체 상태"], ["active", "등록중"], ["disabled", "이용 정지"], ["withdrawn", "탈퇴"]].map(o => opt(stuStatusF, o[0], o[1], "stuStatusBy")).join("")
-      : [["name", "이름"], ["school", "학교"], ["grade", "학년"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("");
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("");
     m.hidden = false;
   }
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest(".stu-dd")) stuDdClose(); });
@@ -22010,9 +22020,13 @@
     const s = adminAllStudents.find(x => x.id === id); if (!s) return;
     const at = s.disabledAt && s.disabledAt.toDate ? s.disabledAt.toDate().toISOString().slice(0, 10) : "";
     const ov = stuModal('<h4>이용 중지 사유</h4><p class="stu-modal-sub">' + escapeHtml(s.name || id) + (at ? " · 중지일 " + at : "") + '</p>'
-      + '<div class="stu-modal-reason">' + (escapeHtml(s.disabledReason || "") || "적어 둔 사유가 없어요.") + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="stuResumeGo">이용 중지 해제하기</button></div>');
+      + '<div class="stu-modal-reason">' + (escapeHtml(s.disabledReason || "") || (s.disabledAt ? "적어 둔 사유가 없어요." : "사유를 적는 기능이 생기기 전에 중지된 계정이라 기록된 사유가 없어요.")) + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="stuResumeGo">이용 중지 해제하기</button></div>');
     ov.querySelector("#stuResumeGo").onclick = () => {
-      if (!confirm("'" + (s.name || id) + "' 학생의 이용 중지를 해제할까요?")) return;
+      stuConfirm("'" + (s.name || id) + "' 학생의 이용 중지를 해제할까요?", "해제하기", () => stuResumeDo(id));
+    };
+  }
+  function stuResumeDo(id) {
+    {
       adminAuthPost({ action: "admin_auth_set", role: "student", id: id, status: "approved" }).then(r => {
         if (!r || !r.ok) { showToast((r && r.error) || "해제하지 못했어요"); return; }
         const D = firebase.firestore.FieldValue.delete();
@@ -22036,20 +22050,20 @@
       .catch(() => showToast("저장하지 못했어요"));
   }
   function stuSetTab(t) { stuEdit = false; stuTab = t; if (t !== "cum") stuStatusF = ""; stuDdClose(); stuSel = ""; stuMode = "detail"; renderStudents(); }
-  function stuSetMode(m) { stuMode = stuMode === m ? "detail" : m; renderStudents(); }
+  function stuSetMode(m) { stuMode = stuMode === m ? "detail" : m; if (stuMode === "add") { const t = document.getElementById("stu-today"); if (t) t.textContent = new Date().toISOString().slice(0, 10); } renderStudents(); }
   function stuSelect(id) { stuEdit = false; stuSel = id; stuMode = "detail"; renderStudents(); }
   function renderStudents() {
     const listEl = document.getElementById("stuList");
     if (!listEl) return;
     const pending = adminAllStudents.filter(s => s.status === "pending");
     const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
-    const inTab = s => stuTab === "cum" ? s.status !== "pending" : (s.status === "pending") === (stuTab === "pending");
+    const inTab = s => stuTab === "cum" ? s.status !== "pending" : stuTab === "pending" ? s.status === "pending" : (s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn");
     const pool = stuTab === "cum" ? adminAllStudents.concat(adminWithdrawn) : adminAllStudents;
     const reg = pool.filter(s => inTab(s) && (!stuBranch || s.branch === stuBranch) && (stuTab !== "cum" || !stuStatusF || stuStatus(s) === stuStatusF) && (!kq || (nm(s) + " " + (s.school || "") + " " + (s.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
-      const c = stuSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : stuSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      const sk = x => String(adkSeats[x.id] || ""); const c = stuSortKey === "seat" ? (sk(a) ? 0 : 1) - (sk(b) ? 0 : 1) || sk(a).localeCompare(sk(b), "ko", { numeric: true }) : stuSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : stuSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
       return c || nm(a).localeCompare(nm(b), "ko");
     });
-    const sortLabel = { name: "이름", school: "학교", grade: "학년" };
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
     document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? stuBranch : "학습관";
     document.querySelector("#stuDdSort .stu-dd-btn span").textContent = stuSortKey === "name" ? "정렬 기준" : sortLabel[stuSortKey];
     document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch);
@@ -22148,10 +22162,8 @@
     const school = document.getElementById("stu-school").value.trim();
     const name = document.getElementById("stu-name").value.trim();
     const birth = document.getElementById("stu-birth").value.trim();
-    const genderInput = document.querySelector('input[name="stu-gender"]:checked');
-    const gender = genderInput ? genderInput.value : "";
-    const branchInput = document.querySelector('input[name="stu-branch"]:checked');
-    const branch = branchInput ? branchInput.value : "";
+    const gender = document.getElementById("stu-gender").value;
+    const branch = document.getElementById("stu-branch").value;
     const grade = document.getElementById("stu-grade").value.trim();
     if (!id || !pw || !school || !name || !birth || !gender || !branch || !grade) return;
     db.collection("students").doc(id).get().then(doc => {
@@ -22171,8 +22183,14 @@
         school: school, name: name, birth: birth, gender: gender,
         branch: branch, grade: grade,
         phone: document.getElementById("stu-phone").value.trim(), parentPhone: document.getElementById("stu-pphone").value.trim(),
+        startDate: document.getElementById("stu-start").value || firebase.firestore.FieldValue.delete(),
+        note: document.getElementById("stu-note").value.trim(), grades: document.getElementById("stu-grades").value.trim(),
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
+      }).then(() => {
+        const seat = document.getElementById("stu-seat").value.trim();
+        if (!seat) return;
+        return adminAuthPost({ action: "admin_desk_seat_set", studentId: id, seat: seat }).then(r => { if (r && r.ok) adkSeats[id] = seat; else showToast((r && r.error) || "좌석을 저장하지 못했어요"); });
       }).then(() => {
         document.getElementById("studentAddForm").reset();
         msg.textContent = "";
@@ -22185,14 +22203,20 @@
       msg.className = "apply-status-msg error";
     });
   }
+  function stuConfirm(msg, okLabel, onOk, danger) {
+    const ov = stuModal('<h4>' + (danger ? "삭제 확인" : "확인") + '</h4><div class="stu-modal-msg">' + escapeHtml(msg) + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn' + (danger ? " danger" : "") + '" id="stuCfGo">' + okLabel + '</button></div>');
+    ov.querySelector("#stuCfGo").onclick = () => { stuModalClose(); onOk(); };
+  }
   function deleteStudent(id, keep) {
+    stuConfirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.\n학생 정보(이름 · 학교 · 연락처 등)는 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.", keep ? "등록 삭제하기" : "삭제하기", () => deleteStudentDo(id, keep), true);
+  }
+  function deleteStudentDo(id, keep) {
     if (stuSel === id) stuSel = "";
-    if (!confirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.\n학생 정보(이름 · 학교 · 연락처 등)는 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.")) return;
     adminAuthPost({ action: "admin_auth_delete", role: "student", id: id }).catch(err => console.error(err));
     if (keep) db.collection("students").doc(id).update({ status: "withdrawn", withdrawnAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(err => console.error(err));
     else db.collection("students").doc(id).delete().catch(err => console.error(err));
     // 기록 삭제는 관리자 확인 정보(idToken)가 있어야 서버가 받아 준다
-    adminAuthPost({ action: "delete_history", studentId: id }).then(r => { if (!r || !r.ok) alert("계정은 삭제했지만 학생 기록을 지우지 못했어요. 잠시 후 다시 시도해 주세요."); }).catch(err => console.error(err));
+    adminAuthPost({ action: "delete_history", studentId: id }).then(r => { if (!r || !r.ok) showToast("계정은 삭제했지만 학생 기록을 지우지 못했어요. 잠시 후 다시 시도해 주세요."); }).catch(err => console.error(err));
   }
 
   // ── 홈 화면 — 전달 사항 ──
