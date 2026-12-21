@@ -7498,9 +7498,17 @@
   #fxBox > .stu-empty { margin: auto; }
   .fx-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-top: 12px; }
   .fx-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 6px; }
-  .fx-scroll:has(> .fx-fill) { overflow: hidden; padding-bottom: 4px; box-sizing: border-box; }
-  .fx-fill { height: 100%; grid-template-rows: 1fr 1fr; margin: 0 !important; }
-  .fx-fill .sfc { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .fx-scroll:has(> .fx-fill) { padding-bottom: 4px; box-sizing: border-box; }
+  .fx-scroll:has(> .fx-fill) > .fx-fill { height: 100%; }
+  .fx-ack { position: fixed; inset: 0; z-index: 400; background: rgba(12, 14, 18, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .fx-ack-card { width: min(420px, 100%); background: #fff; border-radius: 16px; padding: 26px 26px 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4); text-align: center; }
+  .fx-ack-t { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .fx-ack-card p { font-size: 0.8rem; line-height: 1.6; color: #555; margin: 0 0 16px; }
+  .fx-ack-ck { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; margin-bottom: 18px; cursor: pointer; }
+  .fx-when { font-size: 0.72rem; font-weight: 600; color: #8A8F99; }
+  .fx-cmp + .fx-cmp { border-top: 1px solid #E8E6DE; padding-top: 14px; }
+  .fx-fill { grid-template-rows: repeat(2, minmax(min-content, 1fr)); min-height: 100%; margin: 0 !important; }
+  .fx-fill .sfc { min-height: 0; }
   .fx-fill .sfc ul { flex: 1; justify-content: center; }
   .fx-fill .sfc-msg { flex: 1; justify-content: center; padding-top: 0; }
   .fx-days .sfc { border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 14px; background: #fff; }
@@ -22950,8 +22958,9 @@
     const sid = st.id, qid = escapeHtml(sid).replace(/'/g, "&#39;");
     const head = btn => '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(st.name || sid) + "</span>" + (btn || "") + "</h3>";
     const reqs = fxData.reqs.filter(r => r.student_id === sid);
+    const pendReq = fxTabNow === "pend" ? reqs.filter(x => x.status === "pending")[0] : null;
     const WD = [1, 2, 3, 4, 5, 6];
-    const wrap = (inner, bottom) => head(fxTabNow === "ok" ? '<button type="button" class="stu-edit-btn" onclick="fxEditStart()">수정하기</button>' : "") + '<div class="fx-scroll">' + inner + "</div>" + (bottom || "");
+    const wrap = (inner, bottom) => head(fxTabNow === "ok" ? '<button type="button" class="stu-edit-btn" onclick="fxEditStart()">수정하기</button>' : pendReq ? '<span class="fx-when">' + (Number(pendReq.is_first) ? "처음 제출" : "변경 요청") + " " + fxDate(pendReq.created_at) + "</span>" : "") + '<div class="fx-scroll">' + inner + "</div>" + (bottom || "");
     if (fxTabNow === "ok") {
       box.innerHTML = wrap('<div class="fx-days fx-fill">' + WD.map(wd => fxCard(SCHED_WD[wd] + "요일", fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "")).join("") + '</div>');
       return;
@@ -22960,11 +22969,8 @@
       const r = reqs.filter(x => x.status === "pending")[0];
       if (!r) { box.innerHTML = wrap('<div class="stu-empty">대기 중인 변경 요청이 없어요.</div>'); return; }
       const chg = WD.filter(wd => fxShape(fxReqDayOf(r, wd)) !== fxShape(fxDayOf(fxCur(sid, wd))) || fxReqWhy(r, wd));
-      const same = WD.filter(wd => chg.indexOf(wd) < 0);
-      box.innerHTML = wrap('<div class="fx-rh">' + (Number(r.is_first) ? "처음 제출" : "변경 요청") + '<span class="d">' + fxDate(r.created_at) + "</span></div>" +
-        chg.map(wd => '<div class="fx-cmp"><div class="fx-dh">' + SCHED_WD[wd] + '요일</div><div class="fx-pair">' + fxCard("원래 스케줄", fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "") + fxCard("수정 요청한 스케줄", fxReqDayOf(r, wd), fxReqWhy(r, wd), "sfpk-new") + "</div></div>").join("") +
-        (same.length ? '<p class="fx-meta">변경 없음: ' + same.map(wd => SCHED_WD[wd]).join(" · ") + "</p>" : "") +
-        (r.reason ? '<p class="fx-meta"><b>사유</b> ' + escapeHtml(r.reason) + "</p>" : ""),
+      box.innerHTML = wrap(
+        chg.map(wd => '<div class="fx-cmp"><div class="fx-dh">' + SCHED_WD[wd] + '요일</div><div class="fx-pair">' + fxCard("원래 스케줄", fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "") + fxCard("수정 요청한 스케줄", fxReqDayOf(r, wd), fxReqWhy(r, wd), "sfpk-new") + "</div></div>").join(""),
         '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="fxDecide(' + Number(r.id) + ", \'approved\')\">승인하기</button><button type=\"button\" class=\"admin-delete-btn\" onclick=\"fxDecide(" + Number(r.id) + ", \'rejected\')\">반려하기</button></div>");
       return;
     }
@@ -23065,7 +23071,19 @@
   function fxDecide(id, decision) {
     let note = "";
     if (decision === "rejected") { note = prompt("반려 사유를 적어 주세요. (학생 화면에 보여요)", ""); if (note === null) return; }
-    else if (!confirm("승인할까요? 승인하면 학생의 확정 고정 스케줄에 바로 반영돼요.")) return;
+    else { fxAckOpen(id); return; }
+    fxDecideGo(id, decision, note);
+  }
+  function fxAckOpen(id) {
+    fxAckClose();
+    const ov = document.createElement("div"); ov.id = "fxAck"; ov.className = "fx-ack";
+    ov.innerHTML = '<div class="fx-ack-card"><div class="fx-ack-t">증빙 자료를 확인하셨나요?</div><p>외출 사유와 입퇴실 사유에 필요한 증빙 자료를 확인한 뒤 승인해 주세요.<br>승인하면 학생의 확정 고정 스케줄에 바로 반영돼요.</p>' +
+      '<label class="fx-ack-ck"><input type="checkbox" id="fxAckCk" onchange="document.getElementById(\'fxAckGo\').disabled = !this.checked"><span>확인했어요.</span></label>' +
+      '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" id="fxAckGo" disabled onclick="fxAckClose(); fxDecideGo(' + Number(id) + ', \'approved\', \'\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="fxAckClose()">취소</button></div></div>';
+    document.body.appendChild(ov);
+  }
+  function fxAckClose() { const o = document.getElementById("fxAck"); if (o) o.remove(); }
+  function fxDecideGo(id, decision, note) {
     adminAuthPost({ action: "admin_desk_sched_decide", id: id, decision: decision, note: note, finalText: "" }).then(r => {
       if (!r || !r.ok) { showToast((r && r.error) || "처리하지 못했어요."); return; }
       showToast(decision === "approved" ? "승인했어요" : "반려했어요"); fxLoad(); if (typeof adkTick === "function") adkTick();
