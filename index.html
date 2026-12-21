@@ -2931,6 +2931,16 @@
   }
   #slSignupPane .ss-radio-group .ss-radio-opt { padding-top: 7px; padding-bottom: 7px; font-size: 0.78rem; }
   #slSignupPane .apply-submit-btn { padding-top: 9px; padding-bottom: 9px; }
+  #slSignupPane .apply-field { margin-bottom: 7px; }
+  #slSignupPane .apply-field label { margin-bottom: 3px; font-size: 0.76rem; }
+  #slSignupPane .apply-field input, #slSignupPane .apply-field select { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }
+  #slSignupPane .ss-radio-group .ss-radio-opt { padding-top: 4px; padding-bottom: 4px; font-size: 0.78rem; }
+  #slSignupPane .apply-submit-btn { padding-top: 8px; padding-bottom: 8px; }
+  #slSignupCredPane .apply-field { margin-bottom: 8px; }
+  #slSignupCredPane .apply-field label { margin-bottom: 3px; font-size: 0.76rem; }
+  #slSignupCredPane .apply-field input { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }
+  #slSignupCredPane .sl-pw-toggle svg { width: 16px; height: 16px; }
+  #slSignupCredPane .apply-submit-btn { padding-top: 8px; padding-bottom: 8px; }
   .sl-switch-link { margin-top: 14px; font-size: 0.78rem; }
   .sl-switch-link a { color: var(--green-deep); font-weight: 700; text-decoration: none; }
   .sl-switch-link a:hover { text-decoration: underline; }
@@ -7197,9 +7207,9 @@
   #adminPanelStudents .admin-page-head > div { width: 100%; }
   .stu-title { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
   .stu-title-ico svg { width: 24px; height: 24px; display: block; }
-  .stu-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-top: 18px; }
+  .stu-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
   .stu-left, .stu-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-  .stu-list-head, .stu-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: center; padding: 11px 18px; text-align: left; }
+  .stu-list-head, .stu-row { display: grid; grid-template-columns: 1.1fr 0.5fr 1.45fr 0.6fr 1.05fr 0.8fr; gap: 8px; align-items: center; padding: 11px 18px; text-align: left; }
   .stu-list-head { font-size: 0.74rem; font-weight: 800; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
   .stu-left { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; overflow: hidden; }
   .stu-list { flex: 1; overflow-y: auto; }
@@ -7212,7 +7222,7 @@
   .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
   .stu-cum-col { display: none; }
   .stu-lbox.cum .stu-cum-col { display: block; }
-  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: repeat(6, 1fr); }
+  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: 1.1fr 0.5fr 1.3fr 0.6fr 1fr 0.8fr 0.8fr; }
   .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
   .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
   .stu-dd { position: relative; flex: none; }
@@ -7298,6 +7308,83 @@
   .stu-actions.stu-bottom1 { grid-template-columns: 1fr; margin-top: auto; }
   .stu-addform { height: 100%; display: flex; flex-direction: column; }
   .stu-addform input[type=text].stu-in, .stu-addform input[type=tel].stu-in, .stu-addform input[type=date].stu-in, .stu-addform select.stu-in { margin: 0; }
+  .gp-view { display: flex; justify-content: center; align-items: flex-start; }
+  .gp-fit { box-shadow: 0 1px 8px rgba(20,24,40,0.14); border-radius: 6px; overflow: hidden; }
+  .gp { width: 640px; height: 585px; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden; }
+  .gp * { box-sizing: border-box; }
+  .gp-top { background: #0D2155; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 18px 26px; }
+  .gp-word { font-size: 34px; font-weight: 900; color: #C9CFDD; line-height: 1; }
+  .gp-word span { color: #7B97F5; }
+  .gp-title { font-size: 20px; font-weight: 800; }
+  .gp-sec { padding: 16px 26px 0; }
+  .gp-sh { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+  .gp-sh em { font-style: normal; font-size: 10.5px; font-weight: 900; background: #0D2155; color: #fff; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.05em; }
+  .gp-sh b { font-size: 17px; font-weight: 900; }
+  .gp-sh small { margin-left: auto; font-size: 10.5px; color: #6A6F7A; }
+  .gp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gp-card { background: #F4F1EA; border-radius: 12px; padding: 12px 12px 6px; }
+  .gp-chd { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .gp-ci { width: 28px; height: 28px; color: #0D2155; flex: none; }
+  .gp-ci svg { width: 100%; height: 100%; display: block; }
+  .gp-ct { font-size: 14.5px; font-weight: 900; line-height: 1.2; }
+  .gp-cs { font-size: 10.5px; color: #6A6F7A; font-weight: 700; }
+  .gp-card ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .gp-card li { counter-increment: n; position: relative; padding-left: 21px; font-size: 11.5px; line-height: 1.45; margin-bottom: 7px; }
+  .gp-card li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 9.5px; font-weight: 800; text-align: center; line-height: 15px; }
+  .gp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .gp-st { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #E4E1D8; border-radius: 11px; padding: 9px 10px; }
+  .gp-st i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0D2155; color: #fff; font-style: normal; font-weight: 900; font-size: 12px; text-align: center; line-height: 22px; }
+  .gp-st b { display: block; font-size: 12.5px; font-weight: 900; margin-bottom: 2px; }
+  .gp-st span { font-size: 10.8px; line-height: 1.45; color: #444A55; }
+  .gp-st:nth-child(5) { grid-column: span 2; }
+  .gp-st u { text-decoration: none; font-weight: 800; color: #0D2155; }
+  .gp-foot { margin-top: auto; background: #F4F1EA; padding: 13px 26px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .gp-tips { font-size: 10.8px; line-height: 1.65; color: #444A55; }
+  .gp-tips div::before { content: "· "; }
+  .gp-url { font-size: 22px; font-weight: 900; color: #0D2155; white-space: nowrap; }
+  @page poster { size: A4; margin: 0; }
+  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea .gp { zoom: 1.24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
+  .stu-list-head > span, .stu-row > span { text-align: center; }
+  #pvDdBranch .stu-dd-btn { width: 90px; }
+  #pvDdSort .stu-dd-btn { width: 84px; }
+  #adminPanelPlanView .admin-page-head > div, #adminPanelDiaryView .admin-page-head > div { position: relative; width: 100%; }
+  #adminPanelPlanView .recv-head .pv-score-btn { justify-self: end; }
+  .pc-pop { position: absolute; inset: 0; z-index: 20; background: #fff; border: 1px solid #D5D9E1; border-radius: 16px; box-shadow: 0 10px 30px rgba(13,33,85,0.18); overflow-y: auto; padding: 16px 18px 14px; box-sizing: border-box; }
+  .pc-pop[hidden] { display: none; }
+  .pc-pop .pc-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .pc-pop .pc-head b { font-size: 1rem; }
+  .pc-pop .pc-head span { font-size: 0.74rem; color: #7A7F8C; }
+  .pc-pop .pc-head button { margin-left: auto; font-family: inherit; font-size: 1.1rem; line-height: 1; background: none; border: 0; cursor: pointer; color: #4B5563; }
+  .pc-pop .apc-grade { margin-top: 4px; border-top: 0; padding-top: 0; }
+  .pv-score-btn { position: static; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--navy, #0E2255); border: 0; border-radius: 999px; padding: 0 14px; height: 28px; cursor: pointer; }
+  .pv-score-btn-old { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--navy, #0E2255); border: 0; border-radius: 999px; padding: 0 14px; height: 28px; cursor: pointer; }
+  #pvStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
+  #pvStage .recv-arrow { align-self: center; }
+  #adminPanelPlanView .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+  #adminPanelPlanView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 12px 14px; }
+  #adminPanelPlanView .recv-body > * { flex-shrink: 0; }
+  #adminPanelPlanView .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  #adminPanelPlanView .recv-note-h { margin-top: 10px; }
+  #dvDdBranch .stu-dd-btn { width: 90px; }
+  #dvDdSort .stu-dd-btn { width: 84px; }
+  #dvStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
+  #dvStage .recv-arrow { align-self: center; }
+  #adminPanelDiaryView .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+  #adminPanelDiaryView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 12px 14px; }
+  #adminPanelDiaryView .recv-body > * { flex-shrink: 0; }
+  #adminPanelDiaryView .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  #adminPanelDiaryView .recv-note-h { margin-top: 10px; }
+  .stu-guide-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
+  .stu-guide-body { font-size: 0.8rem; line-height: 1.65; color: var(--ink); }
+  .stu-guide-body h1 { display: none; font-size: 1.3rem; margin: 0 0 4px; }
+  .stu-guide-body .g-sub { margin: 0 0 14px; color: var(--ink-soft); }
+  .stu-guide-body h2 { font-size: 0.92rem; font-weight: 800; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #E4E1D8; }
+  .stu-guide-body h3 { font-size: 0.82rem; font-weight: 800; margin: 12px 0 4px; color: #0D2155; }
+  .stu-guide-body p { margin: 0 0 6px; }
+  .stu-guide-body ol, .stu-guide-body ul { margin: 0 0 6px; padding-left: 20px; }
+  .stu-guide-body li { margin-bottom: 3px; }
+  #mexPrintArea .stu-guide-body h1 { display: block; }
+  #mexPrintArea .stu-guide-body { font-size: 10pt; }
   .stu-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
   .stu-f { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
   .stu-f input[type=text] { font-family: inherit; font-size: 0.88rem; padding: 9px 11px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
@@ -9477,21 +9564,12 @@
 
     <div id="slSignupTypePane" style="display:none;">
       <h2>회원가입</h2>
-      <p class="sl-signup-hint"><strong>홀로</strong>와 제휴를 맺은 독서실의 학생이 맞나요?</p>
+      <p class="sl-signup-hint">로드맵 입시 관리형 독서실의 학생이 맞나요?</p>
       <div class="sl-signup-type-list sl-row">
-        <button type="button" class="sl-signup-type-btn" onclick="showStudentSignupBranchPane()">네</button>
+        <button type="button" class="sl-signup-type-btn" onclick="selectSignupBranch('로드맵 입시 관리형 독서실')">네</button>
         <button type="button" class="sl-signup-type-btn soon" onclick="showComingSoonModal()">아니요</button>
       </div>
       <p class="sl-switch-link"><a href="#" onclick="showStudentLoginPane();return false;">← 로그인으로 돌아가기</a></p>
-    </div>
-
-    <div id="slSignupBranchPane" style="display:none;">
-      <h2>어느 독서실 학생이세요?</h2>
-      <p class="sl-signup-hint">가입하실 독서실을 선택해주세요.</p>
-      <div class="sl-signup-type-list">
-        <button type="button" class="sl-signup-type-btn" onclick="selectSignupBranch('로드맵 입시 관리형 독서실')">로드맵 입시 관리형 독서실</button>
-      </div>
-      <p class="sl-switch-link"><a href="#" onclick="showStudentSignupTypePane();return false;">← 이전으로</a></p>
     </div>
 
     <div id="slSignupCredPane" style="display:none;">
@@ -9524,7 +9602,7 @@
         <button type="submit" class="apply-submit-btn" id="slSignupCredBtn" style="width:100%;">다음</button>
         <div class="apply-status-msg" id="slSignupCredMsg"></div>
       </form>
-      <p class="sl-switch-link"><a href="#" onclick="showStudentSignupBranchPane();return false;">← 이전으로</a></p>
+      <p class="sl-switch-link"><a href="#" onclick="showStudentSignupTypePane();return false;">← 이전으로</a></p>
     </div>
 
     <div id="slSignupPane" style="display:none;">
@@ -9567,13 +9645,6 @@
               <label class="ss-radio-opt"><input type="radio" name="ss-gender" value="male" required> 남</label>
               <label class="ss-radio-opt"><input type="radio" name="ss-gender" value="female"> 여</label>
             </div>
-          </div>
-        </div>
-        <div class="apply-field">
-          <label>독서실 학습관 유형</label>
-          <div class="ss-radio-group">
-            <label class="ss-radio-opt"><input type="radio" name="ss-branch" value="하이엔드관" required> 하이엔드관</label>
-            <label class="ss-radio-opt"><input type="radio" name="ss-branch" value="N수관"> N수관</label>
           </div>
         </div>
         <button type="submit" class="apply-submit-btn" id="studentSignupBtn" style="width:100%;">가입 신청하기</button>
@@ -12351,7 +12422,41 @@
           <p class="aot-note" style="margin-top:18px;"><span><small>안내</small>학생들의 어휘력 test 현황 화면은 아직 제작 중입니다.</span></p>
         </div>
 
-        <div class="admin-panel" id="adminPanelDiary" style="display:none;">
+                <div class="admin-panel" id="adminPanelDiaryView" style="display:none;">
+          <div class="admin-page-head">
+            <div>
+              <h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></span>공부일기</h2>
+            </div>
+          </div>
+          <div class="stu-wrap">
+            <section class="stu-left">
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdBranch"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>이름</span><span>성별</span><span>학교</span><span>학년</span><span>학습관</span><span>좌석번호</span></div>
+              <div class="stu-list" id="dvList"></div>
+              </div>
+            </section>
+            <section class="stu-right">
+              <div class="recv-stage" id="dvStage">
+                <button type="button" class="recv-arrow" id="dvPrev" onclick="dvStep(-1)" aria-label="이전 날">‹</button>
+                <div class="recv-card">
+                  <div class="recv-head">
+                    <button type="button" class="pp-ov-btn" onclick="ovOpen(dvDay, 'diary')">한눈에 보기</button>
+                    <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'pv')" aria-label="날짜 선택">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                      <span id="dvDate">-</span>
+                      <span class="pp-date-caret">▾</span>
+                    </button>
+                  </div>
+                  <div class="recv-body" id="dvBody"></div>
+                </div>
+                <button type="button" class="recv-arrow" id="dvNext" onclick="dvStep(1)" aria-label="다음 날">›</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="adminPanelDiaryTable" style="display:none;">
           <div class="admin-page-head"><div><h2>공부일기 · 자기평가</h2></div></div>
           <div class="apc-bar">
             <div class="apc-date">
@@ -12395,6 +12500,42 @@
         </div>
 
         <!-- 독서실 관리: 플래너 검사 -->
+        <div class="admin-panel" id="adminPanelPlanView" style="display:none;">
+          <div class="admin-page-head">
+            <div>
+              <h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span>플래너</h2>
+            </div>
+          </div>
+          <div class="stu-wrap">
+            <section class="stu-left" style="position:relative;">
+              <div class="pc-pop" id="pcPop" hidden></div>
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdBranch"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>이름</span><span>성별</span><span>학교</span><span>학년</span><span>학습관</span><span>좌석번호</span></div>
+              <div class="stu-list" id="pvList"></div>
+              </div>
+            </section>
+            <section class="stu-right">
+              <div class="recv-stage" id="pvStage">
+                <button type="button" class="recv-arrow" id="pvPrev" onclick="pvStep(-1)" aria-label="이전 날">‹</button>
+                <div class="recv-card">
+                  <div class="recv-head">
+                    <button type="button" class="pp-ov-btn" onclick="ovOpen(pvDay, 'plan')">한눈에 보기</button>
+                    <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'pv')" aria-label="날짜 선택">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                      <span id="pnDate">-</span>
+                      <span class="pp-date-caret">▾</span>
+                    </button>
+                    <button type="button" class="pv-score-btn" id="pcOpenBtn" onclick="pcToggle()">플래너 점수 입력하기</button>
+                  </div>
+                  <div class="recv-body" id="pnBody"></div>
+                </div>
+                <button type="button" class="recv-arrow" id="pvNext" onclick="pvStep(1)" aria-label="다음 날">›</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
         <div class="admin-panel" id="adminPanelPlanner" style="display:none;">
           <div class="admin-page-head">
             <span class="admin-page-ico">📝</span>
@@ -12697,16 +12838,43 @@
               <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdStatus" hidden><button type="button" class="stu-dd-btn" onclick="stuDdToggle('status')"><span>상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>성별</span><span>나이</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
+              <div class="stu-list-head"><span>이름</span><span>성별</span><span>학교</span><span>학년</span><span>학습관</span><span>좌석번호</span><span class="stu-cum-col">상태</span></div>
               <div class="stu-list" id="stuList"></div>
               </div>
             </section>
             <section class="stu-right">
               <div class="stu-tabs">
                 <button type="button" id="stuTabAdd" onclick="stuSetMode('add')">새로운 학생 계정 등록하기 +</button>
+                <button type="button" id="stuTabGuide" onclick="stuSetMode('guide')">HOLO 설치 및 회원 가입 안내문</button>
               </div>
               <div class="stu-box">
                 <div id="stuPaneDetail"></div>
+                <div id="stuPaneGuide" style="display:none;">
+                  <div class="stu-guide">
+                    <div class="stu-guide-head"><h3 class="stu-h" style="flex:1;margin:0;border:0;padding:0;">HOLO 설치 및 회원 가입 안내문</h3><button type="button" class="stu-edit-btn" onclick="stuGuideDownload()">다운받기 →</button></div>
+                    <div class="gp-view" id="stuGuideView"><div class="gp-fit"><div class="gp" id="stuGuidePoster">
+  <div class="gp-top"><div class="gp-word"><span>홀로</span> HOLO</div><div class="gp-title">설치 · 회원 가입 안내</div></div>
+  <div class="gp-sec"><div class="gp-sh"><em>STEP 1</em><b>HOLO 설치하기</b><small>카카오톡 안에서는 설치할 수 없어요. 사파리·크롬에서 열어 주세요.</small></div>
+    <div class="gp-cards">
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">PC</div><div class="gp-cs">크롬 · 엣지 · 웨일</div></div></div><ol><li>주소창 오른쪽 끝의 <b>설치 아이콘</b> 누르기</li><li>안 보이면 메뉴(점 세 개)에서 <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg></div><div><div class="gp-ct">iPad · iPhone</div><div class="gp-cs">사파리</div></div></div><ol><li><b>공유 버튼</b>(네모에서 화살표가 위로) 누르기</li><li><b>홈 화면에 추가</b> 고르기</li><li>이름이 HOLO인지 보고 <b>추가</b> 누르기</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">Android</div><div class="gp-cs">크롬 · 삼성 인터넷</div></div></div><ol><li>메뉴(점 세 개 또는 줄 세 개) 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
+    </div>
+  </div>
+  <div class="gp-sec"><div class="gp-sh"><em>STEP 2</em><b>회원 가입하기</b></div>
+    <div class="gp-steps">
+      <div class="gp-st"><i>1</i><div><b>회원가입 누르기</b><span>로그인 화면 아래 <u>회원가입하기</u></span></div></div>
+      <div class="gp-st"><i>2</i><div><b>독서실 학생 확인</b><span>“로드맵 입시 관리형 독서실의 학생이 맞나요?”에서 <u>네</u></span></div></div>
+      <div class="gp-st"><i>3</i><div><b>아이디 · 비밀번호</b><span>정하고 <u>다음</u></span></div></div>
+      <div class="gp-st"><i>4</i><div><b>내 정보 입력</b><span>이름 · 학교 · 학년 · 생년월일 · 성별 · 학습관</span></div></div>
+      <div class="gp-st"><i>5</i><div><b>가입 신청하기</b><span>누르면 끝! 승인 후 로그인할 수 있어요</span></div></div>
+    </div>
+  </div>
+  <div class="gp-foot"><div class="gp-tips"><div>설치한 뒤 앱에서 한 번 더 로그인해야 할 수 있어요.</div><div>비밀번호를 잊었다면 <b>데스크</b>로 오세요. 새 비밀번호를 정해 드려요.</div></div><div class="gp-url">studyholo.com</div></div>
+</div></div>
+                    </div>
+                  </div>
+                </div>
                 <div id="stuPaneAdd" style="display:none;">
                   <form id="studentAddForm" onsubmit="submitStudentAdd(event)" class="stu-addform">
                     <h3 class="stu-h"><span class="stu-h-name"><input type="text" class="stu-in" id="stu-name" placeholder="이름" required></span></h3>
@@ -15566,6 +15734,19 @@
   }
 
   function planApi(payload) {
+    if (window.dvSid && (payload.action === "diary_get" || payload.action === "self_score_get")) {
+      return adminAuthPost({ action: "admin_desk_diary_view", studentId: window.dvSid, start: payload.date, end: payload.date }).then(r => {
+        if (!r || !r.ok) throw new Error((r && r.error) || payload.action);
+        const dd = (r.days || {})[payload.date] || {};
+        return payload.action === "diary_get" ? (dd.diary || {}) : (dd.self || {});
+      });
+    }
+    if (window.pvSid && payload.action === "plan_range") {
+      return adminAuthPost({ action: "admin_desk_plan_view", studentId: window.pvSid, start: payload.start, end: payload.end }).then(r => {
+        if (!r || !r.ok) throw new Error((r && r.error) || "plan_range");
+        return { items: (r.items || []).filter(it => Number(it.active) === 1), notes: r.notes || {} };
+      });
+    }
     const studentId = localStorage.getItem("holoStudentId");
     const request = fetch(CHAT_API_URL, {
       method: "POST",
@@ -17572,15 +17753,21 @@
     alert(msg || "로그인이 만료됐어요. 다시 로그인해주세요.");
     location.reload();
   }
-  // 로그인 화면 "비밀번호를 잊었어요" — 독서실 관리자에게 재설정 요청을 보낸다
+  // 로그인 화면 "비밀번호를 잊었어요" — 요청을 보내지 않고, 데스크로 와 달라는 안내 팝업만 띄운다
   function requestPasswordReset() {
-    const msg = document.getElementById("studentLoginMsg");
-    const typed = (document.getElementById("sl-id") || {}).value || "";
-    const id = (prompt("아이디를 입력해 주세요. 독서실 선생님께 비밀번호 재설정을 요청할게요.", typed.trim()) || "").trim();
-    if (!id) return;
-    authPost({ action: "auth_reset_request", role: "student", id: id }).then(res => {
-      if (msg) { msg.textContent = (res && (res.message || res.error)) || "요청을 보내지 못했어요."; msg.className = "apply-status-msg" + (res && res.ok ? " success" : " error"); }
-    }).catch(() => { if (msg) { msg.textContent = "요청 중 오류가 발생했어요. 독서실 선생님께 직접 말씀해 주세요."; msg.className = "apply-status-msg error"; } });
+    const old = document.getElementById("pwHelpOv"); if (old) old.remove();
+    const ov = document.createElement("div");
+    ov.id = "pwHelpOv";
+    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(20,22,28,0.45);display:flex;align-items:center;justify-content:center;padding:20px;";
+    ov.innerHTML = '<div role="dialog" aria-modal="true" style="background:#fff;border-radius:18px;padding:26px 28px 22px;width:100%;max-width:380px;box-shadow:0 18px 50px rgba(0,0,0,0.22);text-align:center;font-family:inherit;">'
+      + '<div style="font-size:1.02rem;font-weight:800;color:#17181A;margin-bottom:10px;">비밀번호를 잊으셨나요?</div>'
+      + '<div style="font-size:0.88rem;line-height:1.6;color:#555B66;">데스크로 오시면<br>선생님이 새 비밀번호를 정해 드려요.</div>'
+      + '<button type="button" id="pwHelpOk" style="margin-top:20px;width:100%;font-family:inherit;font-size:0.9rem;font-weight:800;color:#fff;background:#0D2155;border:0;border-radius:10px;padding:11px 0;cursor:pointer;">확인</button></div>';
+    const close = () => ov.remove();
+    ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
+    document.body.appendChild(ov);
+    ov.querySelector("#pwHelpOk").onclick = close;
+    ov.querySelector("#pwHelpOk").focus();
   }
   const AI_SUBJECTS = ["chat", "diary", "mathexam", "engexam", "schedule", "plan", "consult"];
   const chatHistory = {};
@@ -17926,14 +18113,14 @@
   // ── 공부 계획 세우기: 날짜 선택 달력 팝업 + 내 공부 계획 만들기(습관 · 5단계) ──
   let ppCalFor = "pp"; // 'pp' 공부 계획 세우기 · 'rv' 학습 기록
   function ppCalPick(dateStr) {
-    if (ppCalFor === "rv") { rvDay = dateStr; rvLoad(); } else loadPpDate(dateStr);
+    if (ppCalFor === "rv") { rvDay = dateStr; rvLoad(); } else if (ppCalFor === "pv") { pvDay = dateStr; pvLoad(); pcDay(); } else loadPpDate(dateStr);
     ppToggleCalPop(false);
   }
   function ppToggleCalPop(on, who) {
     const pop = document.getElementById("ppCalPop");
     if (!pop) return;
-    if (on) ppCalFor = who === "rv" ? "rv" : "pp";
-    const picked = ppCalFor === "rv" ? rvDay : ppSelectedDate;
+    if (on) ppCalFor = who === "rv" ? "rv" : who === "pv" ? "pv" : "pp";
+    const picked = ppCalFor === "rv" ? rvDay : ppCalFor === "pv" ? pvDay : ppSelectedDate;
     if (on && picked) {
       const [y, m] = picked.split("-").map(Number);
       ppCalYear = y; ppCalMonth = m;
@@ -21923,18 +22110,31 @@
         adminWithdrawn = _all.filter(x => x.status === "withdrawn");
         renderStudents();
         if (document.getElementById("tscorePeriod") && document.getElementById("tscorePeriod").options.length) tscoreRender();
-        if (adkPanel === "planner") apcRefresh();
+        if (adkPanel === "plannerScore") apcRefresh();
         if (adkPanel === "records") arcRender();
-        if (adkPanel === "diary") adrRender();
         if (adkPanel === "sboard") sbdRender();
         ahmRender();
         syncPublicStudentCount();
+        syncSignupProfiles();
       }, err => console.error(err));
   }
   // 로그인 화면의 소셜 프루프("OO명의 학생이 홀로와 함께하고 있어요")용 공개 카운트를
   // 여기(관리자, 인증된 상태)에서만 갱신해서 stats/public에 써둔다 — students 컬렉션 자체는
   // 비인증 사용자에게 절대 열어주지 않고(비밀번호 등 개인정보 보호), 숫자 하나만 담은 이
   // 별도 문서만 공개로 읽게 한다(Firestore 규칙에서 stats/{docId}만 read:true 필요).
+  // 학생이 가입 신청하면 서버에 신청서가 남는다 — 관리자 화면이 열려 있을 때 Firestore 대기 명단(students)으로 옮긴다
+  let signupSyncing = false;
+  function syncSignupProfiles() {
+    if (signupSyncing) return; signupSyncing = true;
+    adminAuthPost({ action: "admin_auth_signup_list" }).then(r => {
+      const items = (r && r.items) || [];
+      return Promise.all(items.map(p => {
+        if ((adminAllStudents || []).some(x => x.id === p.id) || adminWithdrawn.some(x => x.id === p.id)) return adminAuthPost({ action: "admin_auth_signup_done", id: p.id });
+        return db.collection("students").doc(p.id).set({ school: p.school || "", name: p.name || "", birth: p.birth || "", gender: p.gender || "", grade: p.grade || "", status: "pending", academy: "로드맵 입시 관리형 독서실", createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+          .then(() => adminAuthPost({ action: "admin_auth_signup_done", id: p.id }));
+      }));
+    }).catch(err => console.error(err)).then(() => { signupSyncing = false; });
+  }
   function syncPublicStudentCount() {
     const approvedCount = adminAllStudents.filter(s => s.status !== "pending" && s.status !== "disabled").length;
     db.collection("stats").doc("public").set({ studentCount: approvedCount }, { merge: true })
@@ -22037,7 +22237,7 @@
   function stuSave(id) {
     const g = k => { const e = document.getElementById("se-" + k); return e ? (e.value || "").trim() : ""; };
     const name = g("name"), school = g("school"), grade = g("grade");
-    if (!name || !school || !grade) { showToast("이름 · 학교 · 학년은 비울 수 없어요"); return; }
+    if (!name) { showToast("이름은 비울 수 없어요"); return; }
     const start = g("start");
     if (start && !/^\d{4}-\d{2}-\d{2}$/.test(start)) { showToast("HOLO 등록일을 다시 골라 주세요"); return; }
     const D = firebase.firestore.FieldValue.delete(), opt = v => v ? v : D;
@@ -22050,11 +22250,174 @@
       .catch(() => showToast("저장하지 못했어요"));
   }
   function stuSetTab(t) { stuEdit = false; stuTab = t; if (t !== "cum") stuStatusF = ""; stuDdClose(); stuSel = ""; stuMode = "detail"; renderStudents(); }
+  // 안내문 PDF — 포스터를 A4 한 장으로 인쇄한다. 인쇄 창에서 '대상'을 'PDF로 저장'으로 고르면 PDF로 받을 수 있다
+  // ── 플래너 (학생 플래너 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 플래너 ──
+  let pvSid = "", pvDay = "", pvSeq = 0, pvQ = "", pvBranch = "", pvSortKey = "name";
+  window.pvSid = "";
+  function pvInit() {
+    window.pvSid = pvSid;
+    if (!pvDay) pvDay = getLocalDateKey();
+    pvRender(); pvLoad();
+  }
+  function pvDdClose() { document.querySelectorAll("#pvDdBranch .stu-dd-menu, #pvDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function pvDdToggle(which) {
+    const box = document.getElementById(which === "branch" ? "pvDdBranch" : "pvDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    pvDdClose(); stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "branch"
+      ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(pvBranch, o[0], o[1], "pvBranchBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]].map(o => opt(pvSortKey, o[0], o[1], "pvSortBy")).join("");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#pvDdBranch, #pvDdSort")) pvDdClose(); });
+  function pvBranchBy(b) { pvBranch = b; pvDdClose(); pvRender(); }
+  function pvSortBy(k) { pvSortKey = k; pvDdClose(); pvRender(); }
+  function pvRender() {
+    const listEl = document.getElementById("pvList"); if (!listEl) return;
+    const nm = x => String(x.name || x.id), kq = pvQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!pvBranch || x.branch === pvBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = pvSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : pvSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : pvSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      return c || nm(a).localeCompare(nm(b), "ko");
+    });
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
+    document.querySelector("#pvDdBranch .stu-dd-btn span").textContent = pvBranch ? pvBranch : "학습관";
+    document.querySelector("#pvDdSort .stu-dd-btn span").textContent = pvSortKey === "name" ? "정렬 기준" : sortLabel[pvSortKey];
+    document.querySelector("#pvDdBranch .stu-dd-btn").classList.toggle("on", !!pvBranch);
+    document.querySelector("#pvDdSort .stu-dd-btn").classList.toggle("on", pvSortKey !== "name");
+    listEl.innerHTML = reg.length ? reg.map(x =>
+      '<button type="button" class="stu-row' + (x.id === pvSid ? " on" : "") + '" onclick="pvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span></button>"
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  let pcOn = false;
+  function pcToggle() {
+    if (pcOn) { pcClose(); return; }
+    pcOn = true; apc.date = pvDay || getLocalDateKey(); apc.data = null; apc.mode = "todo"; apc.branch = ""; apc.q = "";
+    apc.sel = pvSid || "";
+    document.getElementById("pcPop").hidden = false; document.getElementById("pcPop").innerHTML = '<div class="apc-none">불러오는 중…</div>';
+    document.getElementById("pcOpenBtn").textContent = "점수 입력 닫기";
+    apcLoad();
+  }
+  function pcClose() { pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } const b = document.getElementById("pcOpenBtn"); if (b) b.textContent = "플래너 점수 입력하기"; }
+  // 점수 폼(apc가 그려 둔 것)을 팝업으로 옮기고, 팝업이 고른 학생을 오른쪽 플래너와 맞춘다
+  function pcSync() {
+    const main = document.getElementById("apcMain"), pop = document.getElementById("pcPop"); if (!main || !pop) return;
+    const g = main.querySelector(".apc-grade"), st = (adminAllStudents || []).find(x => x.id === apc.sel);
+    if (!g || !st) { pop.innerHTML = '<div class="pc-head"><b>플래너 점수</b><button type="button" onclick="pcClose()" aria-label="닫기">✕</button></div><div class="apc-none">' + (st ? "불러오는 중…" : "점수를 매길 학생이 없어요.") + '</div>'; main.innerHTML = ""; return; }
+    const seat = (adkSeats || {})[st.id];
+    pop.innerHTML = '<div class="pc-head"><b>' + escapeHtml(st.name || st.id) + '</b><span>' + escapeHtml([seat ? "좌석 " + seat : "", st.branch || "", st.grade || ""].filter(Boolean).join(" · ")) + '</span><button type="button" onclick="pcClose()" aria-label="닫기">✕</button></div>' + g.outerHTML;
+    main.innerHTML = "";
+    if (apc.sel !== pvSid) { pvSid = apc.sel; window.pvSid = apc.sel; pvRender(); pvLoad(); }
+  }
+  function pvSelect(id) { pvSid = id; window.pvSid = id; pvRender(); pvLoad(); if (pcOn) { apc.sel = id; if (apc.data) apcRender(); } }
+  function pvStep(n) {
+    const next = rvShift(pvDay || getLocalDateKey(), n);
+    if (next > getLocalDateKey()) return;
+    pvDay = next; pvLoad(); pcDay();
+  }
+  function pcDay() { if (!pcOn) return; apc.date = pvDay; apc.data = null; apc.sel = pvSid || apc.sel; apcLoad(); }
+  function pvLoad() {
+    const body = document.getElementById("pnBody"); if (!body) return;
+    const today = getLocalDateKey(); if (!pvDay || pvDay > today) pvDay = today;
+    const d = new Date(pvDay + "T00:00:00");
+    document.getElementById("pnDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
+    document.getElementById("pvNext").disabled = pvDay >= today;
+    if (!pvSid) { body.innerHTML = '<div class="recv-empty">왼쪽 명단에서 학생을 선택하면 플래너가 여기에 나와요.</div>'; return; }
+    const seq = ++pvSeq, date = pvDay, sid = pvSid;
+    body.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
+    adminAuthPost({ action: "admin_desk_plan_view", studentId: sid, start: date, end: date }).then(r => {
+      if (seq !== pvSeq) return;
+      if (!r || !r.ok) { body.innerHTML = '<div class="recv-empty">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + "</div>"; return; }
+      body.innerHTML = rvPlanHtml({ items: (r.items || []).filter(it => it.plan_date === date) }, { text: (r.notes || {})[date] || "" });
+    }).catch(() => { if (seq === pvSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }
+  // ── 공부일기 (학생 공부일기 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
+  let dvSid = "", dvDay = "", dvSeq = 0, dvQ = "", dvBranch = "", dvSortKey = "name";
+  window.dvSid = "";
+  function dvInit() {
+    window.dvSid = dvSid;
+    if (!dvDay) dvDay = getLocalDateKey();
+    dvRender(); dvLoad();
+  }
+  function dvDdClose() { document.querySelectorAll("#dvDdBranch .stu-dd-menu, #dvDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function dvDdToggle(which) {
+    const box = document.getElementById(which === "branch" ? "dvDdBranch" : "dvDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    dvDdClose(); stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "branch"
+      ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(dvBranch, o[0], o[1], "dvBranchBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]].map(o => opt(dvSortKey, o[0], o[1], "dvSortBy")).join("");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#dvDdBranch, #dvDdSort")) dvDdClose(); });
+  function dvBranchBy(b) { dvBranch = b; dvDdClose(); dvRender(); }
+  function dvSortBy(k) { dvSortKey = k; dvDdClose(); dvRender(); }
+  function dvRender() {
+    const listEl = document.getElementById("dvList"); if (!listEl) return;
+    const nm = x => String(x.name || x.id), kq = dvQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!dvBranch || x.branch === dvBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = dvSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : dvSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : dvSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      return c || nm(a).localeCompare(nm(b), "ko");
+    });
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
+    document.querySelector("#dvDdBranch .stu-dd-btn span").textContent = dvBranch ? dvBranch : "학습관";
+    document.querySelector("#dvDdSort .stu-dd-btn span").textContent = dvSortKey === "name" ? "정렬 기준" : sortLabel[dvSortKey];
+    document.querySelector("#dvDdBranch .stu-dd-btn").classList.toggle("on", !!dvBranch);
+    document.querySelector("#dvDdSort .stu-dd-btn").classList.toggle("on", dvSortKey !== "name");
+    listEl.innerHTML = reg.length ? reg.map(x =>
+      '<button type="button" class="stu-row' + (x.id === dvSid ? " on" : "") + '" onclick="dvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span></button>"
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  function dvSelect(id) { dvSid = id; window.dvSid = id; dvRender(); dvLoad(); }
+  function dvStep(n) {
+    const next = rvShift(dvDay || getLocalDateKey(), n);
+    if (next > getLocalDateKey()) return;
+    dvDay = next; dvLoad();
+  }
+  function dvLoad() {
+    const body = document.getElementById("dvBody"); if (!body) return;
+    const today = getLocalDateKey(); if (!dvDay || dvDay > today) dvDay = today;
+    const d = new Date(dvDay + "T00:00:00");
+    document.getElementById("dvDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
+    document.getElementById("dvNext").disabled = dvDay >= today;
+    if (!dvSid) { body.innerHTML = '<div class="recv-empty">왼쪽 명단에서 학생을 선택하면 공부일기가 여기에 나와요.</div>'; return; }
+    const seq = ++dvSeq, date = dvDay, sid = dvSid;
+    body.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
+    adminAuthPost({ action: "admin_desk_diary_view", studentId: sid, start: date, end: date }).then(r => {
+      if (seq !== dvSeq) return;
+      if (!r || !r.ok) { body.innerHTML = '<div class="recv-empty">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + "</div>"; return; }
+      const dd = (r.days || {})[date] || {};
+      body.innerHTML = rvDiaryHtml(dd.diary || {}, dd.self || {});
+    }).catch(() => { if (seq === dvSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }
+  function stuGuideFit() {
+    const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = document.querySelector(".stu-box");
+    if (!v || !p || !box || !v.clientWidth) return;
+    const head = document.querySelector(".stu-guide-head"), cs = getComputedStyle(box);
+    const availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + 14 : 0);
+    p.style.zoom = String(Math.min(v.clientWidth / 640, availH / 585, 1.4));
+  }
+  window.addEventListener("resize", () => { if (typeof stuMode !== "undefined" && stuMode === "guide") stuGuideFit(); });
+  function stuGuideDownload() {
+    let area = document.getElementById("mexPrintArea");
+    if (!area) { area = document.createElement("div"); area.id = "mexPrintArea"; document.body.appendChild(area); }
+    area.innerHTML = '<div class="gp-fit">' + document.getElementById("stuGuidePoster").outerHTML + "</div>";
+    const cleanup = () => document.body.classList.remove("mex-printing", "gp-printing");
+    window.addEventListener("afterprint", cleanup, { once: true });
+    document.body.classList.add("mex-printing", "gp-printing");
+    showToast("열리는 창에서 '대상'을 'PDF로 저장'으로 고르면 PDF로 받을 수 있어요");
+    setTimeout(() => window.print(), 150);
+  }
   function stuSetMode(m) { stuMode = stuMode === m ? "detail" : m; if (stuMode === "add") { const t = document.getElementById("stu-today"); if (t) t.textContent = new Date().toISOString().slice(0, 10); } renderStudents(); }
   function stuSelect(id) { stuEdit = false; stuSel = id; stuMode = "detail"; renderStudents(); }
   function renderStudents() {
     const listEl = document.getElementById("stuList");
     if (!listEl) return;
+    if (typeof pvRender === "function" && document.getElementById("pvList")) pvRender();
+    if (typeof dvRender === "function" && document.getElementById("dvList")) dvRender();
     const pending = adminAllStudents.filter(s => s.status === "pending");
     const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
     const inTab = s => stuTab === "cum" ? s.status !== "pending" : stuTab === "pending" ? s.status === "pending" : (s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn");
@@ -22077,7 +22440,7 @@
     const q = s => escapeHtml(s.id).replace(/'/g, "&#39;");
     listEl.innerHTML = reg.length ? reg.map(s =>
       '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
-      + "<span>" + escapeHtml(s.name || s.id) + "</span><span>" + stuGender(s.gender) + "</span><span>" + stuYear(s.birth) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span>" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
+      + "<span>" + escapeHtml(s.name || s.id) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span><span>" + escapeHtml(s.branch || "-") + "</span><span>" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span>" + (stuTab === "cum" ? "<span>" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>';
     document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
     document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
@@ -22085,6 +22448,9 @@
     document.getElementById("stuTabAdd").classList.toggle("on", stuMode === "add");
     document.getElementById("stuPaneDetail").style.display = stuMode === "detail" ? "" : "none";
     document.getElementById("stuPaneAdd").style.display = stuMode === "add" ? "" : "none";
+    document.getElementById("stuPaneGuide").style.display = stuMode === "guide" ? "" : "none";
+    document.getElementById("stuTabGuide").classList.toggle("on", stuMode === "guide");
+    if (stuMode === "guide") stuGuideFit();
     // 학생 정보
     const det = document.getElementById("stuPaneDetail");
     const s = pool.find(x => x.id === stuSel && inTab(x));
@@ -22097,16 +22463,8 @@
         + '<dl class="stu-dl">' + row("등록일", d(s.createdAt)) + row("탈퇴일", d(s.withdrawnAt)) + row("아이디", escapeHtml(s.id)) + row("성별", stuGender(s.gender)) + row("생년월일", escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")") + '<div class="stu-kv"><dt></dt><dd></dd></div>' + row("학교", escapeHtml(s.school || "-")) + row("학년", escapeHtml(s.grade || "-")) + row("학생 연락처", escapeHtml(s.phone || "-")) + row("학부모 연락처", escapeHtml(s.parentPhone || "-")) + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label><div class="stu-note-in" style="white-space:pre-wrap;">' + escapeHtml(s.note || "") + '</div></div><div class="stu-note-wrap"><label>성적</label><div class="stu-note-in" style="white-space:pre-wrap;">' + escapeHtml(s.grades || "") + '</div></div>';
     }
-    else if (s.status === "pending") {
-      const sid = q(s), created = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().toISOString().slice(0, 10) : "-";
-      const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
-      det.innerHTML = '<h3 class="stu-h">' + escapeHtml(s.name || s.id) + ' <span class="admin-status-pill status-대기">승인 대기</span></h3>'
-        + '<dl class="stu-dl">' + row("가입일", created) + row("아이디", escapeHtml(s.id)) + row("성별", stuGender(s.gender)) + row("생년월일", escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")") + row("학교", escapeHtml(s.school || "-")) + row("학년", escapeHtml(s.grade || "-")) + "</dl>"
-        + '<p class="stu-note" style="margin-top:16px;">직접 가입한 학생은 승인해야 로그인할 수 있어요. 거절하면 계정이 삭제돼요.</p>'
-        + '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절하기</button></div>';
-    }
     else {
-      const sid = q(s), disabled = s.status === "disabled", resetReq = adminResetReqs["student:" + s.id];
+      const sid = q(s), pend = s.status === "pending", disabled = s.status === "disabled", resetReq = adminResetReqs["student:" + s.id];
       const created = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().toISOString().slice(0, 10) : "-";
       const ed = stuEdit;
       const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
@@ -22120,27 +22478,27 @@
       det.dataset.editSid = ed ? s.id : "";
       det.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + (ed ? inp("name", s.name, "이름") : escapeHtml(s.name || s.id))
         + (disabled ? ' <span class="admin-status-pill status-취소">이용 중지</span>' : "")
-        + (resetReq ? ' <span class="admin-status-pill status-대기" title="' + escapeHtml(resetReq.at || "") + '">비밀번호 재설정 요청</span>' : "") + "</span>" + btns + "</h3>"
+        + "" + "</span>" + btns + "</h3>"
         + '<dl class="stu-dl">'
-        + row("등록일", created)
+        + row(pend ? "가입일" : "등록일", created)
         + row("아이디", escapeHtml(s.id))
         + row("성별", ed ? sel("gender", [["male", "남"], ["female", "여"]], s.gender) : stuGender(s.gender))
         + row("생년월일", ed ? inp("birth", s.birth, "2008-05-14") : escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")")
         + row("학교", ed ? inp("school", s.school) : txt(s.school))
         + row("학년", ed ? inp("grade", s.grade, "고2") : txt(s.grade))
-        + row("관", ed ? sel("branch", [["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], s.branch) : (s.branch ? escapeHtml(s.branch) : '<span style="color:#B03A2E;">선택 필요</span>'))
+        + row("관", ed ? sel("branch", [["", "선택"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], s.branch || "") : (s.branch ? escapeHtml(s.branch) : '<span style="color:#B03A2E;">선택 필요</span>'))
         + row("좌석", ed ? inp("seat", adkSeats[s.id], "-") : txt(adkSeats[s.id]))
         + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
         + row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone))
         + row("HOLO 등록일", ed ? inp("start", start, "", "date") : txt(start))
-        + row("탈퇴일", "-")
+        + (pend ? "" : row("탈퇴일", "-"))
         + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
         + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div>"
-        + '<div class="stu-actions stu-bottom">'
+        + (pend ? '<p class="stu-note" style="margin-top:16px;">가입할 때 못 받은 정보는 수정하기로 직접 적어 주세요. 승인해야 로그인할 수 있고, 거절하면 계정이 삭제돼요.</p><div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절하기</button></div>' : '<div class="stu-actions stu-bottom">'
         + '<button type="button" class="admin-status-btn" onclick="resetStudentPassword(\'' + sid + '\')">비밀번호 재설정</button>'
         + (disabled ? '<button type="button" class="admin-status-btn" onclick="stuReasonOpen(\'' + sid + '\')">이용 중지 사유 확인하기</button>' : '<button type="button" class="admin-status-btn" onclick="stuSuspendOpen(\'' + sid + '\')">이용 중지 시키기</button>')
-        + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>';
+        + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>');
     }
   }
   function approveStudent(id) {
@@ -22165,7 +22523,7 @@
     const gender = document.getElementById("stu-gender").value;
     const branch = document.getElementById("stu-branch").value;
     const grade = document.getElementById("stu-grade").value.trim();
-    if (!id || !pw || !school || !name || !birth || !gender || !branch || !grade) return;
+    if (!id || !pw || !school || !name || !birth || !gender || !grade) return;
     db.collection("students").doc(id).get().then(doc => {
       if (doc.exists && (doc.data() || {}).status !== "withdrawn") {
         msg.textContent = "이미 존재하는 아이디입니다. 다른 아이디를 입력해주세요.";
@@ -22389,7 +22747,7 @@
     const menu = name;
     if (name === "resInq" || name === "resApp") name = "reservations";
     if (name === "schedFix" || name === "schedAdh") name = "deskSched";
-    if (!btn) btn = document.querySelector('#adminDashboard [data-nav="' + menu + '"]');
+    if (!btn) btn = document.querySelector('#adminDashboard [data-nav="' + (menu === "plannerScore" ? "planner" : menu) + '"]');
     if (btn && btn.closest("details")) btn.closest("details").open = true;
     const _mainEl = document.querySelector(".admin-main"); if (_mainEl) _mainEl.classList.toggle("adk-bleed", name === "deskReq");
     document.querySelectorAll(".admin-nav-item").forEach(b => b.classList.remove("active"));
@@ -22404,18 +22762,23 @@
     document.getElementById("adminPanelDeskReq").style.display = name === "deskReq" ? "block" : "none";
     document.getElementById("adminPanelDeskSched").style.display = name === "deskSched" ? "block" : "none";
     document.getElementById("adminPanelDeskVac").style.display = name === "deskVac" ? "block" : "none";
-    document.getElementById("adminPanelPlanner").style.display = name === "planner" ? "block" : "none";
+    document.getElementById("adminPanelPlanView").style.display = name === "planner" ? "block" : "none";
+    document.getElementById("adminPanelPlanner").style.display = name === "plannerScore" ? "block" : "none";
     document.getElementById("adminPanelRecords").style.display = name === "records" ? "block" : "none";
     document.getElementById("adminPanelStudent").style.display = name === "student" ? "block" : "none";
-    document.getElementById("adminPanelDiary").style.display = name === "diary" ? "block" : "none";
+    document.getElementById("adminPanelDiaryView").style.display = name === "diary" ? "block" : "none";
     document.getElementById("adminPanelVocab").style.display = name === "vocab" ? "block" : "none";
     document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
     if (menu === "schedFix" || menu === "schedAdh") adkSetSchedKind(menu === "schedFix" ? "fixed" : "adhoc");
-    if (name === "diary") { loadStudents(); adrInit(); }
+    if (name === "diary") { loadStudents(); dvInit(); }
     if (name === "sboard") { loadStudents(); adkStart(); sbdInit(); }
-    if (name === "planner") { loadStudents(); apcInit(); }
+    if (name !== "planner" && typeof pcClose === "function") pcClose();
+    window.pvSid = name === "planner" ? pvSid : "";
+    window.dvSid = name === "diary" ? dvSid : "";
+    if (name === "planner") { loadStudents(); pvInit(); }
+    if (name === "plannerScore") { loadStudents(); apcInit(); }
     if (name === "students") { loadStudents(); }
     if (name === "home") ahmLoad();
     if (name === "deskReq" || name === "deskSched") { loadStudents(); adkStart(); }
@@ -22585,7 +22948,8 @@
     const sum = final ? list.reduce((a, x) => a + (Number(x.minutes) || 0), 0) : 0;
     return '<div class="apc-plan"><h5>' + title + '</h5>' + (blocks || '<div class="apc-none">없어요</div>') + (sum ? '<div class="apc-time">공부한 시간<b>' + ptFmt(sum) + '</b></div>' : "") + '</div>';
   }
-  function apcRenderMain() {
+  function apcRenderMain() { apcRenderMain0(); if (pcOn) pcSync(); }
+  function apcRenderMain0() {
     const el = document.getElementById("apcMain"), sid = apc.sel;
     const s = (adminAllStudents || []).find(x => x.id === sid);
     if (!s) { el.innerHTML = '<div class="apc-none apc-pickme">' + (apcAll().length ? "왼쪽에서 학생을 선택해 주세요." : "승인된 학생이 없어요.") + '</div>'; return; }
@@ -22687,7 +23051,7 @@
   function admOpenPlanner(date, sid, mode) {
     apc.date = date; apc.sel = sid || ""; apc.mode = mode || (sid ? "all" : "todo"); apc.branch = ""; apc.q = ""; apc.data = null;
     document.getElementById("apcBranch").value = ""; document.getElementById("apcSearch").value = "";
-    showAdminPanel("planner", admNav("planner"));
+    showAdminPanel("plannerScore", admNav("planner"));
   }
 
   // ── 관리자: 학생 현황 ──
@@ -23409,6 +23773,7 @@
   function adkBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n > 99 ? "99+" : String(n); }
   // 관리자 화면이 열려 있는 동안 20초마다: 데스크 요청 · 승인 대기 수를 새로 읽고, 새 요청이면 소리
   function adkTick() {
+    if (typeof syncSignupProfiles === "function") syncSignupProfiles();
     adminAuthPost({ action: "admin_desk_list" }).then(r => {
       if (!r || !r.ok) return;
       adkReqItems = r.items || [];
@@ -24059,7 +24424,7 @@
   // 패널들을 전부 감춘 뒤, 보여줄 패널 하나만 다시 켠다. 독서실이 여러 곳으로 늘어나면
   // slSignupBranchPane 안의 버튼 목록에 한 줄씩 추가하면 된다.
   function hideAllStudentGatePanes() {
-    ["slLoginPane", "slSignupTypePane", "slSignupBranchPane", "slSignupCredPane", "slSignupPane"].forEach(id => {
+    ["slLoginPane", "slSignupTypePane", "slSignupCredPane", "slSignupPane"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
@@ -24077,10 +24442,6 @@
     if (bottomLink) {
       bottomLink.innerHTML = '<a href="#" onclick="showStudentSignupCredPane();return false;">← 이전으로</a>';
     }
-  }
-  function showStudentSignupBranchPane() {
-    hideAllStudentGatePanes();
-    document.getElementById("slSignupBranchPane").style.display = "block";
   }
   let selectedSignupAcademy = "";
   function selectSignupBranch(academyName) {
@@ -24185,10 +24546,10 @@
     const birth = document.getElementById("ss-birth").value.trim();
     const genderInput = document.querySelector('input[name="ss-gender"]:checked');
     const gender = genderInput ? genderInput.value : "";
-    const branchInput = document.querySelector('input[name="ss-branch"]:checked');
-    const branch = branchInput ? branchInput.value : "";
+
+
     const grade = document.getElementById("ss-grade").value.trim();
-    if (!id || !pw || !name || !school || !birth || !gender || !branch || !grade) return;
+    if (!id || !pw || !name || !school || !birth || !gender || !grade) return;
     btn.disabled = true;
     btn.textContent = "신청 중...";
     // 아이디 중복이 절대 발생하지 않도록, "확인 후 저장"을 트랜잭션 하나로 묶는다 —
@@ -24196,7 +24557,7 @@
     // 나머지는 "이미 존재" 에러로 안전하게 막힌다(단순 get()→set() 방식은 그 사이에
     // 다른 요청이 끼어들 수 있는 이론적 경합 상태가 있어서 트랜잭션으로 완전히 막는다).
     const ref = db.collection("students").doc(id);
-    authPost({ action: "auth_register", role: "student", id: id, pw: pw }).then(r => {
+    authPost({ action: "auth_register", role: "student", id: id, pw: pw, profile: { name: name, school: school, birth: birth, gender: gender, grade: grade } }).then(r => {
       if (!r || !r.ok) { throw new Error(r && r.error === "이미 존재하는 아이디입니다." ? "DUPLICATE_ID" : "AUTH:" + ((r && r.error) || "")); }
       return db.runTransaction(transaction => {
       return transaction.get(ref).then(doc => {
@@ -24205,12 +24566,12 @@
         }
         transaction.set(ref, {
           school: school, name: name, birth: birth, gender: gender,
-          branch: branch, grade: grade, status: "pending",
+          grade: grade, status: "pending",
           academy: selectedSignupAcademy || "로드맵 입시 관리형 독서실",
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       });
-    });
+    }).catch(() => {}); // 학생 화면은 Firestore에 직접 쓰지 못할 수 있다 — 서버에 남은 신청서를 관리자 화면이 대기 명단에 올린다
     }).then(() => {
       btn.disabled = false;
       btn.textContent = "가입 신청하기";
