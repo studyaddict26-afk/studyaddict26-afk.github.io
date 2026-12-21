@@ -24745,7 +24745,7 @@
   }
   function adkSetSchedKind(kind) {
     adkSchedKind = kind;
-    document.getElementById("adkSchedTitle").textContent = kind === "fixed" ? "고정 스케줄" : "돌발 스케줄";
+    document.getElementById("adkSchedTitle").innerHTML = kind === "fixed" ? "고정 스케줄" : '돌발 스케줄 <span class="fx-when" style="margin-left:8px;">준비 중입니다</span>';
     document.getElementById("adkSchedSub").textContent = kind === "fixed" ? "학생이 낸 고정 스케줄(처음 제출 · 수정)이에요. 승인하면 학생 스케줄에 바로 반영돼요. 반려 사유는 학생 화면에 보여요."
       : "학생이 낸 돌발 스케줄이에요. 내용을 확인하고 승인해 주세요. 반려 사유는 학생 화면에 보여요.";
     document.getElementById("adkTabAll").hidden = kind !== "fixed";
