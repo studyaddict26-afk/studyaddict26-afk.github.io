@@ -7213,12 +7213,14 @@
   .stu-cum-col { display: none; }
   .stu-lbox.cum .stu-cum-col { display: block; }
   .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: repeat(6, 1fr); }
-  .stu-tools { display: flex; gap: 10px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
-  .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.84rem; padding: 8px 11px; border: 1px solid #D5D9E1; border-radius: 8px; }
+  .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
+  .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 4px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
   .stu-dd { position: relative; flex: none; }
-  .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 11px; cursor: pointer; white-space: nowrap; }
-  #stuDdBranch .stu-dd-btn { width: 150px; }
-  #stuDdSort .stu-dd-btn { width: 120px; }
+  .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 4px 9px; cursor: pointer; white-space: nowrap; }
+  #stuDdBranch .stu-dd-btn { width: 90px; }
+  #stuDdStatus .stu-dd-btn { width: 84px; }
+  #stuDdSort .stu-dd-btn { width: 84px; }
+  .stu-dd[hidden] { display: none; }
   .stu-dd-btn { justify-content: space-between; }
   .stu-dd-btn i { font-style: normal; font-size: 0.7rem; color: var(--ink-soft); }
   .stu-dd-btn.on { background: #0D2155; border-color: #0D2155; color: #fff; }
@@ -12687,7 +12689,7 @@
             <section class="stu-left">
               <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdStatus" hidden><button type="button" class="stu-dd-btn" onclick="stuDdToggle('status')"><span>상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>성별</span><span>나이</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
               <div class="stu-list" id="stuList"></div>
               </div>
@@ -21945,19 +21947,21 @@
       .catch(() => showToast("저장하지 못했어요"));
   }
   // ── 학생 등록 화면: 왼쪽 명단(이름 · 나이 · 학교 · 학년) / 오른쪽 학생 정보 · 등록 대기 명단 · 계정 등록 ──
-  let stuSel = "", stuMode = "detail", stuQ = "", stuSortKey = "name", stuTab = "reg", stuBranch = "", stuEdit = false; // stuMode: detail | add, stuTab: reg | pending
+  let stuSel = "", stuMode = "detail", stuQ = "", stuSortKey = "name", stuTab = "reg", stuBranch = "", stuStatusF = "", stuEdit = false; // stuMode: detail | add, stuTab: reg | pending
   function stuSortBy(k) { stuSortKey = k; stuDdClose(); renderStudents(); }
+  function stuStatusBy(k) { stuStatusF = k; stuDdClose(); renderStudents(); }
   function stuBranchBy(b) { stuBranch = b; stuDdClose(); renderStudents(); }
   function stuDdClose() { document.querySelectorAll(".stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function stuDdToggle(which) {
-    const box = document.getElementById(which === "branch" ? "stuDdBranch" : "stuDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    const box = document.getElementById(which === "branch" ? "stuDdBranch" : which === "status" ? "stuDdStatus" : "stuDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
     stuDdClose();
     if (!open) return;
     const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
     m.innerHTML = which === "branch"
       ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(stuBranch, o[0], o[1], "stuBranchBy")).join("")
-      : [["name", "이름"], ["school", "학교"], ["grade", "학년"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("")
-        + (stuTab === "cum" ? '<div class="stu-dd-sep">상태별로 먼저 보기</div>' + [["active", "등록중"], ["disabled", "이용 정지"], ["withdrawn", "탈퇴"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("") : "");
+      : which === "status"
+      ? [["", "전체 상태"], ["active", "등록중"], ["disabled", "이용 정지"], ["withdrawn", "탈퇴"]].map(o => opt(stuStatusF, o[0], o[1], "stuStatusBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("");
     m.hidden = false;
   }
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest(".stu-dd")) stuDdClose(); });
@@ -22031,7 +22035,7 @@
     }).then(() => { stuEdit = false; document.getElementById("stuPaneDetail").dataset.editSid = ""; showToast("저장했어요"); renderStudents(); })
       .catch(() => showToast("저장하지 못했어요"));
   }
-  function stuSetTab(t) { stuEdit = false; stuTab = t; if (t !== "cum" && stuStatusLabel[stuSortKey]) stuSortKey = "name"; stuDdClose(); stuSel = ""; stuMode = "detail"; renderStudents(); }
+  function stuSetTab(t) { stuEdit = false; stuTab = t; if (t !== "cum") stuStatusF = ""; stuDdClose(); stuSel = ""; stuMode = "detail"; renderStudents(); }
   function stuSetMode(m) { stuMode = stuMode === m ? "detail" : m; renderStudents(); }
   function stuSelect(id) { stuEdit = false; stuSel = id; stuMode = "detail"; renderStudents(); }
   function renderStudents() {
@@ -22041,15 +22045,18 @@
     const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
     const inTab = s => stuTab === "cum" ? s.status !== "pending" : (s.status === "pending") === (stuTab === "pending");
     const pool = stuTab === "cum" ? adminAllStudents.concat(adminWithdrawn) : adminAllStudents;
-    const reg = pool.filter(s => inTab(s) && (!stuBranch || s.branch === stuBranch) && (!kq || (nm(s) + " " + (s.school || "") + " " + (s.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
-      const c = stuStatusLabel[stuSortKey] ? (stuStatus(a) === stuSortKey ? 0 : 1) - (stuStatus(b) === stuSortKey ? 0 : 1) : stuSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : stuSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+    const reg = pool.filter(s => inTab(s) && (!stuBranch || s.branch === stuBranch) && (stuTab !== "cum" || !stuStatusF || stuStatus(s) === stuStatusF) && (!kq || (nm(s) + " " + (s.school || "") + " " + (s.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = stuSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : stuSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
       return c || nm(a).localeCompare(nm(b), "ko");
     });
-    const sortLabel = { name: "이름", school: "학교", grade: "학년", active: "등록중", disabled: "이용 정지", withdrawn: "탈퇴" };
+    const sortLabel = { name: "이름", school: "학교", grade: "학년" };
     document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? stuBranch : "학습관";
     document.querySelector("#stuDdSort .stu-dd-btn span").textContent = stuSortKey === "name" ? "정렬 기준" : sortLabel[stuSortKey];
     document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch);
     document.querySelector("#stuDdSort .stu-dd-btn").classList.toggle("on", stuSortKey !== "name");
+    document.getElementById("stuDdStatus").hidden = stuTab !== "cum";
+    document.querySelector("#stuDdStatus .stu-dd-btn span").textContent = stuStatusF ? stuStatusLabel[stuStatusF] : "상태";
+    document.querySelector("#stuDdStatus .stu-dd-btn").classList.toggle("on", !!stuStatusF);
     document.querySelector(".stu-lbox").classList.toggle("cum", stuTab === "cum");
     const badge = document.getElementById("adminStudentsPendingCount");
     if (badge) { badge.textContent = pending.length; badge.style.display = pending.length ? "inline-block" : "none"; }
