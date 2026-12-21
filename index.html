@@ -7540,6 +7540,11 @@
   .fx-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #F3F5FA; color: #0D2155; }
   .fx-pill.ok { background: #E3F2E7; color: #2E7D4F; } .fx-pill.no { background: #FBE5E2; color: #B03A2E; } .fx-pill.wait { background: #FFF1D6; color: #A8700A; }
   #rsDdType .stu-dd-btn { width: 96px; } #rsDdSort .stu-dd-btn { width: 84px; }
+  #pvList .stu-row, #adminPanelPlanView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.8fr 1.3fr 0.55fr 0.85fr 0.85fr; }
+  #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 0.9fr; }
+  #pvList .stu-row, #adminPanelPlanView .stu-list-head, #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { gap: 3px; padding-left: 8px; padding-right: 8px; }
+  #pvList .stu-row, #vqList .stu-row, #dvList .stu-row, #adminPanelPlanView .stu-list-head, #adminPanelVocab .stu-list-head, #adminPanelDiaryView .stu-list-head { font-size: 0.7rem; }
+  #pvList .stu-row > span, #vqList .stu-row > span, #dvList .stu-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #adminPanelResView .stu-list-head, #adminPanelResView .stu-row { grid-template-columns: 1fr 0.9fr 1.35fr 0.6fr 0.65fr; }
   #rsBox { display: flex; flex-direction: column; overflow: hidden; }
   #rsBox > .stu-empty { margin: auto; }
@@ -12512,13 +12517,13 @@
             <div class="admin-nav-group-title">학습 관리</div>
             <div class="admin-nav-group-items">
               <button class="admin-nav-item" type="button" data-nav="planner" onclick="showAdminPanel('planner', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 플래너
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 플래너 <span class="adk-badge" id="adkPlanBadge" hidden></span>
               </button>
               <button class="admin-nav-item" type="button" data-nav="vocab" onclick="showAdminPanel('vocab', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 어휘력 test
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 어휘력 test <span class="adk-badge" id="adkVocBadge" hidden></span>
               </button>
               <button class="admin-nav-item" type="button" data-nav="diary" onclick="showAdminPanel('diary', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h4"/></svg></span> 공부일기
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h4"/></svg></span> 공부일기 <span class="adk-badge" id="adkDiaBadge" hidden></span>
               </button>
               <button class="admin-nav-item" type="button" data-nav="tscore" onclick="showAdminPanel('tscore', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span> 6일 분석지
@@ -12640,7 +12645,7 @@
             <section class="stu-left">
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="vqSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="vqQ=this.value;vqRender()"><div class="stu-dd" id="vqDdBranch"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdSort"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>응시 현황</span></div>
               <div class="stu-list" id="vqList"></div>
               </div>
             </section>
@@ -12674,7 +12679,7 @@
             <section class="stu-left">
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdBranch"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>제출 현황</span></div>
               <div class="stu-list" id="dvList"></div>
               </div>
             </section>
@@ -12753,7 +12758,7 @@
               <div class="pc-pop" id="pcPop" hidden></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdBranch"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>학교</span><span>학년</span><span>제출 현황</span><span>점수 입력</span></div>
               <div class="stu-list" id="pvList"></div>
               </div>
             </section>
@@ -22605,8 +22610,53 @@
     document.querySelector("#pvDdSort .stu-dd-btn").classList.toggle("on", pvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === pvSid ? " on" : "") + '" onclick="pvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdPlanCells(x, pvDay || getLocalDateKey()) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  // ── 플래너 · 어휘력 test 목록의 제출·응시 현황 + 목차 숫자(오늘 아직 안 낸 학생 수) ──
+  const rdCache = {};
+  function rdData(date) { const c = rdCache[date]; return c ? c.data : null; }
+  function rdEnsure(date, maxAge) {
+    const c = rdCache[date];
+    if (c && Date.now() - c.t < (maxAge || 15000)) return;
+    rdCache[date] = { t: Date.now(), data: c ? c.data : null };
+    adminAuthPost({ action: "admin_desk_records_day", date: date }).then(r => {
+      if (!r || !r.ok) return;
+      rdCache[date] = { t: Date.now(), data: r };
+      if (typeof pvRender === "function" && date === (pvDay || getLocalDateKey())) pvRender();
+      if (typeof vqRender === "function" && date === (vqDay || getLocalDateKey())) vqRender();
+      if (typeof dvRender === "function" && date === (dvDay || getLocalDateKey())) dvRender();
+      rdBadges();
+    }).catch(() => {});
+  }
+  function rdRegular() { return (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn"); }
+  function rdState(s, date, submitted) { const data = rdData(date); return admPlanState(s, date, submitted, admOff(data, s.id)); }
+  const rdRed = t => '<span style="color:#B03A2E;font-weight:800;">' + t + "</span>";
+  function rdPlanCells(s, date) {
+    const data = rdData(date); if (!data) return "<span>-</span><span>-</span>";
+    const x = (data.rows || {})[s.id] || {}, st = rdState(s, date, !!x.submitted), pend = st === "penalty" || st === "wait";
+    return "<span>" + (st === "ok" ? "제출" : pend ? rdRed("미제출") : "-") + "</span><span>" + (typeof x.check === "number" ? x.check : pend || st === "ok" ? rdRed("미입력") : "-") + "</span>";
+  }
+  function rdVocCell(s, date) {
+    const data = rdData(date); if (!data) return "<span>-</span>";
+    const x = (data.rows || {})[s.id] || {}, st = rdState(s, date, false);
+    return "<span>" + (x.vocabPass ? "통과" : x.vocabTry ? '<span style="color:#C77A12;font-weight:800;">미통과</span>' : st === "penalty" || st === "wait" ? rdRed("미응시") : "-") + "</span>";
+  }
+  function rdDiaCell(s, date) {
+    const data = rdData(date); if (!data) return "<span>-</span>";
+    const x = (data.rows || {})[s.id] || {}, st = rdState(s, date, typeof x.diaryAt === "string");
+    return "<span>" + (st === "ok" ? "제출" : st === "penalty" || st === "wait" ? rdRed("미제출") : "-") + "</span>";
+  }
+  function rdBadges() {
+    const date = getLocalDateKey(), data = rdData(date); if (!data) return;
+    let p = 0, v = 0, g = 0;
+    rdRegular().forEach(s => {
+      const x = (data.rows || {})[s.id] || {}, pend = st => st === "penalty" || st === "wait";
+      if (pend(rdState(s, date, !!x.submitted))) p++;
+      if (pend(rdState(s, date, false)) && !x.vocabTry) v++;
+      if (pend(rdState(s, date, typeof x.diaryAt === "string"))) g++;
+    });
+    adkBadge("adkPlanBadge", p); adkBadge("adkVocBadge", v); adkBadge("adkDiaBadge", g);
   }
   let pcOn = false, pcChk = { date: "", checks: null }, pcChkReq = 0;
   // 고른 학생의 이 날짜 점수가 아직 안 매겨졌으면 버튼을 빨갛게
@@ -22634,7 +22684,7 @@
     document.getElementById("pcPop").hidden = false; document.getElementById("pcPop").innerHTML = '<div class="apc-none">불러오는 중…</div>';
     apcLoad();
   }
-  function pcClose() { pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } pcBtnUpdate(); }
+  function pcClose() { rdCache[pvDay || getLocalDateKey()] = null; rdEnsure(pvDay || getLocalDateKey(), 1); pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } pcBtnUpdate(); }
   // 점수 폼(apc가 그려 둔 것)을 팝업으로 옮기고, 팝업이 고른 학생을 오른쪽 플래너와 맞춘다
   function pcSync() {
     const main = document.getElementById("apcMain"), pop = document.getElementById("pcPop"); if (!main || !pop) return;
@@ -22656,6 +22706,7 @@
   function pvLoad() {
     const body = document.getElementById("pnBody"); if (!body) return;
     const today = getLocalDateKey(); if (!pvDay || pvDay > today) pvDay = today;
+    if (!rdData(pvDay)) rdEnsure(pvDay); else pvRender();
     const d = new Date(pvDay + "T00:00:00");
     document.getElementById("pnDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
     document.getElementById("pvNext").disabled = pvDay >= today;
@@ -22705,7 +22756,7 @@
     document.querySelector("#dvDdSort .stu-dd-btn").classList.toggle("on", dvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === dvSid ? " on" : "") + '" onclick="dvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdDiaCell(x, dvDay || getLocalDateKey()) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   function dvSelect(id) { dvSid = id; window.dvSid = id; dvRender(); dvLoad(); }
@@ -22750,7 +22801,7 @@
     document.querySelector("#vqDdSort .stu-dd-btn").classList.toggle("on", vqSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === vqSid ? " on" : "") + '" onclick="vqSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdVocCell(x, vqDay || getLocalDateKey()) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   function vqSelect(id) { vqSid = id; window.vqSid = id; vqRender(); vqLoad(); }
@@ -22782,6 +22833,7 @@
   function vqLoad() {
     const body = document.getElementById("vqBody"); if (!body) return;
     const today = getLocalDateKey(); if (!vqDay || vqDay > today) vqDay = today;
+    if (!rdData(vqDay)) rdEnsure(vqDay); else vqRender();
     const d = new Date(vqDay + "T00:00:00");
     document.getElementById("vqDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
     document.getElementById("vqNext").disabled = vqDay >= today;
@@ -22797,6 +22849,7 @@
   function dvLoad() {
     const body = document.getElementById("dvBody"); if (!body) return;
     const today = getLocalDateKey(); if (!dvDay || dvDay > today) dvDay = today;
+    if (!rdData(dvDay)) rdEnsure(dvDay); else dvRender();
     const d = new Date(dvDay + "T00:00:00");
     document.getElementById("dvDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
     document.getElementById("dvNext").disabled = dvDay >= today;
@@ -24614,6 +24667,7 @@
   // 관리자 화면이 열려 있는 동안 20초마다: 데스크 요청 · 승인 대기 수를 새로 읽고, 새 요청이면 소리
   function adkTick() {
     if (typeof syncSignupProfiles === "function") syncSignupProfiles();
+    if (typeof rdEnsure === "function") { rdEnsure(getLocalDateKey(), 55000); rdBadges(); }
     adminAuthPost({ action: "admin_desk_list" }).then(r => {
       if (!r || !r.ok) return;
       adkReqItems = r.items || [];
