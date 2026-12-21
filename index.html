@@ -12881,7 +12881,7 @@
             <section class="stu-left">
               <div class="stu-seg"><button type="button" id="rsSegWait" onclick="rsTab('wait')">대기 <span class="stu-badge" id="rsWaitCount" style="display:none;"></span></button><button type="button" id="rsSegOk" onclick="rsTab('ok')">확정</button><button type="button" id="rsSegAll" onclick="rsTab('all')">전체</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="rsSearch" placeholder="이름 · 학교 · 학년 · 연락처 검색" autocomplete="off" oninput="rsQ=this.value;rsRender()"><div class="stu-dd" id="rsDdType"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('type')"><span>상담 종류</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rsDdSort"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="rsSearch" placeholder="이름 · 학교 · 학년 · 연락처 검색" autocomplete="off" oninput="rsQ=this.value;rsRender()"><div class="stu-dd" id="rsDdType"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('type')"><span>수업 종류</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rsDdSort"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>접수일시</span><span>이름</span><span>학교</span><span>학년</span><span>상태</span></div>
               <div class="stu-list" id="rsList"></div>
               </div>
@@ -23027,7 +23027,7 @@
   const RS_ICO = { inquiry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', apply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg>' };
   const RS_TYPES = [["all", "전체"], ["전반적인 학습 컨설팅", "학습 컨설팅"], ["학습 컨설팅", "학습 컨설팅 (90분)"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]];
   function rsInit(kind) {
-    if (kind !== rsKind) { rsKind = kind; rsSelId = ""; rsTabNow = "wait"; rsType = "all"; rsQ = ""; const q = document.getElementById("rsSearch"); if (q) q.value = ""; }
+    if (kind !== rsKind) { rsKind = kind; rsSortKey = "new"; rsSelId = ""; rsTabNow = "wait"; rsType = "all"; rsQ = ""; const q = document.getElementById("rsSearch"); if (q) q.value = ""; }
     document.getElementById("rsTitle").textContent = kind === "inquiry" ? "상담 문의 현황" : "수업 신청 현황";
     document.getElementById("rsIco").innerHTML = RS_ICO[kind];
     document.getElementById("rsDdType").style.display = kind === "inquiry" ? "none" : "";
@@ -23041,8 +23041,8 @@
     if (!open) return;
     const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
     m.innerHTML = which === "type"
-      ? [["all", "전체 종류"], ["컨설팅", "학습 컨설팅"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]].map(o => opt(rsType, o[0], o[1], "rsTypeBy")).join("")
-      : [["new", "최근 접수순"], ["old", "오래된 접수순"], ["name", "이름"], ["school", "학교"], ["grade", "학년"], ["sched", "상담 일정"]].map(o => opt(rsSortKey, o[0], o[1], "rsSortBy")).join("");
+      ? [["all", "전체"], ["컨설팅", "학습 컨설팅"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]].map(o => opt(rsType, o[0], o[1], "rsTypeBy")).join("")
+      : [["new", "최근순"], ["old", "과거순"]].concat(rsKind === "inquiry" ? [["sched", "상담 일정순"]] : []).map(o => opt(rsSortKey, o[0], o[1], "rsSortBy")).join("");
     m.hidden = false;
   }
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#rsDdType, #rsDdSort")) rsDdClose(); });
@@ -23070,10 +23070,10 @@
   }
   function rsRender() {
     const listEl = document.getElementById("rsList"); if (!listEl) return;
-    const rows = rsList(), sortLabel = { new: "최근 접수순", old: "오래된 접수순", name: "이름", school: "학교", grade: "학년", sched: "상담 일정" };
+    const rows = rsList(), sortLabel = { new: "최근순", old: "과거순", sched: "상담 일정순" };
     document.querySelector("#rsDdSort .stu-dd-btn span").textContent = rsSortKey === "new" ? "정렬 기준" : sortLabel[rsSortKey];
     document.querySelector("#rsDdSort .stu-dd-btn").classList.toggle("on", rsSortKey !== "new");
-    document.querySelector("#rsDdType .stu-dd-btn span").textContent = rsType === "all" ? "상담 종류" : ({ 컨설팅: "학습 컨설팅", 수학: "수학 클리닉", 독해력: "독해력 클리닉" })[rsType] || rsType;
+    document.querySelector("#rsDdType .stu-dd-btn span").textContent = rsType === "all" ? "수업 종류" : ({ 컨설팅: "학습 컨설팅", 수학: "수학 클리닉", 독해력: "독해력 클리닉" })[rsType] || rsType;
     document.querySelector("#rsDdType .stu-dd-btn").classList.toggle("on", rsType !== "all");
     [["rsSegWait", "wait"], ["rsSegOk", "ok"], ["rsSegAll", "all"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", rsTabNow === x[1]));
     const wn = (adminAllReservations || []).filter(r => resIsInquiry(r) === (rsKind === "inquiry") && statusLabel(r.status) === "대기").length, bd = document.getElementById("rsWaitCount");
@@ -23084,6 +23084,7 @@
       : '<div class="stu-empty">' + (rsQ ? "검색 결과가 없어요." : rsTabNow === "wait" ? "대기 중인 신청이 없어요." : rsTabNow === "ok" ? "확정된 신청이 없어요." : "접수된 신청이 없어요.") + "</div>";
     rsShow();
   }
+  function rsSetStatus(id, status) { db.collection("reservations").doc(id).update({ status: status }); }
   function rsSelect(id) { rsSelId = id; rsRender(); }
   function rsShow() {
     const box = document.getElementById("rsBox"); if (!box) return;
@@ -23107,9 +23108,10 @@
       rows += row("연락 동의", r.noticeAgreed === true ? "동의함" : "");
     }
     rows += row("예약 상태", { html: '<b class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</b>" });
-    if (st === "확정" && r.scheduleDate) rows += row("상담 일정", r.scheduleDate + " " + r.scheduleStart + " ~ " + r.scheduleEnd);
-    if (rsKind === "apply" && st === "확정") rows += row("납부 현황", r.paymentStatus === "완료" ? "입금 완료" + (r.paymentDate ? " (" + r.paymentDate + ")" : "") : "입금 대기");
-    const bottom = st === "확정"
+    if (rsKind === "inquiry" && st === "확정" && r.scheduleDate) rows += row("상담 일정", r.scheduleDate + " " + r.scheduleStart + " ~ " + r.scheduleEnd);
+    const bottom = rsKind === "apply"
+      ? '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="rsSetStatus(\'' + qid + "\',\'" + (st === "확정" ? "대기" : "확정") + "\')\">" + (st === "확정" ? "대기로 변경" : "확정하기") + '</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
+      : st === "확정"
       ? '<div class="stu-actions stu-bottom"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">일정 변경</button><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'확정\')">대기로 변경</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
       : '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">상담 일정 확정하기</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>';
     box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span></h3>" + '<div class="rs-scroll">' + rows + "</div>" + bottom;
