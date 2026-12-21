@@ -4378,6 +4378,7 @@
   .apc-lv button.on { background: #0D2155; color: #fff; }
   .apc-total { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; font-size: 0.76rem; }
   .apc-total label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .apc-total select { font-family: inherit; font-size: 0.82rem; padding: 6px 8px; border: 1px solid #C9D1E6; border-radius: 7px; background: #fff; }
   .apc-total input[type="number"] { width: 78px; font-family: inherit; font-size: 0.86rem; padding: 6px 8px; border: 1px solid #C9D1E6; border-radius: 7px; }
   .apc-sum { margin-left: auto; display: flex; align-items: baseline; gap: 8px; }
   .apc-sum b { font-size: 1.5rem; color: #0D2155; }
@@ -7350,12 +7351,21 @@
   #adminPanelPlanView .admin-page-head > div, #adminPanelDiaryView .admin-page-head > div { position: relative; width: 100%; }
   #adminPanelPlanView .recv-head .pv-score-btn { justify-self: end; }
   .pc-pop { position: absolute; inset: 0; z-index: 20; background: #fff; border: 1px solid #D5D9E1; border-radius: 16px; box-shadow: 0 10px 30px rgba(13,33,85,0.18); overflow-y: auto; padding: 16px 18px 14px; box-sizing: border-box; }
+  .pc-pop:not([hidden]) { display: flex; flex-direction: column; }
+  .pc-pop .apc-grade { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .pc-pop .apc-item { flex: 1 1 0; padding: 4px 0; }
+  .pc-pop .apc-total { flex: 0 0 auto; }
+  .pc-pop .apc-comment { flex: 1.6 1 0; display: flex; flex-direction: column; min-height: 90px; }
+  .pc-pop .apc-comment textarea { flex: 1; min-height: 0; resize: none; }
+  .pc-pop .apc-msg { flex: 0 0 auto; }
+  .pc-pop .apc-acts { flex: 0 0 auto; padding-top: 4px; }
   .pc-pop[hidden] { display: none; }
   .pc-pop .pc-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
   .pc-pop .pc-head b { font-size: 1rem; }
   .pc-pop .pc-head span { font-size: 0.74rem; color: #7A7F8C; }
   .pc-pop .pc-head button { margin-left: auto; font-family: inherit; font-size: 1.1rem; line-height: 1; background: none; border: 0; cursor: pointer; color: #4B5563; }
   .pc-pop .apc-grade { margin-top: 4px; border-top: 0; padding-top: 0; }
+  .pv-score-btn.need { background: #B03A2E; }
   .pv-score-btn { position: static; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--navy, #0E2255); border: 0; border-radius: 999px; padding: 0 14px; height: 28px; cursor: pointer; }
   .pv-score-btn-old { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--navy, #0E2255); border: 0; border-radius: 999px; padding: 0 14px; height: 28px; cursor: pointer; }
   #pvStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
@@ -22282,24 +22292,41 @@
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
     document.querySelector("#pvDdBranch .stu-dd-btn span").textContent = pvBranch ? pvBranch : "학습관";
-    document.querySelector("#pvDdSort .stu-dd-btn span").textContent = pvSortKey === "name" ? "정렬 기준" : sortLabel[pvSortKey];
     document.querySelector("#pvDdBranch .stu-dd-btn").classList.toggle("on", !!pvBranch);
+    document.querySelector("#pvDdSort .stu-dd-btn span").textContent = pvSortKey === "name" ? "정렬 기준" : sortLabel[pvSortKey];
     document.querySelector("#pvDdSort .stu-dd-btn").classList.toggle("on", pvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === pvSid ? " on" : "") + '" onclick="pvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
       + "<span>" + escapeHtml(nm(x)) + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span></button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
-  let pcOn = false;
+  let pcOn = false, pcChk = { date: "", checks: null }, pcChkReq = 0;
+  // 고른 학생의 이 날짜 점수가 아직 안 매겨졌으면 버튼을 빨갛게
+  function pcBtnUpdate() {
+    const b = document.getElementById("pcOpenBtn"); if (!b) return;
+    const need = !!pvSid && pcChk.date === pvDay && !!pcChk.checks && !pcChk.checks[pvSid];
+    const done = !!pvSid && pcChk.date === pvDay && !!pcChk.checks && !!pcChk.checks[pvSid];
+    b.classList.toggle("need", need);
+    b.textContent = done ? "점수 수정하기 →" : "점수 입력하기 →";
+  }
+  function pcLoadStatus() {
+    pcBtnUpdate();
+    if (!pvSid || !pvDay) return;
+    if (pcChk.date === pvDay && pcChk.checks) return;
+    const date = pvDay, req = ++pcChkReq;
+    adminAuthPost({ action: "admin_desk_planner_day", date: date }).then(r => {
+      if (req !== pcChkReq || !r || !r.ok) return;
+      pcChk = { date: date, checks: r.checks || {} }; pcBtnUpdate();
+    }).catch(() => {});
+  }
   function pcToggle() {
     if (pcOn) { pcClose(); return; }
     pcOn = true; apc.date = pvDay || getLocalDateKey(); apc.data = null; apc.mode = "todo"; apc.branch = ""; apc.q = "";
     apc.sel = pvSid || "";
     document.getElementById("pcPop").hidden = false; document.getElementById("pcPop").innerHTML = '<div class="apc-none">불러오는 중…</div>';
-    document.getElementById("pcOpenBtn").textContent = "점수 입력 닫기";
     apcLoad();
   }
-  function pcClose() { pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } const b = document.getElementById("pcOpenBtn"); if (b) b.textContent = "점수 입력하기 →"; }
+  function pcClose() { pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } pcBtnUpdate(); }
   // 점수 폼(apc가 그려 둔 것)을 팝업으로 옮기고, 팝업이 고른 학생을 오른쪽 플래너와 맞춘다
   function pcSync() {
     const main = document.getElementById("apcMain"), pop = document.getElementById("pcPop"); if (!main || !pop) return;
@@ -22308,6 +22335,7 @@
     const seat = (adkSeats || {})[st.id];
     pop.innerHTML = '<div class="pc-head"><b>' + escapeHtml(st.name || st.id) + '</b><span>' + escapeHtml([seat ? "좌석 " + seat : "", st.branch || "", st.grade || ""].filter(Boolean).join(" · ")) + '</span><button type="button" onclick="pcClose()" aria-label="닫기">✕</button></div>' + g.outerHTML;
     main.innerHTML = "";
+    if (apc.data) { pcChk = { date: apc.date, checks: apc.data.checks }; pcBtnUpdate(); }
     if (apc.sel !== pvSid) { pvSid = apc.sel; window.pvSid = apc.sel; pvRender(); pvLoad(); }
   }
   function pvSelect(id) { pvSid = id; window.pvSid = id; pvRender(); pvLoad(); if (pcOn) { apc.sel = id; if (apc.data) apcRender(); } }
@@ -22316,14 +22344,15 @@
     if (next > getLocalDateKey()) return;
     pvDay = next; pvLoad(); pcDay();
   }
-  function pcDay() { if (!pcOn) return; apc.date = pvDay; apc.data = null; apc.sel = pvSid || apc.sel; apcLoad(); }
+  function pcDay() { if (!pcOn) { pcChk = { date: "", checks: null }; pcLoadStatus(); return; } apc.date = pvDay; apc.data = null; apc.sel = pvSid || apc.sel; apcLoad(); }
   function pvLoad() {
     const body = document.getElementById("pnBody"); if (!body) return;
     const today = getLocalDateKey(); if (!pvDay || pvDay > today) pvDay = today;
     const d = new Date(pvDay + "T00:00:00");
     document.getElementById("pnDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
     document.getElementById("pvNext").disabled = pvDay >= today;
-    if (!pvSid) { body.innerHTML = '<div class="recv-empty">왼쪽 명단에서 학생을 선택하면 플래너가 여기에 나와요.</div>'; return; }
+    if (!pvSid) { pcBtnUpdate(); body.innerHTML = '<div class="recv-empty">왼쪽 명단에서 학생을 선택하면 플래너가 여기에 나와요.</div>'; return; }
+    pcLoadStatus();
     const seq = ++pvSeq, date = pvDay, sid = pvSid;
     body.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
     adminAuthPost({ action: "admin_desk_plan_view", studentId: sid, start: date, end: date }).then(r => {
@@ -22800,7 +22829,7 @@
     ["review", "점검과 수정", "완료 체크 · 계획 수정 · 특이사항을 남겼나요?"],
   ];
   const APC_LEVELS = ["우수", "보통", "부족", "미흡"];
-  const apcBand = s => s >= 100 ? "매우 잘함" : s >= 98 ? "잘함" : s >= 96 ? "평균" : s >= 95 ? "부족" : "매우 부족";
+  const apcBand = s => s >= 100 ? "매우 잘함" : s >= 98 ? "잘함" : s >= 96 ? "평균" : s >= 94 ? "부족" : "매우 부족";
   const apc = { date: "", data: null, sel: "", mode: "todo", branch: "", q: "", drafts: {}, saving: false, req: 0 };
   function apcInit() { if (!apc.date) apc.date = getLocalDateKey(); apcLoad(); }
   function apcSetDate(v) {
@@ -22892,6 +22921,7 @@
   }
   // 자동 채점 제안 — AI를 부르지 않고 정해진 규칙으로만 계산한다. 계획이 없으면 제안하지 않는다.
   function apcSuggest(sid, data) {
+    return null; // 자동 제안은 쓰지 않는다 — 점수는 선생님이 직접 매긴다
     const D = data || apc.data, plans = (D && D.plans[sid]) || [], act = plans.filter(x => x.active);
     if (!act.length) return null;
     const lv = (v, a, b, c) => v >= a ? 0 : v >= b ? 1 : v >= c ? 2 : 3;
@@ -22933,8 +22963,8 @@
   function apcTouch() { const d = apcDraft(apc.sel); d.touched = true; return d; }
   function apcReset() { delete apc.drafts[apc.date + "|" + apc.sel]; apcRenderMain(); apcRenderList(); }
   function apcScoreOf(d) {
-    if (d.manual) { const v = String(d.score).trim(); return /^\d{1,3}$/.test(v) && Number(v) <= 100 ? Number(v) : null; }
-    return APC_ITEMS.every(i => d.items[i[0]] !== undefined) ? 100 - APC_ITEMS.reduce((a, i) => a + d.items[i[0]], 0) : null;
+    if (d.manual) { const v = String(d.score).trim(); const n = Number(v); return /^\d{2,3}$/.test(v) && n >= 90 && n <= 100 && n % 2 === 0 ? n : null; }
+    return APC_ITEMS.every(i => d.items[i[0]] !== undefined) ? 100 - 2 * Math.min(5, Math.round(APC_ITEMS.reduce((a, i) => a + d.items[i[0]], 0) / 2.4)) : null; // 90~100점, 2점 단위 (모두 보통이면 96점)
   }
   function apcPlanColumn(title, list, final) {
     const blocks = PLAN_BLOCKS.map(b => {
@@ -22977,11 +23007,11 @@
       apcSelfHtml((D.selfs || {})[sid]) +
       '<details class="apc-diary"' + (diary ? "" : " data-empty") + '><summary>이날 공부 일기' + (diary ? "" : " · 없음") + '</summary>' + admDiaryHtml(diary) + '</details>' +
       '<div class="apc-grade">' +
-        '<div class="apc-grade-h"><b>점수</b><span>' + (saved ? "저장된 점수예요" : auto ? "자동 제안이에요. 확인하고 저장해야 남아요" : "계획이 없어 자동 제안이 없어요") + '</span>' + (d.touched ? '<button type="button" onclick="apcReset()">' + (saved ? "저장된 내용으로" : "자동 제안으로") + ' 되돌리기</button>' : "") + '</div>' +
+        '<div class="apc-grade-h"><b>점수</b><span>' + (saved ? "저장된 점수예요" : "항목을 골라 점수를 매겨 주세요") + '</span>' + (d.touched ? '<button type="button" onclick="apcReset()">' + (saved ? "저장된 내용으로" : "자동 제안으로") + ' 되돌리기</button>' : "") + '</div>' +
         APC_ITEMS.map(i => '<div class="apc-item' + (d.manual ? " off" : "") + '"><div><b>' + i[1] + '</b><small>' + (auto ? escapeHtml(auto.why[i[0]]) : i[2]) + '</small></div><div class="apc-lv" role="group" aria-label="' + i[1] + '">' +
           APC_LEVELS.map((n, v) => '<button type="button"' + (d.manual ? " disabled" : "") + ' class="' + (d.items[i[0]] === v ? "on" : "") + '" aria-pressed="' + (d.items[i[0]] === v) + '" onclick="apcPick(\'' + i[0] + '\',' + v + ')">' + n + '</button>').join("") + '</div></div>').join("") +
         '<div class="apc-total"><label><input type="checkbox" onchange="apcManual(this.checked)"' + (d.manual ? " checked" : "") + '> 점수 직접 입력</label>' +
-          (d.manual ? '<input type="number" id="apcManualScore" min="0" max="100" step="1" value="' + escapeHtml(d.score) + '" oninput="apcManualInput(this.value)" aria-label="점수 직접 입력">' : "") +
+          (d.manual ? '<select id="apcManualScore" onchange="apcManualInput(this.value)" aria-label="점수 직접 입력"><option value=""' + (d.score === "" ? " selected" : "") + '>점수 선택</option>' + [100, 98, 96, 94, 92, 90].map(n => '<option value="' + n + '"' + (String(d.score) === String(n) ? " selected" : "") + ">" + n + "점</option>").join("") + "</select>" : "") +
           '<div class="apc-sum" id="apcSum">' + apcSumHtml(score) + '</div></div>' +
         '<div class="apc-comment"><label for="apcComment">코멘트</label><textarea id="apcComment" rows="3" maxlength="500" placeholder="예: 계획이 구체적이었어요. 내일은 수학 분량을 조금 줄여 봐요." oninput="apcComment(this.value)">' + escapeHtml(d.comment) + '</textarea></div>' +
         '<div class="apc-msg" id="apcMsg" role="status"></div>' +
