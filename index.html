@@ -7210,7 +7210,7 @@
   .stu-title-ico svg { width: 24px; height: 24px; display: block; }
   .stu-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
   .stu-left, .stu-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-  .stu-list-head, .stu-row { display: grid; grid-template-columns: 1.1fr 0.5fr 1.45fr 0.6fr 1.05fr 0.8fr; gap: 8px; align-items: center; padding: 11px 18px; text-align: left; }
+  .stu-list-head, .stu-row { display: grid; grid-template-columns: 1.1fr 1.05fr 0.8fr 0.5fr 1.45fr 0.6fr; gap: 8px; align-items: center; padding: 11px 18px; text-align: left; }
   .stu-list-head { font-size: 0.74rem; font-weight: 800; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
   .stu-left { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; overflow: hidden; }
   .stu-list { flex: 1; overflow-y: auto; }
@@ -7223,7 +7223,7 @@
   .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
   .stu-cum-col { display: none; }
   .stu-lbox.cum .stu-cum-col { display: block; }
-  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: 1.1fr 0.5fr 1.3fr 0.6fr 1fr 0.8fr 0.8fr; }
+  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: 1.1fr 1fr 0.8fr 0.5fr 1.3fr 0.6fr 0.8fr; }
   .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
   .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
   .stu-dd { position: relative; flex: none; }
@@ -7371,7 +7371,9 @@
   #pvStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
   #pvStage .recv-arrow { align-self: center; }
   #adminPanelPlanView .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
-  #adminPanelPlanView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 12px 14px; }
+  #adminPanelPlanView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 12px 14px; }
+  /* 위쪽 2/3는 플래너, 아래쪽 1/3은 특이사항(내용이 길면 위로 늘어나고, 최대치를 넘으면 각각 스크롤) */
+  #adminPanelPlanView .recv-body > .recv-note { flex: 0 1 auto; max-height: calc(33.333% - 30px); overflow-y: auto; }
   #adminPanelPlanView .recv-body > * { flex-shrink: 0; }
   #adminPanelPlanView .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   #adminPanelPlanView .recv-note-h { margin-top: 10px; }
@@ -7380,7 +7382,11 @@
   #dvStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
   #dvStage .recv-arrow { align-self: center; }
   #adminPanelDiaryView .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
-  #adminPanelDiaryView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 12px 14px; }
+  #adminPanelDiaryView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 12px 14px; }
+  /* 1~4번 답 칸이 남는 높이를 똑같이 나눠 갖고, 내용이 넘치면 칸 안에서 스크롤 */
+  #adminPanelDiaryView .recv-body > .recv-box:not(.recv-note) { flex: 1 1 0; min-height: 40px; overflow-y: auto; margin-bottom: 12px; }
+  #adminPanelDiaryView .recv-body > .recv-q { flex: 0 0 auto; }
+  #adminPanelDiaryView .recv-body > .recv-self { flex: 0 0 auto; }
   #adminPanelDiaryView .recv-body > * { flex-shrink: 0; }
   #adminPanelDiaryView .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   #adminPanelDiaryView .recv-note-h { margin-top: 10px; }
@@ -12442,7 +12448,7 @@
             <section class="stu-left">
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdBranch"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>성별</span><span>학교</span><span>학년</span><span>학습관</span><span>좌석번호</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
               <div class="stu-list" id="dvList"></div>
               </div>
             </section>
@@ -12521,7 +12527,7 @@
               <div class="pc-pop" id="pcPop" hidden></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdBranch"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>성별</span><span>학교</span><span>학년</span><span>학습관</span><span>좌석번호</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
               <div class="stu-list" id="pvList"></div>
               </div>
             </section>
@@ -12848,7 +12854,7 @@
               <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdStatus" hidden><button type="button" class="stu-dd-btn" onclick="stuDdToggle('status')"><span>상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>성별</span><span>학교</span><span>학년</span><span>학습관</span><span>좌석번호</span><span class="stu-cum-col">상태</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
               <div class="stu-list" id="stuList"></div>
               </div>
             </section>
@@ -22297,7 +22303,7 @@
     document.querySelector("#pvDdSort .stu-dd-btn").classList.toggle("on", pvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === pvSid ? " on" : "") + '" onclick="pvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span></button>"
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   let pcOn = false, pcChk = { date: "", checks: null }, pcChkReq = 0;
@@ -22397,7 +22403,7 @@
     document.querySelector("#dvDdSort .stu-dd-btn").classList.toggle("on", dvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === dvSid ? " on" : "") + '" onclick="dvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span></button>"
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   function dvSelect(id) { dvSid = id; window.dvSid = id; dvRender(); dvLoad(); }
@@ -22469,7 +22475,7 @@
     const q = s => escapeHtml(s.id).replace(/'/g, "&#39;");
     listEl.innerHTML = reg.length ? reg.map(s =>
       '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
-      + "<span>" + escapeHtml(s.name || s.id) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span><span>" + escapeHtml(s.branch || "-") + "</span><span>" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span>" + (stuTab === "cum" ? "<span>" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
+      + "<span>" + escapeHtml(s.name || s.id) + "</span><span>" + escapeHtml(s.branch || "-") + "</span><span>" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span>" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>';
     document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
     document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
