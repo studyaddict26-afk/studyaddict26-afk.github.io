@@ -7540,6 +7540,8 @@
   .fx-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #F3F5FA; color: #0D2155; }
   .fx-pill.ok { background: #E3F2E7; color: #2E7D4F; } .fx-pill.no { background: #FBE5E2; color: #B03A2E; } .fx-pill.wait { background: #FFF1D6; color: #A8700A; }
   #rsDdType .stu-dd-btn { width: 96px; } #rsDdSort .stu-dd-btn { width: 84px; }
+  #pvDdStat .stu-dd-btn, #psDdStat .stu-dd-btn, #vqDdStat .stu-dd-btn, #dvDdStat .stu-dd-btn { width: 80px; }
+  #pvSearch, #vqSearch, #dvSearch { max-width: 120px; padding-left: 7px; padding-right: 7px; }
   #pvList .stu-row, #adminPanelPlanView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.8fr 1.3fr 0.55fr 0.85fr 0.85fr; }
   #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 0.9fr; }
   #pvList .stu-row, #adminPanelPlanView .stu-list-head, #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { gap: 3px; padding-left: 8px; padding-right: 8px; }
@@ -12644,7 +12646,7 @@
           <div class="stu-wrap">
             <section class="stu-left">
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="vqSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="vqQ=this.value;vqRender()"><div class="stu-dd" id="vqDdBranch"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdSort"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="vqSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="vqQ=this.value;vqRender()"><div class="stu-dd" id="vqDdBranch"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdSort"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('vq')"><span>응시 현황</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>응시 현황</span></div>
               <div class="stu-list" id="vqList"></div>
               </div>
@@ -12678,7 +12680,7 @@
           <div class="stu-wrap">
             <section class="stu-left">
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdBranch"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdBranch"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('dv')"><span>제출 현황</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>제출 현황</span></div>
               <div class="stu-list" id="dvList"></div>
               </div>
@@ -12757,7 +12759,7 @@
             <section class="stu-left" style="position:relative;">
               <div class="pc-pop" id="pcPop" hidden></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdBranch"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdBranch"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('pv')"><span>제출 상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="psDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('ps')"><span>점수 입력</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>학교</span><span>학년</span><span>제출 현황</span><span>점수 입력</span></div>
               <div class="stu-list" id="pvList"></div>
               </div>
@@ -22599,7 +22601,7 @@
   function pvRender() {
     const listEl = document.getElementById("pvList"); if (!listEl) return;
     const nm = x => String(x.name || x.id), kq = pvQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
-    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!pvBranch || x.branch === pvBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && lsKeep("pv", x) && (!pvBranch || x.branch === pvBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
       const c = pvSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : pvSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : pvSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
       return c || nm(a).localeCompare(nm(b), "ko");
     });
@@ -22640,7 +22642,7 @@
   function rdVocCell(s, date) {
     const data = rdData(date); if (!data) return "<span>-</span>";
     const x = (data.rows || {})[s.id] || {}, st = rdState(s, date, false);
-    return "<span>" + (x.vocabPass ? "통과" : x.vocabTry ? '<span style="color:#C77A12;font-weight:800;">미통과</span>' : st === "penalty" || st === "wait" ? rdRed("미응시") : "-") + "</span>";
+    return "<span>" + (x.vocabPass ? "통과" : x.vocabTry ? '<span style="color:#C77A12;font-weight:800;">탈락</span>' : st === "penalty" || st === "wait" ? rdRed("미응시") : "-") + "</span>";
   }
   function rdDiaCell(s, date) {
     const data = rdData(date); if (!data) return "<span>-</span>";
@@ -22658,6 +22660,44 @@
     });
     adkBadge("adkPlanBadge", p); adkBadge("adkVocBadge", v); adkBadge("adkDiaBadge", g);
   }
+  // ── 목록 위 "제출 상태" 거르기 (플래너 · 어휘력 test · 공부일기) ──
+  const lsStat = { pv: "", ps: "", vq: "", dv: "" };
+  const LS_OPT = {
+    pv: [["", "전체"], ["yes", "제출"], ["no", "미제출"]],
+    ps: [["", "전체"], ["yes", "입력"], ["no", "미입력"]],
+    vq: [["", "전체"], ["no", "미응시"], ["fail", "탈락"], ["pass", "통과"]],
+    dv: [["", "전체"], ["yes", "제출"], ["no", "미제출"]]
+  };
+  const LS_NAME = { pv: "제출 상태", ps: "점수 입력", vq: "응시 현황", dv: "제출 현황" };
+  const LS_DAY = { pv: () => pvDay, vq: () => vqDay, dv: () => dvDay };
+  function lsKeep(kind, s) {
+    if (!lsStat[kind] && !(kind === "pv" && lsStat.ps)) return true;
+    const date = LS_DAY[kind]() || getLocalDateKey(), data = rdData(date); if (!data) return true;
+    const x = (data.rows || {})[s.id] || {}, pend = st => st === "penalty" || st === "wait";
+    if (kind === "pv") {
+      const st = rdState(s, date, !!x.submitted), v = lsStat.pv, p = lsStat.ps, scored = typeof x.check === "number", live = pend(st) || st === "ok";
+      if (v && !(v === "no" ? pend(st) : st === "ok")) return false;
+      if (p && !(p === "yes" ? scored : live && !scored)) return false;
+      return true;
+    }
+    const v = lsStat[kind];
+    if (kind === "vq") { const st = rdState(s, date, false); return v === "pass" ? !!x.vocabPass : v === "fail" ? !!x.vocabTry && !x.vocabPass : pend(st) && !x.vocabTry && !x.vocabPass; }
+    const st = rdState(s, date, typeof x.diaryAt === "string"); return v === "yes" ? st === "ok" : pend(st);
+  }
+  function lsDdToggle(kind) {
+    const box = document.getElementById(kind + "DdStat"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    stuDdClose();
+    if (!open) return;
+    m.innerHTML = LS_OPT[kind].map(o => '<button type="button" class="' + (lsStat[kind] === o[0] ? "on" : "") + '" onclick="lsStatBy(\'' + kind + "\',\'" + o[0] + "\')\">" + o[1] + "</button>").join("");
+    m.hidden = false;
+  }
+  function lsStatBy(kind, v) {
+    lsStat[kind] = v; stuDdClose();
+    const o = LS_OPT[kind].find(x => x[0] === v), b = document.querySelector("#" + kind + "DdStat .stu-dd-btn");
+    b.querySelector("span").textContent = v ? o[1] : LS_NAME[kind]; b.classList.toggle("on", !!v);
+    ({ pv: pvRender, ps: pvRender, vq: vqRender, dv: dvRender })[kind]();
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#pvDdStat, #psDdStat, #vqDdStat, #dvDdStat")) { const m = document.querySelectorAll("#pvDdStat .stu-dd-menu, #psDdStat .stu-dd-menu, #vqDdStat .stu-dd-menu, #dvDdStat .stu-dd-menu"); m.forEach(x => { x.hidden = true; }); } });
   let pcOn = false, pcChk = { date: "", checks: null }, pcChkReq = 0;
   // 고른 학생의 이 날짜 점수가 아직 안 매겨졌으면 버튼을 빨갛게
   function pcBtnUpdate() {
@@ -22745,7 +22785,7 @@
   function dvRender() {
     const listEl = document.getElementById("dvList"); if (!listEl) return;
     const nm = x => String(x.name || x.id), kq = dvQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
-    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!dvBranch || x.branch === dvBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && lsKeep("dv", x) && (!dvBranch || x.branch === dvBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
       const c = dvSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : dvSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : dvSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
       return c || nm(a).localeCompare(nm(b), "ko");
     });
@@ -22790,7 +22830,7 @@
   function vqRender() {
     const listEl = document.getElementById("vqList"); if (!listEl) return;
     const nm = x => String(x.name || x.id), kq = vqQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
-    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!vqBranch || x.branch === vqBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && lsKeep("vq", x) && (!vqBranch || x.branch === vqBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
       const c = vqSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : vqSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : vqSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
       return c || nm(a).localeCompare(nm(b), "ko");
     });
