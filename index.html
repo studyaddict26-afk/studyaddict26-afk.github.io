@@ -7390,6 +7390,18 @@
   #adminPanelDiaryView .recv-body > * { flex-shrink: 0; }
   #adminPanelDiaryView .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   #adminPanelDiaryView .recv-note-h { margin-top: 10px; }
+  #rzDdBranch .stu-dd-btn { width: 90px; }
+  #rzDdSort .stu-dd-btn { width: 84px; }
+  #rzStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
+  #rzStage .recv-arrow { align-self: center; }
+  #adminPanelTscore .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+  #adminPanelTscore .recv-body { flex: 1; min-height: 0; display: block; overflow-y: auto; padding: 4px 16px 16px; }
+  #adminPanelTscore .recv-body .report-card { border: 0; background: transparent; border-radius: 0; }
+  #adminPanelTscore .rz-period { font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 12px; cursor: pointer; appearance: none; text-align: center; }
+  /* 1~4번 답 칸이 남는 높이를 똑같이 나눠 갖고, 내용이 넘치면 칸 안에서 스크롤 */
+        #adminPanelTscore .recv-body > * { flex-shrink: 0; }
+  #adminPanelTscore .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  #adminPanelTscore .recv-note-h { margin-top: 10px; }
   .stu-guide-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
   .stu-guide-body { font-size: 0.8rem; line-height: 1.65; color: var(--ink); }
   .stu-guide-body h1 { display: none; font-size: 1.3rem; margin: 0 0 4px; }
@@ -12812,6 +12824,33 @@
         </div>
 
         <div class="admin-panel" id="adminPanelTscore" style="display:none;">
+          <div class="admin-page-head">
+            <div>
+              <h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V6M12 19V3M19 19v-9"/></svg></span>6일 분석지</h2>
+            </div>
+          </div>
+          <div class="stu-wrap">
+            <section class="stu-left">
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="rzSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="rzQ=this.value;rzRender()"><div class="stu-dd" id="rzDdBranch"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rzDdSort"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list" id="rzList"></div>
+              </div>
+            </section>
+            <section class="stu-right">
+              <div class="recv-stage" id="rzStage">
+                <button type="button" class="recv-arrow" id="rzPrev" onclick="rzStep(1)" aria-label="이전 기간">‹</button>
+                <div class="recv-card">
+                  <div class="recv-head"><span></span><select class="pp-date-btn rz-period" id="rzPeriod" onchange="rzPick(this.value)" aria-label="기간 선택"></select><span></span></div>
+                  <div class="recv-body" id="rzBody"></div>
+                </div>
+                <button type="button" class="recv-arrow" id="rzNext" onclick="rzStep(-1)" aria-label="다음 기간">›</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="adminPanelTscoreOld" style="display:none;">
           <div class="admin-page-head">
             <span class="admin-page-ico">✏️</span>
             <div>
@@ -22428,6 +22467,73 @@
       body.innerHTML = rvDiaryHtml(dd.diary || {}, dd.self || {});
     }).catch(() => { if (seq === dvSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
   }
+  // ── 공부일기 (학생 공부일기 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
+  let rzSid = "", rzDay = "", rzSeq = 0, rzQ = "", rzBranch = "", rzSortKey = "name";
+  window.rzSid = "";
+  function rzInit() { window.rzSid = rzSid; rzRender(); rzLoad(); }
+  function rzDdClose() { document.querySelectorAll("#rzDdBranch .stu-dd-menu, #rzDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function rzDdToggle(which) {
+    const box = document.getElementById(which === "branch" ? "rzDdBranch" : "rzDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    rzDdClose(); stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "branch"
+      ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(rzBranch, o[0], o[1], "rzBranchBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]].map(o => opt(rzSortKey, o[0], o[1], "rzSortBy")).join("");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#rzDdBranch, #rzDdSort")) rzDdClose(); });
+  function rzBranchBy(b) { rzBranch = b; rzDdClose(); rzRender(); }
+  function rzSortBy(k) { rzSortKey = k; rzDdClose(); rzRender(); }
+  function rzRender() {
+    const listEl = document.getElementById("rzList"); if (!listEl) return;
+    const nm = x => String(x.name || x.id), kq = rzQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!rzBranch || x.branch === rzBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = rzSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : rzSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : rzSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      return c || nm(a).localeCompare(nm(b), "ko");
+    });
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
+    document.querySelector("#rzDdBranch .stu-dd-btn span").textContent = rzBranch ? rzBranch : "학습관";
+    document.querySelector("#rzDdSort .stu-dd-btn span").textContent = rzSortKey === "name" ? "정렬 기준" : sortLabel[rzSortKey];
+    document.querySelector("#rzDdBranch .stu-dd-btn").classList.toggle("on", !!rzBranch);
+    document.querySelector("#rzDdSort .stu-dd-btn").classList.toggle("on", rzSortKey !== "name");
+    listEl.innerHTML = reg.length ? reg.map(x =>
+      '<button type="button" class="stu-row' + (x.id === rzSid ? " on" : "") + '" onclick="rzSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  let rzReports = [], rzIdx = 0, rzLoaded = "";
+  function rzSelect(id) { rzSid = id; window.rzSid = id; rzIdx = 0; rzRender(); rzLoad(); }
+  function rzLabel(r) {
+    const f = k => { const d = new Date(String(k).slice(0, 10) + "T00:00:00"); return (d.getMonth() + 1) + "/" + d.getDate() + " (" + WEEKDAY_LABELS[d.getDay()] + ")"; };
+    return f(r.period_start) + " ~ " + f(r.period_end);
+  }
+  function rzStep(n) { const next = rzIdx + n; if (next < 0 || next >= rzReports.length) return; rzIdx = next; rzShow(); }
+  function rzPick(v) { rzIdx = Number(v) || 0; rzShow(); }
+  // 학생이 받는 분석지 그대로 (읽기만)
+  function rzShow() {
+    const body = document.getElementById("rzBody"), sel = document.getElementById("rzPeriod"); if (!body) return;
+    sel.innerHTML = rzReports.length ? rzReports.map((r, i) => '<option value="' + i + '"' + (i === rzIdx ? " selected" : "") + ">" + escapeHtml(rzLabel(r)) + "</option>").join("") : "<option>-</option>";
+    document.getElementById("rzPrev").disabled = rzIdx >= rzReports.length - 1;
+    document.getElementById("rzNext").disabled = rzIdx <= 0;
+    const r = rzReports[rzIdx];
+    if (!r) { body.innerHTML = '<div class="recv-empty">' + (rzSid ? "아직 만들어진 6일 분석지가 없어요." : "왼쪽 명단에서 학생을 선택하면 6일 분석지가 여기에 나와요.") + "</div>"; return; }
+    body.scrollTop = 0;
+    body.innerHTML = r.data_json
+      ? '<div class="report-card prose"><div class="report-body prose">' + reportDataHtml(r) + reportContentHtml(r.content || "") + reportTailHtml(r) + "</div></div>"
+      : '<div class="report-card legacy"><div class="report-body" >' + formatAiAnswer(r.content || "") + "</div></div>";
+  }
+  function rzLoad() {
+    const body = document.getElementById("rzBody"); if (!body) return;
+    if (!rzSid) { rzReports = []; rzShow(); return; }
+    const seq = ++rzSeq, sid = rzSid;
+    body.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
+    adminAuthPost({ action: "admin_desk_reports_view", studentId: sid }).then(r => {
+      if (seq !== rzSeq) return;
+      if (!r || !r.ok) { body.innerHTML = '<div class="recv-empty">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + "</div>"; return; }
+      rzReports = r.reports || []; rzIdx = 0; rzShow();
+    }).catch(() => { if (seq === rzSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }
   function stuGuideFit() {
     const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = document.querySelector(".stu-box");
     if (!v || !p || !box || !v.clientWidth) return;
@@ -22453,6 +22559,7 @@
     if (!listEl) return;
     if (typeof pvRender === "function" && document.getElementById("pvList")) pvRender();
     if (typeof dvRender === "function" && document.getElementById("dvList")) dvRender();
+    if (typeof rzRender === "function" && document.getElementById("rzList")) rzRender();
     const pending = adminAllStudents.filter(s => s.status === "pending");
     const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
     const inTab = s => stuTab === "cum" ? s.status !== "pending" : stuTab === "pending" ? s.status === "pending" : (s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn");
@@ -22821,7 +22928,8 @@
     if (name === "deskSched") adkLoadSched();
     if (name === "deskVac") { adkLoadVac(); admClosedLoad(); }
     if (name === "mex") loadAdminMex();
-    if (name === "tscore") { loadStudents(); tscoreInit(); }
+    window.rzSid = name === "tscore" ? rzSid : "";
+    if (name === "tscore") { loadStudents(); rzInit(); }
     if (name === "schedule") renderAdminSchedule();
     if (name === "availability") renderAvailability();
     if (name === "students") renderStudents();
