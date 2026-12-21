@@ -7534,6 +7534,14 @@
   .fxp-body { flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 12px; }
   .fx-pop .sft { height: auto; max-height: none; overflow: visible; }
   .fx-pop .sfw-h { margin: 2px 0 10px; text-align: center; }
+  .fx-pop .sfw-h2 { text-align: center; margin-bottom: 8px; }
+  .fx-pop .fxp-pick { padding: 10px 12px 12px; gap: 0; margin-bottom: 12px; }
+  .fx-pop .sfw-dayrow { justify-content: center; gap: 6px; }
+  .fx-pop .sfw-dayrow .sfw-pickday { width: 58px; padding: 5px 0; border-radius: 999px; }
+  .fx-pop .sfw-dayrow .sfw-pickday b { font-size: 0.72rem; }
+  .fx-pop .sfw-dayrow .sfw-pickday.on { background: #0D2155; border-color: #0D2155; }
+  .fx-pop .sfw-dayrow .sfw-pickday.on b { color: #fff; }
+  .fx-pop .sfw-from-h { text-align: center; margin: 2px 0 8px; }
   .fx-pop .sfw-chips { margin-bottom: 12px; justify-content: center; }
   .fx-pop .sp-ta { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.78rem; border: 1px solid #D9D6CC; border-radius: 9px; padding: 8px 10px; resize: none; }
   .fxp-why { margin-top: 14px; padding-top: 12px; border-top: 1px solid #E3E0D6; display: flex; flex-direction: column; gap: 6px; }
@@ -22964,7 +22972,7 @@
       (r.reason && r.admin_note !== "선생님이 직접 수정" ? '<p class="fx-meta"><b>사유</b> ' + escapeHtml(r.reason) + "</p>" : "") + (r.status === "rejected" && r.admin_note ? '<p class="fx-meta"><b>반려 사유</b> ' + escapeHtml(r.admin_note) + "</p>" : "") + "</div>"; }).join("") : '<div class="stu-empty">고정 스케줄 변경 기록이 없어요.</div>');
   }
   // ── 수정 팝업: 왼쪽 명단 위에 크게 띄운다. 위에서 월~토를 고르고, 그 아래에서 그 요일 스케줄을 작성 (학생 화면과 같은 방식) ──
-  let fxPopOn = false, fxpWd = 1, fxpHow = "input", fxpSid = "";
+  let fxPopOn = false, fxpWd = 1, fxpHow = "input", fxpSid = "", fxpCp = null;
   const fxpHowOf = m => m === "duty" ? "duty" : m === "off" ? "off" : "input";
   const fxpClone = o => JSON.parse(JSON.stringify(o));
   function fxEditStart() {
@@ -22974,59 +22982,70 @@
       const d = fxDayOf(fxCur(sid, wd)), why = fxCurWhy(sid, wd);
       fxDraft[wd] = { mode: d.mode, entry: d.entry, exit: d.exit, outs: (d.outs || []).map(o => ({ out: o.out, back: o.back, reason: o.reason || "" })), late: sfLatePart(why), early: sfEarlyPart(why), off: d.mode === "off" ? fxWhyTxt(why) : "" };
     });
-    fxpWd = 1; fxpHow = fxpHowOf(fxDraft[1].mode); fxPopOn = true; fxpRender();
+    fxpWd = 1; fxpCp = null; fxpHow = fxpHowOf(fxDraft[1].mode); fxPopOn = true; fxpRender();
   }
-  function fxEditCancel() { fxPopOn = false; fxDraft = null; const p = document.getElementById("fxPop"); if (p) p.hidden = true; }
-  // 지금 보이는 요일의 입력값을 초안에 담는다
+  function fxEditCancel() { fxPopOn = false; fxDraft = null; fxpCp = null; const p = document.getElementById("fxPop"); if (p) p.hidden = true; }
+  // 지금 고치고 있는 대상: 다른 요일에서 가져온 복사본이 있으면 그것, 아니면 그 요일의 초안
+  const fxpTarget = () => (fxpHow === "copy" && fxpCp) ? fxpCp.d : fxDraft[fxpWd];
+  // 지금 보이는 입력값을 대상에 담는다
   function fxpRead() {
-    const pop = document.getElementById("fxPop"); if (!pop || !fxDraft || !fxDraft[fxpWd]) return;
-    const d = fxDraft[fxpWd], one = (f, i) => { const el = pop.querySelector('input.sp-typed[data-f="' + f + '"]' + (i != null ? '[data-i="' + i + '"]' : "")); return el ? timeValue(el) : ""; };
+    const pop = document.getElementById("fxPop"), d = fxDraft && fxpTarget(); if (!pop || !d) return;
+    const one = (f, i) => { const el = pop.querySelector('input.sp-typed[data-f="' + f + '"]' + (i != null ? '[data-i="' + i + '"]' : "")); return el ? timeValue(el) : ""; };
     if (d.mode === "custom") {
       d.entry = one("entry"); d.exit = one("exit");
       d.outs = d.outs.map((o, i) => { const r = pop.querySelector('input.sft-reason[data-i="' + i + '"]'); return { out: one("out", i), back: one("back", i), reason: r ? r.value : o.reason }; });
       const l = pop.querySelector("#fxpLate"), e = pop.querySelector("#fxpEarly"); if (l) d.late = l.value; if (e) d.early = e.value;
     } else if (d.mode === "off") { const t = pop.querySelector("#fxpOff"); if (t) d.off = t.value; }
   }
-  function fxpDay(wd) { fxpRead(); fxpWd = wd; fxpHow = fxpHowOf(fxDraft[wd].mode); fxpRender(); }
+  // 가져온 복사본을 그 요일에 반영한다 (요일을 옮기거나 저장할 때)
+  function fxpCommit() { if (fxpHow === "copy" && fxpCp) { fxDraft[fxpWd] = fxpCp.d; } fxpCp = null; }
+  function fxpDay(wd) { fxpRead(); fxpCommit(); fxpWd = wd; fxpHow = fxpHowOf(fxDraft[wd].mode); fxpRender(); }
   function fxpHowSet(h) {
-    fxpRead(); const d = fxDraft[fxpWd]; fxpHow = h;
-    if (h === "duty") d.mode = "duty"; else if (h === "off") d.mode = "off"; else if (h === "input") { d.mode = "custom"; }
+    fxpRead();
+    if (h === "copy") { if (fxpHow !== "copy") { fxpCp = null; fxpHow = "copy"; } fxpRender(); return; }
+    fxpCp = null; fxpHow = h; const d = fxDraft[fxpWd];
+    if (h === "duty") d.mode = "duty"; else if (h === "off") d.mode = "off"; else if (h === "input") d.mode = "custom";
     fxpRender();
   }
-  function fxpFrom(k) { fxpRead(); fxDraft[fxpWd] = fxpClone(fxDraft[k]); fxpHow = fxpHowOf(fxDraft[fxpWd].mode); fxpRender(); }
-  function fxpOutAdd() { fxpRead(); fxDraft[fxpWd].outs.push({ out: "", back: "", reason: "" }); fxpRender(); }
-  function fxpOutDel(i) { fxpRead(); fxDraft[fxpWd].outs.splice(i, 1); fxpRender(); }
+  // 고른 요일의 스케줄을 복사본으로 가져온다 (원래 요일은 저장 전까지 그대로)
+  function fxpFrom(k) { fxpRead(); fxpCp = { from: k, d: fxpClone(fxDraft[k]) }; fxpRender(); }
+  function fxpOutAdd() { fxpRead(); fxpTarget().outs.push({ out: "", back: "", reason: "" }); fxpRender(); }
+  function fxpOutDel(i) { fxpRead(); fxpTarget().outs.splice(i, 1); fxpRender(); }
+  function fxpEditorHtml(d) {
+    if (d.mode === "duty") return '<div class="sfw-plain">이 요일은 의무 시간표대로 학습해요.</div>';
+    if (d.mode === "off") return '<div class="sfw-h2">등원하지 않는 사유</div><textarea id="fxpOff" class="sp-ta" rows="3" maxlength="300" placeholder="예: 화요일은 하루 종일 수학 · 영어 학원 수업이 있어요">' + escapeHtml(d.off || "") + "</textarea>";
+    const inp = (f, v, i) => timeTyped('data-f="' + f + '"' + (i != null ? ' data-i="' + i + '"' : "") + ' aria-label="' + ({ entry: "최초 입실", out: "외출", back: "재입실", exit: "최후 퇴실" })[f] + ' 시각"', v);
+    const node = (cls, label, inner, tail) => '<div class="sft-n ' + cls + '"><s></s><span class="sft-k">' + label + '</span><div class="sft-v">' + inner + "</div>" + (tail || "") + "</div>";
+    let flow = node("sft-main", "최초 입실", inp("entry", d.entry));
+    d.outs.forEach((o, i) => {
+      flow += node("sft-sub", "외출", inp("out", o.out, i) + '<input type="text" class="sft-reason" maxlength="40" data-i="' + i + '" aria-label="외출 사유" placeholder="외출 사유 (예: 수학 학원)" value="' + escapeHtml(o.reason || "") + '">', '<button type="button" class="sfw-x" onclick="fxpOutDel(' + i + ')" aria-label="이 외출 빼기">×</button>') + node("sft-sub", "재입실", inp("back", o.back, i));
+    });
+    if (d.outs.length < 3) flow += '<div class="sft-n sft-add"><s></s><button type="button" class="sft-addbtn" onclick="fxpOutAdd()">+ 외출 · 재입실 추가</button></div>';
+    flow += node("sft-main", "최후 퇴실", inp("exit", d.exit));
+    return '<div class="sft">' + flow + '</div><div class="fxp-why"><div class="sfw-h2">입퇴실 사유 <small>의무 시간보다 늦게 입실하거나 일찍 퇴실할 때 적어요</small></div>' +
+      '<label>늦게 입실하는 사유</label><input type="text" id="fxpLate" class="sft-reason" maxlength="100" placeholder="예: 병원 정기 진료가 있어요" value="' + escapeHtml(d.late || "") + '">' +
+      '<label>일찍 퇴실하는 사유</label><input type="text" id="fxpEarly" class="sft-reason" maxlength="100" placeholder="예: 저녁에 수학 과외가 있어요" value="' + escapeHtml(d.early || "") + '"></div>';
+  }
   function fxpRender() {
     const pop = document.getElementById("fxPop"); if (!pop || !fxDraft) return;
-    const st = (adminAllStudents || []).find(x => x.id === fxpSid), d = fxDraft[fxpWd], wd = fxpWd;
-    const changed = k => fxShape(Object.assign({}, fxDraft[k], { mode: fxDraft[k].mode })) !== fxShape(fxDayOf(fxCur(fxpSid, k)));
+    const st = (adminAllStudents || []).find(x => x.id === fxpSid), wd = fxpWd;
+    const changed = k => fxShape(fxDraft[k]) !== fxShape(fxDayOf(fxCur(fxpSid, k)));
     const days = '<div class="sfw-chips">' + [1, 2, 3, 4, 5, 6].map(k => '<button type="button" class="' + (k === wd ? "on" : "") + '" onclick="fxpDay(' + k + ')">' + SCHED_WD[k] + (changed(k) ? " ·" : "") + "</button>").join("") + "</div>";
     const hows = [["duty", "정상 학습"], ["off", "등원 안 함"], ["input", "시간 직접 입력"], ["copy", "다른 요일과 동일하게"]];
     const chips = '<div class="sfw-chips">' + hows.map(h => '<button type="button" class="' + (fxpHow === h[0] ? "on" : "") + '" onclick="fxpHowSet(\'' + h[0] + "\')\">" + h[1] + "</button>").join("") + "</div>";
-    let body = "";
-    if (fxpHow === "duty") body = '<div class="sfw-plain">이 요일은 의무 시간표대로 학습해요.</div>';
-    else if (fxpHow === "off") body = '<div class="sfw-h2">등원하지 않는 사유</div><textarea id="fxpOff" class="sp-ta" rows="3" maxlength="300" placeholder="예: 화요일은 하루 종일 수학 · 영어 학원 수업이 있어요">' + escapeHtml(d.off || "") + "</textarea>";
-    else if (fxpHow === "copy") body = '<div class="sfw-h2">어느 요일과 똑같이 할까요? (가져온 뒤 수정할 수 있어요)</div><div class="sfw-copy sfw-dayrow">' + [1, 2, 3, 4, 5, 6].filter(k => k !== wd).map(k => '<button type="button" class="sfw-pickday" onclick="fxpFrom(' + k + ')"><b>' + SCHED_WD[k] + "요일</b></button>").join("") + "</div>";
-    else {
-      const inp = (f, v, i) => timeTyped('data-f="' + f + '"' + (i != null ? ' data-i="' + i + '"' : "") + ' aria-label="' + ({ entry: "최초 입실", out: "외출", back: "재입실", exit: "최후 퇴실" })[f] + ' 시각"', v);
-      const node = (cls, label, inner, tail) => '<div class="sft-n ' + cls + '"><s></s><span class="sft-k">' + label + '</span><div class="sft-v">' + inner + "</div>" + (tail || "") + "</div>";
-      let flow = node("sft-main", "최초 입실", inp("entry", d.entry));
-      d.outs.forEach((o, i) => {
-        flow += node("sft-sub", "외출", inp("out", o.out, i) + '<input type="text" class="sft-reason" maxlength="40" data-i="' + i + '" aria-label="외출 사유" placeholder="외출 사유 (예: 수학 학원)" value="' + escapeHtml(o.reason || "") + '">', '<button type="button" class="sfw-x" onclick="fxpOutDel(' + i + ')" aria-label="이 외출 빼기">×</button>') + node("sft-sub", "재입실", inp("back", o.back, i));
-      });
-      if (d.outs.length < 3) flow += '<div class="sft-n sft-add"><s></s><button type="button" class="sft-addbtn" onclick="fxpOutAdd()">+ 외출 · 재입실 추가</button></div>';
-      flow += node("sft-main", "최후 퇴실", inp("exit", d.exit));
-      body = '<div class="sft">' + flow + '</div><div class="fxp-why"><div class="sfw-h2">입퇴실 사유 <small>의무 시간보다 늦게 입실하거나 일찍 퇴실할 때 적어요</small></div>' +
-        '<label>늦게 입실하는 사유</label><input type="text" id="fxpLate" class="sft-reason" maxlength="100" placeholder="예: 병원 정기 진료가 있어요" value="' + escapeHtml(d.late || "") + '">' +
-        '<label>일찍 퇴실하는 사유</label><input type="text" id="fxpEarly" class="sft-reason" maxlength="100" placeholder="예: 저녁에 수학 과외가 있어요" value="' + escapeHtml(d.early || "") + '"></div>';
-    }
+    let body;
+    if (fxpHow === "copy") {
+      body = '<div class="sfw-box fxp-pick"><div class="sfw-h2">어느 요일과 똑같이 할까요? <small>가져온 뒤 수정할 수 있어요</small></div><div class="sfw-copy sfw-dayrow">' +
+        [1, 2, 3, 4, 5, 6].filter(k => k !== wd).map(k => '<button type="button" class="sfw-pickday' + (fxpCp && fxpCp.from === k ? " on" : "") + '" onclick="fxpFrom(' + k + ')"><b>' + SCHED_WD[k] + "요일</b></button>").join("") + "</div></div>" +
+        (fxpCp ? '<div class="sfw-from-h">' + SCHED_WD[fxpCp.from] + "요일 스케줄을 가져왔어요</div>" + '<div class="sfw-box">' + fxpEditorHtml(fxpCp.d) + "</div>" : "");
+    } else body = '<div class="sfw-box">' + fxpEditorHtml(fxDraft[wd]) + "</div>";
     pop.innerHTML = '<div class="fxp-head"><h3>' + escapeHtml((st && st.name) || fxpSid) + ' 고정 스케줄 수정</h3><button type="button" class="sfw-x" onclick="fxEditCancel()" aria-label="닫기">×</button></div>' +
-      days + '<div class="sfw-h">' + SCHED_WD[wd] + "요일 스케줄 작성</div>" + chips + '<div class="fxp-body"><div class="sfw-box">' + body + "</div></div>" +
+      days + '<div class="sfw-h">' + SCHED_WD[wd] + "요일 스케줄 작성</div>" + chips + '<div class="fxp-body">' + body + "</div>" +
       '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="fxSave()">저장하기</button><button type="button" class="admin-delete-btn" onclick="fxEditCancel()">취소</button></div>';
     pop.hidden = false;
   }
   function fxSave() {
-    fxpRead();
+    fxpRead(); fxpCommit();
     const days = [], whys = [], sid = fxpSid, join = t => String(t || "").replace(/ \/ /g, " ∙ ").trim();
     for (const wd of [1, 2, 3, 4, 5, 6]) {
       const d = fxDraft[wd], who = SCHED_WD[wd] + "요일";
