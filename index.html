@@ -2942,6 +2942,17 @@
   #slSignupCredPane .sl-pw-toggle svg { width: 16px; height: 16px; }
   #slSignupCredPane .apply-submit-btn { padding-top: 8px; padding-bottom: 8px; }
   .sl-switch-link { margin-top: 14px; font-size: 0.78rem; }
+  .sl-install-btn { display: block; margin: 10px auto 0; padding: 5px 14px; border: 1px solid #0D2155; background: #fff; color: #0D2155; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.7rem; cursor: pointer; white-space: nowrap; }
+  .sl-install-btn svg { vertical-align: -2px; margin-right: 4px; }
+  .sl-inst-ov { position: fixed; inset: 0; background: rgba(13,33,85,.45); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 16px; }
+  .sl-inst-box { background: #fff; border-radius: 16px; width: 100%; max-width: 380px; padding: 22px 20px 18px; color: #17181A; word-break: keep-all; }
+  .sl-inst-box h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 900; text-align: center; white-space: nowrap; }
+  .sl-inst-box .sub { text-align: center; font-size: 0.74rem; color: #777; margin-bottom: 14px; white-space: nowrap; }
+  .sl-inst-box ol { margin: 0; padding: 0; list-style: none; font-size: 0.8rem; line-height: 1.5; }
+  .sl-inst-box li { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; white-space: nowrap; }
+  .sl-inst-box li i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #0D2155; color: #fff; font-style: normal; font-weight: 800; font-size: 0.7rem; text-align: center; line-height: 20px; }
+  .sl-inst-box .sl-inst-copy { display: block; margin: 12px auto 0; padding: 7px 16px; border: 1px solid #0D2155; background: #fff; color: #0D2155; border-radius: 8px; font-family: inherit; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+  .sl-inst-box .sl-inst-ok { display: block; width: 100%; margin-top: 14px; padding: 11px 0; border: 0; border-radius: 10px; background: #0D2155; color: #fff; font-family: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
   .sl-switch-link a { color: var(--green-deep); font-weight: 700; text-decoration: none; }
   .sl-switch-link a:hover { text-decoration: underline; }
   .sl-signup-hint { font-size: 0.76rem; color: var(--ink-soft); margin: -12px 0 16px; line-height: 1.5; }
@@ -7223,7 +7234,11 @@
   .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
   .stu-cum-col { display: none; }
   .stu-lbox.cum .stu-cum-col { display: block; }
-  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: 1.1fr 1fr 0.8fr 0.5fr 1.3fr 0.6fr 0.8fr; }
+  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: 1.1fr 0.8fr 0.5fr 1.5fr 0.6fr; }
+  .stu-lbox.cum .stu-nc { display: none; }
+  .stu-lbox.cum .stu-list-head > span, .stu-lbox.cum .stu-row > span { order: 2; }
+  .stu-lbox.cum .stu-list-head > span:first-child, .stu-lbox.cum .stu-row > span:first-child { order: 0; }
+  .stu-lbox.cum .stu-list-head > .stu-cum-col, .stu-lbox.cum .stu-row > .stu-cum-col { order: 1; }
   .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
   .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
   .stu-dd { position: relative; flex: none; }
@@ -7311,13 +7326,13 @@
   .stu-addform input[type=text].stu-in, .stu-addform input[type=tel].stu-in, .stu-addform input[type=date].stu-in, .stu-addform select.stu-in { margin: 0; }
   .gp-view { display: flex; justify-content: center; align-items: flex-start; }
   .gp-fit { box-shadow: 0 1px 8px rgba(20,24,40,0.14); border-radius: 6px; overflow: hidden; }
-  .gp { width: 640px; height: 585px; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden; }
+  .gp { width: 640px; height: 615px; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden; }
   .gp * { box-sizing: border-box; }
   .gp-top { background: #0D2155; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 18px 26px; }
   .gp-word { font-size: 34px; font-weight: 900; color: #C9CFDD; line-height: 1; }
   .gp-word span { color: #7B97F5; }
   .gp-title { font-size: 20px; font-weight: 800; }
-  .gp-sec { padding: 16px 26px 0; }
+  .gp-sec { padding: 13px 26px 0; }
   .gp-sh { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
   .gp-sh em { font-style: normal; font-size: 10.5px; font-weight: 900; background: #0D2155; color: #fff; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.05em; }
   .gp-sh b { font-size: 17px; font-weight: 900; }
@@ -7333,11 +7348,10 @@
   .gp-card li { counter-increment: n; position: relative; padding-left: 21px; font-size: 11.5px; line-height: 1.45; margin-bottom: 7px; }
   .gp-card li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 9.5px; font-weight: 800; text-align: center; line-height: 15px; }
   .gp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .gp-st { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #E4E1D8; border-radius: 11px; padding: 9px 10px; }
-  .gp-st i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0D2155; color: #fff; font-style: normal; font-weight: 900; font-size: 12px; text-align: center; line-height: 22px; }
-  .gp-st b { display: block; font-size: 12.5px; font-weight: 900; margin-bottom: 2px; }
+  .gp-st { display: flex; gap: 7px; align-items: flex-start; border: 1px solid #E4E1D8; border-radius: 10px; padding: 6px 8px; }
+  .gp-st i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #0D2155; color: #fff; font-style: normal; font-weight: 900; font-size: 11px; text-align: center; line-height: 20px; }
+  .gp-st b { display: block; font-size: 12px; font-weight: 900; margin-bottom: 1px; }
   .gp-st span { font-size: 10.8px; line-height: 1.45; color: #444A55; }
-  .gp-st:nth-child(5) { grid-column: span 2; }
   .gp-st u { text-decoration: none; font-weight: 800; color: #0D2155; }
   .gp-foot { margin-top: auto; background: #F4F1EA; padding: 13px 26px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .gp-tips { font-size: 10.8px; line-height: 1.65; color: #444A55; }
@@ -7397,6 +7411,12 @@
   #adminPanelTscore .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
   #adminPanelTscore .recv-body { flex: 1; min-height: 0; display: block; overflow-y: auto; padding: 4px 16px 16px; }
   #adminPanelTscore .recv-body .report-card { border: 0; background: transparent; border-radius: 0; }
+  #adminPanelTscore .rz-per-wrap { position: relative; display: inline-block; }
+  #adminPanelTscore .rz-per-menu { display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 6; min-width: 220px; max-height: 260px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(13,33,85,.16); padding: 6px; }
+  #adminPanelTscore .rz-per-menu.on { display: block; }
+  #adminPanelTscore .rz-per-menu button { display: block; width: 100%; text-align: center; border: 0; background: transparent; font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  #adminPanelTscore .rz-per-menu button:hover { background: #F6F4EE; }
+  #adminPanelTscore .rz-per-menu button.on { background: #EDF0F8; font-weight: 800; }
   #adminPanelTscore .rz-period { font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 12px; cursor: pointer; appearance: none; text-align: center; }
   /* 1~4번 답 칸이 남는 높이를 똑같이 나눠 갖고, 내용이 넘치면 칸 안에서 스크롤 */
         #adminPanelTscore .recv-body > * { flex-shrink: 0; }
@@ -7472,7 +7492,46 @@
   #adminPanelVocab .vq-d.ok { background: #F3FAF5; border-color: #CFE8D8; } #adminPanelVocab .vq-d.ok i { color: #2E7D4F; }
   #adminPanelVocab .vq-d.no { background: #FDF5F4; border-color: #F0D3CF; } #adminPanelVocab .vq-d.no i { color: #B03A2E; }
   #adminPanelVocab .vq-d.x i { color: #aaa; }
-  .stu-guide-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
+  #fxDdBranch .stu-dd-btn { width: 90px; }
+  #fxDdSort .stu-dd-btn { width: 84px; }
+  #fxBox { display: flex; flex-direction: column; overflow: hidden; }
+  #fxBox > .stu-empty { margin: auto; }
+  .fx-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-top: 12px; }
+  .fx-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 6px; }
+  .fx-scroll:has(> .fx-fill) { overflow: hidden; padding-bottom: 4px; box-sizing: border-box; }
+  .fx-fill { height: 100%; grid-template-rows: 1fr 1fr; margin: 0 !important; }
+  .fx-fill .sfc { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .fx-fill .sfc ul { flex: 1; justify-content: center; }
+  .fx-fill .sfc-msg { flex: 1; justify-content: center; padding-top: 0; }
+  .fx-days .sfc { border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 14px; background: #fff; }
+  .fx-scroll .sfc h5 { font-size: 0.86rem; padding-bottom: 9px; }
+  .fx-scroll .sfc li span { font-size: 0.58rem; } .fx-scroll .sfc li b { font-size: 0.64rem; } .fx-scroll .sfc li p { font-size: 0.52rem; }
+  .fx-scroll .sfc p, .fx-scroll .sfc-note { font-size: 0.54rem; }
+  .fx-scroll .sfc-msg { min-height: 40px; } .fx-scroll .sfc-msg b { font-size: 0.66rem; }
+  .fx-scroll .sfpk-new { box-shadow: inset 0 0 0 1.5px #0D2155; } .fx-scroll .sfpk-new h5 { color: #0D2155; }
+  .fx-meta { font-size: 0.78rem; color: #555; margin: 10px 0 0; line-height: 1.6; }
+  .fx-cmp { margin-bottom: 14px; }
+  .fx-dh { font-size: 0.86rem; font-weight: 900; margin: 0 0 8px; }
+  .fx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fx-pair .sfc { border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 14px; background: #fff; }
+  .fx-req { border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; margin-bottom: 14px; }
+  .fx-rh { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 800; margin-bottom: 10px; }
+  .fx-rh .d { margin-left: auto; font-weight: 600; color: #8A8F99; font-size: 0.74rem; }
+  .fx-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #F3F5FA; color: #0D2155; }
+  .fx-pill.ok { background: #E3F2E7; color: #2E7D4F; } .fx-pill.no { background: #FBE5E2; color: #B03A2E; } .fx-pill.wait { background: #FFF1D6; color: #A8700A; }
+  .fx-day { border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 12px; background: #fff; min-width: 0; }
+  .fx-day h5 { margin: 0 0 8px; font-size: 0.86rem; font-weight: 900; }
+  .fx-day select, .fx-day input.fx-ti, .fx-day input.fx-re { font-family: inherit; font-size: 0.74rem; border: 1px solid #D5D9E1; border-radius: 8px; padding: 5px 6px; background: #fff; box-sizing: border-box; }
+  .fx-day select { width: 100%; margin-bottom: 8px; }
+  .fx-er { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.72rem; font-weight: 700; }
+  .fx-er > span { width: 40px; flex: none; color: var(--ink-soft); }
+  .fx-day input.fx-ti { flex: 1; min-width: 0; text-align: center; }
+  .fx-eo { position: relative; border: 1px solid #DEDACE; border-radius: 8px; padding: 8px 8px 4px; margin-bottom: 6px; }
+  .fx-eo .fx-er:first-child { margin-top: 0; }
+  .fx-day input.fx-re { width: 100%; margin-bottom: 4px; font-size: 0.68rem; }
+  .fx-x { position: absolute; top: 2px; right: 4px; border: 0; background: transparent; color: #8A8F99; font-size: 0.9rem; cursor: pointer; line-height: 1; }
+  .fx-add { display: block; margin: 0 auto 8px; font-family: inherit; font-size: 0.68rem; font-weight: 800; color: #0D2155; background: #fff; border: 1px dashed #B8BECC; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .stu-guide-head { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 34px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
   .stu-guide-body { font-size: 0.8rem; line-height: 1.65; color: var(--ink); }
   .stu-guide-body h1 { display: none; font-size: 1.3rem; margin: 0 0 4px; }
   .stu-guide-body .g-sub { margin: 0 0 14px; color: var(--ink-soft); }
@@ -9654,6 +9713,7 @@
           </div>
         </div>
         <button type="submit" class="apply-submit-btn" id="studentLoginBtn" style="width:100%;">로그인</button>
+        <button type="button" class="sl-install-btn" id="slInstallBtn" style="display:none;" onclick="slInstallClick()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>홈 화면에 앱 설치하기</button>
         <div class="apply-status-msg" id="studentLoginMsg"></div>
         <p class="sl-switch-link" style="margin-top:6px;"><a href="#" onclick="requestPasswordReset();return false;">비밀번호를 잊었어요</a></p>
       </form>
@@ -12382,7 +12442,7 @@
             <div class="admin-nav-group-title">생활 관리</div>
             <div class="admin-nav-group-items">
               <button class="admin-nav-item" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 등록
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 등록 <span class="adk-badge" id="adkStuBadge" hidden></span>
               </button>
               <button class="admin-nav-item" type="button" data-nav="schedFix" onclick="showAdminPanel('schedFix', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span> 고정 스케줄 <span class="adk-badge" id="adkFixBadge" hidden></span>
@@ -12728,6 +12788,26 @@
         </div>
 
         <!-- 독서실 관리: 스케줄 승인 -->
+        <div class="admin-panel" id="adminPanelFixView" style="display:none;">
+          <div class="admin-page-head">
+            <div>
+              <h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span>고정 스케줄</h2>
+            </div>
+          </div>
+          <div class="stu-wrap">
+            <section class="stu-left">
+              <div class="stu-seg"><button type="button" id="fxSegOk" onclick="fxTab('ok')">확정 스케줄</button><button type="button" id="fxSegPend" onclick="fxTab('pend')">변경 대기 <span class="stu-badge" id="fxPendCount" style="display:none;"></span></button><button type="button" id="fxSegLog" onclick="fxTab('log')">누적 기록</button></div>
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="fxSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="fxQ=this.value;fxRender()"><div class="stu-dd" id="fxDdBranch"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="fxDdSort"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list" id="fxList"></div>
+              </div>
+            </section>
+            <section class="stu-right">
+              <div class="stu-box" id="fxBox"></div>
+            </section>
+          </div>
+        </div>
         <div class="admin-panel" id="adminPanelDeskSched" style="display:none;">
           <div class="admin-page-head">
             <span class="admin-page-ico">🗓️</span>
@@ -12940,7 +13020,7 @@
               <div class="recv-stage" id="rzStage">
                 <button type="button" class="recv-arrow" id="rzPrev" onclick="rzStep(1)" aria-label="이전 기간">‹</button>
                 <div class="recv-card">
-                  <div class="recv-head"><span></span><select class="pp-date-btn rz-period" id="rzPeriod" onchange="rzPick(this.value)" aria-label="기간 선택"></select><span></span></div>
+                  <div class="recv-head"><span></span><span class="rz-per-wrap"><button type="button" class="pp-date-btn" id="rzPerBtn" onclick="rzPerToggle()" aria-label="기간 선택"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="rzPeriodLabel">-</span><span class="pp-date-caret">▾</span></button><div class="rz-per-menu" id="rzPerMenu"></div></span><span></span></div>
                   <div class="recv-body" id="rzBody"></div>
                 </div>
                 <button type="button" class="recv-arrow" id="rzNext" onclick="rzStep(-1)" aria-label="다음 기간">›</button>
@@ -12992,7 +13072,7 @@
               <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdStatus" hidden><button type="button" class="stu-dd-btn" onclick="stuDdToggle('status')"><span>상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
+              <div class="stu-list-head"><span>이름</span><span class="stu-nc">학습관</span><span class="stu-nc">좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
               <div class="stu-list" id="stuList"></div>
               </div>
             </section>
@@ -13005,26 +13085,27 @@
                 <div id="stuPaneDetail"></div>
                 <div id="stuPaneGuide" style="display:none;">
                   <div class="stu-guide">
-                    <div class="stu-guide-head"><h3 class="stu-h" style="flex:1;margin:0;border:0;padding:0;">HOLO 설치 및 회원 가입 안내문</h3><button type="button" class="stu-edit-btn" onclick="stuGuideDownload()">다운받기 →</button></div>
+                    <div class="stu-guide-head"><h3 class="stu-h" style="flex:1;margin:0;border:0;padding:0;text-align:center;justify-content:center;">HOLO 설치 및 회원 가입 안내문</h3><button type="button" class="stu-edit-btn" style="position:absolute;right:0;top:0;" onclick="stuGuideDownload()">다운받기 →</button></div>
                     <div class="gp-view" id="stuGuideView"><div class="gp-fit"><div class="gp" id="stuGuidePoster">
   <div class="gp-top"><div class="gp-word"><span>홀로</span> HOLO</div><div class="gp-title">설치 · 회원 가입 안내</div></div>
-  <div class="gp-sec"><div class="gp-sh"><em>STEP 1</em><b>HOLO 설치하기</b><small>카카오톡 안에서는 설치할 수 없어요. 사파리·크롬에서 열어 주세요.</small></div>
+  <div class="gp-sec"><div class="gp-sh"><em>STEP 1</em><b>HOLO 설치하기</b><small>카카오톡 안에서는 설치할 수 없어요. 사파리·크롬에서 <u>studyholo.com</u>에 접속한 뒤 설치해 주세요.</small></div>
     <div class="gp-cards">
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">PC</div><div class="gp-cs">크롬 · 엣지 · 웨일</div></div></div><ol><li>주소창 오른쪽 끝의 <b>설치 아이콘</b> 누르기</li><li>안 보이면 메뉴(점 세 개)에서 <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg></div><div><div class="gp-ct">iPad · iPhone</div><div class="gp-cs">사파리</div></div></div><ol><li><b>공유 버튼</b>(네모에서 화살표가 위로) 누르기</li><li><b>홈 화면에 추가</b> 고르기</li><li>이름이 HOLO인지 보고 <b>추가</b> 누르기</li></ol></div>
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">Android</div><div class="gp-cs">크롬 · 삼성 인터넷</div></div></div><ol><li>메뉴(점 세 개 또는 줄 세 개) 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">PC</div><div class="gp-cs">크롬 · 엣지 · 웨일</div></div></div><ol><li><b>studyholo.com</b>에 접속하기</li><li>주소창 오른쪽 끝의 <b>설치 아이콘</b>(모니터에 화살표) 누르기</li><li>안 보이면 메뉴(점 세 개) → <b>저장 및 공유</b> → <b>HOLO 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르면 바탕화면에 아이콘이 생겨요</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg></div><div><div class="gp-ct">iPad · iPhone</div><div class="gp-cs">사파리</div></div></div><ol><li><b>사파리</b>로 <b>studyholo.com</b>에 접속하기</li><li><b>공유 버튼</b>(네모에서 화살표가 위로) 누르기 — 아이폰은 화면 아래, 아이패드는 위</li><li>목록을 올려 <b>홈 화면에 추가</b> 고르기</li><li>이름이 HOLO인지 보고 오른쪽 위 <b>추가</b> 누르기</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">Android</div><div class="gp-cs">크롬 · 삼성 인터넷</div></div></div><ol><li><b>크롬</b>으로 <b>studyholo.com</b>에 접속하기</li><li>오른쪽 위 메뉴(점 세 개) 누르기 (삼성 인터넷은 줄 세 개)</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b> 고르기</li><li>나타나는 창에서 <b>설치</b> 누르면 홈 화면에 아이콘이 생겨요</li></ol></div>
     </div>
   </div>
   <div class="gp-sec"><div class="gp-sh"><em>STEP 2</em><b>회원 가입하기</b></div>
     <div class="gp-steps">
       <div class="gp-st"><i>1</i><div><b>회원가입 누르기</b><span>로그인 화면 아래 <u>회원가입하기</u></span></div></div>
-      <div class="gp-st"><i>2</i><div><b>독서실 학생 확인</b><span>“로드맵 입시 관리형 독서실의 학생이 맞나요?”에서 <u>네</u></span></div></div>
+      <div class="gp-st"><i>2</i><div><b>독서실 학생 확인</b><span>“학생이 맞나요?”에서 <u>네</u></span></div></div>
       <div class="gp-st"><i>3</i><div><b>아이디 · 비밀번호</b><span>정하고 <u>다음</u></span></div></div>
       <div class="gp-st"><i>4</i><div><b>내 정보 입력</b><span>이름 · 학교 · 학년 · 생년월일 · 성별 · 학습관</span></div></div>
-      <div class="gp-st"><i>5</i><div><b>가입 신청하기</b><span>누르면 끝! 승인 후 로그인할 수 있어요</span></div></div>
+      <div class="gp-st"><i>5</i><div><b>가입 신청하기</b><span>누르면 끝! 승인 후 로그인</span></div></div>
+      <div class="gp-st"><i>6</i><div><b>비밀번호를 잊었다면</b><span><u>데스크</u>로 오세요. 새 비밀번호를 정해 드려요</span></div></div>
     </div>
   </div>
-  <div class="gp-foot"><div class="gp-tips"><div>설치한 뒤 앱에서 한 번 더 로그인해야 할 수 있어요.</div><div>비밀번호를 잊었다면 <b>데스크</b>로 오세요. 새 비밀번호를 정해 드려요.</div></div><div class="gp-url">studyholo.com</div></div>
+  <div class="gp-foot"><div class="gp-tips"><div>설치한 뒤 홈 화면의 HOLO 앱에서는 한 번 더 로그인해야 할 수 있어요.</div></div><div class="gp-url">studyholo.com</div></div>
 </div></div>
                     </div>
                   </div>
@@ -18853,7 +18934,7 @@
     const teacher = '<div class="rpt-teacher"><div class="rpt-teacher-h"><span>선생님 코멘트</span>' + score + '</div>' +
       (s.teacherComment ? '<p>' + escapeHtml(s.teacherComment).replace(/\n/g, "<br>") + '</p>' : '<p class="rpt-teacher-empty">선생님 코멘트를 준비하고 있어요.</p>') + '</div>';
     const startNote = s.startDate ? ' 등원 시작일(' + escapeHtml(s.startDate.slice(5).replace("-", "/")) + ') 이전 날은 점수와 평균에 넣지 않았어요.' : "";
-    return teacher + '<p class="rpt-rule">하루 점수(100점 만점)는 선생님이 필수 루틴 이행 정도를 보고 매긴 점수예요.' + startNote + '</p>';
+    return '<p class="rpt-rule">하루 점수(100점 만점)는 선생님이 필수 루틴 이행 정도를 보고 매긴 점수예요.' + startNote + '</p>';
   }
   // 분석지 글 부분: "## 제목" 단위로 구역을 나눠서, 구역마다 어울리는 모양(요약 · 목록 · 한마디 · 제안)으로 보여준다.
   // 예전 분석지(지난 한 주 요약 / 반복되는 패턴 …)와 새 분석지(한 줄 요약 / 이번 6일에 한 일 …) 둘 다 같은 규칙으로 처리한다.
@@ -22611,7 +22692,7 @@
     const opt = a => /^(g:|nf-|lit-)/.test(String(a.scope));
     const box = (a, i, plain) => '<div class="vq-a ' + (plain ? "nt" : vqOk(a) ? "ok" : "no") + '"><span class="vq-nm">' + escapeHtml((plain ? ({ "영어 문법": "영문법", "국어 비문학": "비문학", "국어 문학": "문학" })[vqSubject(a.scope)] + " " : "") + (a.label || a.scope)) + '</span><b>' + vqPct(a) + '%</b>' + (plain ? "" : '<i>' + (vqOk(a) ? "합격" : "탈락") + "</i>") + '<small>' + vqNo(i + 1) + " " + vqTime(a.created_at) + "</small></div>";
     const row = (title, list, plain, empty) => '<div class="vq-sect vq-boxed"><h4>' + title + "</h4>" + (list.length ? '<div class="vq-tests"><div class="vq-att">' + list.map((a, i) => box(a, i, plain)).join("") + "</div></div>" : '<div class="vq-none">' + empty + "</div>") + "</div>";
-    let h = row("금일 학습 현황", day.filter(a => !opt(a)), false, "이 날 응시한 TEST가 없어요.");
+    let h = row("금일 필수 학습 현황", day.filter(a => !opt(a)), false, "이 날 응시한 TEST가 없어요.");
     h += row("비필수 응시 현황", day.filter(opt), true, "이 날 응시한 기록이 없어요.");
     const end = new Date(vqDay + "T00:00:00"), cells = [];
     for (let i = 6; i >= 0; i--) { const d = new Date(end); d.setDate(d.getDate() - i); cells.push(d); }
@@ -22695,11 +22776,15 @@
     return f(r.period_start) + " ~ " + f(r.period_end);
   }
   function rzStep(n) { const next = rzIdx + n; if (next < 0 || next >= rzReports.length) return; rzIdx = next; rzShow(); }
-  function rzPick(v) { rzIdx = Number(v) || 0; rzShow(); }
+  function rzPick(v) { rzIdx = Number(v) || 0; rzPerClose(); rzShow(); }
+  function rzPerClose() { const m = document.getElementById("rzPerMenu"); if (m) m.classList.remove("on"); }
+  function rzPerToggle() { const m = document.getElementById("rzPerMenu"); if (!m || !rzReports.length) return; m.classList.toggle("on"); }
+  document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest(".rz-per-wrap")) rzPerClose(); });
   // 학생이 받는 분석지 그대로 (읽기만)
   function rzShow() {
-    const body = document.getElementById("rzBody"), sel = document.getElementById("rzPeriod"); if (!body) return;
-    sel.innerHTML = rzReports.length ? rzReports.map((r, i) => '<option value="' + i + '"' + (i === rzIdx ? " selected" : "") + ">" + escapeHtml(rzLabel(r)) + "</option>").join("") : "<option>-</option>";
+    const body = document.getElementById("rzBody"); if (!body) return;
+    document.getElementById("rzPeriodLabel").textContent = rzReports[rzIdx] ? rzLabel(rzReports[rzIdx]) : "-";
+    document.getElementById("rzPerMenu").innerHTML = rzReports.map((r, i) => '<button type="button" class="' + (i === rzIdx ? "on" : "") + '" onclick="rzPick(' + i + ')">' + escapeHtml(rzLabel(r)) + "</button>").join("");
     document.getElementById("rzPrev").disabled = rzIdx >= rzReports.length - 1;
     document.getElementById("rzNext").disabled = rzIdx <= 0;
     const r = rzReports[rzIdx];
@@ -22720,12 +22805,209 @@
       rzReports = r.reports || []; rzIdx = 0; rzShow();
     }).catch(() => { if (seq === rzSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
   }
+  // ── 로그인 화면 "홈 화면에 앱 설치하기" ──
+  let slInstEvt = null;
+  function slInstEnv() {
+    const ua = navigator.userAgent || "";
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const inapp = /KAKAOTALK|NAVER\(inapp|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|; wv\)/i.test(ua);
+    const safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua) && !inapp;
+    const android = /Android/.test(ua);
+    return { ios: ios, inapp: inapp, safari: safari, android: android };
+  }
+  function slInstStandalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+  function slInstInit() {
+    const b = document.getElementById("slInstallBtn"); if (!b) return;
+    b.style.display = slInstStandalone() ? "none" : "block";
+  }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); slInstEvt = e; });
+  window.addEventListener("appinstalled", () => { slInstEvt = null; slInstInit(); });
+  function slInstSteps(kind) {
+    const b = t => "<b>" + t + "</b>";
+    if (kind === "ios") return { t: "아이폰 · 아이패드에서 설치하기", s: "사파리에서 열어야 설치할 수 있어요", l: ["아래(아이패드는 위) " + b("공유 버튼") + " 누르기", "목록을 올려 " + b("홈 화면에 추가") + " 고르기", "이름이 HOLO인지 보고 " + b("추가") + " 누르기"] };
+    if (kind === "outside-ios") return { t: "사파리에서 열어 주세요", s: "이 앱 안에서는 설치할 수 없어요", l: [b("주소 복사") + " 버튼 누르기", b("사파리") + " 앱을 열어 주소창에 붙여넣기", "열린 화면에서 " + b("앱 설치하기") + " 누르기"], copy: true };
+    if (kind === "outside-android") return { t: "크롬에서 열어 주세요", s: "이 앱 안에서는 설치할 수 없어요", l: [b("주소 복사") + " 버튼 누르기", b("크롬") + " 앱을 열어 주소창에 붙여넣기", "열린 화면에서 " + b("앱 설치하기") + " 누르기"], copy: true };
+    if (kind === "android") return { t: "안드로이드에서 설치하기", s: "크롬에서 열어야 설치할 수 있어요", l: ["오른쪽 위 " + b("메뉴(점 세 개)") + " 누르기", b("홈 화면에 추가") + " 또는 " + b("앱 설치") + " 고르기", "나타나는 창에서 " + b("설치") + " 누르기"] };
+    return { t: "컴퓨터에서 설치하기", s: "크롬 · 엣지 · 웨일에서 설치할 수 있어요", l: ["주소창 오른쪽 끝 " + b("설치 아이콘") + " 누르기", "안 보이면 메뉴(점 세 개)에서 " + b("앱 설치"), "나타나는 창에서 " + b("설치") + " 누르기"] };
+  }
+  function slInstShow(kind) {
+    slInstClose();
+    const d = slInstSteps(kind), o = document.createElement("div");
+    o.className = "sl-inst-ov"; o.id = "slInstOv"; o.onclick = e => { if (e.target === o) slInstClose(); };
+    o.innerHTML = '<div class="sl-inst-box"><h3>' + d.t + '</h3><div class="sub">' + d.s + "</div><ol>" + d.l.map((x, i) => "<li><i>" + (i + 1) + "</i><span>" + x + "</span></li>").join("") + "</ol>" +
+      (d.copy ? '<button type="button" class="sl-inst-copy" onclick="slInstCopy()">주소 복사</button>' : "") + '<button type="button" class="sl-inst-ok" onclick="slInstClose()">확인</button></div>';
+    document.body.appendChild(o);
+  }
+  function slInstClose() { const o = document.getElementById("slInstOv"); if (o) o.remove(); }
+  function slInstCopy() {
+    const url = "https://studyholo.com";
+    const done = () => showToast("주소를 복사했어요.");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => showToast(url));
+    else showToast(url);
+  }
+  function slInstallClick() {
+    const e = slInstEnv();
+    if (e.inapp || (e.ios && !e.safari)) { slInstShow(e.ios ? "outside-ios" : "outside-android"); return; }
+    if (e.ios) { slInstShow("ios"); return; }
+    if (slInstEvt) { const ev = slInstEvt; slInstEvt = null; ev.prompt(); ev.userChoice.finally(() => slInstInit()); return; }
+    slInstShow(e.android ? "android" : "pc");
+  }
+  document.addEventListener("DOMContentLoaded", slInstInit);
+  // ── 고정 스케줄 (학생별 확정 스케줄 · 변경 대기 · 누적 기록) ──
+  let fxSid = "", fxQ = "", fxBranch = "", fxSortKey = "name", fxTabNow = "ok", fxEdit = false, fxDraft = null, fxData = { fixed: {}, reqs: [] }, fxSeq = 0;
+  function fxInit() { fxLoad(); fxRender(); }
+  function fxLoad() {
+    const seq = ++fxSeq;
+    adminAuthPost({ action: "admin_desk_fixed_board" }).then(r => {
+      if (seq !== fxSeq || !r || !r.ok) return;
+      fxData = { fixed: r.fixed || {}, reqs: r.reqs || [] };
+      fxRender();
+    }).catch(() => {});
+  }
+  function fxTab(t) { fxTabNow = t; fxSid = ""; fxEdit = false; fxDraft = null; fxRender(); }
+  function fxDdClose() { document.querySelectorAll("#fxDdBranch .stu-dd-menu, #fxDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function fxDdToggle(which) {
+    const box = document.getElementById(which === "branch" ? "fxDdBranch" : "fxDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    fxDdClose(); stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "branch"
+      ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(fxBranch, o[0], o[1], "fxBranchBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]].map(o => opt(fxSortKey, o[0], o[1], "fxSortBy")).join("");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#fxDdBranch, #fxDdSort")) fxDdClose(); });
+  function fxBranchBy(b) { fxBranch = b; fxDdClose(); fxRender(); }
+  function fxSortBy(k) { fxSortKey = k; fxDdClose(); fxRender(); }
+  const fxPendIds = () => new Set(fxData.reqs.filter(r => r.status === "pending").map(r => r.student_id));
+  function fxRender() {
+    const listEl = document.getElementById("fxList"); if (!listEl) return;
+    const nm = x => String(x.name || x.id), kq = fxQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
+    const pend = fxPendIds(), anyReq = new Set(fxData.reqs.map(r => r.student_id));
+    const inTab = x => fxTabNow === "pend" ? pend.has(x.id) : fxTabNow === "log" ? anyReq.has(x.id) : true;
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && inTab(x) && (!fxBranch || x.branch === fxBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = fxSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : fxSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : fxSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      return c || nm(a).localeCompare(nm(b), "ko");
+    });
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
+    document.querySelector("#fxDdBranch .stu-dd-btn span").textContent = fxBranch ? fxBranch : "학습관";
+    document.querySelector("#fxDdSort .stu-dd-btn span").textContent = fxSortKey === "name" ? "정렬 기준" : sortLabel[fxSortKey];
+    document.querySelector("#fxDdBranch .stu-dd-btn").classList.toggle("on", !!fxBranch);
+    document.querySelector("#fxDdSort .stu-dd-btn").classList.toggle("on", fxSortKey !== "name");
+    [["fxSegOk", "ok"], ["fxSegPend", "pend"], ["fxSegLog", "log"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", fxTabNow === x[1]));
+    const bd = document.getElementById("fxPendCount"); if (bd) { bd.textContent = pend.size; bd.style.display = pend.size ? "inline-block" : "none"; }
+    listEl.innerHTML = reg.length ? reg.map(x =>
+      '<button type="button" class="stu-row' + (x.id === fxSid ? " on" : "") + '" onclick="fxSelect(\'' + escapeHtml(x.id).replace(/\'/g, "&#39;") + '\')">'
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : fxTabNow === "pend" ? "변경 대기 중인 학생이 없어요." : fxTabNow === "log" ? "고정 스케줄 기록이 있는 학생이 없어요." : "등록된 학생이 없어요.") + "</div>";
+    fxShow();
+  }
+  function fxSelect(id) { fxSid = id; fxEdit = false; fxDraft = null; fxRender(); }
+  const fxWhyTxt = r => String(r || "") === "등원 안 함" ? "" : String(r || "");
+  const fxCur = (sid, wd) => (fxData.fixed[sid] || {})[String(wd)] || null;
+  // 확정 스케줄 한 요일 → 학생 화면과 같은 모양의 값 (입실 · 외출 · 재입실 · 퇴실 · 사유)
+  function fxDayOf(f) { if (!f) return { mode: "duty", entry: "", exit: "", outs: [] }; if (!(f.blocks || []).length) return { mode: "off", entry: "", exit: "", outs: [] }; return Object.assign({ mode: "custom" }, schedFromBlocks(f.blocks, f.reason)); }
+  function fxReqDayOf(r, wd) { const p = ((r.payload || {}).days || []).find(x => Number(x.weekday) === wd); if (!p || p.mode === "duty") return { mode: "duty", entry: "", exit: "", outs: [] }; if (p.mode === "off") return { mode: "off", entry: "", exit: "", outs: [] }; return Object.assign({ mode: "custom" }, schedFromBlocks(p.blocks, p.reason)); }
+  const fxShape = d => JSON.stringify([d.mode, d.entry || "", d.exit || "", (d.outs || []).map(o => [o.out, o.back, String(o.reason || "").trim()])]);
+  const fxReqWhy = (r, wd) => { const t = sfParseReason(r.reason)[wd]; return t === undefined || t === SF_AUTO.duty || t === SF_AUTO.custom ? "" : t; };
+  const fxCurWhy = (sid, wd) => { const now = fxShape(fxDayOf(fxCur(sid, wd))); const hit = fxData.reqs.find(r => r.student_id === sid && r.status === "approved" && sfParseReason(r.reason)[wd] !== undefined && fxShape(fxReqDayOf(r, wd)) === now); return hit ? fxReqWhy(hit, wd) : ""; };
+  const fxDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+  const fxStatus = r => r.status === "approved" ? (r.admin_note === "선생님이 직접 수정" ? ["직접 수정", "ok"] : ["승인", "ok"]) : r.status === "rejected" ? ["반려", "no"] : r.status === "canceled" ? ["학생이 취소", ""] : ["승인 대기", "wait"];
+  const fxCard = (title, d, why, cls) => sfDayCard(title, d, d.mode === "off" ? fxWhyTxt(why) : why, cls);
+  function fxShow() {
+    const box = document.getElementById("fxBox"); if (!box) return;
+    const st = (adminAllStudents || []).find(x => x.id === fxSid);
+    if (!st) { box.innerHTML = '<div class="stu-empty">왼쪽 명단에서 학생을 선택하면 ' + (fxTabNow === "pend" ? "변경 요청" : fxTabNow === "log" ? "고정 스케줄 변경 기록" : "고정 스케줄") + '이 여기에 나와요.</div>'; return; }
+    const sid = st.id, qid = escapeHtml(sid).replace(/'/g, "&#39;");
+    const head = btn => '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(st.name || sid) + "</span>" + (btn || "") + "</h3>";
+    const reqs = fxData.reqs.filter(r => r.student_id === sid);
+    const WD = [1, 2, 3, 4, 5, 6];
+    const wrap = (inner, bottom) => head(fxTabNow === "ok" && !fxEdit ? '<button type="button" class="stu-edit-btn" onclick="fxEditStart()">수정하기</button>' : "") + '<div class="fx-scroll">' + inner + "</div>" + (bottom || "");
+    if (fxTabNow === "ok") {
+      if (fxEdit) {
+        if (!fxDraft) fxDraft = Object.fromEntries(WD.map(wd => { const d = fxDayOf(fxCur(sid, wd)); return [wd, { mode: d.mode, entry: d.entry, exit: d.exit, outs: (d.outs || []).map(o => ({ out: o.out, back: o.back, reason: o.reason || "" })) }]; }));
+        box.innerHTML = wrap('<div class="fx-days">' + WD.map(fxEditCard).join("") + "</div>", '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="fxSave(\'' + qid + '\')">저장하기</button><button type="button" class="admin-delete-btn" onclick="fxEditCancel()">취소</button></div>');
+        return;
+      }
+      box.innerHTML = wrap('<div class="fx-days fx-fill">' + WD.map(wd => fxCard(SCHED_WD[wd] + "요일", fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "")).join("") + '</div>');
+      return;
+    }
+    if (fxTabNow === "pend") {
+      const r = reqs.filter(x => x.status === "pending")[0];
+      if (!r) { box.innerHTML = wrap('<div class="stu-empty">대기 중인 변경 요청이 없어요.</div>'); return; }
+      const chg = WD.filter(wd => fxShape(fxReqDayOf(r, wd)) !== fxShape(fxDayOf(fxCur(sid, wd))) || fxReqWhy(r, wd));
+      const same = WD.filter(wd => chg.indexOf(wd) < 0);
+      box.innerHTML = wrap('<div class="fx-rh">' + (Number(r.is_first) ? "처음 제출" : "변경 요청") + '<span class="d">' + fxDate(r.created_at) + "</span></div>" +
+        chg.map(wd => '<div class="fx-cmp"><div class="fx-dh">' + SCHED_WD[wd] + '요일</div><div class="fx-pair">' + fxCard("원래 스케줄", fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "") + fxCard("수정 요청한 스케줄", fxReqDayOf(r, wd), fxReqWhy(r, wd), "sfpk-new") + "</div></div>").join("") +
+        (same.length ? '<p class="fx-meta">변경 없음: ' + same.map(wd => SCHED_WD[wd]).join(" · ") + "</p>" : "") +
+        (r.reason ? '<p class="fx-meta"><b>사유</b> ' + escapeHtml(r.reason) + "</p>" : ""),
+        '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="fxDecide(' + Number(r.id) + ", \'approved\')\">승인하기</button><button type=\"button\" class=\"admin-delete-btn\" onclick=\"fxDecide(" + Number(r.id) + ", \'rejected\')\">반려하기</button></div>");
+      return;
+    }
+    box.innerHTML = wrap(reqs.length ? reqs.map(r => { const sp = fxStatus(r); return '<div class="fx-req"><div class="fx-rh">' + (Number(r.is_first) ? "처음 제출" : "변경") + ' <span class="fx-pill ' + sp[1] + '">' + sp[0] + '</span><span class="d">' + fxDate(r.created_at) + '</span></div><div class="fx-days">' + WD.map(wd => fxCard(SCHED_WD[wd] + "요일", fxReqDayOf(r, wd), fxReqWhy(r, wd), "")).join("") + "</div>" +
+      (r.reason && r.reason !== "선생님이 직접 수정" ? '<p class="fx-meta"><b>사유</b> ' + escapeHtml(r.reason) + "</p>" : "") + (r.status === "rejected" && r.admin_note ? '<p class="fx-meta"><b>반려 사유</b> ' + escapeHtml(r.admin_note) + "</p>" : "") + "</div>"; }).join("") : '<div class="stu-empty">고정 스케줄 변경 기록이 없어요.</div>');
+  }
+  // 수정 화면: 요일마다 입실 · (외출 · 재입실 · 사유) × N · 퇴실
+  function fxEditCard(wd) {
+    const d = fxDraft[wd], ti = (k, v, i) => '<input type="text" inputmode="numeric" maxlength="5" placeholder="00:00" oninput="fxTimeFmt(this)" class="fx-ti" data-f="' + k + '"' + (i != null ? ' data-i="' + i + '"' : "") + ' value="' + escapeHtml(v || "") + '">';
+    const row = (label, inner) => '<div class="fx-er"><span>' + label + "</span>" + inner + "</div>";
+    let h = '<div class="fx-day" data-wd="' + wd + '"><h5>' + SCHED_WD[wd] + '요일</h5><select data-f="mode" onchange="fxModeChange(this)"><option value="duty"' + (d.mode === "duty" ? " selected" : "") + '>정상 학습</option><option value="custom"' + (d.mode === "custom" ? " selected" : "") + '>시간 지정</option><option value="off"' + (d.mode === "off" ? " selected" : "") + ">등원 안 함</option></select>";
+    if (d.mode === "custom") {
+      h += row("입실", ti("entry", d.entry));
+      (d.outs || []).forEach((o, i) => { h += '<div class="fx-eo">' + row("외출", ti("out", o.out, i)) + row("재입실", ti("back", o.back, i)) + '<input type="text" class="fx-re" maxlength="40" data-f="reason" data-i="' + i + '" placeholder="외출 사유 (예: 수학 학원)" value="' + escapeHtml(o.reason || "") + '"><button type="button" class="fx-x" onclick="fxOutDel(' + wd + "," + i + ')" aria-label="이 외출 빼기">×</button></div>'; });
+      if ((d.outs || []).length < 3) h += '<button type="button" class="fx-add" onclick="fxOutAdd(' + wd + ')">+ 외출 추가</button>';
+      h += row("퇴실", ti("exit", d.exit));
+    }
+    return h + "</div>";
+  }
+  function fxReadDraft() {
+    if (!fxDraft) return;
+    document.querySelectorAll("#fxBox .fx-day").forEach(el => {
+      const wd = Number(el.dataset.wd), d = fxDraft[wd]; if (!d) return;
+      d.mode = el.querySelector("select").value;
+      if (d.mode !== "custom") return;
+      const g = (f, i) => { const e = el.querySelector('[data-f="' + f + '"]' + (i != null ? '[data-i="' + i + '"]' : "")); return e ? e.value : ""; };
+      d.entry = g("entry"); d.exit = g("exit");
+      d.outs = d.outs.map((o, i) => ({ out: g("out", i), back: g("back", i), reason: g("reason", i) }));
+    });
+  }
+  function fxTimeFmt(el) { const d = el.value.replace(/\D/g, "").slice(0, 4); el.value = d.length > 2 ? d.slice(0, 2) + ":" + d.slice(2) : d; }
+  function fxEditStart() { fxEdit = true; fxDraft = null; fxShow(); }
+  function fxEditCancel() { fxEdit = false; fxDraft = null; fxShow(); }
+  function fxModeChange() { fxReadDraft(); fxShow(); }
+  function fxOutAdd(wd) { fxReadDraft(); fxDraft[wd].outs.push({ out: "", back: "", reason: "" }); fxShow(); }
+  function fxOutDel(wd, i) { fxReadDraft(); fxDraft[wd].outs.splice(i, 1); fxShow(); }
+  function fxSave(sid) {
+    fxReadDraft();
+    const T = /^([01]\d|2[0-3]):[0-5]\d$/, days = [];
+    for (const wd of [1, 2, 3, 4, 5, 6]) {
+      const d = fxDraft[wd], who = SCHED_WD[wd] + "요일";
+      if (d.mode !== "custom") { days.push({ weekday: wd, mode: d.mode, blocks: [] }); continue; }
+      const err = schedCheckDay(d, who);
+      if (err.length) { showToast(err[0]); return; }
+      if (![d.entry, d.exit].concat(...d.outs.map(o => [o.out, o.back])).every(t => T.test(t))) { showToast(who + " 시간을 09:00 모양으로 넣어 주세요."); return; }
+      days.push({ weekday: wd, mode: "custom", blocks: schedToBlocks(d), reason: d.outs.map(o => o.reason).filter(Boolean).join(" / ") });
+    }
+    adminAuthPost({ action: "admin_desk_fixed_save", studentId: sid, days: days }).then(r => {
+      if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; }
+      fxEdit = false; fxDraft = null; showToast("저장했어요"); fxLoad();
+    }).catch(() => showToast("저장하지 못했어요."));
+  }
+  function fxDecide(id, decision) {
+    let note = "";
+    if (decision === "rejected") { note = prompt("반려 사유를 적어 주세요. (학생 화면에 보여요)", ""); if (note === null) return; }
+    else if (!confirm("승인할까요? 승인하면 학생의 확정 고정 스케줄에 바로 반영돼요.")) return;
+    adminAuthPost({ action: "admin_desk_sched_decide", id: id, decision: decision, note: note, finalText: "" }).then(r => {
+      if (!r || !r.ok) { showToast((r && r.error) || "처리하지 못했어요."); return; }
+      showToast(decision === "approved" ? "승인했어요" : "반려했어요"); fxLoad(); if (typeof adkTick === "function") adkTick();
+    }).catch(() => showToast("처리하지 못했어요."));
+  }
   function stuGuideFit() {
     const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = document.querySelector(".stu-box");
     if (!v || !p || !box || !v.clientWidth) return;
     const head = document.querySelector(".stu-guide-head"), cs = getComputedStyle(box);
     const availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + 14 : 0);
-    p.style.zoom = String(Math.min(v.clientWidth / 640, availH / 585, 1.4));
+    p.style.zoom = String(Math.min(v.clientWidth / 640, availH / 615, 1.4));
   }
   window.addEventListener("resize", () => { if (typeof stuMode !== "undefined" && stuMode === "guide") stuGuideFit(); });
   function stuGuideDownload() {
@@ -22747,7 +23029,9 @@
     if (typeof dvRender === "function" && document.getElementById("dvList")) dvRender();
     if (typeof rzRender === "function" && document.getElementById("rzList")) rzRender();
     if (typeof vqRender === "function" && document.getElementById("vqList")) vqRender();
+    if (typeof fxRender === "function" && document.getElementById("fxList")) fxRender();
     const pending = adminAllStudents.filter(s => s.status === "pending");
+    if (typeof adkBadge === "function") adkBadge("adkStuBadge", pending.length);
     const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
     const inTab = s => stuTab === "cum" ? s.status !== "pending" : stuTab === "pending" ? s.status === "pending" : (s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn");
     const pool = stuTab === "cum" ? adminAllStudents.concat(adminWithdrawn) : adminAllStudents;
@@ -22763,13 +23047,13 @@
     document.getElementById("stuDdStatus").hidden = stuTab !== "cum";
     document.querySelector("#stuDdStatus .stu-dd-btn span").textContent = stuStatusF ? stuStatusLabel[stuStatusF] : "상태";
     document.querySelector("#stuDdStatus .stu-dd-btn").classList.toggle("on", !!stuStatusF);
-    document.querySelector(".stu-lbox").classList.toggle("cum", stuTab === "cum");
+    document.querySelector("#adminPanelStudents .stu-lbox").classList.toggle("cum", stuTab === "cum");
     const badge = document.getElementById("adminStudentsPendingCount");
     if (badge) { badge.textContent = pending.length; badge.style.display = pending.length ? "inline-block" : "none"; }
     const q = s => escapeHtml(s.id).replace(/'/g, "&#39;");
     listEl.innerHTML = reg.length ? reg.map(s =>
       '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
-      + "<span>" + escapeHtml(s.name || s.id) + "</span><span>" + escapeHtml(s.branch || "-") + "</span><span>" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span>" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
+      + "<span>" + escapeHtml(s.name || s.id) + "</span><span class=\"stu-nc\">" + escapeHtml(s.branch || "-") + "</span><span class=\"stu-nc\">" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span class=\"stu-cum-col\">" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>';
     document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
     document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
@@ -22824,7 +23108,7 @@
         + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
         + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div>"
-        + (pend ? '<p class="stu-note" style="margin-top:16px;">가입할 때 못 받은 정보는 수정하기로 직접 적어 주세요. 승인해야 로그인할 수 있고, 거절하면 계정이 삭제돼요.</p><div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절하기</button></div>' : '<div class="stu-actions stu-bottom">'
+        + (pend ? '<p class="stu-note" style="margin-top:16px;">필요한 정보는 수정하기로 직접 적어 주세요. 승인해야 로그인할 수 있고, 거절하면 계정이 삭제돼요.</p><div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절하기</button></div>' : '<div class="stu-actions stu-bottom">'
         + '<button type="button" class="admin-status-btn" onclick="resetStudentPassword(\'' + sid + '\')">비밀번호 재설정</button>'
         + (disabled ? '<button type="button" class="admin-status-btn" onclick="stuReasonOpen(\'' + sid + '\')">이용 중지 사유 확인하기</button>' : '<button type="button" class="admin-status-btn" onclick="stuSuspendOpen(\'' + sid + '\')">이용 중지 시키기</button>')
         + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>');
@@ -23075,7 +23359,8 @@
     if (name === "records") name = "students"; // 옛 "학생 현황"은 "학생 등록"으로 합쳤다
     const menu = name;
     if (name === "resInq" || name === "resApp") name = "reservations";
-    if (name === "schedFix" || name === "schedAdh") name = "deskSched";
+    if (name === "schedAdh") name = "deskSched";
+    if (name === "schedFix") name = "fixView";
     if (!btn) btn = document.querySelector('#adminDashboard [data-nav="' + (menu === "plannerScore" ? "planner" : menu) + '"]');
     if (btn && btn.closest("details")) btn.closest("details").open = true;
     const _mainEl = document.querySelector(".admin-main"); if (_mainEl) _mainEl.classList.toggle("adk-bleed", name === "deskReq");
@@ -23090,6 +23375,7 @@
     document.getElementById("adminPanelTscore").style.display = name === "tscore" ? "block" : "none";
     document.getElementById("adminPanelDeskReq").style.display = name === "deskReq" ? "block" : "none";
     document.getElementById("adminPanelDeskSched").style.display = name === "deskSched" ? "block" : "none";
+    document.getElementById("adminPanelFixView").style.display = name === "fixView" ? "block" : "none";
     document.getElementById("adminPanelDeskVac").style.display = name === "deskVac" ? "block" : "none";
     document.getElementById("adminPanelPlanView").style.display = name === "planner" ? "block" : "none";
     document.getElementById("adminPanelPlanner").style.display = name === "plannerScore" ? "block" : "none";
@@ -23100,7 +23386,8 @@
     document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
-    if (menu === "schedFix" || menu === "schedAdh") adkSetSchedKind(menu === "schedFix" ? "fixed" : "adhoc");
+    if (menu === "schedAdh") adkSetSchedKind("adhoc");
+    if (menu === "schedFix") { loadStudents(); adkStart(); fxInit(); }
     if (name === "diary") { loadStudents(); dvInit(); }
     if (name === "sboard") { loadStudents(); adkStart(); sbdInit(); }
     if (name !== "planner" && typeof pcClose === "function") pcClose();
