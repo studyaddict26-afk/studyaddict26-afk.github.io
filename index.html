@@ -6971,7 +6971,17 @@
   .admin-nav-item.active { background: rgba(255,255,255,0.14); color: #FFFFFF; }
   .admin-nav-item.active:hover { background: rgba(255,255,255,0.18); }
   .admin-nav-ico { font-size: 0.95rem; }
-  .admin-nav-item.home-item { justify-content: center; text-align: center; }
+  .admin-nav-item.home-item { justify-content: center; text-align: center; background: #fff; color: #0D2155; font-weight: 800; }
+  .admin-nav-item.home-item:hover { background: #F1F3F9; color: #0D2155; }
+  .admin-nav-item.home-item.active { background: #fff; color: #0D2155; box-shadow: inset 0 0 0 2px #7C9CE8; }
+  /* 학생과의 채팅: 아직 처리하지 않은 새 요청 수를 빨간 동그라미로 */
+  #adminDashboard #adkReqBadge { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: #B03A2E; color: #fff; font-size: 0.7rem; font-weight: 800; line-height: 18px; text-align: center; }
+  #adminDashboard #adkReqBadge[hidden] { display: none; }
+  /* 홈 버튼은 예전 그대로(남색 사이드바 바탕) */
+  .admin-nav-item.home-item[data-nav="home"] { justify-content: center; text-align: center; margin-top: 24px; margin-bottom: -8px; }
+  .admin-nav-item.home-item[data-nav="home"] { background: none; color: rgba(255,255,255,0.75); font-weight: 700; box-shadow: none; }
+  .admin-nav-item.home-item[data-nav="home"]:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+  .admin-nav-item.home-item[data-nav="home"].active { background: rgba(255,255,255,0.14); color: #FFFFFF; box-shadow: none; }
   .admin-nav-divider { height: 1px; background: rgba(255,255,255,0.14); margin: 6px 4px; }
   .admin-nav-group { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
   .admin-nav-group-title {
@@ -7171,6 +7181,105 @@
   .adm-tabs button.on { color: #0D2155; border-bottom-color: #0D2155; }
   .adm-link { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #0D2155; background: none; border: none; padding: 0; cursor: pointer; }
   .adm-link:hover { text-decoration: underline; }
+  /* 학생 등록: 가운데를 기준으로 왼쪽 명단 · 오른쪽 학생 정보 */
+  #adminPanelStudents .admin-page-head > div { width: 100%; }
+  .stu-title { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  .stu-title-ico svg { width: 24px; height: 24px; display: block; }
+  .stu-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-top: 18px; }
+  .stu-left, .stu-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .stu-list-head, .stu-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: center; padding: 11px 18px; text-align: left; }
+  .stu-list-head { font-size: 0.74rem; font-weight: 800; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
+  .stu-left { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; overflow: hidden; }
+  .stu-list { flex: 1; overflow-y: auto; }
+  .stu-left { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .stu-lbox { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: visible; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .stu-tabs { height: 38px; box-sizing: border-box; }
+  .stu-tabs button { padding: 0 18px; }
+  .stu-seg { display: flex; gap: 4px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 10px; flex: none; height: 38px; box-sizing: border-box; }
+  .stu-seg button { flex: 1; font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--ink-soft); background: none; border: none; border-radius: 8px; padding: 0; cursor: pointer; }
+  .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
+  .stu-cum-col { display: none; }
+  .stu-lbox.cum .stu-cum-col { display: block; }
+  .stu-lbox.cum .stu-list-head, .stu-lbox.cum .stu-row { grid-template-columns: repeat(6, 1fr); }
+  .stu-tools { display: flex; gap: 10px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.84rem; padding: 8px 11px; border: 1px solid #D5D9E1; border-radius: 8px; }
+  .stu-dd { position: relative; flex: none; }
+  .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 11px; cursor: pointer; white-space: nowrap; }
+  #stuDdBranch .stu-dd-btn { width: 150px; }
+  #stuDdSort .stu-dd-btn { width: 120px; }
+  .stu-dd-btn { justify-content: space-between; }
+  .stu-dd-btn i { font-style: normal; font-size: 0.7rem; color: var(--ink-soft); }
+  .stu-dd-btn.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .stu-dd-btn.on i { color: #fff; }
+  .stu-dd-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 150px; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(23,24,26,0.14); padding: 6px; }
+  .stu-dd-menu[hidden] { display: none; }
+  .stu-dd-menu button { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ink); background: none; border: 0; border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+  .stu-dd-menu button:hover { background: #F4F2EC; }
+  .stu-dd-menu button.on { background: #EEF1F8; color: #0D2155; }
+  .stu-dd-sep { margin: 6px 10px 2px; padding-top: 8px; border-top: 1px solid #E4E1D8; font-size: 0.7rem; font-weight: 800; color: var(--ink-soft); }
+  .stu-sort { display: flex; gap: 4px; }
+  .stu-sort button { font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1px solid #D5D9E1; border-radius: 999px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
+  .stu-sort button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .stu-row { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.78rem; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .stu-row:hover { background: #F7F5F0; }
+  .stu-row.on { background: #EEF1F8; font-weight: 800; box-shadow: inset 3px 0 0 #0D2155; }
+  .stu-row.off { color: #9A9EA8; }
+  .stu-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stu-empty { padding: 36px 18px; text-align: center; font-size: 0.84rem; color: var(--ink-soft); }
+  .stu-tabs { display: flex; gap: 10px; margin-bottom: 10px; }
+  .stu-tabs button { font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .stu-tabs button { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .stu-tabs button:hover { background: #16306F; }
+  .stu-tabs button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .stu-badge { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: #B03A2E; color: #fff; font-size: 0.7rem; line-height: 18px; text-align: center; }
+  .stu-right { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; }
+  .stu-box { flex: 1; overflow-y: auto; padding: 22px 24px 26px; }
+  .stu-h { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: var(--ink); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  /* 학생 정보 표: 라벨 칸(베이지) + 값 칸(흰색), 줄바꿈 없이 한 줄 */
+  .stu-dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); border-top: 1px solid #E4E1D8; border-left: 1px solid #E4E1D8; border-radius: 4px; }
+  .stu-kv { display: contents; }
+  .stu-kv dt, .stu-kv dd { margin: 0; display: flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 5px 9px; border-right: 1px solid #E4E1D8; border-bottom: 1px solid #E4E1D8; font-size: 0.78rem; white-space: nowrap; min-width: 0; }
+  .stu-kv dt { background: #F5F2EA; color: #6B6E78; font-weight: 800; }
+  .stu-kv dd { font-weight: 800; color: var(--ink); overflow: hidden; }
+  .stu-kv dd > * { min-width: 0; }
+  .stu-kv dd .adk-branch, .stu-kv dd .adk-seat, .stu-kv dd .adk-start { width: 100%; box-sizing: border-box; font-size: 0.78rem; font-weight: 700; padding: 4px 6px; }
+  .stu-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .stu-h-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .stu-h-name .stu-in { font-size: 1rem; width: 180px; }
+  .stu-edit-btn, .stu-save-btn, .stu-cancel-btn { font-family: inherit; font-size: 0.8rem; font-weight: 800; border-radius: 999px; padding: 7px 16px; cursor: pointer; white-space: nowrap; }
+  .stu-edit-btn, .stu-cancel-btn { background: #fff; color: var(--ink); border: 1px solid #D5D9E1; }
+  .stu-save-btn { background: #0D2155; color: #fff; border: 1px solid #0D2155; }
+  .stu-modal-ov { position: fixed; inset: 0; z-index: 10050; background: rgba(23,24,26,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .stu-modal { width: 600px; max-width: 100%; background: #fff; border-radius: 14px; padding: 24px 24px 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+  .stu-modal h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; }
+  .stu-modal-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; white-space: nowrap; }
+  @media (max-width: 640px) { .stu-modal-sub { white-space: normal; } }
+  .stu-modal textarea, .stu-modal-reason { width: 100%; box-sizing: border-box; min-height: 110px; font-family: inherit; font-size: 0.9rem; line-height: 1.55; padding: 11px 13px; border: 1px solid #D5D9E1; border-radius: 10px; color: var(--ink); resize: vertical; }
+  .stu-modal-reason { background: #FAF9F5; white-space: pre-wrap; resize: none; }
+  .stu-modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .stu-edit-btns { display: flex; gap: 6px; }
+  .stu-ro { background: #FAF9F5; overflow-y: auto; white-space: pre-wrap; }
+  #stuPaneDetail { height: 100%; display: flex; flex-direction: column; }
+  .stu-in { font-family: inherit; font-size: 0.78rem; font-weight: 700; width: 100%; box-sizing: border-box; padding: 4px 6px; border: 1px solid #D5D9E1; border-radius: 6px; color: var(--ink); }
+  .stu-note-wrap { margin-top: 12px; flex: 1; min-height: 70px; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+  .stu-note-wrap label { color: var(--ink-soft); font-weight: 700; }
+  .stu-note-in { font-family: inherit; font-size: 0.86rem; line-height: 1.5; flex: 1; min-height: 52px; resize: none; padding: 10px 12px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
+  .stu-actions.stu-bottom { display: grid; }
+  .stu-actions.stu-bottom button { width: 100%; padding: 12px 0; }
+  .stu-bottom { margin-top: 0; padding-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stu-bottom button { font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 12px 0; border-radius: 10px; cursor: pointer; background: #fff; border: 1px solid #D5D9E1; color: var(--ink); }
+  .stu-bottom button:hover { background: #F7F5F0; }
+  .stu-bottom .admin-delete-btn { color: #B03A2E; border-color: #E3B4AD; }
+  .stu-bottom .admin-delete-btn:hover { background: #FBEFED; }
+  .stu-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .stu-note { margin: 0 0 12px; font-size: 0.8rem; color: var(--ink-soft); }
+  .stu-pend-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+  .stu-pend-row span { display: block; margin-top: 2px; font-size: 0.76rem; color: var(--ink-soft); }
+  .stu-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .stu-f { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
+  .stu-f input[type=text] { font-family: inherit; font-size: 0.88rem; padding: 9px 11px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
+  .stu-form-actions { grid-column: 1 / -1; margin-top: 4px; }
+  @media (max-width: 1100px) { .stu-wrap { grid-template-columns: 1fr; } }
   .adm-link.strong { font-size: 0.82rem; color: #17181A; }
   .adm-diary { margin: 6px 0 0; }
   .adm-diary dt { font-size: 0.7rem; font-weight: 800; color: #7A7F8C; margin-top: 10px; }
@@ -12070,39 +12179,18 @@
           <div class="admin-logo aot-brand aot-brand-sm"><div class="aot-eyebrow">학습 관리 시스템</div><div class="aot-title"><span class="accent">홀로</span> <span class="en">HOLO</span></div></div>
         </div>
         <nav class="admin-nav">
+          <button class="admin-nav-item home-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
+              </button>
           <button class="admin-nav-item home-item active" type="button" data-nav="home" onclick="showAdminPanel('home', this)">
             <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg></span> 홈
           </button>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">학습 관리</div>
-            <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" data-nav="records" onclick="showAdminPanel('records', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 현황
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="planner" onclick="showAdminPanel('planner', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 플래너
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="diary" onclick="showAdminPanel('diary', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h4"/></svg></span> 공부일기 · 자기평가
-              </button>
-            </div>
-          </div>
-
-          <div class="admin-nav-group">
             <div class="admin-nav-group-title">생활 관리</div>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="admin-nav-group">
-            <div class="admin-nav-group-title">스케줄 관리</div>
-            <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" data-nav="sboard" onclick="showAdminPanel('sboard', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span> 스케줄 현황
+              <button class="admin-nav-item" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 등록
               </button>
               <button class="admin-nav-item" type="button" data-nav="schedFix" onclick="showAdminPanel('schedFix', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span> 고정 스케줄 <span class="adk-badge" id="adkFixBadge" hidden></span>
@@ -12114,43 +12202,34 @@
           </div>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">학습 프로그램</div>
+            <div class="admin-nav-group-title">학습 관리</div>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" data-nav="resInq" onclick="showAdminPanel('resInq', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 상담 문의 현황 <span class="adk-badge" id="resInqBadge" hidden></span>
+              <button class="admin-nav-item" type="button" data-nav="planner" onclick="showAdminPanel('planner', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 플래너
               </button>
-              <button class="admin-nav-item" type="button" data-nav="resApp" onclick="showAdminPanel('resApp', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg></span> 수업 신청 현황 <span class="adk-badge" id="resAppBadge" hidden></span>
+              <button class="admin-nav-item" type="button" data-nav="vocab" onclick="showAdminPanel('vocab', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 어휘력 test
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="diary" onclick="showAdminPanel('diary', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h4"/></svg></span> 공부일기
+              </button>
+              <button class="admin-nav-item" type="button" data-nav="tscore" onclick="showAdminPanel('tscore', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span> 6일 분석지
               </button>
             </div>
           </div>
 
-          <details class="admin-nav-more" id="adminNavMore">
-            <summary>그 밖의 메뉴</summary>
+          <div class="admin-nav-group">
+            <div class="admin-nav-group-title">수업 관리</div>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8M16 6l3 3"/></svg></span> 학생 계정 관리
+              <button class="admin-nav-item" type="button" data-nav="resInq" onclick="showAdminPanel('resInq', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 상담 문의 <span class="adk-badge" id="resInqBadge" hidden></span>
               </button>
-              <button class="admin-nav-item" type="button" data-nav="tscore" onclick="showAdminPanel('tscore', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span> 6일 분석지 관리
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="mex" onclick="showAdminPanel('mex', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg></span> 모의고사 제출 현황
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="deskVac" onclick="showAdminPanel('deskVac', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span> 방학 · 휴무일
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="room" onclick="previewRoomSchedule()">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span> 독서실 스케줄
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="availability" onclick="showAdminPanel('availability', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.5-6 7-6s6.2 2 7 6"/></svg></span> 상담 선생님 일정
-              </button>
-              <button class="admin-nav-item" type="button" data-nav="schedule" onclick="showAdminPanel('schedule', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span> 확정된 상담 현황
+              <button class="admin-nav-item" type="button" data-nav="resApp" onclick="showAdminPanel('resApp', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg></span> 수업 신청 <span class="adk-badge" id="resAppBadge" hidden></span>
               </button>
             </div>
-          </details>
+          </div>
 
         </nav>
         <div class="admin-sidebar-bottom">
@@ -12244,6 +12323,11 @@
         </div>
 
         <!-- 학습 관리: 공부일기 · 자기평가 -->
+        <div class="admin-panel" id="adminPanelVocab" style="display:none;">
+          <div class="admin-page-head"><div><h2>어휘력 test</h2><div class="split"></div></div></div>
+          <p class="aot-note" style="margin-top:18px;"><span><small>안내</small>학생들의 어휘력 test 현황 화면은 아직 제작 중입니다.</span></p>
+        </div>
+
         <div class="admin-panel" id="adminPanelDiary" style="display:none;">
           <div class="admin-page-head"><div><h2>공부일기 · 자기평가</h2></div></div>
           <div class="apc-bar">
@@ -12281,7 +12365,7 @@
 
         <!-- 독서실 관리: 학생 상세 -->
         <div class="admin-panel" id="adminPanelStudent" style="display:none;">
-          <button type="button" class="ast-back" onclick="astBack()">← 학생 현황</button>
+          <button type="button" class="ast-back" onclick="astBack()">← 학생 등록</button>
           <div id="astHead"></div>
           <div class="adm-tabs ast-tabs" id="astTabs"></div>
           <div id="astBody"></div>
@@ -12581,81 +12665,58 @@
 
         <div class="admin-panel" id="adminPanelStudents" style="display:none;">
           <div class="admin-page-head">
-            <span class="admin-page-ico">🔑</span>
             <div>
-              <h2>학생 계정 관리 <span class="admin-status-pill status-대기" id="adminStudentsPendingCount" style="display:none;"></span></h2>
-              <div class="split"></div>
-              <p class="admin-page-sub">직접 가입한 학생은 '승인'해야 로그인할 수 있어요. 그만둔 학생은 '이용 중지'(기록 유지), '삭제'는 기록까지 지워요.<br>'재설정 요청'이 뜨면 '비밀번호 재설정'으로 임시 비밀번호를 정해 알려 주세요. 이름을 누르면 학생 기록이 보여요.</p>
-              <p class="admin-page-sub" id="adminAiSpend"></p>
+              <h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span>학생 등록</h2>
             </div>
           </div>
-          <div class="admin-toolbar">
-            <form id="studentAddForm" onsubmit="submitStudentAdd(event)" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; width:100%;">
-              <div class="apply-field" style="flex:none; width:100px; margin-bottom:0;">
-                <label for="stu-id">아이디</label>
-                <input type="text" id="stu-id" required>
+          <div class="stu-wrap">
+            <section class="stu-left">
+              <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>이름</span><span>성별</span><span>나이</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
+              <div class="stu-list" id="stuList"></div>
               </div>
-              <div class="apply-field" style="flex:none; width:100px; margin-bottom:0;">
-                <label for="stu-pw">비밀번호</label>
-                <input type="text" id="stu-pw" required>
+            </section>
+            <section class="stu-right">
+              <div class="stu-tabs">
+                <button type="button" id="stuTabAdd" onclick="stuSetMode('add')">새로운 학생 계정 등록하기 +</button>
               </div>
-              <div class="apply-field" style="flex:none; width:120px; margin-bottom:0;">
-                <label for="stu-school">학교 (성인은 N수)</label>
-                <input type="text" id="stu-school" required>
-              </div>
-              <div class="apply-field" style="flex:none; width:100px; margin-bottom:0;">
-                <label for="stu-name">학생 이름</label>
-                <input type="text" id="stu-name" required>
-              </div>
-              <div class="apply-field" style="flex:none; width:120px; margin-bottom:0;">
-                <label for="stu-birth">생년월일</label>
-                <input type="text" id="stu-birth" placeholder="예: 2008-05-14" required>
-              </div>
-              <div class="apply-field" style="flex:none; margin-bottom:0;">
-                <label>성별</label>
-                <div class="stu-gender-toggle">
-                  <label class="stu-gender-opt"><input type="radio" name="stu-gender" value="male" required> 남</label>
-                  <label class="stu-gender-opt"><input type="radio" name="stu-gender" value="female"> 여</label>
+              <div class="stu-box">
+                <div id="stuPaneDetail"></div>
+                                <div id="stuPaneAdd" style="display:none;">
+                  <h3 class="stu-h">학생 계정 등록하기</h3>
+                  <form id="studentAddForm" onsubmit="submitStudentAdd(event)" class="stu-form">
+                    <label class="stu-f"><span>학생 이름</span><input type="text" id="stu-name" required></label>
+                    <label class="stu-f"><span>생년월일</span><input type="text" id="stu-birth" placeholder="예: 2008-05-14" required></label>
+                    <label class="stu-f"><span>학교 (성인은 N수)</span><input type="text" id="stu-school" required></label>
+                    <label class="stu-f"><span>학년</span><input type="text" id="stu-grade" placeholder="예: 고2" required></label>
+                    <div class="stu-f"><span>성별</span>
+                      <div class="stu-gender-toggle">
+                        <label class="stu-gender-opt"><input type="radio" name="stu-gender" value="male" required> 남</label>
+                        <label class="stu-gender-opt"><input type="radio" name="stu-gender" value="female"> 여</label>
+                      </div>
+                    </div>
+                    <div class="stu-f"><span>관 유형</span>
+                      <div class="stu-gender-toggle">
+                        <label class="stu-gender-opt"><input type="radio" name="stu-branch" value="하이엔드관" required> 하이엔드관</label>
+                        <label class="stu-gender-opt"><input type="radio" name="stu-branch" value="N수관"> N수관</label>
+                      </div>
+                    </div>
+                    <label class="stu-f"><span>학생 연락처</span><input type="text" id="stu-phone" placeholder="010-0000-0000"></label>
+                    <label class="stu-f"><span>학부모 연락처</span><input type="text" id="stu-pphone" placeholder="010-0000-0000"></label>
+                    <label class="stu-f"><span>아이디</span><input type="text" id="stu-id" required></label>
+                    <label class="stu-f"><span>비밀번호</span><input type="text" id="stu-pw" required></label>
+                    <div class="stu-form-actions"><button type="submit" class="apply-submit-btn">+ 계정 추가</button></div>
+                  </form>
+                  <div class="apply-status-msg" id="studentAddMsg" style="margin-top:10px;"></div>
                 </div>
               </div>
-              <div class="apply-field" style="flex:none; margin-bottom:0;">
-                <label>관 유형</label>
-                <div class="stu-gender-toggle">
-                  <label class="stu-gender-opt"><input type="radio" name="stu-branch" value="하이엔드관" required> 하이엔드관</label>
-                  <label class="stu-gender-opt"><input type="radio" name="stu-branch" value="N수관"> N수관</label>
-                </div>
-              </div>
-              <div class="apply-field" style="flex:none; width:80px; margin-bottom:0;">
-                <label for="stu-grade">학년</label>
-                <input type="text" id="stu-grade" placeholder="예: 고2" required>
-              </div>
-              <button type="submit" class="apply-submit-btn" style="flex:none;">+ 계정 추가</button>
-            </form>
-          </div>
-          <div class="apply-status-msg" id="studentAddMsg" style="margin-bottom:10px;"></div>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>아이디</th>
-                  <th>학교</th>
-                  <th>이름</th>
-                  <th>생년월일</th>
-                  <th>관</th>
-                  <th>좌석</th>
-                  <th>등원 시작일</th>
-                  <th>등록일</th>
-                  <th>상태</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="adminStudentsBody"></tbody>
-            </table>
-            <div class="admin-empty" id="adminStudentsEmptyMsg" style="display:none;">등록된 학생 계정이 없습니다.</div>
+            </section>
           </div>
         </div>
 
-        <!-- 선생님 소개 페이지: 선생님이 제출한 프로필로 소개 페이지를 만들고, 홀로 인스타그램 · 인플루언서 홍보용 링크를 복사한다 -->
+<!-- 선생님 소개 페이지: 선생님이 제출한 프로필로 소개 페이지를 만들고, 홀로 인스타그램 · 인플루언서 홍보용 링크를 복사한다 -->
       </main>
     </div>
   </section>
@@ -21784,7 +21845,7 @@
 
   // ── 학생 계정 관리 ──
   let unsubscribeStudents = null;
-  let adminAllStudents = [];
+  let adminAllStudents = [], adminWithdrawn = [];
   // 학생이 보낸 "비밀번호 찾기" 요청 목록(서버) — 학생 목록에 '재설정 요청' 표시를 붙이는 데 쓴다
   let adminResetReqs = {};
   function loadResetRequests() {
@@ -21831,7 +21892,9 @@
     if (unsubscribeStudents) return;
     unsubscribeStudents = db.collection("students").orderBy("createdAt", "desc")
       .onSnapshot(snap => {
-        adminAllStudents = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        const _all = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        adminAllStudents = _all.filter(x => x.status !== "withdrawn"); // 탈퇴한 학생은 누적 명단에서만 보이고, 다른 화면에는 나오지 않는다
+        adminWithdrawn = _all.filter(x => x.status === "withdrawn");
         renderStudents();
         if (document.getElementById("tscorePeriod") && document.getElementById("tscorePeriod").options.length) tscoreRender();
         if (adkPanel === "planner") apcRefresh();
@@ -21867,60 +21930,183 @@
       .then(() => showToast("관을 " + v + "(으)로 저장했어요"))
       .catch(() => showToast("저장하지 못했어요"));
   }
+  // ── 학생 등록 화면: 왼쪽 명단(이름 · 나이 · 학교 · 학년) / 오른쪽 학생 정보 · 등록 대기 명단 · 계정 등록 ──
+  let stuSel = "", stuMode = "detail", stuQ = "", stuSortKey = "name", stuTab = "reg", stuBranch = "", stuEdit = false; // stuMode: detail | add, stuTab: reg | pending
+  function stuSortBy(k) { stuSortKey = k; stuDdClose(); renderStudents(); }
+  function stuBranchBy(b) { stuBranch = b; stuDdClose(); renderStudents(); }
+  function stuDdClose() { document.querySelectorAll(".stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function stuDdToggle(which) {
+    const box = document.getElementById(which === "branch" ? "stuDdBranch" : "stuDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "branch"
+      ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(stuBranch, o[0], o[1], "stuBranchBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("")
+        + (stuTab === "cum" ? '<div class="stu-dd-sep">상태별로 먼저 보기</div>' + [["active", "등록중"], ["disabled", "이용 정지"], ["withdrawn", "탈퇴"]].map(o => opt(stuSortKey, o[0], o[1], "stuSortBy")).join("") : "");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest(".stu-dd")) stuDdClose(); });
+  const stuGradeRank = g => { g = String(g || ""); const n = parseInt(g.replace(/\D/g, ""), 10) || 0; return /N수|재수|삼수/.test(g) ? 90 : g.indexOf("중") === 0 ? n : g.indexOf("고") === 0 ? 3 + n : 50 + n; };
+  function stuGender(g) { return g === "male" ? "남" : g === "female" ? "여" : "-"; }
+  function stuYear(birth) { const m = String(birth || "").match(/(\d{4})/); return m ? m[1] + "년" : "-"; }
+  function stuAge(birth) {
+    const m = String(birth || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (!m) return "-";
+    const t = new Date(), y = +m[1], mo = +m[2], d = +m[3];
+    let a = t.getFullYear() - y; if (t.getMonth() + 1 < mo || (t.getMonth() + 1 === mo && t.getDate() < d)) a--;
+    return a >= 0 && a < 100 ? a + "세" : "-";
+  }
+  function stuSaveField(id, key, el) {
+    const v = (el.value || "").trim(), up = {}; up[key] = v ? v : firebase.firestore.FieldValue.delete();
+    db.collection("students").doc(id).update(up).then(() => showToast("저장했어요")).catch(() => showToast("저장하지 못했어요"));
+  }
+  const stuStatus = s => s.status === "withdrawn" ? "withdrawn" : s.status === "disabled" ? "disabled" : "active";
+  const stuStatusLabel = { active: "등록중", disabled: "이용 정지", withdrawn: "탈퇴" };
+  function stuEditStart() { stuEdit = true; const d = document.getElementById("stuPaneDetail"); d.dataset.editSid = ""; renderStudents(); }
+  function stuEditCancel() { stuEdit = false; document.getElementById("stuPaneDetail").dataset.editSid = ""; renderStudents(); }
+  // 이용 중지 · 해제 팝업 (중지할 때는 사유를 꼭 적고, 중지된 학생은 사유를 확인한 뒤 팝업 안에서 해제한다)
+  function stuModal(html) {
+    stuModalClose();
+    const ov = document.createElement("div"); ov.id = "stuModal"; ov.className = "stu-modal-ov";
+    ov.innerHTML = '<div class="stu-modal" role="dialog" aria-modal="true">' + html + "</div>";
+    ov.addEventListener("mousedown", e => { if (e.target === ov) stuModalClose(); });
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function stuModalClose() { const m = document.getElementById("stuModal"); if (m) m.remove(); }
+  function stuSuspendOpen(id) {
+    const s = adminAllStudents.find(x => x.id === id); if (!s) return;
+    const ov = stuModal('<h4>이용 중지 사유</h4><p class="stu-modal-sub">' + escapeHtml(s.name || id) + ' 학생의 이용을 중지합니다. 기록은 남고, 이미 로그인한 기기도 바로 로그아웃돼요.</p>'
+      + '<textarea id="stuReasonIn" placeholder="이용 중지 사유를 적어 주세요"></textarea><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="stuSuspendGo">이용 중지하기</button></div>');
+    const ta = ov.querySelector("#stuReasonIn"); ta.focus();
+    ov.querySelector("#stuSuspendGo").onclick = () => {
+      const reason = ta.value.trim();
+      if (!reason) { showToast("이용 중지 사유를 적어 주세요"); ta.focus(); return; }
+      adminAuthPost({ action: "admin_auth_set", role: "student", id: id, status: "disabled" }).then(r => {
+        if (!r || !r.ok) { showToast((r && r.error) || "이용을 중지하지 못했어요"); return; }
+        return db.collection("students").doc(id).update({ status: "disabled", disabledReason: reason, disabledAt: firebase.firestore.FieldValue.serverTimestamp() }).then(() => { stuModalClose(); showToast("이용을 중지했어요"); });
+      }).catch(() => showToast("이용을 중지하지 못했어요"));
+    };
+  }
+  function stuReasonOpen(id) {
+    const s = adminAllStudents.find(x => x.id === id); if (!s) return;
+    const at = s.disabledAt && s.disabledAt.toDate ? s.disabledAt.toDate().toISOString().slice(0, 10) : "";
+    const ov = stuModal('<h4>이용 중지 사유</h4><p class="stu-modal-sub">' + escapeHtml(s.name || id) + (at ? " · 중지일 " + at : "") + '</p>'
+      + '<div class="stu-modal-reason">' + (escapeHtml(s.disabledReason || "") || "적어 둔 사유가 없어요.") + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="stuResumeGo">이용 중지 해제하기</button></div>');
+    ov.querySelector("#stuResumeGo").onclick = () => {
+      if (!confirm("'" + (s.name || id) + "' 학생의 이용 중지를 해제할까요?")) return;
+      adminAuthPost({ action: "admin_auth_set", role: "student", id: id, status: "approved" }).then(r => {
+        if (!r || !r.ok) { showToast((r && r.error) || "해제하지 못했어요"); return; }
+        const D = firebase.firestore.FieldValue.delete();
+        return db.collection("students").doc(id).update({ status: D, disabledReason: D, disabledAt: D }).then(() => { stuModalClose(); showToast("이용 중지를 해제했어요"); });
+      }).catch(() => showToast("해제하지 못했어요"));
+    };
+  }
+  function stuSave(id) {
+    const g = k => { const e = document.getElementById("se-" + k); return e ? (e.value || "").trim() : ""; };
+    const name = g("name"), school = g("school"), grade = g("grade");
+    if (!name || !school || !grade) { showToast("이름 · 학교 · 학년은 비울 수 없어요"); return; }
+    const start = g("start");
+    if (start && !/^\d{4}-\d{2}-\d{2}$/.test(start)) { showToast("HOLO 등록일을 다시 골라 주세요"); return; }
+    const D = firebase.firestore.FieldValue.delete(), opt = v => v ? v : D;
+    const up = { name: name, school: school, grade: grade, birth: g("birth"), gender: g("gender"), branch: g("branch"), phone: opt(g("phone")), parentPhone: opt(g("pphone")), startDate: opt(start), note: opt(g("note")), grades: opt(g("grades")) };
+    const seat = g("seat");
+    db.collection("students").doc(id).update(up).then(() => {
+      if (seat === (adkSeats[id] || "")) return;
+      return adminAuthPost({ action: "admin_desk_seat_set", studentId: id, seat: seat }).then(r => { if (r && r.ok) adkSeats[id] = seat; else showToast((r && r.error) || "좌석을 저장하지 못했어요"); });
+    }).then(() => { stuEdit = false; document.getElementById("stuPaneDetail").dataset.editSid = ""; showToast("저장했어요"); renderStudents(); })
+      .catch(() => showToast("저장하지 못했어요"));
+  }
+  function stuSetTab(t) { stuEdit = false; stuTab = t; if (t !== "cum" && stuStatusLabel[stuSortKey]) stuSortKey = "name"; stuDdClose(); stuSel = ""; stuMode = "detail"; renderStudents(); }
+  function stuSetMode(m) { stuMode = stuMode === m ? "detail" : m; renderStudents(); }
+  function stuSelect(id) { stuEdit = false; stuSel = id; stuMode = "detail"; renderStudents(); }
   function renderStudents() {
-    const body = document.getElementById("adminStudentsBody");
-    const empty = document.getElementById("adminStudentsEmptyMsg");
-    const pendingCountEl = document.getElementById("adminStudentsPendingCount");
-    if (!body) return;
-    const pendingCount = adminAllStudents.filter(s => s.status === "pending").length;
-    if (pendingCountEl) {
-      if (pendingCount > 0) {
-        pendingCountEl.textContent = "승인 대기 " + pendingCount + "명";
-        pendingCountEl.style.display = "inline-block";
-      } else {
-        pendingCountEl.style.display = "none";
-      }
+    const listEl = document.getElementById("stuList");
+    if (!listEl) return;
+    const pending = adminAllStudents.filter(s => s.status === "pending");
+    const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
+    const inTab = s => stuTab === "cum" ? s.status !== "pending" : (s.status === "pending") === (stuTab === "pending");
+    const pool = stuTab === "cum" ? adminAllStudents.concat(adminWithdrawn) : adminAllStudents;
+    const reg = pool.filter(s => inTab(s) && (!stuBranch || s.branch === stuBranch) && (!kq || (nm(s) + " " + (s.school || "") + " " + (s.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = stuStatusLabel[stuSortKey] ? (stuStatus(a) === stuSortKey ? 0 : 1) - (stuStatus(b) === stuSortKey ? 0 : 1) : stuSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : stuSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      return c || nm(a).localeCompare(nm(b), "ko");
+    });
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", active: "등록중", disabled: "이용 정지", withdrawn: "탈퇴" };
+    document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? "학습관 · " + stuBranch : "학습관";
+    document.querySelector("#stuDdSort .stu-dd-btn span").textContent = stuSortKey === "name" ? "정렬 기준" : "정렬 · " + sortLabel[stuSortKey];
+    document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch);
+    document.querySelector("#stuDdSort .stu-dd-btn").classList.toggle("on", stuSortKey !== "name");
+    document.querySelector(".stu-lbox").classList.toggle("cum", stuTab === "cum");
+    const badge = document.getElementById("adminStudentsPendingCount");
+    if (badge) { badge.textContent = pending.length; badge.style.display = pending.length ? "inline-block" : "none"; }
+    const q = s => escapeHtml(s.id).replace(/'/g, "&#39;");
+    listEl.innerHTML = reg.length ? reg.map(s =>
+      '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
+      + "<span>" + escapeHtml(s.name || s.id) + "</span><span>" + stuGender(s.gender) + "</span><span>" + stuYear(s.birth) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span>" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>';
+    document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
+    document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
+    document.getElementById("stuSegCum").classList.toggle("on", stuTab === "cum");
+    document.getElementById("stuTabAdd").classList.toggle("on", stuMode === "add");
+    document.getElementById("stuPaneDetail").style.display = stuMode === "detail" ? "" : "none";
+    document.getElementById("stuPaneAdd").style.display = stuMode === "add" ? "" : "none";
+    // 학생 정보
+    const det = document.getElementById("stuPaneDetail");
+    const s = pool.find(x => x.id === stuSel && inTab(x));
+    if (stuEdit && s && det.dataset.editSid === s.id) return; // 수정 중에는 입력한 내용이 지워지지 않게 다시 그리지 않는다
+    if (!s) det.innerHTML = '<div class="stu-empty">왼쪽 명단에서 학생을 선택하면 정보가 여기에 나와요.</div>';
+    else if (s.status === "withdrawn") {
+      const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
+      const d = t => t && t.toDate ? t.toDate().toISOString().slice(0, 10) : "-";
+      det.innerHTML = '<h3 class="stu-h">' + escapeHtml(s.name || s.id) + ' <span class="admin-status-pill status-취소">탈퇴</span></h3>'
+        + '<dl class="stu-dl">' + row("등록일", d(s.createdAt)) + row("탈퇴일", d(s.withdrawnAt)) + row("아이디", escapeHtml(s.id)) + row("성별", stuGender(s.gender)) + row("생년월일", escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")") + '<div class="stu-kv"><dt></dt><dd></dd></div>' + row("학교", escapeHtml(s.school || "-")) + row("학년", escapeHtml(s.grade || "-")) + row("학생 연락처", escapeHtml(s.phone || "-")) + row("학부모 연락처", escapeHtml(s.parentPhone || "-")) + "</dl>"
+        + '<div class="stu-note-wrap"><label>특이사항</label><div class="stu-note-in" style="white-space:pre-wrap;">' + escapeHtml(s.note || "") + '</div></div><div class="stu-note-wrap"><label>성적</label><div class="stu-note-in" style="white-space:pre-wrap;">' + escapeHtml(s.grades || "") + '</div></div>';
     }
-    if (!adminAllStudents.length) {
-      body.innerHTML = "";
-      empty.style.display = "block";
-      return;
+    else if (s.status === "pending") {
+      const sid = q(s), created = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().toISOString().slice(0, 10) : "-";
+      const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
+      det.innerHTML = '<h3 class="stu-h">' + escapeHtml(s.name || s.id) + ' <span class="admin-status-pill status-대기">승인 대기</span></h3>'
+        + '<dl class="stu-dl">' + row("가입일", created) + row("아이디", escapeHtml(s.id)) + row("성별", stuGender(s.gender)) + row("생년월일", escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")") + row("학교", escapeHtml(s.school || "-")) + row("학년", escapeHtml(s.grade || "-")) + "</dl>"
+        + '<p class="stu-note" style="margin-top:16px;">직접 가입한 학생은 승인해야 로그인할 수 있어요. 거절하면 계정이 삭제돼요.</p>'
+        + '<div class="stu-actions"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절</button></div>';
     }
-    empty.style.display = "none";
-    // 학생이 직접 회원가입해서 승인 대기 중인 계정을 목록 맨 위로 올려서 바로 눈에 띄게 한다
-    // (같은 그룹 안에서는 최신순인 기존 정렬이 안정 정렬로 그대로 유지된다).
-    const sorted = adminAllStudents.slice().sort((a, b) =>
-      (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1));
-    body.innerHTML = sorted.map(s => {
+    else {
+      const sid = q(s), disabled = s.status === "disabled", resetReq = adminResetReqs["student:" + s.id];
       const created = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().toISOString().slice(0, 10) : "-";
-      const isPending = s.status === "pending";
-      const isDisabled = s.status === "disabled";
-      const resetReq = adminResetReqs["student:" + s.id];
-      const statusHtml = (isPending
-        ? "<span class=\"admin-status-pill status-대기\">승인 대기</span>"
-        : isDisabled
-        ? "<span class=\"admin-status-pill status-취소\">이용 중지</span>"
-        : "<span class=\"admin-status-pill status-확정\">승인됨</span>")
-        + (resetReq ? " <span class=\"admin-status-pill status-대기\" title=\"" + escapeHtml(resetReq.at || "") + "\">재설정 요청</span>" : "");
-      const sid = escapeHtml(s.id).replace(/'/g, "&#39;");
-      const actionHtml = (isPending ? "<button type=\"button\" class=\"admin-status-btn\" onclick=\"approveStudent('" + sid + "')\">승인</button> " : "")
-        + (!isPending ? "<button type=\"button\" class=\"admin-status-btn\" onclick=\"resetStudentPassword('" + sid + "')\">비밀번호 재설정</button> " : "")
-        + (!isPending && !isDisabled ? "<button type=\"button\" class=\"admin-status-btn\" onclick=\"setStudentActive('" + sid + "', false)\">이용 중지</button> " : "")
-        + (isDisabled ? "<button type=\"button\" class=\"admin-status-btn\" onclick=\"setStudentActive('" + sid + "', true)\">다시 이용</button> " : "")
-        + "<button type=\"button\" class=\"admin-delete-btn\" onclick=\"deleteStudent('" + sid + "')\">삭제</button>";
-      return "<tr>"
-        + "<td>" + escapeHtml(s.id) + "</td>"
-        + "<td>" + escapeHtml(s.school || "-") + "</td>"
-        + "<td>" + (isPending ? escapeHtml(s.name || "-") : "<button type=\"button\" class=\"adm-link\" onclick=\"astOpen('" + sid + "')\">" + escapeHtml(s.name || s.id) + "</button>") + "</td>"
-        + "<td>" + escapeHtml(s.birth || "-") + "</td>"
-        + "<td><select class=\"adk-branch" + (s.branch ? "" : " none") + "\" onchange=\"saveStudentBranch('" + sid + "', this)\" aria-label=\"관\">" + (s.branch ? "" : "<option value=\"\">선택 필요</option>") + ["하이엔드관", "N수관"].map(b => "<option" + (s.branch === b ? " selected" : "") + ">" + b + "</option>").join("") + "</select></td>"
-        + "<td><input type=\"text\" class=\"adk-seat\" maxlength=\"20\" value=\"" + escapeHtml(adkSeats[s.id] || "") + "\" placeholder=\"-\" onchange=\"adkSeatSave('" + sid + "', this)\" aria-label=\"좌석 번호\"></td>"
-        + "<td><input type=\"date\" class=\"adk-start\" value=\"" + escapeHtml(/^\d{4}-\d{2}-\d{2}$/.test(s.startDate || "") ? s.startDate : "") + "\" onchange=\"saveStudentStart('" + sid + "', this)\" aria-label=\"등원 시작일\"></td>"
-        + "<td>" + created + "</td>"
-        + "<td>" + statusHtml + "</td>"
-        + "<td>" + actionHtml + "</td>"
-        + "</tr>";
-    }).join("");
+      const ed = stuEdit;
+      const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
+      const start = /^\d{4}-\d{2}-\d{2}$/.test(s.startDate || "") ? s.startDate : "";
+      const inp = (id, v, ph, type) => '<input type="' + (type || "text") + '" class="stu-in" id="se-' + id + '" value="' + escapeHtml(v || "") + '"' + (ph ? ' placeholder="' + ph + '"' : "") + ">";
+      const sel = (id, opts, cur) => '<select class="stu-in" id="se-' + id + '">' + opts.map(o => '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>";
+      const txt = v => escapeHtml(v || "") || "-";
+      const btns = ed
+        ? '<span class="stu-edit-btns"><button type="button" class="stu-cancel-btn" onclick="stuEditCancel()">취소</button><button type="button" class="stu-save-btn" onclick="stuSave(\'' + sid + '\')">저장하기</button></span>'
+        : '<button type="button" class="stu-edit-btn" onclick="stuEditStart()">수정하기</button>';
+      det.dataset.editSid = ed ? s.id : "";
+      det.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + (ed ? inp("name", s.name, "이름") : escapeHtml(s.name || s.id))
+        + (disabled ? ' <span class="admin-status-pill status-취소">이용 중지</span>' : "")
+        + (resetReq ? ' <span class="admin-status-pill status-대기" title="' + escapeHtml(resetReq.at || "") + '">비밀번호 재설정 요청</span>' : "") + "</span>" + btns + "</h3>"
+        + '<dl class="stu-dl">'
+        + row("등록일", created)
+        + row("아이디", escapeHtml(s.id))
+        + row("성별", ed ? sel("gender", [["male", "남"], ["female", "여"]], s.gender) : stuGender(s.gender))
+        + row("생년월일", ed ? inp("birth", s.birth, "2008-05-14") : escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")")
+        + row("학교", ed ? inp("school", s.school) : txt(s.school))
+        + row("학년", ed ? inp("grade", s.grade, "고2") : txt(s.grade))
+        + row("관", ed ? sel("branch", [["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], s.branch) : (s.branch ? escapeHtml(s.branch) : '<span style="color:#B03A2E;">선택 필요</span>'))
+        + row("좌석", ed ? inp("seat", adkSeats[s.id], "-") : txt(adkSeats[s.id]))
+        + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
+        + row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone))
+        + row("HOLO 등록일", ed ? inp("start", start, "", "date") : txt(start))
+        + row("탈퇴일", "-")
+        + "</dl>"
+        + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
+        + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div>"
+        + '<div class="stu-actions stu-bottom">'
+        + '<button type="button" class="admin-status-btn" onclick="resetStudentPassword(\'' + sid + '\')">비밀번호 재설정</button>'
+        + (disabled ? '<button type="button" class="admin-status-btn" onclick="stuReasonOpen(\'' + sid + '\')">이용 중지 사유 확인하기</button>' : '<button type="button" class="admin-status-btn" onclick="stuSuspendOpen(\'' + sid + '\')">이용 중지 시키기</button>')
+        + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>';
+    }
   }
   function approveStudent(id) {
     // status 필드를 아예 지운다 — 관리자가 직접 만든 기존 계정들도 status 필드가
@@ -21948,7 +22134,7 @@
     const grade = document.getElementById("stu-grade").value.trim();
     if (!id || !pw || !school || !name || !birth || !gender || !branch || !grade) return;
     db.collection("students").doc(id).get().then(doc => {
-      if (doc.exists) {
+      if (doc.exists && (doc.data() || {}).status !== "withdrawn") {
         msg.textContent = "이미 존재하는 아이디입니다. 다른 아이디를 입력해주세요.";
         msg.className = "apply-status-msg error";
         return;
@@ -21963,12 +22149,14 @@
         return db.collection("students").doc(id).set({
         school: school, name: name, birth: birth, gender: gender,
         branch: branch, grade: grade,
+        phone: document.getElementById("stu-phone").value.trim(), parentPhone: document.getElementById("stu-pphone").value.trim(),
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
       }).then(() => {
         document.getElementById("studentAddForm").reset();
-        msg.textContent = "계정이 추가됐습니다.";
-        msg.className = "apply-status-msg success";
+        msg.textContent = "";
+        showToast("계정을 추가했어요");
+        stuSel = id; stuMode = "detail"; renderStudents();
       });
     }).catch(err => {
       console.error(err);
@@ -21976,10 +22164,12 @@
       msg.className = "apply-status-msg error";
     });
   }
-  function deleteStudent(id) {
-    if (!confirm("이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.")) return;
+  function deleteStudent(id, keep) {
+    if (stuSel === id) stuSel = "";
+    if (!confirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.\n학생 정보(이름 · 학교 · 연락처 등)는 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.")) return;
     adminAuthPost({ action: "admin_auth_delete", role: "student", id: id }).catch(err => console.error(err));
-    db.collection("students").doc(id).delete().catch(err => console.error(err));
+    if (keep) db.collection("students").doc(id).update({ status: "withdrawn", withdrawnAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(err => console.error(err));
+    else db.collection("students").doc(id).delete().catch(err => console.error(err));
     // 기록 삭제는 관리자 확인 정보(idToken)가 있어야 서버가 받아 준다
     adminAuthPost({ action: "delete_history", studentId: id }).then(r => { if (!r || !r.ok) alert("계정은 삭제했지만 학생 기록을 지우지 못했어요. 잠시 후 다시 시도해 주세요."); }).catch(err => console.error(err));
   }
@@ -22150,6 +22340,7 @@
   }
   function showAdminPanel(name, btn) {
     // 목차 이름 → 실제 화면(상담 문의 · 수업 신청, 고정 · 돌발 스케줄은 화면 하나를 나눠 쓴다)
+    if (name === "records") name = "students"; // 옛 "학생 현황"은 "학생 등록"으로 합쳤다
     const menu = name;
     if (name === "resInq" || name === "resApp") name = "reservations";
     if (name === "schedFix" || name === "schedAdh") name = "deskSched";
@@ -22172,6 +22363,7 @@
     document.getElementById("adminPanelRecords").style.display = name === "records" ? "block" : "none";
     document.getElementById("adminPanelStudent").style.display = name === "student" ? "block" : "none";
     document.getElementById("adminPanelDiary").style.display = name === "diary" ? "block" : "none";
+    document.getElementById("adminPanelVocab").style.display = name === "vocab" ? "block" : "none";
     document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
@@ -22179,7 +22371,7 @@
     if (name === "diary") { loadStudents(); adrInit(); }
     if (name === "sboard") { loadStudents(); adkStart(); sbdInit(); }
     if (name === "planner") { loadStudents(); apcInit(); }
-    if (name === "records") { loadStudents(); arcInit(); }
+    if (name === "students") { loadStudents(); }
     if (name === "home") ahmLoad();
     if (name === "deskReq" || name === "deskSched") { loadStudents(); adkStart(); }
     if (name === "deskReq") adkLoadReq();
@@ -22593,7 +22785,7 @@
         '<td class="arc-sc" data-sid="' + sid + '" onclick="event.stopPropagation()">' + arcScoreHtml(s) + '</td></tr>';
     }).join("");
   }
-  function arcOpen(date, filter) { arc.date = date; arc.filter = filter || "all"; arc.data = null; arc.unsaved = {}; showAdminPanel("records", admNav("records")); }
+  function arcOpen(date, filter) { arc.date = date; arc.filter = filter || "all"; arc.data = null; arc.unsaved = {}; showAdminPanel("students", admNav("students")); }
 
   // ── 관리자: 공부일기 · 자기평가 ──
   const adr = { date: "", data: null, filter: "all", branch: "", q: "", open: {}, req: 0 };
@@ -22716,11 +22908,11 @@
   function astOpen(sid, date) {
     if (ast.sid !== sid) ast.tab = "day";
     ast.sid = sid; ast.date = date || getLocalDateKey(); ast.data = null;
-    showAdminPanel("student", admNav("records"));
+    showAdminPanel("student", admNav("students"));
     document.querySelector(".admin-main").scrollTop = 0;
     astLoad();
   }
-  function astBack() { showAdminPanel("records", admNav("records")); }
+  function astBack() { showAdminPanel("students", admNav("students")); }
   function astSetTab(t) { ast.tab = t; astRender(); }
   function astSetDate(d) { if (d > getLocalDateKey()) return; ast.date = d; astLoad(); }
   function astLoad() {
