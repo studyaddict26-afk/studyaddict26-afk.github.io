@@ -7402,6 +7402,60 @@
         #adminPanelTscore .recv-body > * { flex-shrink: 0; }
   #adminPanelTscore .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   #adminPanelTscore .recv-note-h { margin-top: 10px; }
+  #vqDdBranch .stu-dd-btn { width: 90px; }
+  #vqDdSort .stu-dd-btn { width: 84px; }
+  #vqStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
+  #vqStage .recv-arrow { align-self: center; }
+  #adminPanelVocab .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+  #adminPanelVocab .recv-body { flex: 1; min-height: 0; display: block; overflow-y: auto; padding: 4px 18px 16px; }
+  /* 1~4번 답 칸이 남는 높이를 똑같이 나눠 갖고, 내용이 넘치면 칸 안에서 스크롤 */
+        #adminPanelVocab .recv-body > * { flex-shrink: 0; }
+    #adminPanelVocab .recv-note-h { margin-top: 10px; }
+  #rzDdBranch .stu-dd-btn { width: 90px; }
+  #rzDdSort .stu-dd-btn { width: 84px; }
+  #rzStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
+  #rzStage .recv-arrow { align-self: center; }
+  #adminPanelTscore .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+  #adminPanelTscore .recv-body { flex: 1; min-height: 0; display: block; overflow-y: auto; padding: 4px 16px 16px; }
+  #adminPanelTscore .recv-body .report-card { border: 0; background: transparent; border-radius: 0; }
+  #adminPanelTscore .rz-period { font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 12px; cursor: pointer; appearance: none; text-align: center; }
+  /* 1~4번 답 칸이 남는 높이를 똑같이 나눠 갖고, 내용이 넘치면 칸 안에서 스크롤 */
+        #adminPanelTscore .recv-body > * { flex-shrink: 0; }
+  #adminPanelTscore .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  #adminPanelTscore .recv-note-h { margin-top: 10px; }
+
+  #adminPanelVocab .recv-head { grid-template-columns: 1fr; justify-items: center; }
+  #adminPanelVocab .vq-sect { margin: 0 0 18px; }
+  #adminPanelVocab .vq-sect > h4 { margin: 0 0 8px; font-size: 0.86rem; display: flex; align-items: center; gap: 8px; }
+  #adminPanelVocab .vq-sect > h4 small { font-weight: 600; color: var(--muted, #888); font-size: 0.72rem; }
+  #adminPanelVocab .vq-test { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  #adminPanelVocab .vq-t { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 0.84rem; font-weight: 800; }
+  #adminPanelVocab .vq-t em { font-style: normal; font-weight: 700; font-size: 0.72rem; color: #888; }
+  #adminPanelVocab .vq-res { margin-left: auto; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 800; white-space: nowrap; }
+  #adminPanelVocab .vq-res.ok, #adminPanelVocab .vq-pill.ok { background: #E3F2E7; color: #2E7D4F; }
+  #adminPanelVocab .vq-res.no, #adminPanelVocab .vq-pill.no { background: #FBE5E2; color: #B03A2E; }
+  #adminPanelVocab .vq-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+  #adminPanelVocab .vq-att { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+  #adminPanelVocab .vq-att::-webkit-scrollbar { height: 6px; }
+  #adminPanelVocab .vq-att::-webkit-scrollbar-thumb { background: #D5D9E1; border-radius: 3px; }
+  #adminPanelVocab .vq-a { flex: none; width: 104px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: center; background: #fff; }
+  #adminPanelVocab .vq-a span { display: block; font-size: 0.68rem; color: #888; }
+  #adminPanelVocab .vq-a b { display: block; font-size: 1.1rem; margin: 2px 0; }
+  #adminPanelVocab .vq-a i { font-style: normal; font-size: 0.72rem; font-weight: 800; }
+  #adminPanelVocab .vq-a small { display: block; font-size: 0.64rem; color: #999; margin-top: 2px; }
+  #adminPanelVocab .vq-a.ok { background: #F3FAF5; border-color: #CFE8D8; } #adminPanelVocab .vq-a.ok i { color: #2E7D4F; }
+  #adminPanelVocab .vq-a.no { background: #FDF5F4; border-color: #F0D3CF; } #adminPanelVocab .vq-a.no i { color: #B03A2E; }
+  #adminPanelVocab table.vq-g { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  #adminPanelVocab table.vq-g th { font-weight: 800; color: #666; text-align: center; padding: 6px 4px; border-bottom: 1px solid var(--ink); }
+  #adminPanelVocab table.vq-g td { text-align: center; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  #adminPanelVocab .vq-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  #adminPanelVocab .vq-d { border: 1px solid var(--line); border-radius: 10px; padding: 7px 2px; text-align: center; }
+  #adminPanelVocab .vq-d span { display: block; font-size: 0.68rem; color: #888; }
+  #adminPanelVocab .vq-d b { display: block; font-size: 0.82rem; margin: 3px 0 2px; }
+  #adminPanelVocab .vq-d i { font-style: normal; font-size: 0.68rem; font-weight: 800; }
+  #adminPanelVocab .vq-d.ok { background: #F3FAF5; border-color: #CFE8D8; } #adminPanelVocab .vq-d.ok i { color: #2E7D4F; }
+  #adminPanelVocab .vq-d.no { background: #FDF5F4; border-color: #F0D3CF; } #adminPanelVocab .vq-d.no i { color: #B03A2E; }
+  #adminPanelVocab .vq-d.x i { color: #aaa; }
   .stu-guide-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
   .stu-guide-body { font-size: 0.8rem; line-height: 1.65; color: var(--ink); }
   .stu-guide-body h1 { display: none; font-size: 1.3rem; margin: 0 0 4px; }
@@ -12446,9 +12500,38 @@
 
         <!-- 학습 관리: 공부일기 · 자기평가 -->
         <div class="admin-panel" id="adminPanelVocab" style="display:none;">
-          <div class="admin-page-head"><div><h2>어휘력 test</h2><div class="split"></div></div></div>
-          <p class="aot-note" style="margin-top:18px;"><span><small>안내</small>학생들의 어휘력 test 현황 화면은 아직 제작 중입니다.</span></p>
+          <div class="admin-page-head">
+            <div>
+              <h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></span>어휘력 test</h2>
+            </div>
+          </div>
+          <div class="stu-wrap">
+            <section class="stu-left">
+              <div class="stu-lbox">
+              <div class="stu-tools"><input type="search" id="vqSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="vqQ=this.value;vqRender()"><div class="stu-dd" id="vqDdBranch"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdSort"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list" id="vqList"></div>
+              </div>
+            </section>
+            <section class="stu-right">
+              <div class="recv-stage" id="vqStage">
+                <button type="button" class="recv-arrow" id="vqPrev" onclick="vqStep(-1)" aria-label="이전 날">‹</button>
+                <div class="recv-card">
+                  <div class="recv-head vq-head">
+                                        <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'vq')" aria-label="날짜 선택">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                      <span id="vqDate">-</span>
+                      <span class="pp-date-caret">▾</span>
+                    </button>
+                  </div>
+                  <div class="recv-body" id="vqBody"></div>
+                </div>
+                <button type="button" class="recv-arrow" id="vqNext" onclick="vqStep(1)" aria-label="다음 날">›</button>
+              </div>
+            </section>
+          </div>
         </div>
+
 
                 <div class="admin-panel" id="adminPanelDiaryView" style="display:none;">
           <div class="admin-page-head">
@@ -14481,13 +14564,18 @@
       ? '<div class="vverdict pass"><b>🎉 테스트에 통과했습니다!</b><span>축하해요. 정말 잘했어요.</span></div>'
       : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + pct + '% 이상 맞혀야 통과해요. 틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.</span></div>';
   }
+  // 응시 1회를 서버에도 남겨 선생님이 응시 과정을 볼 수 있게 한다(실패하면 조용히 넘어간다)
+  function vocabAttemptUpload(scope, label, score, total) {
+    if (!localStorage.getItem("holoStudentId")) return;
+    try { planApi({ action: "vocab_attempt_save", date: getLocalDateKey(), scope: scope, label: String(label || ""), score: score, total: total }).catch(() => {}); } catch (e) {}
+  }
   function vocabFinishTest() {
     const r = vocabRun; if (!r) return;
     const total = r.qs.length, score = r.qs.filter((q, i) => r.answers[i] === q.answer).length, pass = score / total >= VOCAB_PASS_RATE;
     const st = vocabLoad(), counted = pass; // 하루(밤 12시 전) 안에 아무 DAY나 하나를 60% 이상 맞혀 통과해야 응시 완료로 기록한다(미통과는 완료로 세지 않고, 통과할 때까지 다시 응시해도 된다)
     // 연습은 응시 기록 · 최고 점수에 남기지 않고, 그 DAY를 공부한 것(✓)으로만 표시한다
     if (r.practice) { st.studied[r.scope] = getLocalDateKey(); st.count[r.scope] = (st.count[r.scope] || 0) + 1; }
-    else st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted });
+    else { st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted }); vocabAttemptUpload(r.scope, r.label, score, total); }
     if (!r.practice && r.scope !== "all" && !/-all$/.test(r.scope)) { const pb = st.best[r.scope], cp = (counted && pass) || !!(pb && pb.pass), better = !pb || score / total >= pb.score / pb.total; st.best[r.scope] = better ? { score: score, total: total, pass: cp } : { score: pb.score, total: pb.total, pass: cp }; }
     vocabSave(st); engVocabRender();
     const wrong = r.qs.map((q, i) => ({ q: q, a: r.answers[i] })).filter(x => x.a !== x.q.answer);
@@ -14545,6 +14633,7 @@
     if (r.test) { // 문법 TEST: 단어 TEST와 같은 기록(오늘 응시 완료 · 세트별 최고 점수/통과)
       const st = vocabLoad(), pass = r.score / r.qs.length >= VOCAB_PASS_RATE;
       st.tests.push({ date: getLocalDateKey(), scope: "g:" + r.scope, score: r.score, total: r.qs.length, pass: pass, counted: pass });
+      vocabAttemptUpload("g:" + r.scope, r.label, r.score, r.qs.length);
       if (r.scope !== "all") { const k = "g:" + r.scope, pb = st.best[k], better = !pb || r.score / r.qs.length >= pb.score / pb.total; st.best[k] = better ? { score: r.score, total: r.qs.length, pass: pass || !!(pb && pb.pass) } : { score: pb.score, total: pb.total, pass: pb.pass || pass }; }
       vocabSave(st); engVocabRender();
     }
@@ -15381,8 +15470,8 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = ppCalYear + "-" + String(ppCalMonth).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       const isToday = dateStr === today;
-      const isSelected = dateStr === (ppCalFor === "rv" ? rvDay : ppSelectedDate);
-      const off = ppCalFor === "rv" && dateStr > today;
+      const isSelected = dateStr === ppCalPicked();
+      const off = (ppCalFor === "rv" || ppCalFor === "dv" || ppCalFor === "vq") && dateStr > today;
       const cls = "pp-cal-cell" + (isToday ? " today" : "") + (isSelected ? " selected" : "") + (off ? " disabled" : "");
       cells += '<button type="button" class="' + cls + '" data-ymd="' + dateStr + '"' + (off ? " disabled" : ' onclick="ppCalPick(\'' + dateStr + '\')"') + '>' + d + '</button>';
     }
@@ -18167,15 +18256,16 @@
   }
   // ── 공부 계획 세우기: 날짜 선택 달력 팝업 + 내 공부 계획 만들기(습관 · 5단계) ──
   let ppCalFor = "pp"; // 'pp' 공부 계획 세우기 · 'rv' 학습 기록
+  function ppCalPicked() { return ppCalFor === "rv" ? rvDay : ppCalFor === "pv" ? pvDay : ppCalFor === "dv" ? dvDay : ppCalFor === "vq" ? vqDay : ppSelectedDate; }
   function ppCalPick(dateStr) {
-    if (ppCalFor === "rv") { rvDay = dateStr; rvLoad(); } else if (ppCalFor === "pv") { pvDay = dateStr; pvLoad(); pcDay(); } else loadPpDate(dateStr);
+    if (ppCalFor === "dv") { dvDay = dateStr; dvLoad(); } else if (ppCalFor === "vq") { vqDay = dateStr; vqLoad(); } else if (ppCalFor === "rv") { rvDay = dateStr; rvLoad(); } else if (ppCalFor === "pv") { pvDay = dateStr; pvLoad(); pcDay(); } else loadPpDate(dateStr);
     ppToggleCalPop(false);
   }
   function ppToggleCalPop(on, who) {
     const pop = document.getElementById("ppCalPop");
     if (!pop) return;
-    if (on) ppCalFor = who === "rv" ? "rv" : who === "pv" ? "pv" : "pp";
-    const picked = ppCalFor === "rv" ? rvDay : ppCalFor === "pv" ? pvDay : ppSelectedDate;
+    if (on) ppCalFor = (who === "rv" || who === "pv" || who === "dv" || who === "vq") ? who : "pp";
+    const picked = ppCalPicked();
     if (on && picked) {
       const [y, m] = picked.split("-").map(Number);
       ppCalYear = y; ppCalMonth = m;
@@ -22451,6 +22541,97 @@
     if (next > getLocalDateKey()) return;
     dvDay = next; dvLoad();
   }
+  // ── 어휘력 test (학생 응시 기록 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
+  let vqSid = "", vqDay = "", vqSeq = 0, vqQ = "", vqBranch = "", vqSortKey = "name";
+  window.vqSid = "";
+  function vqInit() {
+    
+    if (!vqDay) vqDay = getLocalDateKey();
+    vqRender(); vqLoad();
+  }
+  function vqDdClose() { document.querySelectorAll("#vqDdBranch .stu-dd-menu, #vqDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function vqDdToggle(which) {
+    const box = document.getElementById(which === "branch" ? "vqDdBranch" : "vqDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    vqDdClose(); stuDdClose();
+    if (!open) return;
+    const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
+    m.innerHTML = which === "branch"
+      ? [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]].map(o => opt(vqBranch, o[0], o[1], "vqBranchBy")).join("")
+      : [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]].map(o => opt(vqSortKey, o[0], o[1], "vqSortBy")).join("");
+    m.hidden = false;
+  }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#vqDdBranch, #vqDdSort")) vqDdClose(); });
+  function vqBranchBy(b) { vqBranch = b; vqDdClose(); vqRender(); }
+  function vqSortBy(k) { vqSortKey = k; vqDdClose(); vqRender(); }
+  function vqRender() {
+    const listEl = document.getElementById("vqList"); if (!listEl) return;
+    const nm = x => String(x.name || x.id), kq = vqQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
+    const reg = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!vqBranch || x.branch === vqBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().indexOf(kq) >= 0)).sort((a, b) => {
+      const c = vqSortKey === "seat" ? (seatOf(a) ? 0 : 1) - (seatOf(b) ? 0 : 1) || seatOf(a).localeCompare(seatOf(b), "ko", { numeric: true }) : vqSortKey === "school" ? String(a.school || "").localeCompare(String(b.school || ""), "ko") : vqSortKey === "grade" ? stuGradeRank(a.grade) - stuGradeRank(b.grade) : 0;
+      return c || nm(a).localeCompare(nm(b), "ko");
+    });
+    const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
+    document.querySelector("#vqDdBranch .stu-dd-btn span").textContent = vqBranch ? vqBranch : "학습관";
+    document.querySelector("#vqDdSort .stu-dd-btn span").textContent = vqSortKey === "name" ? "정렬 기준" : sortLabel[vqSortKey];
+    document.querySelector("#vqDdBranch .stu-dd-btn").classList.toggle("on", !!vqBranch);
+    document.querySelector("#vqDdSort .stu-dd-btn").classList.toggle("on", vqSortKey !== "name");
+    listEl.innerHTML = reg.length ? reg.map(x =>
+      '<button type="button" class="stu-row' + (x.id === vqSid ? " on" : "") + '" onclick="vqSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  function vqSelect(id) { vqSid = id; window.vqSid = id; vqRender(); vqLoad(); }
+  function vqStep(n) {
+    const next = rvShift(vqDay || getLocalDateKey(), n);
+    if (next > getLocalDateKey()) return;
+    vqDay = next; vqLoad();
+  }
+  const vqPct = a => Math.round(a.score / a.total * 100), vqOk = a => a.score / a.total >= 0.6;
+  function vqSubject(sc) { sc = String(sc); return sc.indexOf("g:") === 0 ? "영어 문법" : /^nf-/.test(sc) ? "국어 비문학" : /^lit-/.test(sc) ? "국어 문학" : "영어 단어"; }
+  function vqTime(iso) { const d = new Date(iso); if (isNaN(d)) return ""; const h = d.getHours(); return (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function vqHtml(r) {
+    const day = r.day || [], week = r.week || [], gr = r.grammar || [];
+    const groups = {}; day.forEach(a => (groups[a.scope] = groups[a.scope] || []).push(a));
+    let h = '<div class="vq-sect"><h4>이 날 응시한 TEST <small>합격 기준: 정답률 60% 이상</small></h4>';
+    const keys = Object.keys(groups);
+    h += keys.length ? keys.map(k => {
+      const list = groups[k], pass = list.some(vqOk);
+      return '<div class="vq-test"><div class="vq-t">' + escapeHtml(vqSubject(k) + " · " + (list[0].label || k)) + ' <em>' + list[0].total + '문제</em><span class="vq-res ' + (pass ? "ok" : "no") + '">' + (pass ? "오늘 합격" : "아직 합격 못함") + '</span></div><div class="vq-att">' +
+        list.map((a, i) => '<div class="vq-a ' + (vqOk(a) ? "ok" : "no") + '"><span>' + (i + 1) + '번째</span><b>' + vqPct(a) + '%</b><i>' + (vqOk(a) ? "합격" : "탈락") + '</i><small>' + a.score + '/' + a.total + ' · ' + vqTime(a.created_at) + '</small></div>').join("") + '</div></div>';
+    }).join("") : '<div class="recv-empty" style="padding:18px 0">이 날 응시한 TEST가 없어요.</div>';
+    h += "</div>";
+    const gs = {}; gr.forEach(a => (gs[a.scope] = gs[a.scope] || []).push(a));
+    h += '<div class="vq-sect"><h4>영어 문법 응시 기록</h4>';
+    const gk = Object.keys(gs);
+    h += gk.length ? '<table class="vq-g"><tr><th>세트</th><th>응시</th><th>최고 점수</th><th>결과</th></tr>' + gk.map(k => {
+      const l = gs[k], best = Math.max.apply(null, l.map(vqPct)), pass = l.some(vqOk);
+      return "<tr><td>" + escapeHtml(l[0].label || k) + "</td><td>" + l.length + "회</td><td>" + best + '%</td><td><span class="vq-pill ' + (pass ? "ok" : "no") + '">' + (pass ? "합격" : "탈락") + "</span></td></tr>";
+    }).join("") + "</table>" : '<div class="recv-empty" style="padding:14px 0">문법 응시 기록이 없어요.</div>';
+    h += "</div>";
+    const end = new Date(vqDay + "T00:00:00"), cells = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(end); d.setDate(d.getDate() - i); cells.push(d); }
+    const f = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    h += '<div class="vq-sect"><h4>최근 7일 테스트 기록 <small>' + (cells[0].getMonth() + 1) + "/" + cells[0].getDate() + " ~ " + (end.getMonth() + 1) + "/" + end.getDate() + '</small></h4><div class="vq-week">' + cells.map(d => {
+      const l = week.filter(a => a.attempt_date === f(d)), cls = !l.length ? "x" : l.some(vqOk) ? "ok" : "no";
+      return '<div class="vq-d ' + cls + '"><span>' + WEEKDAY_LABELS[d.getDay()] + " " + d.getDate() + "</span><b>" + (l.length ? l.length + "회" : "-") + "</b><i>" + (cls === "x" ? "미응시" : cls === "ok" ? "합격" : "탈락") + "</i></div>";
+    }).join("") + "</div></div>";
+    return h;
+  }
+  function vqLoad() {
+    const body = document.getElementById("vqBody"); if (!body) return;
+    const today = getLocalDateKey(); if (!vqDay || vqDay > today) vqDay = today;
+    const d = new Date(vqDay + "T00:00:00");
+    document.getElementById("vqDate").textContent = d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + WEEKDAY_LABELS[d.getDay()] + ")";
+    document.getElementById("vqNext").disabled = vqDay >= today;
+    if (!vqSid) { body.innerHTML = '<div class="recv-empty">왼쪽 명단에서 학생을 선택하면 어휘력 test 응시 기록이 여기에 나와요.</div>'; return; }
+    const seq = ++vqSeq, date = vqDay, sid = vqSid;
+    body.innerHTML = '<div class="recv-empty">불러오는 중...</div>';
+    adminAuthPost({ action: "admin_desk_vocab_view", studentId: sid, date: date }).then(r => {
+      if (seq !== vqSeq) return;
+      if (!r || !r.ok) { body.innerHTML = '<div class="recv-empty">' + escapeHtml((r && r.error) || "불러오지 못했어요.") + "</div>"; return; }
+      body.innerHTML = vqHtml(r); body.scrollTop = 0;
+    }).catch(() => { if (seq === vqSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
+  }
   function dvLoad() {
     const body = document.getElementById("dvBody"); if (!body) return;
     const today = getLocalDateKey(); if (!dvDay || dvDay > today) dvDay = today;
@@ -22560,6 +22741,7 @@
     if (typeof pvRender === "function" && document.getElementById("pvList")) pvRender();
     if (typeof dvRender === "function" && document.getElementById("dvList")) dvRender();
     if (typeof rzRender === "function" && document.getElementById("rzList")) rzRender();
+    if (typeof vqRender === "function" && document.getElementById("vqList")) vqRender();
     const pending = adminAllStudents.filter(s => s.status === "pending");
     const nm = s => String(s.name || s.id), kq = stuQ.trim().toLowerCase();
     const inTab = s => stuTab === "cum" ? s.status !== "pending" : stuTab === "pending" ? s.status === "pending" : (s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn");
@@ -22930,6 +23112,7 @@
     if (name === "mex") loadAdminMex();
     window.rzSid = name === "tscore" ? rzSid : "";
     if (name === "tscore") { loadStudents(); rzInit(); }
+    if (name === "vocab") { loadStudents(); vqInit(); }
     if (name === "schedule") renderAdminSchedule();
     if (name === "availability") renderAvailability();
     if (name === "students") renderStudents();
