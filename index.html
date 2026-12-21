@@ -12526,7 +12526,7 @@
                       <span id="pnDate">-</span>
                       <span class="pp-date-caret">▾</span>
                     </button>
-                    <button type="button" class="pv-score-btn" id="pcOpenBtn" onclick="pcToggle()">플래너 점수 입력하기</button>
+                    <button type="button" class="pv-score-btn" id="pcOpenBtn" onclick="pcToggle()">점수 입력하기 →</button>
                   </div>
                   <div class="recv-body" id="pnBody"></div>
                 </div>
@@ -22299,7 +22299,7 @@
     document.getElementById("pcOpenBtn").textContent = "점수 입력 닫기";
     apcLoad();
   }
-  function pcClose() { pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } const b = document.getElementById("pcOpenBtn"); if (b) b.textContent = "플래너 점수 입력하기"; }
+  function pcClose() { pcOn = false; const p = document.getElementById("pcPop"); if (p) { p.hidden = true; p.innerHTML = ""; } const b = document.getElementById("pcOpenBtn"); if (b) b.textContent = "점수 입력하기 →"; }
   // 점수 폼(apc가 그려 둔 것)을 팝업으로 옮기고, 팝업이 고른 학생을 오른쪽 플래너와 맞춘다
   function pcSync() {
     const main = document.getElementById("apcMain"), pop = document.getElementById("pcPop"); if (!main || !pop) return;
