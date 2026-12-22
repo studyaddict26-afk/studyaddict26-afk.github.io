@@ -9636,7 +9636,7 @@
   .vocab-wrap { width: 100%; max-width: 680px; margin: 0 auto auto; padding: 0 20px 40px; box-sizing: border-box; }
   .vtitle-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   /* 어휘 목록 화면은 단어장 표를 보기 좋게 넓게 */
-  #view-vocab.vhub .chat-head, #view-vocab.vhub .vocab-wrap { max-width: 920px; }
+  #view-vocab.vhub .chat-head, #view-vocab.vhub .vocab-wrap { max-width: 696px; } /* 단어장 카드뉴스와 같은 가로폭(카드 656px + 좌우 여백 20px) */
   #view-vocab.vhub .chat-head { margin-bottom: 14px; }
   #view-vocab.vhub .vhead-tabs button { min-width: 112px; padding: 8px 14px; }
   .vhead-tabs button[hidden] { display: none; }
@@ -9726,17 +9726,24 @@
   .vbc-w.hide:not(.show) span { color: transparent; background: #E9E6DC; border-radius: 5px; user-select: none; }
   .vbc-empty { padding: 60px 10px; text-align: center; font-size: 0.74rem; color: var(--ink-soft); }
   .vbc-foot { text-align: center; font-size: 0.66rem; font-weight: 700; color: #8A8F99; padding: 8px 0 2px; min-height: 22px; }
-  .vbc-dlcard { width: min(340px, 100%); }
+  .vbc-dlcard { width: min(480px, 100%); }
+  .vbc-dlcard.ko { width: min(760px, 100%); }
   .vbc-dlcard h4 { text-align: center; font-size: 1rem; margin: 4px 0 4px; }
   .vbc-dlsub { margin: 0 0 14px; text-align: center; font-size: 0.74rem; color: var(--ink-soft); }
-  .vbc-opt { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; font-family: inherit; text-align: left; border: 1px solid #E3E1DA; background: #fff; border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; font-size: 0.84rem; font-weight: 800; color: var(--ink); cursor: pointer; }
-  .vbc-opt i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #C9CFDD; position: relative; flex: none; }
+  .vbc-dlrow { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vbc-dlg { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 0; border-top: 1px solid #EEECE5; margin-top: 6px; }
+  .vbc-dlg .vbc-dlgrp { margin: 8px 0 0; }
+  .vbc-opt { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; font-family: inherit; text-align: left; border: 1px solid #E3E1DA; background: #fff; border-radius: 10px; padding: 6px 11px; font-size: 0.76rem; font-weight: 800; color: var(--ink); cursor: pointer; }
+  .vbc-opt i { width: 16px; height: 16px; border-radius: 5px; border: 2px solid #C9CFDD; position: relative; flex: none; }
   .vbc-opt.on { border-color: #0D2155; background: #EEF1F8; }
   .vbc-opt.on i { background: #0D2155; border-color: #0D2155; }
-  .vbc-opt.on i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #fff; }
-  .vbc-opt small { margin-left: auto; font-weight: 600; color: #8A8F99; font-size: 0.68rem; }
+  .vbc-opt.on i::after { content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .vbc-opt small { margin-left: 4px; font-weight: 600; color: #8A8F99; font-size: 0.68rem; }
+  .vbc-dlscroll { max-height: min(440px, calc(66 * var(--vh, 1vh))); overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; }
+  .vbc-dlgrp { margin: 10px 0 6px; font-size: 0.66rem; font-weight: 800; color: #8A8F99; }
   .vbc-dlbtns { display: flex; gap: 8px; margin-top: 12px; }
   .vbc-dlbtns button { flex: 1; font-family: inherit; border-radius: 10px; padding: 11px; font-weight: 800; font-size: 0.8rem; border: 1px solid #D5D9E1; background: #fff; cursor: pointer; }
+  .vbc-dlbtns .go.off { opacity: 0.45; }
   .vbc-dlbtns .go { background: #0D2155; color: #fff; border-color: #0D2155; }
   /* 단어장 A4 인쇄 */
   #vbPrintArea { display: none; }
@@ -14796,7 +14803,7 @@
   }
   function vocabTabsHtml() { return ""; } // 탭은 없앴다(위 흐름으로 대체)
   function vocabCalloutHtml() {
-    if (vocabSubject !== "word") return '<div class="vocab-callout"><span class="vc-ico">i</span><ul><li>필수로 응시해야 하는 것은 영어 단어입니다.</li><li class="vc-em">' + Math.round(VOCAB_PASS_RATE * 100) + '% 이상 정답을 맞혀야 테스트에 통과한 것으로 기록됩니다.</li></ul></div>';
+    if (vocabSubject !== "word") return "";
     return '<div class="vocab-callout"><span class="vc-ico">i</span><ul><li>매일 밤 12시 전까지, 아직 응시한 적 없는 Test를 아무거나 응시하세요.</li><li class="vc-em">' + Math.round(VOCAB_PASS_RATE * 100) + '% 이상 정답을 맞혀야 합니다. Test를 통과할 때까지 반복해서 응시하세요.</li></ul></div>';
   }
   // ── 분야 고르기: 국어는 "분야 바꾸기" 팝업, 영어는 초급 · 중급 · 상급 · 숙어 버튼 ──
@@ -14935,32 +14942,56 @@
   }
   document.addEventListener("click", e => { const d = document.getElementById("vbcDd"); if (d && !d.hidden && !e.target.closest(".vbc-dsel")) d.hidden = true; });
   // 단어장 다운받기: 받을 단계를 고르면 A4 단어장(한 장에 DAY 4개, 체크 칸 포함)을 인쇄 창으로 보내 PDF로 저장할 수 있다
-  let vbcDlKey = "1";
-  function vbcDlCount(k) { return vocabSets().filter(st => k === "all" || st.level === k).reduce((a, st) => a + st.items.length, 0); }
+  // 받을 단계(영어) · 분야(국어)를 여러 개 고를 수 있고, "전체"를 누르면 한꺼번에 선택된다
+  let vbcDlSel = new Set();
+  const vbcDlKeys = () => vocabIsKo() ? vocabCatList().map(c => c[0]) : VBC_LEVELS.map(l => l.key);
+  function vbcDlCount(k) { return vocabSets().filter(st => k === "all" ? vbcDlKeys().indexOf(st.level) >= 0 : st.level === k).reduce((a, st) => a + st.items.length, 0); }
   function vbcDlOpen() {
-    vbcDlClose(); vbcDlKey = vbcKey();
+    vbcDlClose(); vbcDlSel = new Set([vbcKey()]);
     const el = document.createElement("div"); el.id = "vbcDlPop"; el.className = "vcat-pop"; el.onclick = e => { if (e.target === el) vbcDlClose(); };
-    el.innerHTML = '<div class="vcat-card vbc-dlcard" role="dialog" aria-label="단어장 다운받기"><button type="button" class="vcat-x" onclick="vbcDlClose()" aria-label="닫기">×</button><h4>단어장 다운받기</h4><p class="vbc-dlsub">받을 단계를 하나 선택해 주세요</p>' +
-      (vocabIsKo() ? [{ key: vocabCatKey(), name: vocabCatName() }] : VBC_LEVELS).concat([{ key: "all", name: "전체" }]).map(l => '<button type="button" class="vbc-opt' + (l.key === vbcDlKey ? " on" : "") + '" data-k="' + l.key + '" onclick="vbcDlPick(\'' + l.key + '\')"><i></i>' + l.name + '<small>' + vbcDlCount(l.key).toLocaleString() + '개</small></button>').join("") +
-      '<div class="vbc-dlbtns"><button type="button" onclick="vbcDlClose()">취소</button><button type="button" class="go" onclick="vbcDlGo()">다운받기</button></div></div>';
-    document.body.appendChild(el);
+    el.innerHTML = '<div class="vcat-card vbc-dlcard' + (vocabIsKo() ? " ko" : "") + '" role="dialog" aria-label="단어장 다운받기"><button type="button" class="vcat-x" onclick="vbcDlClose()" aria-label="닫기">×</button><h4>단어장 다운받기</h4><p class="vbc-dlsub">받을 ' + (vocabIsKo() ? "분야를" : "단계를") + ' 골라 주세요 (여러 개 선택 가능)</p>' +
+      vbcDlOptsHtml() +
+      '<div class="vbc-dlbtns"><button type="button" onclick="vbcDlClose()">취소</button><button type="button" class="go" id="vbcDlGo" onclick="vbcDlGo()">다운받기</button></div></div>';
+    document.body.appendChild(el); vbcDlSync();
   }
+  const vbcDlOpt = l => '<button type="button" class="vbc-opt" data-k="' + l.key + '" onclick="vbcDlPick(\'' + l.key + '\')"><i></i>' + l.name + '<small>' + vbcDlCount(l.key).toLocaleString() + '개</small></button>';
+  function vbcDlOptsHtml() {
+    const all = vbcDlOpt({ key: "all", name: "전체" });
+    if (!vocabIsKo()) return '<div class="vbc-dlrow">' + all + VBC_LEVELS.map(vbcDlOpt).join("") + '</div>';
+    // 국어는 분야가 많아서 묶음 이름 옆에 분야를 가로로 늘어놓는다
+    return '<div class="vbc-dlscroll"><div class="vbc-dlrow">' + all + '</div>' + HOLO_KO_GROUPS[vocabSubject].map(g => '<div class="vbc-dlg"><div class="vbc-dlgrp">' + g[0] + '</div><div class="vbc-dlrow">' + g[1].map(c => vbcDlOpt({ key: c[0], name: c[2] })).join("") + '</div></div>').join("") + '</div>';
+  }
+  function vbcCatNameOf(k) { const c = vocabIsKo() ? vocabCatList().find(x => x[0] === k) : null; return c ? c[1] : ""; }
   function vbcDlClose() { const el = document.getElementById("vbcDlPop"); if (el) el.remove(); }
-  function vbcDlPick(k) { vbcDlKey = k; document.querySelectorAll("#vbcDlPop .vbc-opt").forEach(b => b.classList.toggle("on", b.dataset.k === k)); }
-  function vbcPrintHtml(key) {
-    const sets = vocabSets().filter(st => key === "all" || st.level === key);
-    const name = key === "all" ? "전체" : vocabIsKo() ? vocabCatName() : (VBC_LEVELS.find(l => l.key === key) || {}).name;
+  function vbcDlSync() {
+    const keys = vbcDlKeys(), allOn = keys.every(k => vbcDlSel.has(k));
+    document.querySelectorAll("#vbcDlPop .vbc-opt").forEach(b => b.classList.toggle("on", b.dataset.k === "all" ? allOn : vbcDlSel.has(b.dataset.k)));
+    const go = document.getElementById("vbcDlGo"); if (go) { const n = keys.filter(k => vbcDlSel.has(k)).reduce((a, k) => a + vbcDlCount(k), 0); go.textContent = n ? "다운받기 · " + n.toLocaleString() + "개" : "다운받기"; go.classList.toggle("off", !n); }
+  }
+  function vbcDlPick(k) {
+    const keys = vbcDlKeys();
+    if (k === "all") { if (keys.every(x => vbcDlSel.has(x))) vbcDlSel.clear(); else keys.forEach(x => vbcDlSel.add(x)); }
+    else if (vbcDlSel.has(k)) vbcDlSel.delete(k); else vbcDlSel.add(k);
+    vbcDlSync();
+  }
+  function vbcPrintHtml(sel) {
+    const keys = Array.isArray(sel) ? sel : [sel], many = keys.length > 1;
+    const sets = vocabSets().filter(st => keys.indexOf(st.level) >= 0);
+    const allOn = vbcDlKeys().every(k => keys.indexOf(k) >= 0);
+    const name = allOn ? "전체" : many ? "선택 " + keys.length + "개" : vocabIsKo() ? vbcCatNameOf(keys[0]) : (VBC_LEVELS.find(l => l.key === keys[0]) || {}).name;
     const pages = []; for (let i = 0; i < sets.length; i += 4) pages.push(sets.slice(i, i + 4));
-    return pages.map((pg, pi) => '<div class="vbp-page"><div class="vbp-top"><h1>' + (vocabIsKo() ? vocabSubjectName() : "영어 단어") + '장<small>' + name + '</small></h1><span>로드맵 독서실 · 홀로 HOLO</span></div><div class="vbp-grid">' +
-      pg.map(st => '<div class="vbp-day"><h3>' + escapeHtml(key === "all" ? st.label : st.label.replace(/^.* DAY /, "DAY ")) + '<em>' + st.items.length + '개</em></h3>' +
+    return pages.map((pg, pi) => '<div class="vbp-page"><div class="vbp-top"><h1>' + (vocabIsKo() ? vocabSubjectName() : "영어 단어") + '장<small>' + escapeHtml(name || "") + '</small></h1><span>로드맵 독서실 · 홀로 HOLO</span></div><div class="vbp-grid">' +
+      pg.map(st => '<div class="vbp-day"><h3>' + escapeHtml(many || allOn ? st.label : st.label.replace(/^.* DAY /, "DAY ")) + '<em>' + st.items.length + '개</em></h3>' +
         st.items.map(i => { const e = vocabE(i); return '<div class="vbp-r"><i></i><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></div>'; }).join("") + '</div>').join("") +
       '</div><div class="vbp-ft"><span>□ 외운 단어는 체크하세요</span><span>' + (pi + 1) + ' / ' + pages.length + '</span></div></div>').join("");
   }
   function vbcDlGo() {
-    const key = vbcDlKey; vbcDlClose();
+    const keys = vbcDlKeys().filter(k => vbcDlSel.has(k));
+    if (!keys.length) { showToast("받을 " + (vocabIsKo() ? "분야" : "단계") + "를 하나 이상 골라 주세요."); return; }
+    vbcDlClose();
     let area = document.getElementById("vbPrintArea");
     if (!area) { area = document.createElement("div"); area.id = "vbPrintArea"; document.body.appendChild(area); }
-    area.innerHTML = vbcPrintHtml(key);
+    area.innerHTML = vbcPrintHtml(keys);
     const cleanup = () => { document.body.classList.remove("vb-printing"); area.innerHTML = ""; };
     window.addEventListener("afterprint", cleanup, { once: true });
     document.body.classList.add("vb-printing");
