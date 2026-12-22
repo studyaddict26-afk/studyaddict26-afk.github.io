@@ -7278,6 +7278,8 @@
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: 8px 10px; font-size: 0.8rem; }
   #adminDashboard .admin-side-logout { border-radius: 4px; }
   #adminDashboard .adk-badge { border-radius: 3px; }
+  /* 목차 번호 배지는 항목 이름 바로 옆이 아니라 오른쪽 끝, 모두 같은 세로선에 맞춘다 */
+  #adminDashboard .admin-nav-group-items .admin-nav-item .adk-badge { margin-left: auto; flex: none; }
   /* 화면 높이에 맞춰 목차 간격을 줄여, 목차에 스크롤이 생기지 않게 한다 */
   #adminDashboard .admin-sidebar { padding-top: clamp(14px, 4.5vh, 56px); padding-bottom: clamp(10px, 2vh, 22px); }
   #adminDashboard .admin-sidebar-top { padding-bottom: clamp(8px, 1.6vh, 20px); margin-bottom: clamp(8px, 1.4vh, 16px); }
@@ -9645,6 +9647,8 @@
   .vcat-btn small { font-size: 0.64rem; font-weight: 800; color: #8A8D94; }
   .vcat-btn b { font-size: 0.86rem; font-weight: 800; color: #0D2155; }
   .vcat-btn em { margin-left: auto; font-style: normal; font-size: 0.68rem; font-weight: 800; color: #fff; background: #0D2155; border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+  .vcat-seg { height: 30px; margin-bottom: 12px; }
+  .vcat-seg button { font-size: 0.72rem; }
   .vcat-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .vcat-levels button { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 4px; cursor: pointer; }
   .vcat-levels button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
@@ -9688,6 +9692,74 @@
   .vb-star { font-family: inherit; font-size: 0.8rem; line-height: 1; color: #C9C5B8; background: none; border: none; padding: 0; cursor: pointer; }
   .vb-star.on { color: #E0A800; }
   .vb-day { background: #EEF1FA; border-top: 1px solid #EEECE5; padding: 4px 14px; font-size: 0.62rem; font-weight: 800; color: #0D2155; scroll-margin-top: 12px; }
+  /* 영어 단어장 카드뉴스 */
+  .vbc { max-width: 760px; margin: 0 auto; }
+  .vbc-seg, .vbc-tools { margin-left: 52px; margin-right: 52px; }
+  .vbc-seg { height: 30px; margin-bottom: 10px; }
+  .vbc-seg button { font-size: 0.72rem; }
+  .vbc-tools { display: flex; align-items: center; gap: 8px 10px; margin-top: 0; margin-bottom: 12px; flex-wrap: nowrap; }
+  .vbc-tools .vb-search { min-width: 0; }
+  .vbc-stage { display: flex; align-items: center; gap: 14px; }
+  .vbc-arr { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E3E1DA; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 17px; font-weight: 900; color: var(--ink); cursor: pointer; font-family: inherit; }
+  .vbc-card { flex: 1; min-width: 0; background: #fff; border: 1px solid #E3E1DA; border-radius: 16px; padding: 14px 16px 10px; box-sizing: border-box; }
+  .vbc-ch { position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: 8px; min-height: 36px; }
+  .vbc-dsel { position: relative; }
+  .vbc-dbtn { font-family: inherit; border: 1px solid #D5D9E1; background: #fff; border-radius: 10px; padding: 8px 16px; font-size: 0.8rem; font-weight: 900; color: var(--ink); cursor: pointer; }
+  .vbc-dd { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; background: #fff; border: 1px solid #D5D9E1; border-radius: 12px; box-shadow: 0 10px 28px rgba(13,33,85,0.18); padding: 8px; z-index: 6; width: 300px; max-height: 260px; overflow-y: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .vbc-dd[hidden] { display: none; }
+  .vbc-dd.modes { width: 170px; grid-template-columns: 1fr; }
+  .vbc-dd button { font-family: inherit; border: none; background: none; border-radius: 8px; padding: 7px 4px; font-size: 0.72rem; font-weight: 800; color: var(--ink); cursor: pointer; }
+  .vbc-dd button:hover { background: #F4F1EA; }
+  .vbc-dd button.on { background: #EEF1F8; color: #0D2155; }
+  .vbc-dl { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: #0D2155; border: 1px solid #0D2155; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .vbc-line { height: 2px; background: #0D2155; border-radius: 2px; margin-bottom: 2px; }
+  .vbc-rows { height: 336px; overflow-y: auto; scrollbar-width: thin; }
+  .vbc-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #EFEDE6; }
+  .vbc-w { display: grid; grid-template-columns: 20px minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 0 6px; padding: 7px 8px; align-items: center; min-height: 33px; box-sizing: border-box; }
+  .vbc-row .vbc-w:nth-child(2) { border-left: 1px solid #E3E1DA; }
+  .vbc-w b { font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+  .vbc-w span { font-size: 0.72rem; color: #4B505A; line-height: 1.25; }
+  .vbc-w.hide { cursor: pointer; }
+  .vbc-w.hide:not(.show) span { color: transparent; background: #E9E6DC; border-radius: 5px; user-select: none; }
+  .vbc-empty { padding: 60px 10px; text-align: center; font-size: 0.74rem; color: var(--ink-soft); }
+  .vbc-foot { text-align: center; font-size: 0.66rem; font-weight: 700; color: #8A8F99; padding: 8px 0 2px; min-height: 22px; }
+  .vbc-dlcard { width: min(340px, 100%); }
+  .vbc-dlcard h4 { text-align: center; font-size: 1rem; margin: 4px 0 4px; }
+  .vbc-dlsub { margin: 0 0 14px; text-align: center; font-size: 0.74rem; color: var(--ink-soft); }
+  .vbc-opt { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; font-family: inherit; text-align: left; border: 1px solid #E3E1DA; background: #fff; border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; font-size: 0.84rem; font-weight: 800; color: var(--ink); cursor: pointer; }
+  .vbc-opt i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #C9CFDD; position: relative; flex: none; }
+  .vbc-opt.on { border-color: #0D2155; background: #EEF1F8; }
+  .vbc-opt.on i { background: #0D2155; border-color: #0D2155; }
+  .vbc-opt.on i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #fff; }
+  .vbc-opt small { margin-left: auto; font-weight: 600; color: #8A8F99; font-size: 0.68rem; }
+  .vbc-dlbtns { display: flex; gap: 8px; margin-top: 12px; }
+  .vbc-dlbtns button { flex: 1; font-family: inherit; border-radius: 10px; padding: 11px; font-weight: 800; font-size: 0.8rem; border: 1px solid #D5D9E1; background: #fff; cursor: pointer; }
+  .vbc-dlbtns .go { background: #0D2155; color: #fff; border-color: #0D2155; }
+  /* 단어장 A4 인쇄 */
+  #vbPrintArea { display: none; }
+  @page vbdoc { size: A4; margin: 0; }
+  @media print {
+    body.vb-printing > *:not(#vbPrintArea) { display: none !important; }
+    body.vb-printing { background: #fff !important; display: block !important; }
+    body.vb-printing #vbPrintArea { display: block !important; page: vbdoc; width: 794px; margin: 0; }
+    body.vb-printing #vbPrintArea, body.vb-printing #vbPrintArea * { visibility: visible !important; }
+    .vbp-page { width: 794px; height: 1120px; box-sizing: border-box; padding: 44px 44px 30px; display: flex; flex-direction: column; break-after: page; page-break-after: always; overflow: hidden; background: #fff; color: #17181A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .vbp-page:last-child { break-after: auto; page-break-after: auto; }
+    .vbp-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0D2155; padding-bottom: 10px; }
+    .vbp-top h1 { margin: 0; font-size: 24px; font-weight: 900; }
+    .vbp-top h1 small { font-size: 13px; font-weight: 800; color: #0D2155; background: #EEF1F8; border-radius: 999px; padding: 4px 12px; margin-left: 10px; vertical-align: middle; }
+    .vbp-top span { font-size: 11px; color: #6A6F7A; font-weight: 700; }
+    .vbp-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px 26px; margin-top: 16px; min-height: 0; }
+    .vbp-day { border: 1px solid #D9D6CC; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .vbp-day h3 { margin: 0; padding: 6px 12px; background: #0D2155; color: #fff; font-size: 12px; font-weight: 900; display: flex; justify-content: space-between; }
+    .vbp-day h3 em { font-style: normal; font-weight: 600; opacity: 0.75; font-size: 10.5px; }
+    .vbp-r { display: grid; grid-template-columns: 18px 1fr 1.15fr; align-items: center; gap: 4px; padding: 0 10px; flex: 1; border-bottom: 1px solid #EFEDE6; font-size: 11px; }
+    .vbp-r:last-child { border: 0; }
+    .vbp-r i { width: 10px; height: 10px; border: 1.4px solid #B9BDC6; border-radius: 3px; }
+    .vbp-r b { font-weight: 800; font-size: 11.5px; }
+    .vbp-r span { color: #4B505A; font-size: 10.5px; }
+    .vbp-ft { display: flex; justify-content: space-between; font-size: 10px; color: #8A8F99; margin-top: 10px; }
+  }
   .vb-empty { border-top: 1px solid #EEECE5; padding: 22px 14px; text-align: center; font-size: 0.72rem; color: var(--ink-soft); }
   @media (max-width: 560px) {
     #view-vocab.vhub .vocab-days:not(.gr-days) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -9729,6 +9801,11 @@
   .vocab-day .vd-name { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
   .vocab-day .vd-sub { font-size: 0.64rem; color: var(--ink-soft); }
   .vocab-day.done { background: #EAF4EA; border-color: #4C9A5B; }
+  .vocab-day.fail { background: #FCECEA; border-color: #D9534F; overflow: hidden; }
+  .vocab-day.fail:hover { background: #F9E0DD; }
+  .vocab-day.fail .vd-name { color: #B42318; }
+  .vocab-day.fail .vd-sub { color: #B42318; }
+  .vd-retry { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.88); color: #B42318; font-size: 0.72rem; font-weight: 900; border-radius: inherit; }
   .vocab-day.done:hover { background: #DFEFE0; }
   .vocab-day.done .vd-name { color: #1F5E2E; }
   .vocab-day .vd-check { position: absolute; top: 5px; right: 7px; font-size: 0.7rem; font-weight: 800; color: #2E9B4A; }
@@ -14630,7 +14707,7 @@
     for (let i = 0; i < idioms.length; i += VOCAB_DAY_SIZE) out.push({ id: "i" + (i / VOCAB_DAY_SIZE + 1), level: "idiom", label: "숙어 DAY " + (i / VOCAB_DAY_SIZE + 1), items: idioms.slice(i, i + VOCAB_DAY_SIZE) });
     return (vocabSetsCache = out);
   }
-  function vocabSetLevel(k) { vocabLevel = k; vocabRenderHub(); }
+  function vocabSetLevel(k) { vocabLevel = k; vocabBook.day = 0; vocabBook.q = ""; vocabRenderHub(); }
   function vocabStateKey() { return "holoVocab:" + (localStorage.getItem("holoStudentId") || "anon"); }
   function vocabLoad() {
     let s = {};
@@ -14715,7 +14792,7 @@
   }
   function vocabTabsHtml() { return ""; } // 탭은 없앴다(위 흐름으로 대체)
   function vocabCalloutHtml() {
-    return '<div class="vocab-callout"><span class="vc-ico">i</span><ul><li>매일 밤 12시 전까지, 아직 응시한 적 없는 Test를 응시해야 합니다.</li><li class="vc-em">' + Math.round(VOCAB_PASS_RATE * 100) + '% 이상 정답을 맞혀야 합니다. Test를 통과할 때까지 반복해서 응시하세요.</li></ul></div>';
+    return '<div class="vocab-callout"><span class="vc-ico">i</span><ul><li>매일 밤 12시 전까지, 아직 응시한 적 없는 Test를 아무거나 응시하세요.</li><li class="vc-em">' + Math.round(VOCAB_PASS_RATE * 100) + '% 이상 정답을 맞혀야 합니다. Test를 통과할 때까지 반복해서 응시하세요.</li></ul></div>';
   }
   // ── 분야 고르기: 국어는 "분야 바꾸기" 팝업, 영어는 초급 · 중급 · 상급 · 숙어 버튼 ──
   const vocabCatStoreKey = () => "holoVocabCat:" + vocabSubject;
@@ -14732,7 +14809,7 @@
   }
   function vocabPickerHtml() {
     if (vocabIsKo()) return '<button type="button" class="vcat-btn" onclick="vocabCatOpen()"><small>분야</small><b>' + escapeHtml(vocabCatName()) + '</b><em>분야 바꾸기</em></button>';
-    return '<div class="vcat-levels">' + VOCAB_LEVELS.concat([{ key: "idiom", name: "숙어" }]).map(lv => '<button type="button" class="' + (vocabLevel === lv.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + lv.key + '\')">' + lv.name + '</button>').join("") + '</div>';
+    return '<div class="stu-seg vcat-seg">' + VOCAB_LEVELS.concat([{ key: "idiom", name: "숙어" }]).map(lv => '<button type="button" class="' + (vocabLevel === lv.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + lv.key + '\')">' + lv.name + '</button>').join("") + '</div>';
   }
   function vocabCatOpen() {
     vocabCatClose();
@@ -14748,7 +14825,7 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") vocabCatClose(); });
 
   // ── 단어장: 용어와 뜻을 표로 쭉 보며 비교한다 ──
-  const vocabBook = { q: "", star: false, hide: false };
+  const vocabBook = { q: "", star: false, hide: false, day: 0, smode: "all" };
   function vocabBookHtml() {
     const ko = vocabIsKo(), sets = vocabSets().filter(s => s.level === vocabCatKey()), stars = new Set(vocabStarList()), word = ko ? "용어" : "단어";
     const row = i => {
@@ -14790,6 +14867,99 @@
   function vocabBookReveal(el) { if (vocabBook.hide) el.parentNode.classList.toggle("show"); }
   function vocabBookStar(i, btn) { vocabToggleStar(i, btn); if (vocabBook.star) vocabBookApply(); }
   function vocabBookJump(sel) { const el = document.getElementById("vbDay" + sel.value); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); sel.value = ""; }
+  // ── 영어 단어장(카드뉴스): DAY 한 장씩 넘겨 보고, 별표 모음 · 단어장 PDF 받기 ──
+  const VBC_LEVELS = VOCAB_LEVELS.concat([{ key: "idiom", name: "숙어" }]);
+  let vbcLevelMap = null;
+  function vbcLevelOf() { if (vbcLevelMap) return vbcLevelMap; const m = {}; vocabSets().forEach(st => st.items.forEach(i => { m[i] = st.level; })); return (vbcLevelMap = m); }
+  function vbcModes() { return [{ k: "all", n: "전체 별표" }].concat(VBC_LEVELS.map(l => ({ k: l.key, n: l.name + " 별표" }))); }
+  function vbcStarItems(k) { const lm = vbcLevelOf(); return vocabStarList().filter(i => k === "all" || lm[i] === k).slice().sort((a, b) => a - b); }
+  function vbcView() {
+    const sets = vocabSets().filter(st => st.level === vocabLevel);
+    if (vocabBook.day >= sets.length) vocabBook.day = 0;
+    let items, label;
+    if (vocabBook.star) { items = vbcStarItems(vocabBook.smode); const m = vbcModes().find(x => x.k === vocabBook.smode) || vbcModes()[0]; label = "★ " + m.n + " · " + items.length + "개"; }
+    else { items = sets[vocabBook.day] ? sets[vocabBook.day].items : []; label = "DAY " + (vocabBook.day + 1); }
+    const q = vocabBook.q.trim().toLowerCase();
+    if (q) {
+      const pool = vocabBook.star ? items : sets.reduce((a, st) => a.concat(st.items), []);
+      items = pool.filter(i => { const e = vocabE(i); return (e[0] + " " + e[2]).toLowerCase().indexOf(q) >= 0; });
+      label = "검색 결과 · " + items.length + "개";
+    }
+    return { sets: sets, items: items, label: label, q: !!q };
+  }
+  function vbcCardInner() {
+    const v = vbcView(), stars = new Set(vocabStarList());
+    const cell = i => { const e = vocabE(i), on = stars.has(i);
+      return '<div class="vbc-w' + (vocabBook.hide ? " hide" : "") + '" onclick="vbcReveal(this)"><button type="button" class="vb-star' + (on ? " on" : "") + '" aria-label="별표" onclick="event.stopPropagation();vbcStar(' + i + ',this)">' + (on ? "★" : "☆") + '</button><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></div>'; };
+    let rows = "";
+    for (let k = 0; k < v.items.length; k += 2) rows += '<div class="vbc-row">' + cell(v.items[k]) + (v.items[k + 1] != null ? cell(v.items[k + 1]) : '<div class="vbc-w"></div>') + '</div>';
+    if (!v.items.length) rows = '<div class="vbc-empty">' + (v.q ? "찾는 단어가 없어요." : vocabBook.star ? "별표한 단어가 아직 없어요. 단어 앞 ☆를 눌러 보세요." : "") + '</div>';
+    const dd = vocabBook.star
+      ? vbcModes().map(m => '<button type="button" class="' + (m.k === vocabBook.smode ? "on" : "") + '" onclick="vbcPickMode(\'' + m.k + '\')">' + m.n + '</button>').join("")
+      : v.sets.map((st, n) => '<button type="button" class="' + (n === vocabBook.day ? "on" : "") + '" onclick="vbcPickDay(' + n + ')">DAY ' + (n + 1) + '</button>').join("");
+    const foot = vocabBook.star || v.q ? "" : (vocabBook.day + 1) + " / " + v.sets.length;
+    return '<button type="button" class="vbc-arr" onclick="vbcStep(-1)" aria-label="이전">‹</button><div class="vbc-card"><div class="vbc-ch"><div class="vbc-dsel"><button type="button" class="vbc-dbtn" onclick="vbcDd(event)">' + v.label + ' ▾</button><div class="vbc-dd' + (vocabBook.star ? " modes" : "") + '" id="vbcDd" hidden>' + dd + '</div></div>' +
+      '<button type="button" class="vbc-dl" onclick="vbcDlOpen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>단어장 다운받기 ▾</button></div><div class="vbc-line"></div><div class="vbc-rows" id="vbcRows">' + rows + '</div><div class="vbc-foot">' + foot + '</div></div><button type="button" class="vbc-arr" onclick="vbcStep(1)" aria-label="다음">›</button>';
+  }
+  function vbcHtml() {
+    return '<div class="vbc"><div class="stu-seg vbc-seg">' + VBC_LEVELS.map(l => '<button type="button" class="' + (vocabLevel === l.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + l.key + '\')">' + l.name + '</button>').join("") + '</div>' +
+      '<div class="vbc-tools"><input type="search" class="vb-search" placeholder="단어 · 뜻 검색" value="' + escapeHtml(vocabBook.q) + '" oninput="vbcSearch(this.value)" aria-label="검색">' +
+      '<button type="button" class="vb-chip' + (vocabBook.star ? " on" : "") + '" id="vbStarOnly" onclick="vbcToggle(\'star\')">★ 별표만 보기</button>' +
+      '<button type="button" class="vb-switch' + (vocabBook.hide ? " on" : "") + '" id="vbHide" role="switch" aria-checked="' + vocabBook.hide + '" onclick="vbcToggle(\'hide\')"><i></i>뜻 가리기</button></div>' +
+      '<div class="vbc-stage" id="vbcStage">' + vbcCardInner() + '</div></div>';
+  }
+  function vbcRender() { const st = document.getElementById("vbcStage"); if (st) st.innerHTML = vbcCardInner(); }
+  function vbcSearch(v) { vocabBook.q = v; vbcRender(); }
+  function vbcToggle(k) {
+    vocabBook[k] = !vocabBook[k];
+    const b = document.getElementById(k === "hide" ? "vbHide" : "vbStarOnly");
+    if (b) { b.classList.toggle("on", vocabBook[k]); if (k === "hide") b.setAttribute("aria-checked", String(vocabBook.hide)); }
+    vbcRender();
+  }
+  function vbcReveal(el) { if (el.classList.contains("hide")) el.classList.toggle("show"); }
+  function vbcStar(i, btn) { vocabToggleStar(i, btn); if (vocabBook.star) vbcRender(); }
+  function vbcDd(e) { if (e) e.stopPropagation(); const d = document.getElementById("vbcDd"); if (d) d.hidden = !d.hidden; }
+  function vbcPickDay(n) { vocabBook.day = n; vocabBook.q = ""; const inp = document.querySelector(".vbc .vb-search"); if (inp) inp.value = ""; vbcRender(); }
+  function vbcPickMode(k) { vocabBook.smode = k; vocabBook.q = ""; const inp = document.querySelector(".vbc .vb-search"); if (inp) inp.value = ""; vbcRender(); }
+  function vbcStep(d) {
+    if (vocabBook.star) { const ms = vbcModes(), n = Math.max(0, Math.min(ms.length - 1, ms.findIndex(m => m.k === vocabBook.smode) + d)); vbcPickMode(ms[n].k); return; }
+    const total = vocabSets().filter(st => st.level === vocabLevel).length;
+    vbcPickDay(Math.max(0, Math.min(total - 1, vocabBook.day + d)));
+  }
+  document.addEventListener("click", e => { const d = document.getElementById("vbcDd"); if (d && !d.hidden && !e.target.closest(".vbc-dsel")) d.hidden = true; });
+  // 단어장 다운받기: 받을 단계를 고르면 A4 단어장(한 장에 DAY 4개, 체크 칸 포함)을 인쇄 창으로 보내 PDF로 저장할 수 있다
+  let vbcDlKey = "1";
+  function vbcDlCount(k) { return vocabSets().filter(st => k === "all" || st.level === k).reduce((a, st) => a + st.items.length, 0); }
+  function vbcDlOpen() {
+    vbcDlClose(); vbcDlKey = vocabLevel;
+    const el = document.createElement("div"); el.id = "vbcDlPop"; el.className = "vcat-pop"; el.onclick = e => { if (e.target === el) vbcDlClose(); };
+    el.innerHTML = '<div class="vcat-card vbc-dlcard" role="dialog" aria-label="단어장 다운받기"><button type="button" class="vcat-x" onclick="vbcDlClose()" aria-label="닫기">×</button><h4>단어장 다운받기</h4><p class="vbc-dlsub">받을 단계를 하나 선택해 주세요</p>' +
+      VBC_LEVELS.concat([{ key: "all", name: "전체" }]).map(l => '<button type="button" class="vbc-opt' + (l.key === vbcDlKey ? " on" : "") + '" data-k="' + l.key + '" onclick="vbcDlPick(\'' + l.key + '\')"><i></i>' + l.name + '<small>' + vbcDlCount(l.key).toLocaleString() + '개</small></button>').join("") +
+      '<div class="vbc-dlbtns"><button type="button" onclick="vbcDlClose()">취소</button><button type="button" class="go" onclick="vbcDlGo()">다운받기</button></div></div>';
+    document.body.appendChild(el);
+  }
+  function vbcDlClose() { const el = document.getElementById("vbcDlPop"); if (el) el.remove(); }
+  function vbcDlPick(k) { vbcDlKey = k; document.querySelectorAll("#vbcDlPop .vbc-opt").forEach(b => b.classList.toggle("on", b.dataset.k === k)); }
+  function vbcPrintHtml(key) {
+    const sets = vocabSets().filter(st => key === "all" || st.level === key);
+    const name = key === "all" ? "전체" : (VBC_LEVELS.find(l => l.key === key) || {}).name;
+    const pages = []; for (let i = 0; i < sets.length; i += 4) pages.push(sets.slice(i, i + 4));
+    return pages.map((pg, pi) => '<div class="vbp-page"><div class="vbp-top"><h1>영어 단어장<small>' + name + '</small></h1><span>로드맵 독서실 · 홀로 HOLO</span></div><div class="vbp-grid">' +
+      pg.map(st => '<div class="vbp-day"><h3>' + escapeHtml(key === "all" ? st.label : st.label.replace(/^\S+\s+/, "")) + '<em>' + st.items.length + '개</em></h3>' +
+        st.items.map(i => { const e = vocabE(i); return '<div class="vbp-r"><i></i><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></div>'; }).join("") + '</div>').join("") +
+      '</div><div class="vbp-ft"><span>□ 외운 단어는 체크하세요</span><span>' + (pi + 1) + ' / ' + pages.length + '</span></div></div>').join("");
+  }
+  function vbcDlGo() {
+    const key = vbcDlKey; vbcDlClose();
+    let area = document.getElementById("vbPrintArea");
+    if (!area) { area = document.createElement("div"); area.id = "vbPrintArea"; document.body.appendChild(area); }
+    area.innerHTML = vbcPrintHtml(key);
+    const cleanup = () => { document.body.classList.remove("vb-printing"); area.innerHTML = ""; };
+    window.addEventListener("afterprint", cleanup, { once: true });
+    document.body.classList.add("vb-printing");
+    setTimeout(() => window.print(), 150);
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") vbcDlClose(); });
   function vocabRenderHub() {
     const vt = document.getElementById("vocabTitle");
     if (vt) vt.textContent = vocabStage === "home" ? "영어" : vocabSubjectName();
@@ -14806,13 +14976,14 @@
       return;
     }
     if (vocabIsKo() || vocabLevel === "grammar") vocabLevel = "1";
-    if (vocabTab === "book") { vocabWrap().innerHTML = vocabPickerHtml() + vocabBookHtml(); vocabBookApply(); return; }
+    if (vocabTab === "book") { if (vocabIsKo()) { vocabWrap().innerHTML = vocabPickerHtml() + vocabBookHtml(); vocabBookApply(); } else { vocabWrap().innerHTML = vbcHtml(); } return; }
     const st = vocabLoad(), key = vocabCatKey();
     const dayBtn = s => {
       const b = st.best[s.id], isTest = vocabTab !== "study";
-      const done = isTest ? !!b : !!st.studied[s.id]; // TEST는 응시만 해도 색이 바뀐다(✓는 통과했을 때만)
       const passed = !!(b && b.pass);
-      return '<button type="button" class="vocab-day' + (done ? " done" : "") + '" onclick="' + (vocabTab === "study" ? "vocabStartStudy" : "vocabStartTest") + "('" + s.id + "')" + '"><span class="vd-name">' + s.label.replace(/^.* DAY /, "DAY ") + '</span><span class="vd-sub">' + (isTest && b ? b.score + "점" : s.items.length + "개") + '</span>' + (isTest ? (passed ? '<span class="vd-check">✓</span>' : "") : (done ? '<span class="vd-check">✓</span>' : "")) + '</button>';
+      const done = isTest ? passed : !!st.studied[s.id]; // TEST는 통과하면 초록, 응시했는데 통과 못 하면 빨강 + "재응시" 막
+      const failed = isTest && !!b && !passed;
+      return '<button type="button" class="vocab-day' + (done ? " done" : "") + (failed ? " fail" : "") + '" onclick="' + (vocabTab === "study" ? "vocabStartStudy" : "vocabStartTest") + "('" + s.id + "')" + '"><span class="vd-name">' + s.label.replace(/^.* DAY /, "DAY ") + '</span><span class="vd-sub">' + (isTest && b ? b.score + "점" : s.items.length + "개") + '</span>' + (isTest ? (passed ? '<span class="vd-check">✓</span>' : failed ? '<span class="vd-retry">미통과 · 재응시</span>' : "") : (done ? '<span class="vd-check">✓</span>' : "")) + '</button>';
     };
     const side = vocabTab === "study"
       ? '<button type="button" class="vcat-star" onclick="vocabStartStudy(\'star\')">★ 별표 단어 모아 연습 (' + vocabStarList().length + ')</button>'
@@ -14825,7 +14996,7 @@
   function grammarTestGridHtml(st) {
     return '<div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
       const b = st.best["g:" + g.id];
-      return '<button type="button" class="vocab-day' + (b ? " done" : "") + '" onclick="grammarStart(\'' + g.id + '\', true)"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + (b ? b.score + "점" : g.qs.length + "문제") + '</span>' + (b && b.pass ? '<span class="vd-check">✓</span>' : "") + '</button>';
+      return '<button type="button" class="vocab-day' + (b && b.pass ? " done" : "") + (b && !b.pass ? " fail" : "") + '" onclick="grammarStart(\'' + g.id + '\', true)"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + (b ? b.score + "점" : g.qs.length + "문제") + '</span>' + (b && b.pass ? '<span class="vd-check">✓</span>' : b ? '<span class="vd-retry">미통과 · 재응시</span>' : "") + '</button>';
     }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\'all\', true)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div>';
   }
 
