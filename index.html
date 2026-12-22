@@ -4173,6 +4173,10 @@
   .hdk-m.them .hdk-m-meta { align-items: flex-start; }
   .hdk-m-meta b { font-size: 0.62rem; font-weight: 800; color: #D99A00; }
   .hdk-sys b { color: #0D2155; }
+  .hdk-mail { margin-top: 6px; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; font-size: 0.72rem; }
+  .hdk-mail th, .hdk-mail td { padding: 6px 10px; border: 1px solid #E3E1DA; text-align: left; }
+  .hdk-mail th { background: #F4F1EA; color: #0D2155; font-weight: 800; white-space: nowrap; }
+  .hdk-mail td { font-weight: 700; color: #0D2155; user-select: all; }
   .hdk-sys button { display: block; margin-top: 6px; font-family: inherit; font-size: 0.66rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #0D2155; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   .hdk-sys .done { display: block; margin-top: 4px; font-weight: 700; color: inherit; }
   .hdk-quick { flex: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
@@ -14323,7 +14327,7 @@
     if (dest === "chat") { const t = document.getElementById("q-chat"); if (t) { t.scrollIntoView({ block: "center", behavior: "smooth" }); t.focus(); } return; }
     // 스터디 홀로(Manager)에서 아카데미(학습 상담 · 수업 프로그램 · 선생님 소개 쪽 페이지)로 넘어갈 때는 "Study Holo Academy" 전환 화면을 거친다
     if (dest === "consult-column") { columnGo(); return; } // 칼럼: 전환 화면을 거쳐 학습 프로그램의 "선배들의 공부법 칼럼" 페이지로
-    if (/^consult/.test(dest)) { showProductSplash("academy", dest); return; } // 전환 화면을 거쳐 버튼 문구에 맞는 학습 프로그램 페이지로
+    if (/^consult/.test(dest)) { showProductSplash("academy", "consult-home"); return; } // 포스터 종류와 상관없이 학습 프로그램 홈으로 // 전환 화면을 거쳐 버튼 문구에 맞는 학습 프로그램 페이지로
     go(dest);
   }
   function renderHomePosters() {
@@ -16523,10 +16527,8 @@
   // PDF 프린트 요청 때 학생에게 알려 줄 메일 주소(선생님이 정해 주면 여기에 적는다)
   // PDF 프린트 자료를 받는 메일(관별). 관 정보가 없으면 둘 다 알려 준다
   const DESK_PDF_EMAILS = { "N수관": "roadmapprint1@gmail.com", "하이엔드관": "roadmapprint2@gmail.com" };
-  function deskPdfEmailHtml() {
-    const br = schedBranch();
-    if (DESK_PDF_EMAILS[br]) return escapeHtml(DESK_PDF_EMAILS[br]);
-    return Object.keys(DESK_PDF_EMAILS).map(k => escapeHtml(k) + " " + escapeHtml(DESK_PDF_EMAILS[k])).join("<br>");
+  function deskPdfEmailHtml() { // 관 정보가 비어 있어도 헷갈리지 않게 두 관 메일을 늘 함께 보여 준다(2×2 표)
+    return '<table class="hdk-mail">' + Object.keys(DESK_PDF_EMAILS).map(k => '<tr><th>' + escapeHtml(k) + '</th><td>' + escapeHtml(DESK_PDF_EMAILS[k]) + '</td></tr>').join("") + '</table>';
   }
   const DESK_KIND_LABEL = { pdf: "PDF 프린트 요청", water: "얼음물 주세요", cold: "추워요", hot: "더워요", noise: "주변 소음 신고", etc: "" };
   const DESK_STATUS_LABEL = { new: "미확인", doing: "확인 완료, 처리 중", done: "처리 완료" }; // 관리자 화면용
@@ -16909,8 +16911,7 @@
         ? '<div class="hdk-m"><div class="hdk-m-meta">' + (hdkUnreadAt(m, x.at) ? '<b aria-label="선생님이 아직 안 읽음">1</b>' : "") + '<span>' + hm + '</span></div>' + bubble + '</div>'
         : '<div class="hdk-m them">' + hdkAv() + bubble + '<div class="hdk-m-meta"><span>' + hm + '</span></div></div>';
       if (x.first && m.kind === "pdf") {
-        h += '<div class="hdk-sys">' + hdkAv() + '<span>프린트할 자료를 아래 메일로 보내 주세요.<br><b>' + deskPdfEmailHtml() + '</b><br>자료를 보낸 뒤에는 꼭 아래 버튼을 눌러 주세요.' +
-          (Number(m.pdf_sent) ? '<span class="done">자료 전송 완료 ✓</span>' : '<button type="button" onclick="hdkPdfSent(' + Number(m.id) + ')">자료 전송 완료</button>') + '</span></div>';
+        h += '<div class="hdk-sys">' + hdkAv() + '<span>프린트할 자료를 아래 메일로 보내 주세요.' + deskPdfEmailHtml() + '</span></div>';
       }
       if (x.first && m.kind === "noise") h += '<div class="hdk-sys">' + hdkAv() + '<span>신고한 사람은 관리 선생님만 알 수 있어요.</span></div>';
       return h;
