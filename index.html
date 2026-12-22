@@ -344,12 +344,12 @@
   .mp-meter i { display: block; height: 100%; border-radius: 999px; background: #0D2155; transition: width 0.4s; }
   .mp-meter.full i { background: #B3261E; }
   /* ───────── 마이페이지 (읽기 쉽게: 글씨는 크게, 보조 글씨는 진한 회색, 구역은 선이 아니라 여백과 카드로) ───────── */
-  .mpx { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 12px; max-width: 760px; margin-top: 8px; align-items: stretch; }
+  .mpx { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 12px; max-width: 760px; margin-top: 8px; align-items: start; }
   #view-mypage .consult-page { max-width: calc(548px + 48px); } /* 페이지 폭 = 실제로 보이는 상자 폭(왼쪽 236 + 간격 12 + 오른쪽 300) + 좌우 여백 → 화면 가운데 */
   #view-mypage .mpx-main > .mpx-card { width: 100%; }
   .mpx-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .mpx-side { position: relative; min-width: 0; display: flex; flex-direction: column; } /* 왼쪽 개인정보 박스가 오른쪽 두 박스 전체 높이와 같아지게(아래 약관 링크는 박스 밖에 띄워 높이에 안 들어간다) */
-  .mpx-side .mpx-me { flex: 1; }
+  .mpx-side .mpx-me { flex: none; }
   .mpx-side .mpx-legal { position: absolute; top: 100%; left: 0; right: 0; }
   .mpx-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
   .mpx-me { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -371,6 +371,13 @@
   .mpx-me .mp-pw { width: 100%; padding: 16px 0 0; text-align: left; }
   .mpx-me .mp-pw input { font-size: 0.76rem; padding: 7px 10px; border-radius: 10px; }
   .mpx-me .mp-pw .mypage-field-save-btn { width: auto; font-size: 0.76rem; padding: 8px 22px; border-radius: 10px; }
+  /* 비밀번호 변경: 화면 한가운데 팝업 (관리자 팝업과 같은 느낌) */
+  #mpPw { position: fixed; inset: 0; z-index: 10050; background: rgba(23,24,26,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; margin: 0; }
+  #mpPw[hidden] { display: none; }
+  #mpPw .mp-pw-box { width: 360px; max-width: 100%; background: #fff; border-radius: 14px; padding: 24px 24px 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  #mpPw .mp-pw-box h4 { margin: 0 0 4px; text-align: center; font-size: 1rem; font-weight: 800; color: var(--ink); }
+  #mpPw .mp-pw-box input { font-size: 0.86rem; padding: 10px 13px; }
+  #mpPw .mp-pw-btns { margin-top: 8px; }
   .mp-pw-btns { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
   .mp-pw-cancel { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line-dark); border-radius: 10px; padding: 8px 22px; cursor: pointer; }
   .mp-pw-cancel:hover { background: var(--cream); }
@@ -11433,13 +11440,13 @@
               <button type="button" class="mpx-btn" onclick="mpTogglePw()">비밀번호 변경</button>
               <button type="button" class="mpx-btn mpx-btn-ghost" onclick="studentLogout()">로그아웃</button>
             </div>
-            <div class="mp-pw" id="mpPw" hidden>
+            <div class="mp-pw" id="mpPw" hidden onclick="if(event.target===this)mpCancelPw()"><div class="mp-pw-box" role="dialog" aria-modal="true"><h4>비밀번호 변경</h4>
               <input type="password" id="mpPwOld" placeholder="현재 비밀번호" autocomplete="current-password">
               <input type="password" id="mpPwNew" placeholder="새 비밀번호 (4자 이상)" autocomplete="new-password">
               <input type="password" id="mpPwNew2" placeholder="새 비밀번호 확인" autocomplete="new-password">
               <div class="mp-pw-btns"><button type="button" class="mp-pw-cancel" onclick="mpCancelPw()">취소</button><button type="button" class="mypage-field-save-btn" onclick="changeMypagePassword()">변경하기</button></div>
               <div class="mypage-field-status" id="mpPwStatus"></div>
-            </div>
+            </div></div>
           </div>
           <div class="mpx-legal"><a href="#" onclick="go('privacy');return false;">개인정보 처리방침</a><span>·</span><a href="#" onclick="go('terms');return false;">이용약관</a></div>
         </aside>
@@ -11449,17 +11456,6 @@
           <section class="mpx-card mpx-dday">
             <h3 class="mpx-h">D-Day</h3>
             <div class="mex-dday-row" id="mexDdayRow"></div>
-          </section>
-
-          <section class="mpx-card mpx-goal">
-            <h3 class="mpx-h">목표</h3>
-            <p class="mpx-p">정해 두면 AI 상담이 내 목표에 맞춰 답해요</p>
-            <div class="mypage-field-row">
-              <input type="text" id="mypageGoalUniv" maxlength="20" placeholder="목표 대학">
-              <input type="text" id="mypageGoalMajor" maxlength="20" placeholder="목표 학과">
-              <button type="button" class="mypage-field-save-btn" onclick="saveMypageGoal()">저장</button>
-            </div>
-            <div class="mypage-field-status" id="mypageGoalStatus"></div>
           </section>
         </div>
       </div>
@@ -26323,7 +26319,7 @@
     const branchEl = document.getElementById("mypageBranch");
     const br = localStorage.getItem("holoStudentBranch") || "";
     if (branchEl) { branchEl.textContent = br; if (branchEl.parentNode) branchEl.parentNode.style.display = br ? "" : "none"; }
-    const uEl = document.getElementById("mypageGoalUniv"), mEl = document.getElementById("mypageGoalMajor");
+    const uEl = null, mEl = null; // 목표 대학 · 학과 입력칸은 AI 상담이 없어져서 뺐다
     if (uEl) uEl.value = localStorage.getItem("holoStudentGoalUniv") || "";
     if (mEl) mEl.value = localStorage.getItem("holoStudentGoalMajor") || "";
     // 보안 개편 전에 로그인해 둔 기기에는 학년 · 생년월일 · 목표가 아직 저장돼 있지 않을 수 있어서, 한 번 읽어서 채운다
