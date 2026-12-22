@@ -14,6 +14,8 @@
   //   페이지 전체를 zoom으로 노트북 폭 1280px에 맞게 줄인다 → 글자와 상자가 같은 비율로 줄어 줄바꿈이 노트북과 똑같다.
   // · 핸드폰을 세로로 들고 홈 화면에 있을 때만 핸드폰용 배치(zoom 없음).
   var HOLO_W = 1280;
+  var HOLO_H = 800; // 태블릿은 '화면 높이 ÷ 800' 비율로 전체를 키우거나 줄인다(노트북 높이 기준, 상·하한 있음)
+  var HOLO_ZMIN = 0.85, HOLO_ZMAX = 1.1;
   var HOLO_DEMO = /[?&]demo=/.test(location.search); // 학생 OT 체험판에서만 켜지는 규칙(진짜 홀로에는 영향 없음)
   window.holoZoom = 1;
   function holoMobileOS() { var ua = navigator.userAgent || ""; return /iPad|iPhone|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
@@ -22,6 +24,12 @@
     if (typeof window.orientation === "number") return Math.abs(window.orientation) === 90;
     return window.matchMedia("(orientation: landscape)").matches;
   }
+  function holoDeviceH() {
+    var a = screen.width, b = screen.height, h = holoIsLandscape() ? Math.min(a, b) : Math.max(a, b);
+    var ih = window.innerHeight; if (ih > 0 && ih < h * 0.6) h = ih; // 화면 분할 등으로 창이 많이 낮을 때
+    return h;
+  }
+  function holoLogicalW() { var z = window.holoZoom || 1; return window.innerWidth / z; }
   function holoDeviceW() {
     var a = screen.width, b = screen.height, w = holoIsLandscape() ? Math.max(a, b) : Math.min(a, b);
     var iw = window.innerWidth; // (html의 zoom은 innerWidth에 영향 없음)
@@ -32,7 +40,7 @@
   // 화면 폭에 따라 배치를 바꾸는 CSS 규칙(@media)을 '실제 화면 폭'이 아니라 '노트북 폭 1280'으로 판단하게 바꾼다
   var holoMediaRules = null;
   function holoFixMedia() {
-    var z = window.holoZoom || 1, LW = HOLO_W, LH = window.innerHeight / z;
+    var z = window.holoZoom || 1, LW = Math.max(HOLO_W, holoLogicalW()), LH = window.innerHeight / z;
     if (!holoMediaRules) { if (z === 1) return; holoMediaRules = new Map(); } // 한 번도 바꾼 적 없으면 그대로 둔다
     var walk = function (rules) { for (var i = 0; i < rules.length; i++) { var r = rules[i]; if (r.type === 4 && !holoMediaRules.has(r)) holoMediaRules.set(r, r.media.mediaText); if (r.cssRules) walk(r.cssRules); } };
     for (var k = 0; k < document.styleSheets.length; k++) { try { walk(document.styleSheets[k].cssRules); } catch (e) {} }
@@ -53,19 +61,19 @@
   }
   function holoApplyZoom(useZoom) {
     var z = 1;
-    if (useZoom) { var w = holoDeviceW(); if (w > 0 && w < HOLO_W) z = Math.round(w / HOLO_W * 10000) / 10000; }
+    if (useZoom) { var h = holoDeviceH(); if (h > 0) { z = Math.max(HOLO_ZMIN, Math.min(HOLO_ZMAX, h / HOLO_H)); z = Math.round(z * 10000) / 10000; if (Math.abs(z - 1) < 0.015) z = 1; } }
     window.holoZoom = z;
     var de = document.documentElement;
     de.style.zoom = z === 1 ? "" : String(z);
     de.classList.toggle("holo-zoom", z !== 1);
     // 화면 높이(vh) · 폭(vw) 단위도 zoom 때문에 작아지지 않게 실제 화면 크기로 다시 계산
     if (z === 1) { de.style.removeProperty("--vh"); de.style.removeProperty("--vw"); }
-    else { de.style.setProperty("--vh", (window.innerHeight / z / 100) + "px"); de.style.setProperty("--vw", (HOLO_W / 100) + "px"); }
+    else { de.style.setProperty("--vh", (window.innerHeight / z / 100) + "px"); de.style.setProperty("--vw", (window.innerWidth / z / 100) + "px"); }
     holoFixMedia();
   }
   // 화면 위치(getBoundingClientRect) → CSS px로 바꾸는 비율(엔진마다 zoom 처리 방식이 달라서 직접 잰다)
   function holoRectScale() { var b = document.body; if (!b || !b.offsetWidth) return 1; var r = b.getBoundingClientRect().width / b.offsetWidth; return r > 0 ? r : 1; }
-  function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return window.holoZoom !== 1 ? HOLO_W : window.innerWidth; }
+  function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return window.holoZoom !== 1 ? Math.max(HOLO_W, holoLogicalW()) : window.innerWidth; }
   function setViewportFor(view) {
     var m = document.getElementById("vpMeta"); if (!m) return;
     var mobile = holoMobileOS();
@@ -77,8 +85,11 @@
     document.documentElement.classList.toggle("phone-home", phoneHome);
     holoApplyZoom(mobile && !phoneHome && !demoFixed);
   }
+  function holoTabletPortrait() { return !HOLO_DEMO && holoMobileOS() && Math.min(screen.width, screen.height) >= 600 && !holoIsLandscape(); }
+  function holoRotateGate() { var on = holoTabletPortrait(), el = document.getElementById("holoRotate"); if (el) el.style.display = on ? "flex" : "none"; }
   setViewportFor("home");
-  var holoReZoom = function () { setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); };
+  var holoReZoom = function () { holoRotateGate(); setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); };
+  document.addEventListener("DOMContentLoaded", holoRotateGate); window.addEventListener("load", holoRotateGate);
   window.addEventListener("orientationchange", function () { setTimeout(holoReZoom, 120); setTimeout(holoReZoom, 500); });
   window.addEventListener("resize", function () { clearTimeout(holoReZoom._t); holoReZoom._t = setTimeout(holoReZoom, 80); });
 </script>
@@ -9864,9 +9875,10 @@
     .faq-btn { font-size: 0.82rem; padding: 13px 10px; gap: 5px; }
   }
 </style>
-<script>holoFixMedia && window.holoZoom !== 1 && holoFixMedia();</script>
+<script>holoFixMedia && window.holoZoom !== 1 && holoFixMedia(); holoRotateGate();</script>
 </head>
 <body>
+<div id="holoRotate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0D2155;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:Pretendard,system-ui,sans-serif"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2" transform="rotate(90 12 12)"/><path d="M4 7a8 8 0 0 1 4-3.5M20 17a8 8 0 0 1-4 3.5"/></svg><b style="font-size:22px">화면을 가로로 돌려 주세요</b><span style="font-size:14px;opacity:.7">홀로는 가로 화면에서만 사용할 수 있어요</span></div>
 
 <!-- ═══ 학생 로그인 게이트 ═══ -->
 <div id="studentLoginGate">
