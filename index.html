@@ -9693,6 +9693,9 @@
   .vb-star.on { color: #E0A800; }
   .vb-day { background: #EEF1FA; border-top: 1px solid #EEECE5; padding: 4px 14px; font-size: 0.62rem; font-weight: 800; color: #0D2155; scroll-margin-top: 12px; }
   /* 영어 단어장 카드뉴스 */
+  .vbc > .vcat-btn { width: calc(100% - 104px); margin: 0 52px 10px; }
+  #view-vocab.vbc-on.vhub .chat-head { max-width: 696px; }
+  #view-vocab.vbc-on.vhub .vocab-wrap { max-width: 800px; }
   .vbc { max-width: 760px; margin: 0 auto; }
   .vbc-seg, .vbc-tools { margin-left: 52px; margin-right: 52px; }
   .vbc-seg { height: 30px; margin-bottom: 10px; }
@@ -9711,7 +9714,7 @@
   .vbc-dd button { font-family: inherit; border: none; background: none; border-radius: 8px; padding: 7px 4px; font-size: 0.72rem; font-weight: 800; color: var(--ink); cursor: pointer; }
   .vbc-dd button:hover { background: #F4F1EA; }
   .vbc-dd button.on { background: #EEF1F8; color: #0D2155; }
-  .vbc-dl { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; background: #0D2155; border: 1px solid #0D2155; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .vbc-dl { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 4px; font-family: inherit; font-size: 0.64rem; font-weight: 800; color: #fff; background: #0D2155; border: 1px solid #0D2155; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
   .vbc-line { height: 2px; background: #0D2155; border-radius: 2px; margin-bottom: 2px; }
   .vbc-rows { height: 336px; overflow-y: auto; scrollbar-width: thin; }
   .vbc-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #EFEDE6; }
@@ -9805,7 +9808,8 @@
   .vocab-day.fail:hover { background: #F9E0DD; }
   .vocab-day.fail .vd-name { color: #B42318; }
   .vocab-day.fail .vd-sub { color: #B42318; }
-  .vd-retry { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.88); color: #B42318; font-size: 0.72rem; font-weight: 900; border-radius: inherit; }
+  .vd-retry { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; background: rgba(255,255,255,0.88); color: #B42318; font-size: 0.72rem; font-weight: 900; border-radius: inherit; }
+  .vd-retry b { font-size: 0.86rem; font-weight: 900; }
   .vocab-day.done:hover { background: #DFEFE0; }
   .vocab-day.done .vd-name { color: #1F5E2E; }
   .vocab-day .vd-check { position: absolute; top: 5px; right: 7px; font-size: 0.7rem; font-weight: 800; color: #2E9B4A; }
@@ -14792,6 +14796,7 @@
   }
   function vocabTabsHtml() { return ""; } // 탭은 없앴다(위 흐름으로 대체)
   function vocabCalloutHtml() {
+    if (vocabSubject !== "word") return '<div class="vocab-callout"><span class="vc-ico">i</span><ul><li>필수로 응시해야 하는 것은 영어 단어입니다.</li><li class="vc-em">' + Math.round(VOCAB_PASS_RATE * 100) + '% 이상 정답을 맞혀야 테스트에 통과한 것으로 기록됩니다.</li></ul></div>';
     return '<div class="vocab-callout"><span class="vc-ico">i</span><ul><li>매일 밤 12시 전까지, 아직 응시한 적 없는 Test를 아무거나 응시하세요.</li><li class="vc-em">' + Math.round(VOCAB_PASS_RATE * 100) + '% 이상 정답을 맞혀야 합니다. Test를 통과할 때까지 반복해서 응시하세요.</li></ul></div>';
   }
   // ── 분야 고르기: 국어는 "분야 바꾸기" 팝업, 영어는 초급 · 중급 · 상급 · 숙어 버튼 ──
@@ -14821,7 +14826,7 @@
     document.body.appendChild(el);
   }
   function vocabCatClose() { const el = document.getElementById("vocabCatPop"); if (el) el.remove(); }
-  function vocabCatPick(code) { try { localStorage.setItem(vocabCatStoreKey(), code); } catch (e) {} vocabBook.q = ""; vocabCatClose(); vocabRenderHub(); }
+  function vocabCatPick(code) { try { localStorage.setItem(vocabCatStoreKey(), code); } catch (e) {} vocabBook.q = ""; vocabBook.day = 0; vocabCatClose(); vocabRenderHub(); }
   document.addEventListener("keydown", e => { if (e.key === "Escape") vocabCatClose(); });
 
   // ── 단어장: 용어와 뜻을 표로 쭉 보며 비교한다 ──
@@ -14871,11 +14876,13 @@
   const VBC_LEVELS = VOCAB_LEVELS.concat([{ key: "idiom", name: "숙어" }]);
   let vbcLevelMap = null;
   function vbcLevelOf() { if (vbcLevelMap) return vbcLevelMap; const m = {}; vocabSets().forEach(st => st.items.forEach(i => { m[i] = st.level; })); return (vbcLevelMap = m); }
-  function vbcModes() { return [{ k: "all", n: "전체 별표" }].concat(VBC_LEVELS.map(l => ({ k: l.key, n: l.name + " 별표" }))); }
+  const vbcKey = () => vocabIsKo() ? vocabCatKey() : vocabLevel;
+  function vbcModes() { return [{ k: "all", n: "전체 별표" }].concat(vocabIsKo() ? [{ k: vocabCatKey(), n: "이 분야 별표" }] : VBC_LEVELS.map(l => ({ k: l.key, n: l.name + " 별표" }))); }
   function vbcStarItems(k) { const lm = vbcLevelOf(); return vocabStarList().filter(i => k === "all" || lm[i] === k).slice().sort((a, b) => a - b); }
   function vbcView() {
-    const sets = vocabSets().filter(st => st.level === vocabLevel);
+    const sets = vocabSets().filter(st => st.level === vbcKey());
     if (vocabBook.day >= sets.length) vocabBook.day = 0;
+    if (vocabBook.star && !vbcModes().some(m => m.k === vocabBook.smode)) vocabBook.smode = "all";
     let items, label;
     if (vocabBook.star) { items = vbcStarItems(vocabBook.smode); const m = vbcModes().find(x => x.k === vocabBook.smode) || vbcModes()[0]; label = "★ " + m.n + " · " + items.length + "개"; }
     else { items = sets[vocabBook.day] ? sets[vocabBook.day].items : []; label = "DAY " + (vocabBook.day + 1); }
@@ -14899,11 +14906,11 @@
       : v.sets.map((st, n) => '<button type="button" class="' + (n === vocabBook.day ? "on" : "") + '" onclick="vbcPickDay(' + n + ')">DAY ' + (n + 1) + '</button>').join("");
     const foot = vocabBook.star || v.q ? "" : (vocabBook.day + 1) + " / " + v.sets.length;
     return '<button type="button" class="vbc-arr" onclick="vbcStep(-1)" aria-label="이전">‹</button><div class="vbc-card"><div class="vbc-ch"><div class="vbc-dsel"><button type="button" class="vbc-dbtn" onclick="vbcDd(event)">' + v.label + ' ▾</button><div class="vbc-dd' + (vocabBook.star ? " modes" : "") + '" id="vbcDd" hidden>' + dd + '</div></div>' +
-      '<button type="button" class="vbc-dl" onclick="vbcDlOpen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>단어장 다운받기 ▾</button></div><div class="vbc-line"></div><div class="vbc-rows" id="vbcRows">' + rows + '</div><div class="vbc-foot">' + foot + '</div></div><button type="button" class="vbc-arr" onclick="vbcStep(1)" aria-label="다음">›</button>';
+      '<button type="button" class="vbc-dl" onclick="vbcDlOpen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>단어장 다운받기</button></div><div class="vbc-line"></div><div class="vbc-rows" id="vbcRows">' + rows + '</div><div class="vbc-foot">' + foot + '</div></div><button type="button" class="vbc-arr" onclick="vbcStep(1)" aria-label="다음">›</button>';
   }
   function vbcHtml() {
-    return '<div class="vbc"><div class="stu-seg vbc-seg">' + VBC_LEVELS.map(l => '<button type="button" class="' + (vocabLevel === l.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + l.key + '\')">' + l.name + '</button>').join("") + '</div>' +
-      '<div class="vbc-tools"><input type="search" class="vb-search" placeholder="단어 · 뜻 검색" value="' + escapeHtml(vocabBook.q) + '" oninput="vbcSearch(this.value)" aria-label="검색">' +
+    return '<div class="vbc">' + (vocabIsKo() ? vocabPickerHtml() : '<div class="stu-seg vbc-seg">' + VBC_LEVELS.map(l => '<button type="button" class="' + (vocabLevel === l.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + l.key + '\')">' + l.name + '</button>').join("") + '</div>') +
+      '<div class="vbc-tools"><input type="search" class="vb-search" placeholder="' + (vocabIsKo() ? "용어" : "단어") + ' · 뜻 검색" value="' + escapeHtml(vocabBook.q) + '" oninput="vbcSearch(this.value)" aria-label="검색">' +
       '<button type="button" class="vb-chip' + (vocabBook.star ? " on" : "") + '" id="vbStarOnly" onclick="vbcToggle(\'star\')">★ 별표만 보기</button>' +
       '<button type="button" class="vb-switch' + (vocabBook.hide ? " on" : "") + '" id="vbHide" role="switch" aria-checked="' + vocabBook.hide + '" onclick="vbcToggle(\'hide\')"><i></i>뜻 가리기</button></div>' +
       '<div class="vbc-stage" id="vbcStage">' + vbcCardInner() + '</div></div>';
@@ -14923,7 +14930,7 @@
   function vbcPickMode(k) { vocabBook.smode = k; vocabBook.q = ""; const inp = document.querySelector(".vbc .vb-search"); if (inp) inp.value = ""; vbcRender(); }
   function vbcStep(d) {
     if (vocabBook.star) { const ms = vbcModes(), n = Math.max(0, Math.min(ms.length - 1, ms.findIndex(m => m.k === vocabBook.smode) + d)); vbcPickMode(ms[n].k); return; }
-    const total = vocabSets().filter(st => st.level === vocabLevel).length;
+    const total = vocabSets().filter(st => st.level === vbcKey()).length;
     vbcPickDay(Math.max(0, Math.min(total - 1, vocabBook.day + d)));
   }
   document.addEventListener("click", e => { const d = document.getElementById("vbcDd"); if (d && !d.hidden && !e.target.closest(".vbc-dsel")) d.hidden = true; });
@@ -14931,10 +14938,10 @@
   let vbcDlKey = "1";
   function vbcDlCount(k) { return vocabSets().filter(st => k === "all" || st.level === k).reduce((a, st) => a + st.items.length, 0); }
   function vbcDlOpen() {
-    vbcDlClose(); vbcDlKey = vocabLevel;
+    vbcDlClose(); vbcDlKey = vbcKey();
     const el = document.createElement("div"); el.id = "vbcDlPop"; el.className = "vcat-pop"; el.onclick = e => { if (e.target === el) vbcDlClose(); };
     el.innerHTML = '<div class="vcat-card vbc-dlcard" role="dialog" aria-label="단어장 다운받기"><button type="button" class="vcat-x" onclick="vbcDlClose()" aria-label="닫기">×</button><h4>단어장 다운받기</h4><p class="vbc-dlsub">받을 단계를 하나 선택해 주세요</p>' +
-      VBC_LEVELS.concat([{ key: "all", name: "전체" }]).map(l => '<button type="button" class="vbc-opt' + (l.key === vbcDlKey ? " on" : "") + '" data-k="' + l.key + '" onclick="vbcDlPick(\'' + l.key + '\')"><i></i>' + l.name + '<small>' + vbcDlCount(l.key).toLocaleString() + '개</small></button>').join("") +
+      (vocabIsKo() ? [{ key: vocabCatKey(), name: vocabCatName() }] : VBC_LEVELS).concat([{ key: "all", name: "전체" }]).map(l => '<button type="button" class="vbc-opt' + (l.key === vbcDlKey ? " on" : "") + '" data-k="' + l.key + '" onclick="vbcDlPick(\'' + l.key + '\')"><i></i>' + l.name + '<small>' + vbcDlCount(l.key).toLocaleString() + '개</small></button>').join("") +
       '<div class="vbc-dlbtns"><button type="button" onclick="vbcDlClose()">취소</button><button type="button" class="go" onclick="vbcDlGo()">다운받기</button></div></div>';
     document.body.appendChild(el);
   }
@@ -14942,10 +14949,10 @@
   function vbcDlPick(k) { vbcDlKey = k; document.querySelectorAll("#vbcDlPop .vbc-opt").forEach(b => b.classList.toggle("on", b.dataset.k === k)); }
   function vbcPrintHtml(key) {
     const sets = vocabSets().filter(st => key === "all" || st.level === key);
-    const name = key === "all" ? "전체" : (VBC_LEVELS.find(l => l.key === key) || {}).name;
+    const name = key === "all" ? "전체" : vocabIsKo() ? vocabCatName() : (VBC_LEVELS.find(l => l.key === key) || {}).name;
     const pages = []; for (let i = 0; i < sets.length; i += 4) pages.push(sets.slice(i, i + 4));
-    return pages.map((pg, pi) => '<div class="vbp-page"><div class="vbp-top"><h1>영어 단어장<small>' + name + '</small></h1><span>로드맵 독서실 · 홀로 HOLO</span></div><div class="vbp-grid">' +
-      pg.map(st => '<div class="vbp-day"><h3>' + escapeHtml(key === "all" ? st.label : st.label.replace(/^\S+\s+/, "")) + '<em>' + st.items.length + '개</em></h3>' +
+    return pages.map((pg, pi) => '<div class="vbp-page"><div class="vbp-top"><h1>' + (vocabIsKo() ? vocabSubjectName() : "영어 단어") + '장<small>' + name + '</small></h1><span>로드맵 독서실 · 홀로 HOLO</span></div><div class="vbp-grid">' +
+      pg.map(st => '<div class="vbp-day"><h3>' + escapeHtml(key === "all" ? st.label : st.label.replace(/^.* DAY /, "DAY ")) + '<em>' + st.items.length + '개</em></h3>' +
         st.items.map(i => { const e = vocabE(i); return '<div class="vbp-r"><i></i><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></div>'; }).join("") + '</div>').join("") +
       '</div><div class="vbp-ft"><span>□ 외운 단어는 체크하세요</span><span>' + (pi + 1) + ' / ' + pages.length + '</span></div></div>').join("");
   }
@@ -14961,6 +14968,8 @@
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") vbcDlClose(); });
   function vocabRenderHub() {
+    const vv = document.getElementById("view-vocab");
+    if (vv) vv.classList.toggle("vbc-on", vocabStage === "hub" && vocabTab === "book" && vocabSubject !== "grammar"); // 영어 단어장: 제목·탭 줄을 카드뉴스 좌우 끝에 맞춘다
     const vt = document.getElementById("vocabTitle");
     if (vt) vt.textContent = vocabStage === "home" ? "영어" : vocabSubjectName();
     const ht = document.getElementById("vocabHeadTabs");
@@ -14976,14 +14985,14 @@
       return;
     }
     if (vocabIsKo() || vocabLevel === "grammar") vocabLevel = "1";
-    if (vocabTab === "book") { if (vocabIsKo()) { vocabWrap().innerHTML = vocabPickerHtml() + vocabBookHtml(); vocabBookApply(); } else { vocabWrap().innerHTML = vbcHtml(); } return; }
+    if (vocabTab === "book") { vocabWrap().innerHTML = vbcHtml(); return; }
     const st = vocabLoad(), key = vocabCatKey();
     const dayBtn = s => {
       const b = st.best[s.id], isTest = vocabTab !== "study";
       const passed = !!(b && b.pass);
       const done = isTest ? passed : !!st.studied[s.id]; // TEST는 통과하면 초록, 응시했는데 통과 못 하면 빨강 + "재응시" 막
       const failed = isTest && !!b && !passed;
-      return '<button type="button" class="vocab-day' + (done ? " done" : "") + (failed ? " fail" : "") + '" onclick="' + (vocabTab === "study" ? "vocabStartStudy" : "vocabStartTest") + "('" + s.id + "')" + '"><span class="vd-name">' + s.label.replace(/^.* DAY /, "DAY ") + '</span><span class="vd-sub">' + (isTest && b ? b.score + "점" : s.items.length + "개") + '</span>' + (isTest ? (passed ? '<span class="vd-check">✓</span>' : failed ? '<span class="vd-retry">미통과 · 재응시</span>' : "") : (done ? '<span class="vd-check">✓</span>' : "")) + '</button>';
+      return '<button type="button" class="vocab-day' + (done ? " done" : "") + (failed ? " fail" : "") + '" onclick="' + (vocabTab === "study" ? "vocabStartStudy" : "vocabStartTest") + "('" + s.id + "')" + '"><span class="vd-name">' + s.label.replace(/^.* DAY /, "DAY ") + '</span><span class="vd-sub">' + (isTest && b ? b.score + "점" : s.items.length + "개") + '</span>' + (isTest ? (passed ? '<span class="vd-check">✓</span>' : failed ? '<span class="vd-retry"><b>' + b.score + ' / ' + (b.total || 20) + '점</b>미통과 · 재응시</span>' : "") : (done ? '<span class="vd-check">✓</span>' : "")) + '</button>';
     };
     const side = vocabTab === "study"
       ? '<button type="button" class="vcat-star" onclick="vocabStartStudy(\'star\')">★ 별표 단어 모아 연습 (' + vocabStarList().length + ')</button>'
@@ -14996,7 +15005,7 @@
   function grammarTestGridHtml(st) {
     return '<div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
       const b = st.best["g:" + g.id];
-      return '<button type="button" class="vocab-day' + (b && b.pass ? " done" : "") + (b && !b.pass ? " fail" : "") + '" onclick="grammarStart(\'' + g.id + '\', true)"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + (b ? b.score + "점" : g.qs.length + "문제") + '</span>' + (b && b.pass ? '<span class="vd-check">✓</span>' : b ? '<span class="vd-retry">미통과 · 재응시</span>' : "") + '</button>';
+      return '<button type="button" class="vocab-day' + (b && b.pass ? " done" : "") + (b && !b.pass ? " fail" : "") + '" onclick="grammarStart(\'' + g.id + '\', true)"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + (b ? b.score + "점" : g.qs.length + "문제") + '</span>' + (b && b.pass ? '<span class="vd-check">✓</span>' : b ? '<span class="vd-retry"><b>' + b.score + ' / ' + (b.total || 20) + '점</b>미통과 · 재응시</span>' : "") + '</button>';
     }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\'all\', true)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div>';
   }
 
