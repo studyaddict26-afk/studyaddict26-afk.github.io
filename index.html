@@ -20098,6 +20098,7 @@
     localStorage.setItem("exsimNoiseTypes", JSON.stringify(checked));
   }
   function exsimOpenNoisePanel() {
+    showToast("아직 준비 중입니다."); return; // 시험장 소음은 준비되기 전까지 설정창을 열지 않고 바로 안내만 띄운다(아래 설정 코드는 그대로 둠)
     const cb = document.getElementById("exsimNoiseDefaultOn");
     const rg = document.getElementById("exsimNoiseVol");
     if (cb) cb.checked = localStorage.getItem("exsimNoiseDefaultOn") === "1";
@@ -20620,7 +20621,7 @@
   // 생기면 exsimPlayEffectBurst() 안의 합성 부분만 <audio> 재생 코드로 바꾸면 된다.
   let exsimAudioCtx = null, exsimEffectTimer = null;
   function exsimToggleNoise(silent) {
-    if (!EXSIM_AUDIO_READY) { if (!silent) showToast("아직 준비중입니다"); return; }
+    if (!EXSIM_AUDIO_READY) { if (!silent) showToast("아직 준비 중입니다."); return; }
     if (!exsimState) return;
     exsimState.noiseOn = !exsimState.noiseOn;
     const btn = document.getElementById("exlvNoiseBtn");
@@ -25205,8 +25206,7 @@
         '<div class="adkc-foot"><div class="adkc-bar"><input type="text" id="adkChIn" maxlength="300" placeholder="메시지 입력" autocomplete="off" onkeydown="adkAskKey(event)" oninput="adkInputChange()"><button type="button" class="adkc-send" id="adkChSend" onclick="adkAsk()" aria-label="보내기" hidden>↑</button></div></div>';
     }
     const nm = adkStudentName(x.student_id), br = adkStuBranch(x.student_id);
-    document.getElementById("adkChHead").innerHTML = '<button type="button" class="adkc-back" onclick="adkSelect(null)" aria-label="목록으로">‹</button><div class="adkc-hn"><b>' + escapeHtml(nm) + '</b><span>' + (br ? escapeHtml(br) + " · " : "") + (adkSeatOf(x) ? "좌석 " + escapeHtml(adkSeatOf(x)) + " · " : "") + escapeHtml(x.student_id) + '</span></div>' +
-      (x.kind === "pdf" ? '<span class="adkc-pdf' + (Number(x.pdf_sent) ? " ok" : "") + '">' + (Number(x.pdf_sent) ? "자료 전송 완료 · 메일 확인" : "아직 자료 전송 전") + '</span>' : "");
+    document.getElementById("adkChHead").innerHTML = '<button type="button" class="adkc-back" onclick="adkSelect(null)" aria-label="목록으로">‹</button><div class="adkc-hn"><b>' + escapeHtml(nm) + '</b><span>' + (br ? escapeHtml(br) + " · " : "") + (adkSeatOf(x) ? "좌석 " + escapeHtml(adkSeatOf(x)) + " · " : "") + escapeHtml(x.student_id) + '</span></div>';
     const row = (who, text, t) => '<div class="adkc-row ' + who + '"><span class="adkc-t">' + adkClock(t) + '</span><div class="adkc-b">' + text + '</div></div>';
     const msgsEl = document.getElementById("adkChMsgs");
     const atBottom = first || msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
