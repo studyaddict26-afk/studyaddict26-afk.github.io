@@ -7011,12 +7011,22 @@
     color: rgba(255,255,255,0.5);
     padding: 4px 12px; margin-bottom: 2px;
   }
+  .admin-nav-group { margin-top: 26px; }
+  .admin-nav-item.admin-nav-group-title { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px 30px; margin: 0 0 6px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 900; letter-spacing: 0; color: #fff; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+  .admin-nav-item.admin-nav-group-title svg { position: absolute; left: 13px; width: 16px; height: 16px; }
+  .admin-nav-item.admin-nav-group-title em { font-style: normal; font-weight: 900; }
+  .admin-nav-item.admin-nav-group-title:hover { background: rgba(255,255,255,0.16); }
+  .admin-nav-item.admin-nav-group-title.active { background: #fff; color: #0D2155; border-color: #fff; }
+  .admin-nav-item.home-item[data-nav="deskReq"] { width: 78%; margin-left: auto; margin-right: auto; padding-top: 15px; padding-bottom: 15px; }
   .admin-nav-group-items {
     display: flex; flex-direction: column; gap: 2px;
     margin-left: 15px; padding-left: 12px;
     border-left: 1px solid rgba(255,255,255,0.16);
   }
+  .admin-nav-group-items { border-left: 2px solid rgba(255,255,255,0.3); }
   .admin-nav-group-items .admin-nav-item { font-size: 0.82rem; padding: 9px 10px; }
+  .sec-home-wrap { padding: 80px 20px; text-align: center; color: #6A6F7A; font-size: 0.9rem; }
+  .sec-home-wrap h2 { margin: 0 0 14px; font-size: 1.25rem; font-weight: 900; color: #17181A; }
   .admin-sidebar-bottom { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); }
   .admin-side-logout {
     background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px;
@@ -7184,8 +7194,9 @@
   #adminDashboard .admin-sidebar { padding-top: clamp(14px, 4.5vh, 56px); padding-bottom: clamp(10px, 2vh, 22px); }
   #adminDashboard .admin-sidebar-top { padding-bottom: clamp(8px, 1.6vh, 20px); margin-bottom: clamp(8px, 1.4vh, 16px); }
   #adminDashboard .admin-nav { gap: clamp(1px, 0.3vh, 4px); }
-  #adminDashboard .admin-nav-group { gap: clamp(1px, 0.3vh, 4px); margin-top: clamp(2px, 0.7vh, 8px); }
-  #adminDashboard .admin-nav-group-title { padding: clamp(2px, 0.4vh, 4px) 12px; }
+  #adminDashboard .admin-nav-group { gap: clamp(1px, 0.3vh, 4px); margin-top: clamp(16px, 4vh, 40px); }
+  #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"] { margin-bottom: clamp(0px, 0.8vh, 8px); }
+  #adminDashboard .admin-nav-item.admin-nav-group-title { padding: clamp(8px, 1.4vh, 12px) 30px; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
   #adminDashboard .admin-nav-item.home-item { padding: clamp(6px, 1.2vh, 11px) 12px; }
@@ -12552,12 +12563,9 @@
           <button class="admin-nav-item home-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
               </button>
-          <button class="admin-nav-item home-item active" type="button" data-nav="home" onclick="showAdminPanel('home', this)">
-            <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg></span> 홈
-          </button>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">생활 관리</div>
+            <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="homeLife" onclick="showAdminPanel('homeLife', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>생활 관리 Home</span><em>→</em></button>
             <div class="admin-nav-group-items">
               <button class="admin-nav-item" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 등록 <span class="adk-badge" id="adkStuBadge" hidden></span>
@@ -12572,7 +12580,7 @@
           </div>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">학습 관리</div>
+            <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="homeStudy" onclick="showAdminPanel('homeStudy', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>학습 관리 Home</span><em>→</em></button>
             <div class="admin-nav-group-items">
               <button class="admin-nav-item" type="button" data-nav="planner" onclick="showAdminPanel('planner', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="m9 9 1.5 1.5L14 7M9 15h6"/></svg></span> 플래너 <span class="adk-badge" id="adkPlanBadge" hidden></span>
@@ -12590,7 +12598,7 @@
           </div>
 
           <div class="admin-nav-group">
-            <div class="admin-nav-group-title">수업 관리</div>
+            <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="homeClass" onclick="showAdminPanel('homeClass', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>수업 관리 Home</span><em>→</em></button>
             <div class="admin-nav-group-items">
               <button class="admin-nav-item" type="button" data-nav="resInq" onclick="showAdminPanel('resInq', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 상담 문의 <span class="adk-badge" id="resInqBadge" hidden></span>
@@ -12608,6 +12616,7 @@
       </aside>
 
       <main class="admin-main">
+        <div class="admin-panel" id="adminPanelSecHome" style="display:none"><div class="sec-home-wrap"><h2 id="secHomeTitle">홈</h2><p>준비 중입니다.</p></div></div>
         <div class="admin-panel" id="adminPanelHome">
           <!-- 학생 OT 기간 임시 홈: 옛 홈(오늘 할 일 · 사용 방법 · 전달 사항)은 아래 숨김 칸에 그대로 두었다. 관리자 페이지를 다시 열 때 hidden만 지우면 돌아온다. -->
           <div class="aot-head"><div class="aot-brand"><div class="aot-eyebrow">학습 관리 시스템</div><div class="aot-title"><span class="accent">홀로</span> <span class="en">HOLO</span></div></div></div>
@@ -23850,6 +23859,7 @@
     document.querySelectorAll(".admin-nav-item").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     document.getElementById("adminPanelHome").style.display = name === "home" ? "block" : "none";
+    { const sh = document.getElementById("adminPanelSecHome"), on = /^home(Life|Study|Class)$/.test(name); sh.style.display = on ? "block" : "none"; if (on) document.getElementById("secHomeTitle").textContent = { homeLife: "생활 관리 Home", homeStudy: "학습 관리 Home", homeClass: "수업 관리 Home" }[name]; }
     document.getElementById("adminPanelAvailability").style.display = name === "availability" ? "block" : "none";
     document.getElementById("adminPanelReservations").style.display = name === "reservations" ? "block" : "none";
     document.getElementById("adminPanelResView").style.display = name === "resView" ? "block" : "none";
