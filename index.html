@@ -7326,39 +7326,39 @@
   .stu-addform input[type=text].stu-in, .stu-addform input[type=tel].stu-in, .stu-addform input[type=date].stu-in, .stu-addform select.stu-in { margin: 0; }
   .gp-view { display: flex; justify-content: center; align-items: flex-start; }
   .gp-fit { box-shadow: 0 1px 8px rgba(20,24,40,0.14); border-radius: 6px; overflow: hidden; }
-  .gp { width: 640px; height: 615px; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden; }
+  .gp { width: 595px; height: 842px; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden; }
   .gp * { box-sizing: border-box; }
-  .gp-top { background: #0D2155; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 18px 26px; }
-  .gp-word { font-size: 34px; font-weight: 900; color: #C9CFDD; line-height: 1; }
+  .gp-top { background: #0D2155; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 26px 32px; }
+  .gp-word { font-size: 40px; font-weight: 900; color: #C9CFDD; line-height: 1; }
   .gp-word span { color: #7B97F5; }
-  .gp-title { font-size: 20px; font-weight: 800; }
-  .gp-sec { padding: 13px 26px 0; }
-  .gp-sh { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
-  .gp-sh em { font-style: normal; font-size: 10.5px; font-weight: 900; background: #0D2155; color: #fff; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.05em; }
-  .gp-sh b { font-size: 17px; font-weight: 900; }
-  .gp-sh small { margin-left: auto; font-size: 10.5px; color: #6A6F7A; }
-  .gp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .gp-card { background: #F4F1EA; border-radius: 12px; padding: 12px 12px 6px; }
-  .gp-chd { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .gp-ci { width: 28px; height: 28px; color: #0D2155; flex: none; }
+  .gp-title { font-size: 19px; font-weight: 800; }
+  .gp-link { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 0.01em; }
+  .gp-sec { padding: 24px 32px 0; }
+  .gp-top + .gp-sec { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .gp-top + .gp-sec .gp-cards { flex: 1; min-height: 0; }
+  .gp-sec + .gp-sec { margin-top: 34px; padding-top: 0; padding-bottom: 30px; }
+  .gp-sh { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 14px; }
+  .gp-sh em { font-style: normal; font-size: 11.5px; font-weight: 900; background: #0D2155; color: #fff; padding: 4px 11px; border-radius: 999px; letter-spacing: 0.05em; }
+  .gp-sh b { font-size: 21px; font-weight: 900; }
+  .gp-sh small { flex-basis: 100%; font-size: 12.5px; line-height: 1.5; font-weight: 800; color: #C0392B; }
+  .gp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gp-card { background: #F4F1EA; border-radius: 14px; padding: 16px 12px 12px; display: flex; flex-direction: column; }
+  .gp-chd { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+  .gp-ci { width: 32px; height: 32px; color: #0D2155; flex: none; }
   .gp-ci svg { width: 100%; height: 100%; display: block; }
-  .gp-ct { font-size: 14.5px; font-weight: 900; line-height: 1.2; }
-  .gp-cs { font-size: 10.5px; color: #6A6F7A; font-weight: 700; }
-  .gp-card ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
-  .gp-card li { counter-increment: n; position: relative; padding-left: 21px; font-size: 11.5px; line-height: 1.45; margin-bottom: 7px; }
-  .gp-card li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 9.5px; font-weight: 800; text-align: center; line-height: 15px; }
-  .gp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .gp-st { display: flex; gap: 7px; align-items: flex-start; border: 1px solid #E4E1D8; border-radius: 10px; padding: 6px 8px; }
-  .gp-st i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #0D2155; color: #fff; font-style: normal; font-weight: 900; font-size: 11px; text-align: center; line-height: 20px; }
-  .gp-st b { display: block; font-size: 12px; font-weight: 900; margin-bottom: 1px; }
-  .gp-st span { font-size: 10.8px; line-height: 1.45; color: #444A55; }
+  .gp-ct { font-size: 16px; font-weight: 900; line-height: 1.2; }
+  .gp-cs { font-size: 11.5px; color: #6A6F7A; font-weight: 700; }
+  .gp-card ol { flex: 1; margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .gp-card li { counter-increment: n; position: relative; padding-left: 24px; font-size: 12.5px; line-height: 1.45; margin-bottom: 0; }
+  .gp-card li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 17px; height: 17px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 10.5px; font-weight: 800; text-align: center; line-height: 17px; }
+  .gp-steps { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 8px 10px; }
+  .gp-st { display: flex; gap: 9px; align-items: center; border: 1px solid #E4E1D8; border-radius: 10px; padding: 7px 11px; }
+  .gp-st i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0D2155; color: #fff; font-style: normal; font-weight: 900; font-size: 11.5px; text-align: center; line-height: 22px; }
+  .gp-st b { display: block; font-size: 12.5px; font-weight: 900; margin-bottom: 1px; }
+  .gp-st span { font-size: 11px; line-height: 1.4; color: #444A55; }
   .gp-st u { text-decoration: none; font-weight: 800; color: #0D2155; }
-  .gp-foot { margin-top: auto; background: #F4F1EA; padding: 13px 26px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-  .gp-tips { font-size: 10.8px; line-height: 1.65; color: #444A55; }
-  .gp-tips div::before { content: "· "; }
-  .gp-url { font-size: 22px; font-weight: 900; color: #0D2155; white-space: nowrap; }
   @page poster { size: A4; margin: 0; }
-  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea .gp { zoom: 1.24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
+  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea .gp { zoom: 1.3345 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
   .stu-list-head > span, .stu-row > span { text-align: center; }
   #pvDdBranch .stu-dd-btn { width: 90px; }
   #pvDdSort .stu-dd-btn { width: 84px; }
@@ -7394,10 +7394,14 @@
   #adminPanelPlanView .recv-card { flex: 1; max-width: none; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
   #adminPanelPlanView .recv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 12px 14px; }
   /* 위쪽 2/3는 플래너, 아래쪽 1/3은 특이사항(내용이 길면 위로 늘어나고, 최대치를 넘으면 각각 스크롤) */
-  #adminPanelPlanView .recv-body > .recv-note { flex: 0 1 auto; max-height: calc(33.333% - 30px); overflow-y: auto; }
   #adminPanelPlanView .recv-body > * { flex-shrink: 0; }
-  #adminPanelPlanView .recv-body > .recv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  #adminPanelPlanView .recv-body > .recv-scroll { flex: 2 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  #adminPanelPlanView .recv-scroll > .recv-block { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  #adminPanelPlanView .recv-block-h { padding-top: 0; display: flex; align-items: center; justify-content: center; }
+  #adminPanelPlanView .recv-tasks { display: flex; flex-direction: column; justify-content: safe center; padding-top: 0; padding-bottom: 0; }
+  #adminPanelPlanView .recv-scroll > .recv-empty { flex: none; }
   #adminPanelPlanView .recv-note-h { margin-top: 10px; }
+  #adminPanelPlanView .recv-body > .recv-note { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; white-space: pre-wrap; }
   #dvDdBranch .stu-dd-btn { width: 90px; }
   #dvDdSort .stu-dd-btn { width: 84px; }
   #dvStage { height: calc(100vh - 150px); min-height: 420px; margin: 0; gap: 10px; align-items: stretch; }
@@ -7542,11 +7546,13 @@
   #rsDdType .stu-dd-btn { width: 96px; } #rsDdSort .stu-dd-btn { width: 84px; }
   #pvDdStat .stu-dd-btn, #psDdStat .stu-dd-btn, #vqDdStat .stu-dd-btn, #dvDdStat .stu-dd-btn { width: 80px; }
   #pvSearch, #vqSearch, #dvSearch { max-width: 120px; padding-left: 7px; padding-right: 7px; }
-  #pvList .stu-row, #adminPanelPlanView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.8fr 1.3fr 0.55fr 0.85fr 0.85fr; }
-  #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 0.9fr; }
+  #pvList .stu-row, #adminPanelPlanView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.8fr 1.3fr 0.55fr 3.1rem 3.1rem; }
+  #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 3.1rem; }
   #pvList .stu-row, #adminPanelPlanView .stu-list-head, #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { gap: 3px; padding-left: 8px; padding-right: 8px; }
   #pvList .stu-row, #vqList .stu-row, #dvList .stu-row, #adminPanelPlanView .stu-list-head, #adminPanelVocab .stu-list-head, #adminPanelDiaryView .stu-list-head { font-size: 0.7rem; }
   #pvList .stu-row > span, #vqList .stu-row > span, #dvList .stu-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #rzList .stu-row, #adminPanelTscore .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 3.1rem; gap: 3px; padding-left: 8px; padding-right: 8px; font-size: 0.7rem; }
+  #rzList .stu-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #adminPanelResView .stu-list-head, #adminPanelResView .stu-row { grid-template-columns: 1fr 0.9fr 1.35fr 0.6fr 0.65fr; }
   #rsBox { display: flex; flex-direction: column; overflow: hidden; }
   #rsBox > .stu-empty { margin: auto; }
@@ -7588,6 +7594,9 @@
   .rs-tt-blk.short { display: flex; align-items: center; gap: 6px; } .rs-tt-blk.short small { display: inline; }
   .rs-tt-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8A8F99; font-size: 0.76rem; pointer-events: none; }
   #rsBox .stu-note-wrap { margin: 12px 0 0; }
+  #rsBox .rs-note-row { flex: 1; min-height: 0; display: flex; gap: 12px; } #rsBox .rs-note-row .stu-note-wrap, #rsBox .rs-note-row .stu-note-wrap + .stu-note-wrap { flex: 1; min-width: 0; margin-bottom: 0; }
+  #rsBox .rs-note-row + .rs-note-row { margin-bottom: 14px; } #rsBox .rs-note-row .stu-note-wrap { margin-top: 12px; }
+  #rsBox .rs-note-row .stu-note-wrap label { text-align: center; }
   #rsBox .stu-note-wrap + .stu-note-wrap { margin-bottom: 14px; }
   #rsBox .stu-note-wrap:last-of-type { margin-bottom: 14px; }
   #rsBox textarea.stu-note-in { resize: none; outline: none; }
@@ -7598,7 +7607,7 @@
   #rsBox .rs-wide dd { grid-column: span 3; white-space: pre-wrap; align-items: flex-start; line-height: 1.6; padding-top: 9px; padding-bottom: 9px; font-weight: 700; overflow: visible; }
   #rsBox .rs-wide dd { flex-direction: column; align-items: stretch; gap: 4px; }
   #rsBox .rs-prog { display: flex; justify-content: space-between; gap: 14px; width: 100%; }
-  #rsBox .rs-prog span:last-child { color: #6B6E78; font-weight: 700; text-align: right; }
+  #rsBox .rs-prog span:last-child { font-weight: 700; }
   #rsBox .rs-wide dt { align-items: flex-start; padding-top: 9px; }
   .rs-st-ok { color: #17307A; font-weight: 800; } .rs-st-wait { color: #B03A2E; font-weight: 800; }
   .stu-row .rs-st-ok, .stu-row .rs-st-wait { font-size: 0.7rem; }
@@ -13153,7 +13162,7 @@
             <section class="stu-left">
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="rzSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="rzQ=this.value;rzRender()"><div class="stu-dd" id="rzDdBranch"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rzDdSort"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
+              <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>배포 현황</span></div>
               <div class="stu-list" id="rzList"></div>
               </div>
             </section>
@@ -13228,12 +13237,12 @@
                   <div class="stu-guide">
                     <div class="stu-guide-head"><h3 class="stu-h" style="flex:1;margin:0;border:0;padding:0;text-align:center;justify-content:center;">HOLO 설치 및 회원 가입 안내문</h3><button type="button" class="stu-edit-btn" style="position:absolute;right:0;top:0;" onclick="stuGuideDownload()">다운받기 →</button></div>
                     <div class="gp-view" id="stuGuideView"><div class="gp-fit"><div class="gp" id="stuGuidePoster">
-  <div class="gp-top"><div class="gp-word"><span>홀로</span> HOLO</div><div class="gp-title">설치 · 회원 가입 안내</div></div>
-  <div class="gp-sec"><div class="gp-sh"><em>STEP 1</em><b>HOLO 설치하기</b><small>카카오톡 안에서는 설치할 수 없어요. 사파리·크롬에서 <u>studyholo.com</u>에 접속한 뒤 설치해 주세요.</small></div>
+  <div class="gp-top"><div class="gp-word"><span>홀로</span> HOLO</div><div class="gp-link">studyholo.com</div><div class="gp-title">설치 · 회원 가입 안내</div></div>
+  <div class="gp-sec"><div class="gp-sh"><em>STEP 1</em><b>HOLO 설치하기</b><small>카카오톡 안에서는 설치할 수 없어요. 사파리 · 크롬에서 위 주소로 접속해 주세요.</small></div>
     <div class="gp-cards">
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">PC</div><div class="gp-cs">크롬 · 엣지 · 웨일</div></div></div><ol><li><b>studyholo.com</b>에 접속하기</li><li>주소창 오른쪽 끝의 <b>설치 아이콘</b>(모니터에 화살표) 누르기</li><li>안 보이면 메뉴(점 세 개) → <b>저장 및 공유</b> → <b>HOLO 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르면 바탕화면에 아이콘이 생겨요</li></ol></div>
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg></div><div><div class="gp-ct">iPad · iPhone</div><div class="gp-cs">사파리</div></div></div><ol><li><b>사파리</b>로 <b>studyholo.com</b>에 접속하기</li><li><b>공유 버튼</b>(네모에서 화살표가 위로) 누르기 — 아이폰은 화면 아래, 아이패드는 위</li><li>목록을 올려 <b>홈 화면에 추가</b> 고르기</li><li>이름이 HOLO인지 보고 오른쪽 위 <b>추가</b> 누르기</li></ol></div>
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">Android</div><div class="gp-cs">크롬 · 삼성 인터넷</div></div></div><ol><li><b>크롬</b>으로 <b>studyholo.com</b>에 접속하기</li><li>오른쪽 위 메뉴(점 세 개) 누르기 (삼성 인터넷은 줄 세 개)</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b> 고르기</li><li>나타나는 창에서 <b>설치</b> 누르면 홈 화면에 아이콘이 생겨요</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">PC</div><div class="gp-cs">크롬 · 엣지 · 웨일</div></div></div><ol><li><b>studyholo.com</b> 접속하기</li><li>주소창 오른쪽 끝 <b>설치 아이콘</b> 누르기</li><li>안 보이면 메뉴(점 세 개) 누르기</li><li><b>저장 및 공유</b> → <b>HOLO 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg></div><div><div class="gp-ct">iPad · iPhone</div><div class="gp-cs">사파리</div></div></div><ol><li><b>사파리</b>로 <b>studyholo.com</b> 접속</li><li><b>공유 버튼</b> 누르기 (아이폰은 아래, 아이패드는 위)</li><li>목록을 올려 <b>홈 화면에 추가</b></li><li>이름이 HOLO인지 보기</li><li>오른쪽 위 <b>추가</b> 누르기</li></ol></div>
+      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">Android</div><div class="gp-cs">크롬 · 삼성 인터넷</div></div></div><ol><li><b>크롬</b>으로 <b>studyholo.com</b> 접속</li><li>오른쪽 위 메뉴(점 세 개) 누르기</li><li>삼성 인터넷은 줄 세 개 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
     </div>
   </div>
   <div class="gp-sec"><div class="gp-sh"><em>STEP 2</em><b>회원 가입하기</b></div>
@@ -13246,7 +13255,6 @@
       <div class="gp-st"><i>6</i><div><b>비밀번호를 잊었다면</b><span><u>데스크</u>로 오세요. 새 비밀번호를 정해 드려요</span></div></div>
     </div>
   </div>
-  <div class="gp-foot"><div class="gp-tips"><div>설치한 뒤 홈 화면의 HOLO 앱에서는 한 번 더 로그인해야 할 수 있어요.</div></div><div class="gp-url">studyholo.com</div></div>
 </div></div>
                     </div>
                   </div>
@@ -13406,6 +13414,7 @@
       const pollers = new Set();
       let refreshTimer = null;
       const refreshSoon = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => pollers.forEach(t => t(true)), 150); };
+      window.holoRefreshSnapshots = refreshSoon;
 
       async function call(body, isWrite) {
         const b = Object.assign({}, body);
@@ -22970,7 +22979,7 @@
   // ── 공부일기 (학생 공부일기 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
   let rzSid = "", rzDay = "", rzSeq = 0, rzQ = "", rzBranch = "", rzSortKey = "name";
   window.rzSid = "";
-  function rzInit() { window.rzSid = rzSid; rzRender(); rzLoad(); }
+  function rzInit() { window.rzSid = rzSid; rzRender(); rzLoad(); rzPubLoad(); }
   function rzDdClose() { document.querySelectorAll("#rzDdBranch .stu-dd-menu, #rzDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function rzDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "rzDdBranch" : "rzDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -22999,8 +23008,28 @@
     document.querySelector("#rzDdSort .stu-dd-btn").classList.toggle("on", rzSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === rzSid ? " on" : "") + '" onclick="rzSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rzPubCell(x) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  // 배포 현황: AI가 가장 최근에 끝난 6일(월~토) 분석지를 학생별로 실제로 만들어 냈는지 (학생이 하는 일이 아니라 점검용)
+  let rzPub = { end: "", map: null };
+  function rzPubEnd() {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    t.setDate(t.getDate() - ((t.getDay() + 1) % 7 || 7)); // 일 → 어제(토), 월~금 → 지난 토요일, 토 → 지난주 토요일
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  }
+  function rzPubLoad() {
+    const end = rzPubEnd();
+    adminAuthPost({ action: "teacher_score_list", periodEnd: end }).then(r => {
+      if (!r || !r.ok) return;
+      const m = {}; Object.keys(r.hasReport || {}).forEach(k => { m[k] = true; }); Object.keys(r.status || {}).forEach(k => { m[k] = true; });
+      rzPub = { end: end, map: m }; rzRender();
+    }).catch(() => {});
+  }
+  function rzPubCell(x) {
+    if (!rzPub.map) return "<span>-</span>";
+    if (x.startDate && String(x.startDate) > rzPub.end) return "<span>-</span>"; // 아직 등원 전이던 학생
+    return rzPub.map[x.id] ? "<span>완료</span>" : '<span style="color:#B03A2E;font-weight:800;">미완료</span>';
   }
   let rzReports = [], rzIdx = 0, rzLoaded = "";
   function rzSelect(id) { rzSid = id; window.rzSid = id; rzIdx = 0; rzRender(); rzLoad(); }
@@ -23229,8 +23258,8 @@
     const stHtml = { html: '<b class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</b>" };
     let rows = "";
     if (rsKind === "apply") {
-      const progs = rsTypes(r).map(t => { const m = String(t).match(/^(.*?)\s+(\d.*)$/); return '<div class="rs-prog"><span>' + escapeHtml(m ? m[1] : String(t)) + "</span><span>" + escapeHtml(m ? m[2] : "") + "</span></div>"; }).join("");
-      if (progs) rows += '<div class="stu-kv rs-wide"><dt>신청 프로그램</dt><dd>' + progs + "</dd></div>";
+      const ps = rsTypes(r).map(t => { const m = String(t).match(/^(.*?)\s+(\d.*)$/); return [m ? m[1] : String(t), m ? m[2] : "-"]; });
+      ps.forEach(p => { rows += kv("신청 프로그램", p[0]) + kv("횟수 및 비용", p[1]); });
     }
     rows += kv("학생 이름", r.name) + kv("생년월일", r.birth) + kv("학교", rsSchool(r)) + kv("학년", rsGrade(r)) + kv("학생 연락처", r.studentPhone || r.phone) + kv("학부모 연락처", r.parentPhone);
     if (rsKind === "inquiry") {
@@ -23250,7 +23279,7 @@
       : st === "확정"
       ? '<div class="stu-actions stu-bottom"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">일정 변경</button><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'확정\')">대기로 변경</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
       : '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">상담 일정 확정하기</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>';
-    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span>" + (rsKind === "apply" && st === "확정" ? '<button type="button" class="stu-edit-btn" onclick="rsBackTable()">일정표</button>' : "") + "</h3>" + '<dl class="stu-dl rs-dl">' + rows + "</dl>" + (rsKind === "apply" ? '<div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" placeholder="특이사항을 적어 두세요" onchange="rsMemo(\'' + qid + '\',\'note\',this.value)">' + escapeHtml(r.note || "") + '</textarea></div><div class="stu-note-wrap"><label>성적</label><textarea class="stu-note-in" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)" onchange="rsMemo(\'' + qid + '\',\'grades\',this.value)">' + escapeHtml(r.grades || "") + "</textarea></div>" : '<div class="stu-note-wrap"><label>가장 고민되는 점</label><div class="stu-note-in" style="white-space:pre-wrap;overflow-y:auto;">' + escapeHtml(r.topic || "") + "</div></div>") + bottom;
+    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span>" + (rsKind === "apply" && st === "확정" ? '<button type="button" class="stu-edit-btn" onclick="rsBackTable()">일정표</button>' : "") + "</h3>" + '<dl class="stu-dl rs-dl">' + rows + "</dl>" + (rsKind === "apply" ? '<div class="rs-note-row"><div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" placeholder="특이사항을 적어 두세요" onchange="rsMemo(\'' + qid + '\',\'note\',this.value)">' + escapeHtml(r.note || "") + '</textarea></div><div class="stu-note-wrap"><label>원하는 수업 일정</label><textarea class="stu-note-in" placeholder="원하는 수업 일정을 적어 두세요" onchange="rsMemo(\'' + qid + '\',\'wantSchedule\',this.value)">' + escapeHtml(r.wantSchedule || "") + '</textarea></div></div><div class="rs-note-row"><div class="stu-note-wrap"><label>내신 성적</label><textarea class="stu-note-in" placeholder="내신 성적을 적어 두세요" onchange="rsMemo(\'' + qid + '\',\'gradesNaesin\',this.value)">' + escapeHtml(r.gradesNaesin || r.grades || "") + '</textarea></div><div class="stu-note-wrap"><label>모의고사 성적</label><textarea class="stu-note-in" placeholder="모의고사 성적을 적어 두세요" onchange="rsMemo(\'' + qid + '\',\'gradesMock\',this.value)">' + escapeHtml(r.gradesMock || "") + "</textarea></div></div>" : '<div class="stu-note-wrap"><label>가장 고민되는 점</label><div class="stu-note-in" style="white-space:pre-wrap;overflow-y:auto;">' + escapeHtml(r.topic || "") + "</div></div>") + bottom;
     box.dataset.sid = rsSelId;
   }
   // ── 고정 스케줄 (학생별 확정 스케줄 · 변경 대기 · 누적 기록) ──
@@ -23453,11 +23482,11 @@
     }).catch(() => showToast("처리하지 못했어요."));
   }
   function stuGuideFit() {
-    const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = document.querySelector(".stu-box");
+    const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = v ? v.closest(".stu-box") : null;
     if (!v || !p || !box || !v.clientWidth) return;
-    const head = document.querySelector(".stu-guide-head"), cs = getComputedStyle(box);
+    const head = box.querySelector(".stu-guide-head"), cs = getComputedStyle(box);
     const availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + 14 : 0);
-    p.style.zoom = String(Math.min(v.clientWidth / 640, availH / 615, 1.4));
+    p.style.zoom = String(Math.min(v.clientWidth / 595, availH / 842, 1.4));
   }
   window.addEventListener("resize", () => { if (typeof stuMode !== "undefined" && stuMode === "guide") stuGuideFit(); });
   function stuGuideDownload() {
@@ -24845,13 +24874,23 @@
   function adkBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n > 99 ? "99+" : String(n); }
   // 관리자 화면이 열려 있는 동안 20초마다: 데스크 요청 · 승인 대기 수를 새로 읽고, 새 요청이면 소리
   // 1초마다 "새 글이 생겼나?"만 가볍게 물어보고, 번호가 바뀌었을 때만 전체 목록을 새로 받는다
-  let adkPingKey = "", adkPingBusy = false;
+  let adkPingKey = "", adkPingBusy = false, adkPingN = 0, adkExtra = {};
   function adkPingChat() {
     if (adkPingBusy) return; adkPingBusy = true;
-    adminAuthPost({ action: "admin_desk_ping" }).then(r => {
+    const extra = ++adkPingN % 5 === 0; // 5초에 한 번은 스케줄·신청·제출 현황의 번호표도 같이 확인
+    adminAuthPost({ action: "admin_desk_ping", extra: extra ? 1 : 0, date: getLocalDateKey() }).then(r => {
       if (!r || !r.ok) { adkPollChat(); return; }
       const k = r.msg + ":" + r.req;
       if (k !== adkPingKey) { adkPingKey = k; adkPollChat(); }
+      if (extra) {
+        const old = adkExtra, first = !Object.keys(old).length; adkExtra = { sched: r.sched, res: r.res, rec: r.rec };
+        if (!first && r.sched !== old.sched) adminAuthPost({ action: "admin_desk_sched_list", status: "pending" }).then(x => {
+          if (!x || !x.ok) return; adkSchedBadges(x.items || []);
+          if (adkPanel === "deskSched" && adkSchedMode === "pending") { adkSchedItems = x.items || []; adkRenderSched(); }
+        }).catch(() => {});
+        if (!first && r.res !== old.res && typeof window.holoRefreshSnapshots === "function") window.holoRefreshSnapshots();
+        if (!first && r.rec !== old.rec && typeof rdEnsure === "function") rdEnsure(getLocalDateKey(), 1);
+      }
     }).catch(() => {}).then(() => { adkPingBusy = false; });
   }
   let adkChatBusy = false;
