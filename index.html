@@ -7249,6 +7249,9 @@
   .stu-dd[hidden] { display: none; }
   .stu-dd-btn { justify-content: space-between; }
   .stu-dd-btn i { font-style: normal; font-size: 0.7rem; color: var(--ink-soft); }
+  .stu-dd-btn { position: relative; justify-content: center; padding-left: 18px; padding-right: 18px; }
+  .stu-dd-btn span { flex: 1; text-align: center; }
+  .stu-dd-btn i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
   .stu-dd-btn.on { background: #0D2155; border-color: #0D2155; color: #fff; }
   .stu-dd-btn.on i { color: #fff; }
   .stu-dd-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; box-sizing: border-box; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(23,24,26,0.14); padding: 6px; }
@@ -7358,7 +7361,7 @@
   .gp-st span { font-size: 11px; line-height: 1.4; color: #444A55; }
   .gp-st u { text-decoration: none; font-weight: 800; color: #0D2155; }
   @page poster { size: A4; margin: 0; }
-  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea .gp { zoom: 1.3345 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
+  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea { margin: 0 !important; padding: 0 !important; height: auto !important; max-height: 1100px; overflow: hidden; break-inside: avoid; page-break-after: avoid; } body.gp-printing #mexPrintArea .gp-fit { width: fit-content; margin: 32px auto 0 !important; } body.gp-printing #mexPrintArea .gp { zoom: 1.24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
   .stu-list-head > span, .stu-row > span { text-align: center; }
   #pvDdBranch .stu-dd-btn { width: 90px; }
   #pvDdSort .stu-dd-btn { width: 84px; }
@@ -7545,7 +7548,7 @@
   .fx-pill.ok { background: #E3F2E7; color: #2E7D4F; } .fx-pill.no { background: #FBE5E2; color: #B03A2E; } .fx-pill.wait { background: #FFF1D6; color: #A8700A; }
   #rsDdType .stu-dd-btn { width: 96px; } #rsDdSort .stu-dd-btn { width: 84px; }
   #pvDdStat .stu-dd-btn, #psDdStat .stu-dd-btn, #vqDdStat .stu-dd-btn, #dvDdStat .stu-dd-btn { width: 80px; }
-  #pvSearch, #vqSearch, #dvSearch { max-width: 120px; padding-left: 7px; padding-right: 7px; }
+  #pvSearch, #vqSearch, #dvSearch { max-width: none; flex: 1 1 0; min-width: 0; padding-left: 7px; padding-right: 7px; }
   #pvList .stu-row, #adminPanelPlanView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.8fr 1.3fr 0.55fr 3.1rem 3.1rem; }
   #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 3.1rem; }
   #pvList .stu-row, #adminPanelPlanView .stu-list-head, #vqList .stu-row, #adminPanelVocab .stu-list-head, #dvList .stu-row, #adminPanelDiaryView .stu-list-head { gap: 3px; padding-left: 8px; padding-right: 8px; }
@@ -13261,7 +13264,7 @@
                 </div>
                 <div id="stuPaneAdd" style="display:none;">
                   <form id="studentAddForm" onsubmit="submitStudentAdd(event)" class="stu-addform">
-                    <h3 class="stu-h"><span class="stu-h-name"><input type="text" class="stu-in" id="stu-name" placeholder="이름" required></span></h3>
+                    <h3 class="stu-h"><span class="stu-h-name"><input type="text" class="stu-in" id="stu-name" placeholder="이름" required style="width:130px;"></span></h3>
                     <dl class="stu-dl">
                       <div class="stu-kv"><dt>등록일</dt><dd><span id="stu-today">-</span></dd></div>
                       <div class="stu-kv"><dt>아이디</dt><dd><input type="text" class="stu-in" id="stu-id" required autocomplete="off"></dd></div>
@@ -21791,7 +21794,6 @@
     const cleanup = () => document.body.classList.remove("mex-printing");
     window.addEventListener("afterprint", cleanup, { once: true });
     document.body.classList.add("mex-printing");
-    showToast("열리는 창에서 '대상'을 'PDF로 저장'으로 고르면 PDF로 받을 수 있어요");
     setTimeout(() => window.print(), 150);
   }
   function mexRenderDetail() {
@@ -23484,9 +23486,10 @@
   function stuGuideFit() {
     const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = v ? v.closest(".stu-box") : null;
     if (!v || !p || !box || !v.clientWidth) return;
-    const head = box.querySelector(".stu-guide-head"), cs = getComputedStyle(box);
-    const availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + 14 : 0);
-    p.style.zoom = String(Math.min(v.clientWidth / 595, availH / 842, 1.4));
+    box.style.overflow = "hidden"; // 안내문은 스크롤바 없이 박스 안에 한 장이 통째로 들어가게 맞춘다
+    const cs = getComputedStyle(box), top = v.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientTop + box.scrollTop;
+    const availH = box.clientHeight - parseFloat(cs.paddingBottom) - top - 6;
+    p.style.zoom = String(Math.max(0.2, Math.min(v.clientWidth / 595, availH / 842, 2)));
   }
   window.addEventListener("resize", () => { if (typeof stuMode !== "undefined" && stuMode === "guide") stuGuideFit(); });
   function stuGuideDownload() {
@@ -23542,7 +23545,7 @@
     document.getElementById("stuPaneAdd").style.display = stuMode === "add" ? "" : "none";
     document.getElementById("stuPaneGuide").style.display = stuMode === "guide" ? "" : "none";
     document.getElementById("stuTabGuide").classList.toggle("on", stuMode === "guide");
-    if (stuMode === "guide") stuGuideFit();
+    if (stuMode === "guide") stuGuideFit(); else { const sb = document.getElementById("stuPaneGuide"); const bx = sb ? sb.closest(".stu-box") : null; if (bx) bx.style.overflow = ""; }
     // 학생 정보
     const det = document.getElementById("stuPaneDetail");
     const s = pool.find(x => x.id === stuSel && inTab(x));
