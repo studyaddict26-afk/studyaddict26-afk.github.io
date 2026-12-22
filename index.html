@@ -15,6 +15,7 @@
   // · 핸드폰을 세로로 들고 홈 화면에 있을 때만 핸드폰용 배치(zoom 없음).
   var HOLO_W = 1280;
   var HOLO_H = 800; // 태블릿은 '화면 높이 ÷ 800' 비율로 전체를 키우거나 줄인다(노트북 높이 기준, 상·하한 있음)
+  var HOLO_DMIN = 0.6; // 컴퓨터 창 비율 하한
   var HOLO_ZMIN = 0.85, HOLO_ZMAX = 1.1;
   var HOLO_DEMO = /[?&]demo=/.test(location.search); // 학생 OT 체험판에서만 켜지는 규칙(진짜 홀로에는 영향 없음)
   window.holoZoom = 1;
@@ -61,7 +62,10 @@
   }
   function holoApplyZoom(useZoom) {
     var z = 1;
-    if (useZoom) { var h = holoDeviceH(); if (h > 0) { z = Math.max(HOLO_ZMIN, Math.min(HOLO_ZMAX, h / HOLO_H)); z = Math.round(z * 10000) / 10000; if (Math.abs(z - 1) < 0.015) z = 1; } }
+    if (useZoom && !holoMobileOS()) { // 컴퓨터: 창이 기준 크기(1280×800)보다 작아지면 화면 전체를 같은 비율로 줄인다(한계 0.6배, 7% 이내로 작아진 창은 그대로)
+      z = Math.min(window.innerWidth / HOLO_W, window.innerHeight / HOLO_H);
+      if (z >= 0.93) z = 1; else z = Math.max(HOLO_DMIN, Math.round(z * 10000) / 10000);
+    } else if (useZoom) { var h = holoDeviceH(); if (h > 0) { z = Math.max(HOLO_ZMIN, Math.min(HOLO_ZMAX, h / HOLO_H)); z = Math.round(z * 10000) / 10000; if (Math.abs(z - 1) < 0.015) z = 1; } }
     window.holoZoom = z;
     var de = document.documentElement;
     de.style.zoom = z === 1 ? "" : String(z);
@@ -83,10 +87,25 @@
     var want = demoFixed ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
-    holoApplyZoom(mobile && !phoneHome && !demoFixed);
+    holoApplyZoom((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO));
   }
   function holoTabletPortrait() { return !HOLO_DEMO && holoMobileOS() && Math.min(screen.width, screen.height) >= 600 && !holoIsLandscape(); }
-  function holoRotateGate() { var on = holoTabletPortrait(), el = document.getElementById("holoRotate"); if (el) el.style.display = on ? "flex" : "none"; }
+  // 태블릿이 화면 분할(Split View) · 슬라이드 오버로 좁아졌는지: 가로로 든 기기에서 창 폭이 기기 화면 폭보다 훨씬 작으면 분할이다
+  function holoTabletSplit() {
+    if (HOLO_DEMO || !holoMobileOS() || Math.min(screen.width, screen.height) < 600) return false;
+    var longSide = Math.max(screen.width, screen.height), shortSide = Math.min(screen.width, screen.height);
+    var iw = window.innerWidth, ih = window.innerHeight;
+    return (holoIsLandscape() ? iw < longSide * 0.9 : iw < shortSide * 0.9);
+  }
+  function holoRotateGate() {
+    var port = holoTabletPortrait(), split = !port && holoTabletSplit(), el = document.getElementById("holoRotate");
+    var tiny = !holoMobileOS() && !HOLO_DEMO && Math.min(window.innerWidth / HOLO_W, window.innerHeight / HOLO_H) < HOLO_DMIN; // 컴퓨터 창이 너무 작을 때
+    if (!el) return;
+    var t = document.getElementById("holoRotateT"), d = document.getElementById("holoRotateD");
+    if (t) t.textContent = tiny ? "창을 더 크게 해 주세요" : split ? "전체 화면으로 열어 주세요" : "화면을 가로로 돌려 주세요";
+    if (d) d.textContent = tiny ? "창이 너무 작아서 화면이 깨져요. 브라우저 창을 넓혀 주세요" : split ? "화면 분할(Split View · 슬라이드 오버)에서는 사용할 수 없어요. 홀로를 전체 화면으로 열어 주세요" : "홀로는 가로 화면에서만 사용할 수 있어요";
+    el.style.display = (port || split || tiny) ? "flex" : "none";
+  }
   setViewportFor("home");
   var holoReZoom = function () { holoRotateGate(); setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); };
   document.addEventListener("DOMContentLoaded", holoRotateGate); window.addEventListener("load", holoRotateGate);
@@ -9889,7 +9908,7 @@
 <script>holoFixMedia && window.holoZoom !== 1 && holoFixMedia(); holoRotateGate();</script>
 </head>
 <body>
-<div id="holoRotate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0D2155;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:Pretendard,system-ui,sans-serif"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2" transform="rotate(90 12 12)"/><path d="M4 7a8 8 0 0 1 4-3.5M20 17a8 8 0 0 1-4 3.5"/></svg><b style="font-size:22px">화면을 가로로 돌려 주세요</b><span style="font-size:14px;opacity:.7">홀로는 가로 화면에서만 사용할 수 있어요</span></div>
+<div id="holoRotate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0D2155;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:Pretendard,system-ui,sans-serif"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2" transform="rotate(90 12 12)"/><path d="M4 7a8 8 0 0 1 4-3.5M20 17a8 8 0 0 1-4 3.5"/></svg><b id="holoRotateT" style="font-size:22px">화면을 가로로 돌려 주세요</b><span id="holoRotateD" style="font-size:14px;opacity:.7;max-width:80%;line-height:1.5">홀로는 가로 화면에서만 사용할 수 있어요</span></div>
 
 <!-- ═══ 학생 로그인 게이트 ═══ -->
 <div id="studentLoginGate">
