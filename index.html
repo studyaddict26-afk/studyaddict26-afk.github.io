@@ -7557,12 +7557,48 @@
   .rs-row > span:last-child { color: var(--ink); font-weight: 600; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
   .rs-row.rs-topic > span:last-child { font-weight: 500; }
   .rs-dl { margin-top: 10px; }
-  #rsBox .stu-note-wrap { margin: 14px 0 14px; }
+  .rs-cf { position: fixed; inset: 0; z-index: 400; background: rgba(12, 14, 18, 0.5); display: flex; align-items: center; justify-content: center; }
+  .rs-cf[hidden] { display: none; }
+  .rs-cf-card { width: 360px; max-width: calc(100vw - 32px); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4); animation: fxPopIn .18s ease-out; display: flex; flex-direction: column; }
+  .rs-cf-bar { position: relative; background: #0D2155; color: #fff; text-align: center; padding: 15px 18px; font-size: 0.92rem; }
+  .rs-cf-bar button { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; font-size: 1.2rem; cursor: pointer; opacity: .85; }
+  .rs-cf-body { padding: 18px 22px 8px; text-align: center; }
+  .rs-cf-lab { font-size: 0.76rem; font-weight: 800; margin: 6px 0 8px; }
+  #rsDdCk .stu-dd-btn { width: 84px; }
+  .rs-cf-date { font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 10px; border: 1px solid #D5D9E1; border-radius: 8px; background: #F5F2EA; }
+  .rs-tt-blk.sp { background: #F6D3CF; border-color: #E2A59E; border-left-color: #B03A2E; } .rs-tt-blk.sp b { color: #7A1F16; } .rs-tt-blk.sp small { color: #8E3A31; }
+  .rs-cf-chips { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .rs-cf-chips button { font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 22px; border-radius: 999px; border: 1px solid #D5D9E1; background: #fff; color: var(--ink); cursor: pointer; }
+  .rs-cf-chips button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .rs-cf-time { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 8px; }
+  .rs-cf-time select { font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 6px; border: 1px solid #D5D9E1; border-radius: 8px; background: #F5F2EA; }
+  .rs-cf-time i { font-style: normal; font-weight: 800; } .rs-cf-time em { font-style: normal; margin: 0 8px; color: #6B6E78; }
+  .rs-cf-msg { white-space: pre-line; min-height: 18px; font-size: 0.72rem; color: #B03A2E; font-weight: 700; }
+  .rs-cf .stu-actions { padding: 6px 22px 18px; }
+  #rsBox .rs-tt-h { position: relative; justify-content: center; } #rsBox .rs-tt-h .fx-when { position: absolute; right: 0; top: 50%; transform: translateY(-70%); }
+  .rs-tt { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 12px; }
+  .rs-tt-days, .rs-tt-body { display: grid; grid-template-columns: 52px 1fr 1fr; gap: 8px; }
+  .rs-tt-days span { text-align: center; font-size: 0.8rem; font-weight: 800; padding: 8px 0; border-radius: 10px; background: #EAE8E0; color: var(--ink); }
+  .rs-tt-body { flex: 1; min-height: 0; padding: 12px 0 14px; }
+  .rs-tt-time { position: relative; height: 100%; }
+  .rs-tt-time span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 0.64rem; color: #8A8F99; font-weight: 700; }
+  .rs-tt-col { position: relative; height: 100%; background: #FAF9F5; border-radius: 10px; }
+  .rs-tt-blk { position: absolute; box-sizing: border-box; padding: 3px 7px; border-radius: 6px; background: #EEF1F8; border: 1px solid #C9D1E6; border-left: 3px solid #0D2155; overflow: hidden; cursor: pointer; font-family: inherit; text-align: left; font-size: 0.68rem; line-height: 1.35; color: var(--ink); }
+  .rs-tt-blk b { display: block; font-size: 0.74rem; } .rs-tt-blk small { display: block; color: #6B6E78; font-size: 0.62rem; }
+  .rs-tt-blk.short { display: flex; align-items: center; gap: 6px; } .rs-tt-blk.short small { display: inline; }
+  .rs-tt-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8A8F99; font-size: 0.76rem; pointer-events: none; }
+  #rsBox .stu-note-wrap { margin: 12px 0 0; }
+  #rsBox .stu-note-wrap + .stu-note-wrap { margin-bottom: 14px; }
+  #rsBox .stu-note-wrap:last-of-type { margin-bottom: 14px; }
+  #rsBox textarea.stu-note-in { resize: none; outline: none; }
   #rsBox .stu-note-wrap label { font-size: 0.78rem; color: var(--ink); font-weight: 800; }
-  #rsBox .stu-note-in { font-size: 0.82rem; line-height: 1.6; padding: 10px 12px; }
+  #rsBox .stu-note-in { font-size: 0.82rem; line-height: 1.6; padding: 10px 12px; background: #F5F2EA; border-color: #E4E1D8; }
   #rsBox .stu-kv dt, #rsBox .stu-kv dd { min-height: 38px; padding: 6px 12px; font-size: 0.78rem; }
   #rsBox .stu-dl { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
   #rsBox .rs-wide dd { grid-column: span 3; white-space: pre-wrap; align-items: flex-start; line-height: 1.6; padding-top: 9px; padding-bottom: 9px; font-weight: 700; overflow: visible; }
+  #rsBox .rs-wide dd { flex-direction: column; align-items: stretch; gap: 4px; }
+  #rsBox .rs-prog { display: flex; justify-content: space-between; gap: 14px; width: 100%; }
+  #rsBox .rs-prog span:last-child { color: #6B6E78; font-weight: 700; text-align: right; }
   #rsBox .rs-wide dt { align-items: flex-start; padding-top: 9px; }
   .rs-st-ok { color: #17307A; font-weight: 800; } .rs-st-wait { color: #B03A2E; font-weight: 800; }
   .stu-row .rs-st-ok, .stu-row .rs-st-wait { font-size: 0.7rem; }
@@ -12889,7 +12925,7 @@
             <section class="stu-left">
               <div class="stu-seg"><button type="button" id="rsSegWait" onclick="rsTab('wait')">대기 <span class="stu-badge" id="rsWaitCount" style="display:none;"></span></button><button type="button" id="rsSegOk" onclick="rsTab('ok')">확정</button><button type="button" id="rsSegAll" onclick="rsTab('all')">전체</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="rsSearch" placeholder="이름 · 학교 · 학년 · 연락처 검색" autocomplete="off" oninput="rsQ=this.value;rsRender()"><div class="stu-dd" id="rsDdType"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('type')"><span>수업 종류</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rsDdSort"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="rsSearch" placeholder="이름 · 학교 · 학년 · 연락처 검색" autocomplete="off" oninput="rsQ=this.value;rsRender()"><div class="stu-dd" id="rsDdType"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('type')"><span>수업 종류</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rsDdSort"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rsDdCk" style="display:none;"><button type="button" class="stu-dd-btn" onclick="rsDdToggle('ck')"><span>수업 구분</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>접수일시</span><span>이름</span><span>학교</span><span>학년</span><span>상태</span></div>
               <div class="stu-list" id="rsList"></div>
               </div>
@@ -12897,6 +12933,20 @@
             <section class="stu-right">
               <div class="stu-box" id="rsBox"></div>
             </section>
+          </div>
+          <div class="rs-cf" id="rsCf" hidden>
+            <div class="rs-cf-card">
+              <div class="rs-cf-bar"><b id="rsCfTitle">수업 일정 확정</b><button type="button" onclick="rsCfClose()" aria-label="닫기">✕</button></div>
+              <div class="rs-cf-body">
+                <div id="rsCfDateWrap" hidden><div class="rs-cf-lab">특강 날짜</div><div class="rs-cf-chips"><input type="date" id="rsCfDate" class="rs-cf-date"></div></div>
+                <div id="rsCfDayWrap"><div class="rs-cf-lab">수업 요일</div>
+                <div class="rs-cf-chips"><button type="button" id="rsCfDaySat" onclick="rsCfDay('토')">토요일</button><button type="button" id="rsCfDaySun" onclick="rsCfDay('일')">일요일</button></div></div>
+                <div class="rs-cf-lab">수업 시간</div>
+                <div class="rs-cf-time"><select id="rsCfSh"></select><i>:</i><select id="rsCfSm"></select><em>~</em><select id="rsCfEh"></select><i>:</i><select id="rsCfEm"></select></div>
+                <div class="rs-cf-msg" id="rsCfMsg"></div>
+              </div>
+              <div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="rsCfSave()">확정하기</button><button type="button" class="admin-delete-btn" onclick="rsCfClose()">취소</button></div>
+            </div>
           </div>
         </div>
         <div class="admin-panel" id="adminPanelDeskSched" style="display:none;">
@@ -23031,29 +23081,35 @@
   }
   document.addEventListener("DOMContentLoaded", slInstInit);
   // ── 상담 문의 · 수업 신청 현황 (왼쪽 접수 목록 · 오른쪽 신청서 내용 전체) ──
-  let rsKind = "inquiry", rsTabNow = "wait", rsSelId = "", rsQ = "", rsType = "all", rsSortKey = "new";
+  let rsKind = "inquiry", rsTabNow = "wait", rsSelId = "", rsQ = "", rsType = "all", rsSortKey = "new", rsCk = "all";
   const RS_ICO = { inquiry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', apply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg>' };
   const RS_TYPES = [["all", "전체"], ["전반적인 학습 컨설팅", "학습 컨설팅"], ["학습 컨설팅", "학습 컨설팅 (90분)"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]];
   function rsInit(kind) {
-    if (kind !== rsKind) { rsKind = kind; rsSortKey = "new"; rsSelId = ""; rsTabNow = "wait"; rsType = "all"; rsQ = ""; const q = document.getElementById("rsSearch"); if (q) q.value = ""; }
+    if (kind !== rsKind) { rsKind = kind; rsSortKey = "new"; rsSelId = ""; rsTabNow = "wait"; rsType = "all"; rsCk = "all"; rsQ = ""; const q = document.getElementById("rsSearch"); if (q) q.value = ""; }
     document.getElementById("rsTitle").textContent = kind === "inquiry" ? "상담 문의 현황" : "수업 신청 현황";
     document.getElementById("rsIco").innerHTML = RS_ICO[kind];
     document.getElementById("rsDdType").style.display = kind === "inquiry" ? "none" : "";
     rsRender();
   }
   function rsTab(t) { rsTabNow = t; rsSelId = ""; rsRender(); }
-  function rsDdClose() { document.querySelectorAll("#rsDdType .stu-dd-menu, #rsDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  const rsClassKind = r => rsTypes(r).some(t => /4주/.test(t)) ? "reg" : "sp";
+  const rsDateLab = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")); return m ? Number(m[2]) + "월 " + Number(m[3]) + "일" : ""; };
+  function rsDdClose() { document.querySelectorAll("#rsDdType .stu-dd-menu, #rsDdSort .stu-dd-menu, #rsDdCk .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function rsDdToggle(which) {
-    const box = document.getElementById(which === "type" ? "rsDdType" : "rsDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
+    const box = document.getElementById(which === "type" ? "rsDdType" : which === "ck" ? "rsDdCk" : "rsDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
     rsDdClose(); stuDdClose();
     if (!open) return;
     const opt = (cur, k, label, fn) => '<button type="button" class="' + (cur === k ? "on" : "") + '" onclick="' + fn + "(\'" + k + "\')\">" + label + "</button>";
-    m.innerHTML = which === "type"
+    m.innerHTML = which === "ck"
+      ? [["all", "전체"], ["reg", "정기 수업"], ["sp", "특강"]].map(o => opt(rsCk, o[0], o[1], "rsCkBy")).join("")
+      : which === "type"
       ? [["all", "전체"], ["컨설팅", "학습 컨설팅"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]].map(o => opt(rsType, o[0], o[1], "rsTypeBy")).join("")
       : [["new", "최근순"], ["old", "과거순"]].concat(rsKind === "inquiry" ? [["sched", "상담 일정순"]] : []).map(o => opt(rsSortKey, o[0], o[1], "rsSortBy")).join("");
     m.hidden = false;
   }
-  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#rsDdType, #rsDdSort")) rsDdClose(); });
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#rsDdType, #rsDdSort, #rsDdCk")) rsDdClose(); });
+  function rsCkBy(k) { rsCk = k; rsDdClose(); rsRender(); }
+  const rsCkOn = () => rsKind === "apply" && rsTabNow === "ok";
   function rsTypeBy(k) { rsType = k; rsDdClose(); rsRender(); }
   function rsSortBy(k) { rsSortKey = k; rsDdClose(); rsRender(); }
   const rsTypes = r => r.types || (r.type ? [r.type] : []);
@@ -23069,6 +23125,7 @@
       if (rsTabNow === "wait" && st !== "대기") return false;
       if (rsTabNow === "ok" && st !== "확정") return false;
       if (rsKind === "apply" && rsType !== "all" && !rsTypes(r).some(t => t.indexOf(rsType) >= 0)) return false;
+      if (rsCkOn() && rsCk !== "all" && rsClassKind(r) !== rsCk) return false;
       if (kq && (String(r.name || "") + " " + rsSchool(r) + " " + rsGrade(r) + " " + (r.studentPhone || r.phone || "") + " " + (r.parentPhone || "")).toLowerCase().indexOf(kq) < 0) return false;
       return true;
     }).sort((a, b) => {
@@ -23083,6 +23140,9 @@
     document.querySelector("#rsDdSort .stu-dd-btn").classList.toggle("on", rsSortKey !== "new");
     document.querySelector("#rsDdType .stu-dd-btn span").textContent = rsType === "all" ? "수업 종류" : ({ 컨설팅: "학습 컨설팅", 수학: "수학 클리닉", 독해력: "독해력 클리닉" })[rsType] || rsType;
     document.querySelector("#rsDdType .stu-dd-btn").classList.toggle("on", rsType !== "all");
+    document.getElementById("rsDdCk").style.display = rsCkOn() ? "" : "none";
+    document.querySelector("#rsDdCk .stu-dd-btn span").textContent = rsCk === "all" ? "수업 구분" : rsCk === "reg" ? "정기 수업" : "특강";
+    document.querySelector("#rsDdCk .stu-dd-btn").classList.toggle("on", rsCk !== "all");
     [["rsSegWait", "wait"], ["rsSegOk", "ok"], ["rsSegAll", "all"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", rsTabNow === x[1]));
     const wn = (adminAllReservations || []).filter(r => resIsInquiry(r) === (rsKind === "inquiry") && statusLabel(r.status) === "대기").length, bd = document.getElementById("rsWaitCount");
     bd.textContent = wn; bd.style.display = wn ? "inline-block" : "none";
@@ -23092,11 +23152,69 @@
       : '<div class="stu-empty">' + (rsQ ? "검색 결과가 없어요." : rsTabNow === "wait" ? "대기 중인 신청이 없어요." : rsTabNow === "ok" ? "확정된 신청이 없어요." : "접수된 신청이 없어요.") + "</div>";
     rsShow();
   }
+  const RS_DAYS = ["토", "일"], RS_H = 44;
+  const rsMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "")); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  function rsTable() {
+    const box = document.getElementById("rsBox");
+    const items = (adminAllReservations || []).filter(r => !resIsInquiry(r) && statusLabel(r.status) === "확정" && RS_DAYS.indexOf(r.classDay) >= 0 && rsMin(r.classStart) !== null && rsMin(r.classEnd) !== null && rsMin(r.classEnd) > rsMin(r.classStart) && (rsCk === "all" || rsClassKind(r) === rsCk));
+    let h0 = 9, h1 = 22; items.forEach(r => { h0 = Math.min(h0, Math.floor(rsMin(r.classStart) / 60)); h1 = Math.max(h1, Math.ceil(rsMin(r.classEnd) / 60)); });
+    const span = (h1 - h0) * 60, pct = m => ((m - h0 * 60) / span * 100) + "%";
+    const col = day => {
+      const list = items.filter(r => r.classDay === day).sort((a, b) => rsMin(a.classStart) - rsMin(b.classStart)), lanes = [];
+      list.forEach(r => { let i = lanes.findIndex(e => e <= rsMin(r.classStart)); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = rsMin(r.classEnd); r._lane = i; });
+      const n = Math.max(1, lanes.length);
+      return '<div class="rs-tt-col">' + list.map(r => {
+        const mins = rsMin(r.classEnd) - rsMin(r.classStart), prog = (rsTypes(r)[0] || "").replace(/\s+\d.*$/, "").replace(/\s*·\s*$/, ""), short = mins <= 60, sp = rsClassKind(r) === "sp", dl = sp ? rsDateLab(r.classDate) : "";
+        return '<button type="button" class="rs-tt-blk' + (short ? " short" : "") + (sp ? " sp" : "") + '" style="top:' + pct(rsMin(r.classStart)) + ";height:calc(" + (mins / span * 100) + '% - 2px);left:calc(' + (r._lane * 100 / n) + "% + 3px);width:calc(" + (100 / n) + '% - 6px);" onclick="rsSelect(\'' + escapeHtml(r.id).replace(/'/g, "&#39;") + '\')"><b>' + escapeHtml(r.name || "-") + "</b><small>" + (short ? "" : escapeHtml(prog) + "<br>") + (dl ? escapeHtml(dl) + " · " : "") + escapeHtml(r.classStart + " ~ " + r.classEnd) + "</small></button>";
+      }).join("") + "</div>";
+    };
+    let times = ""; for (let h = h0; h <= h1; h++) times += '<span style="top:' + ((h - h0) / (h1 - h0) * 100) + '%;">' + String(h).padStart(2, "0") + ":00</span>";
+    box.innerHTML = '<h3 class="stu-h rs-tt-h"><span class="stu-h-name">토 · 일 수업 일정표</span><span class="fx-when">확정된 수업 ' + items.length + "건</span></h3>"
+      + '<div class="rs-tt"><div class="rs-tt-days"><span style="background:none;"></span><span>토요일</span><span>일요일</span></div><div class="rs-tt-body"><div class="rs-tt-time">' + times + "</div>" + col("토") + col("일") + "</div></div>";
+    box.dataset.sid = "";
+  }
+  let rsCfId = "", rsCfDayNow = "토";
+  function rsCfOpen(id) {
+    const r = (adminAllReservations || []).find(x => x.id === id); if (!r) return;
+    rsCfId = id; rsCfDayNow = RS_DAYS.indexOf(r.classDay) >= 0 ? r.classDay : "토";
+    const hours = (a, b) => { let o = ""; for (let i = a; i <= b; i++) o += '<option value="' + String(i).padStart(2, "0") + '">' + String(i).padStart(2, "0") + "</option>"; return o; }, mins = (() => { let o = ""; for (let i = 0; i < 60; i += 5) o += '<option value="' + String(i).padStart(2, "0") + '">' + String(i).padStart(2, "0") + "</option>"; return o; })();
+    ["rsCfSh", "rsCfEh"].forEach(k => { document.getElementById(k).innerHTML = hours(6, 23); }); ["rsCfSm", "rsCfEm"].forEach(k => { document.getElementById(k).innerHTML = mins; });
+    const sp = String(r.classStart || "13:00").split(":"), ep = String(r.classEnd || "16:00").split(":");
+    document.getElementById("rsCfSh").value = sp[0]; document.getElementById("rsCfSm").value = sp[1]; document.getElementById("rsCfEh").value = ep[0]; document.getElementById("rsCfEm").value = ep[1];
+    document.getElementById("rsCfTitle").textContent = (r.name || "") + " 수업 일정 " + (statusLabel(r.status) === "확정" ? "변경" : "확정");
+    const isS = rsClassKind(r) === "sp";
+    document.getElementById("rsCfDateWrap").hidden = !isS; document.getElementById("rsCfDayWrap").hidden = isS; document.getElementById("rsCfDate").value = r.classDate || "";
+    if (isS) document.getElementById("rsCfTitle").textContent += " (특강)";
+    document.getElementById("rsCfMsg").textContent = ""; rsCfDay(rsCfDayNow);
+    document.getElementById("rsCf").hidden = false;
+  }
+  function rsCfDay(d) { rsCfDayNow = d; document.getElementById("rsCfDaySat").classList.toggle("on", d === "토"); document.getElementById("rsCfDaySun").classList.toggle("on", d === "일"); }
+  function rsCfClose() { document.getElementById("rsCf").hidden = true; }
+  function rsCfSave() {
+    const v = k => document.getElementById(k).value, start = v("rsCfSh") + ":" + v("rsCfSm"), end = v("rsCfEh") + ":" + v("rsCfEm");
+    if (rsMin(end) <= rsMin(start)) { document.getElementById("rsCfMsg").textContent = "종료 시간이 시작 시간보다 뒤여야 해요."; return; }
+    const id = rsCfId, me = (adminAllReservations || []).find(x => x.id === id), isSp = !!me && rsClassKind(me) === "sp", date = isSp ? document.getElementById("rsCfDate").value : "";
+    let day = rsCfDayNow;
+    if (isSp) {
+      if (!date) { document.getElementById("rsCfMsg").textContent = "특강 날짜를 정해 주세요."; return; }
+      const wd = new Date(date + "T00:00:00").getDay();
+      if (wd !== 6 && wd !== 0) { document.getElementById("rsCfMsg").textContent = "특강 날짜는 토요일이나 일요일로\n정해 주세요."; return; }
+      day = wd === 6 ? "토" : "일";
+    }
+    const clash = (adminAllReservations || []).find(o => o.id !== id && !resIsInquiry(o) && statusLabel(o.status) === "확정" && o.classDay === day && (!isSp || rsClassKind(o) === "reg" || o.classDate === date) && rsMin(o.classStart) !== null && rsMin(o.classEnd) !== null && rsMin(start) < rsMin(o.classEnd) && rsMin(end) > rsMin(o.classStart));
+    if (clash) { document.getElementById("rsCfMsg").textContent = "이미 수업이 있는 시간이에요 (" + (clash.name || "") + " " + clash.classStart + " ~ " + clash.classEnd + ").\n시간을 다시 정해 주세요."; return; }
+    db.collection("reservations").doc(id).update({ status: "확정", classDay: day, classDate: date, classStart: start, classEnd: end }).then(() => { rsCfClose(); showToast("수업 일정을 저장했어요."); }).catch(() => { document.getElementById("rsCfMsg").textContent = "저장하지 못했어요. 다시 시도해 주세요."; });
+  }
+  function rsBackTable() { rsSelId = ""; rsRender(); }
+  function rsMemo(id, field, v) { const o = {}; o[field] = String(v || "").trim(); db.collection("reservations").doc(id).update(o).then(() => showToast("저장했어요.")).catch(() => showToast("저장하지 못했어요. 다시 시도해 주세요.")); }
   function rsSetStatus(id, status) { db.collection("reservations").doc(id).update({ status: status }); }
   function rsSelect(id) { rsSelId = id; rsRender(); }
   function rsShow() {
     const box = document.getElementById("rsBox"); if (!box) return;
+    const ae = document.activeElement;
+    if (ae && ae.tagName === "TEXTAREA" && box.contains(ae) && box.dataset.sid === rsSelId) return; // 적는 중에는 화면을 다시 그리지 않는다
     const r = (adminAllReservations || []).find(x => x.id === rsSelId);
+    if (!r && rsKind === "apply" && rsTabNow === "ok") { rsTable(); return; }
     if (!r) { box.innerHTML = '<div class="stu-empty">왼쪽 목록에서 신청을 선택하면 신청서 내용이 여기에 나와요.</div>'; return; }
     const st = statusLabel(r.status), qid = escapeHtml(r.id).replace(/'/g, "&#39;");
     const dash = v => (v === undefined || v === null || String(v).trim() === "" || v === "-") ? "-" : v;
@@ -23104,7 +23222,10 @@
     const wide = (k, v) => (v === undefined || v === null || String(v).trim() === "") ? "" : '<div class="stu-kv rs-wide"><dt>' + escapeHtml(k) + "</dt><dd>" + escapeHtml(String(v)) + "</dd></div>";
     const stHtml = { html: '<b class="' + (st === "확정" ? "rs-st-ok" : "rs-st-wait") + '">' + st + "</b>" };
     let rows = "";
-    if (rsKind === "apply") rows += wide("신청 프로그램", rsTypes(r).join("\n"));
+    if (rsKind === "apply") {
+      const progs = rsTypes(r).map(t => { const m = String(t).match(/^(.*?)\s+(\d.*)$/); return '<div class="rs-prog"><span>' + escapeHtml(m ? m[1] : String(t)) + "</span><span>" + escapeHtml(m ? m[2] : "") + "</span></div>"; }).join("");
+      if (progs) rows += '<div class="stu-kv rs-wide"><dt>신청 프로그램</dt><dd>' + progs + "</dd></div>";
+    }
     rows += kv("학생 이름", r.name) + kv("생년월일", r.birth) + kv("학교", rsSchool(r)) + kv("학년", rsGrade(r)) + kv("학생 연락처", r.studentPhone || r.phone) + kv("학부모 연락처", r.parentPhone);
     if (rsKind === "inquiry") {
       rows += kv("연락받을 곳", r.contactTo) + kv("MBTI", r.mbti) + kv("알게 된 경로", r.source) + kv("예약 상태", stHtml);
@@ -23114,13 +23235,17 @@
       if (r.mockGrades && typeof r.mockGrades === "object") { const nm = { korean: "국어", math: "수학", english: "영어", tongsa: "통합사회", tonggwa: "통합과학" }; const p = Object.keys(nm).filter(k => r.mockGrades[k] !== undefined && String(r.mockGrades[k]).trim() !== "").map(k => nm[k] + " " + r.mockGrades[k]); if (p.length) rows += wide("모의고사", p.join(" · ")); }
     } else {
       rows += kv("연락 동의", r.noticeAgreed === true ? "동의함" : "-") + kv("예약 상태", stHtml);
+      if (st === "확정" && RS_DAYS.indexOf(r.classDay) >= 0) rows += wide("수업 일정", (rsClassKind(r) === "sp" && rsDateLab(r.classDate) ? rsDateLab(r.classDate) + " (" + r.classDay + ") " : r.classDay + "요일 ") + r.classStart + " ~ " + r.classEnd);
     }
     const bottom = rsKind === "apply"
-      ? '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="rsSetStatus(\'' + qid + "\',\'" + (st === "확정" ? "대기" : "확정") + "\')\">" + (st === "확정" ? "대기로 변경" : "확정하기") + '</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
+      ? (st === "확정"
+        ? '<div class="stu-actions stu-bottom"><button type="button" class="admin-status-btn" onclick="rsCfOpen(\'' + qid + '\')">일정 변경</button><button type="button" class="admin-status-btn" onclick="rsSetStatus(\'' + qid + '\',\'대기\')">대기로 변경</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
+        : '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="rsCfOpen(\'' + qid + '\')">확정하기</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>')
       : st === "확정"
       ? '<div class="stu-actions stu-bottom"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">일정 변경</button><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'확정\')">대기로 변경</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>'
       : '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="toggleReservationStatus(\'' + qid + '\',\'대기\')">상담 일정 확정하기</button><button type="button" class="admin-delete-btn" onclick="deleteReservation(\'' + qid + '\')">삭제하기</button></div>';
-    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span></h3>" + '<dl class="stu-dl rs-dl">' + rows + "</dl>" + (rsKind === "inquiry" ? '<div class="stu-note-wrap"><label>가장 고민되는 점</label><div class="stu-note-in" style="white-space:pre-wrap;overflow-y:auto;">' + escapeHtml(r.topic || "") + "</div></div>" : "") + bottom;
+    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.name || "-") + '</span><span class="fx-when">접수 ' + escapeHtml(fmtDate(r.createdAt)) + "</span>" + (rsKind === "apply" && st === "확정" ? '<button type="button" class="stu-edit-btn" onclick="rsBackTable()">일정표</button>' : "") + "</h3>" + '<dl class="stu-dl rs-dl">' + rows + "</dl>" + (rsKind === "apply" ? '<div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" placeholder="특이사항을 적어 두세요" onchange="rsMemo(\'' + qid + '\',\'note\',this.value)">' + escapeHtml(r.note || "") + '</textarea></div><div class="stu-note-wrap"><label>성적</label><textarea class="stu-note-in" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)" onchange="rsMemo(\'' + qid + '\',\'grades\',this.value)">' + escapeHtml(r.grades || "") + "</textarea></div>" : '<div class="stu-note-wrap"><label>가장 고민되는 점</label><div class="stu-note-in" style="white-space:pre-wrap;overflow-y:auto;">' + escapeHtml(r.topic || "") + "</div></div>") + bottom;
+    box.dataset.sid = rsSelId;
   }
   // ── 고정 스케줄 (학생별 확정 스케줄 · 변경 대기 · 누적 기록) ──
   let fxSid = "", fxQ = "", fxBranch = "", fxSortKey = "name", fxTabNow = "ok", fxEdit = false, fxDraft = null, fxData = { fixed: {}, reqs: [] }, fxSeq = 0;
