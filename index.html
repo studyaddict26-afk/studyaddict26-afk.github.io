@@ -7053,6 +7053,11 @@
   .sh-rb h3 { margin: 0 0 12px; text-align: center; font-size: 0.95rem; font-weight: 900; }
   .sh-cream { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); background: #F4F1EA; border-radius: 12px; padding: 10px 4px; }
   .sh-vl { background: #D9D4C7; }
+  .sh-per { grid-column: 1 / -1; padding: 0 18px; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .sh-pi { padding: 8px 0; border-bottom: 1px dashed #DDD8CB; text-align: center; } .sh-pi:last-child { border: 0; }
+  .sh-pi b { display: block; font-size: 0.85rem; font-weight: 900; color: #0D2155; } .sh-pi small { display: block; font-size: 0.72rem; color: #6A6F7A; margin: 2px 0 6px; font-weight: 600; }
+  .sh-st { display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 3px 12px; border-radius: 999px; }
+  .sh-st.ok { background: #E3EEE6; color: #2F6B45; } .sh-st.mk { background: #F6E7C8; color: #9A6212; } .sh-st.pd { background: #fff; color: #8a8f99; border: 1px dashed #C9CFDD; }
   .sh-col { padding: 0 10px; overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: #CFC9B8 transparent; }
   .sh-col h4 { margin: 0 0 6px; text-align: center; font-size: 0.74rem; font-weight: 900; color: #0D2155; position: sticky; top: 0; background: #F4F1EA; padding: 2px 0 6px; z-index: 1; }
   .sh-col p { margin: 0; display: flex; justify-content: space-between; font-size: 0.72rem; padding: 3px 2px; border-bottom: 1px dashed #DDD8CB; }
@@ -13869,6 +13874,7 @@
   window.addEventListener("resize", () => requestAnimationFrame(chHomePlace));
   document.addEventListener("click", () => requestAnimationFrame(chHomePlace)); // 페이지 안 탭 전환(수업 안내 · 칼럼 글 등)
   function go(view) {
+    if (view === "schedAdhoc") { showToast("준비 중입니다"); return; } // 돌발 스케줄은 잠시 막아 둔다 (화면·데이터는 그대로 두었다 — 이 줄만 지우면 다시 열린다)
     if (view === "examhub") view = exsimLastTab;
     if (view === "examSuneung" || view === "examNaeshin") exsimLastTab = view;
     const dm = /^consult-([123])$/.exec(view); // 학습 상담 · 수학 · 국어 독해력 클리닉은 독립 페이지가 아니라 "수업 비용 및 신청" 목차의 오른쪽에 열린다
@@ -22728,6 +22734,7 @@
   let pvSid = "", pvDay = "", pvSeq = 0, pvQ = "", pvBranch = "하이엔드관", pvSortKey = "name";
   window.pvSid = "";
   // ── 학습 관리 Home: 학생 명단(이번 주·누적 점수) · 선택 학생 그래프 · 오늘 미제출 4칸 ──
+  let shRz = [], shRzAt = 0;
   let shQ = "", shBranch = "", shSortKey = "name", shWeekF = "", shTotalF = "", shSid = "", shScores = null, shLoadedAt = 0;
   const shSeat = x => String(adkSeats[x.id] || "").replace(/^[A-Za-z]+-?/, "");
   function shScoreLists(sid) {
@@ -22748,6 +22755,17 @@
     }).catch(() => {});
     rdEnsure(getLocalDateKey(), 1);
     rzPubLoad();
+    if (Date.now() - shRzAt > 20000) { shRzAt = Date.now(); shRzLoad(); }
+  }
+  // 6일 분석지 칸: 최근 3주차(월~토)의 배포 현황 — 대상 학생 모두에게 분석지가 나갔으면 "배포 완료", 아니면 "제작 중"
+  function shAddDays(k, n) { const d = new Date(k + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function shRzLoad() {
+    const e0 = rzPubEnd(), ends = [e0, shAddDays(e0, -7), shAddDays(e0, -14)];
+    Promise.all(ends.map(end => adminAuthPost({ action: "teacher_score_list", periodEnd: end }).then(r => {
+      if (!r || !r.ok) return null;
+      const m = {}; Object.keys(r.hasReport || {}).forEach(k => { m[k] = true; }); Object.keys(r.status || {}).forEach(k => { m[k] = true; });
+      return { end: end, map: m };
+    }).catch(() => null))).then(list => { shRz = list.filter(Boolean); shBoxes(); });
   }
   function shDdClose() { document.querySelectorAll("#shDdBranch .stu-dd-menu, #shDdSort .stu-dd-menu, #shDdWeek .stu-dd-menu, #shDdTotal .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function shDdToggle(which) {
@@ -22798,21 +22816,32 @@
   function shBoxes() {
     const today = getLocalDateKey(), data = rdData(today), seatCmp = (a, b) => a[1].localeCompare(b[1], "ko", { numeric: true }) || a[0].localeCompare(b[0], "ko");
     const pend = st => st === "penalty" || st === "wait";
-    const fill = (k, pred) => {
+    const fill = (k, pred, W) => { W = W || ["미제출", "모두 제출"];
       const el = document.getElementById("shBox_" + k), cnt = document.getElementById("shCnt_" + k); if (!el) return;
       if (pred === null) { el.innerHTML = '<div class="sh-col" style="grid-column:1/-1"><p class="sh-ok">불러오는 중…</p></div>'; cnt.textContent = ""; return; }
       const by = { "하이엔드관": [], "N수관": [] };
       rdRegular().forEach(s => { if (pred(s) && by[s.branch]) by[s.branch].push([String(s.name || s.id), shSeat(s)]); });
       Object.keys(by).forEach(b => by[b].sort(seatCmp));
-      const col = (t, a) => '<div class="sh-col"><h4>' + t + "</h4>" + (a.length ? a.map(x => "<p>" + escapeHtml(x[0]) + "<span>" + escapeHtml(x[1] || "-") + "</span></p>").join("") : '<p class="sh-ok">모두 제출</p>') + "</div>";
+      const col = (t, a) => '<div class="sh-col"><h4>' + t + "</h4>" + (a.length ? a.map(x => "<p>" + escapeHtml(x[0]) + "<span>" + escapeHtml(x[1] || "-") + "</span></p>").join("") : '<p class="sh-ok">' + W[1] + "</p>") + "</div>";
       el.innerHTML = col("하이엔드관", by["하이엔드관"]) + '<div class="sh-vl"></div>' + col("N수관", by["N수관"]);
-      cnt.textContent = "미제출 " + (by["하이엔드관"].length + by["N수관"].length) + "명";
+      cnt.textContent = W[0] + " " + (by["하이엔드관"].length + by["N수관"].length) + "명";
     };
     const row = (s) => (data.rows || {})[s.id] || {};
     fill("plan", data ? s => pend(rdState(s, today, !!row(s).submitted)) : null);
     fill("vocab", data ? s => pend(rdState(s, today, false)) && !row(s).vocabTry : null);
     fill("diary", data ? s => pend(rdState(s, today, typeof row(s).diaryAt === "string")) : null);
-    fill("report", rzPub.map ? s => !(s.startDate && String(s.startDate) > rzPub.end) && !rzPub.map[s.id] : null);
+    const rEl = document.getElementById("shBox_report"), rCnt = document.getElementById("shCnt_report");
+    if (rEl) {
+      if (!shRz.length) { rEl.innerHTML = '<div class="sh-per"><p class="sh-ok">불러오는 중…</p></div>'; rCnt.textContent = ""; }
+      else {
+        rEl.innerHTML = '<div class="sh-per">' + shRz.map(p => {
+          const st = shAddDays(p.end, -5), d1 = new Date(st + "T00:00:00"), d2 = new Date(p.end + "T00:00:00");
+          const target = rdRegular().filter(x => !(x.startDate && String(x.startDate) > p.end)), done = target.length && target.every(x => p.map[x.id]);
+          return '<div class="sh-pi"><b>' + (d2.getMonth() + 1) + "월 " + getWeekOfMonth(d2.getFullYear(), d2.getMonth() + 1, d2.getDate()) + "주차</b><small>" + (d1.getMonth() === d2.getMonth() ? d1.getDate() : 1) + "일 ~ " + d2.getDate() + '일</small><span class="sh-st ' + (done ? "ok" : target.length ? "mk" : "pd") + '">' + (done ? "배포 완료" : target.length ? "제작 중" : "-") + "</span></div>";
+        }).join("") + "</div>";
+        rCnt.textContent = "최근 3주차";
+      }
+    }
   }
   function pvInit() {
     window.pvSid = pvSid;
