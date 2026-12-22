@@ -4268,6 +4268,14 @@
   .adkc-none, .adkc-empty { padding: 40px 20px; text-align: center; font-size: 0.84rem; color: #9A9EA6; }
   .adkc-chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #fff; }
   .adkc-chat > .adkc-empty { margin: auto; }
+  /* 목록은 흰색, 대화창은 연한 푸른 회색 — 두 영역이 한눈에 구분되게 */
+  .adkc-list { border-right: 1px solid #DCE2EE; }
+  .adkc-chat { background: #EEF2F9; }
+  .adkc-head { background: #E6ECF6; border-bottom-color: #DCE2EE; }
+  .adkc-item.on { background: #EEF1F8; }
+  .adkc-row.stu .adkc-b { background: #fff; }
+  .adkc-day { background: rgba(13,33,85,0.07); }
+  .adkc-bar { background: #fff; }
   .adkc-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 18px 22px; border-bottom: 1px solid #ECEDEF; }
   .adkc-back { display: none; border: none; background: none; color: #1A1A1A; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 6px 4px 0; }
   .adkc-hn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -25193,7 +25201,7 @@
     const row = (who, text, t) => '<div class="adkc-row ' + who + '"><span class="adkc-t">' + adkClock(t) + '</span><div class="adkc-b">' + text + '</div></div>';
     const msgsEl = document.getElementById("adkChMsgs");
     const atBottom = first || msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
-    msgsEl.innerHTML = '<div class="adkc-day">' + adkTime(x.created_at) + ' 요청</div>' +
+    msgsEl.innerHTML = '<div class="adkc-day">' + adkTime(x.created_at).split(" ")[0] + '</div>' +
       row("stu", '<span class="adkc-kind k-' + escapeHtml(x.kind) + '">' + escapeHtml(DESK_KIND_LABEL[x.kind] || "요청") + '</span>' + (x.text ? " · " + escapeHtml(x.text) : ""), x.created_at) +
       (x.msgs || []).map(g => row(g.sender === "admin" ? "me" : "stu", escapeHtml(g.text), g.created_at)).join("");
     if (atBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
