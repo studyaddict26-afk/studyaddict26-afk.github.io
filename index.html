@@ -7281,6 +7281,10 @@
   .stu-lbox { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: visible; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
   .stu-tabs { height: 28px; box-sizing: border-box; margin-bottom: 8px; }
   .stu-right .stu-tabs button { padding: 0 14px; font-size: 0.72rem; line-height: 1; height: 28px; }
+  #pvBrSeg, #vqBrSeg, #dvBrSeg, #rzBrSeg { margin-bottom: 10px; }
+  .seg-merge { display: flex; flex-direction: column; gap: 2px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 8px; flex: none; }
+  .seg-merge .stu-seg { background: none; margin: 0; padding: 0; }
+  .seg-merge .stu-seg + .stu-seg { border-top: 1px solid #DDD9CF; padding-top: 2px; height: 30px; }
   .stu-seg { display: flex; gap: 4px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 8px; flex: none; height: 28px; box-sizing: border-box; }
   .stu-seg button { flex: 1; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: var(--ink-soft); background: none; border: none; border-radius: 8px; padding: 0; cursor: pointer; }
   .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
@@ -12765,8 +12769,9 @@
           </div>
           <div class="stu-wrap">
             <section class="stu-left">
+              <div class="stu-seg" id="vqBrSeg"><button type="button" data-br="하이엔드관" onclick="vqBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="vqBrTab('N수관')">N수관</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="vqSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="vqQ=this.value;vqRender()"><div class="stu-dd" id="vqDdBranch"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdSort"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('vq')"><span>응시 현황</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="vqSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="vqQ=this.value;vqRender()"><div class="stu-dd" id="vqDdSort"><button type="button" class="stu-dd-btn" onclick="vqDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="vqDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('vq')"><span>응시 현황</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>응시 현황</span></div>
               <div class="stu-list" id="vqList"></div>
               </div>
@@ -12799,8 +12804,9 @@
           </div>
           <div class="stu-wrap">
             <section class="stu-left">
+              <div class="stu-seg" id="dvBrSeg"><button type="button" data-br="하이엔드관" onclick="dvBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="dvBrTab('N수관')">N수관</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdBranch"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('dv')"><span>제출 현황</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="dvSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="dvQ=this.value;dvRender()"><div class="stu-dd" id="dvDdSort"><button type="button" class="stu-dd-btn" onclick="dvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="dvDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('dv')"><span>제출 현황</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>제출 현황</span></div>
               <div class="stu-list" id="dvList"></div>
               </div>
@@ -12878,8 +12884,9 @@
           <div class="stu-wrap">
             <section class="stu-left" style="position:relative;">
               <div class="pc-pop" id="pcPop" hidden></div>
+              <div class="stu-seg" id="pvBrSeg"><button type="button" data-br="하이엔드관" onclick="pvBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="pvBrTab('N수관')">N수관</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdBranch"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('pv')"><span>제출 상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="psDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('ps')"><span>점수 입력</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="pvSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="pvQ=this.value;pvRender()"><div class="stu-dd" id="pvDdSort"><button type="button" class="stu-dd-btn" onclick="pvDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="pvDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('pv')"><span>제출 상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="psDdStat"><button type="button" class="stu-dd-btn" onclick="lsDdToggle('ps')"><span>점수 입력</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>학교</span><span>학년</span><span>제출 현황</span><span>점수 입력</span></div>
               <div class="stu-list" id="pvList"></div>
               </div>
@@ -12979,9 +12986,9 @@
           <div class="stu-wrap">
             <section class="stu-left" style="position:relative;">
               <div class="fx-pop" id="fxPop" hidden></div>
-              <div class="stu-seg"><button type="button" id="fxSegOk" onclick="fxTab('ok')">확정 스케줄</button><button type="button" id="fxSegPend" onclick="fxTab('pend')">변경 대기 <span class="stu-badge" id="fxPendCount" style="display:none;"></span></button><button type="button" id="fxSegLog" onclick="fxTab('log')">누적 기록</button></div>
+              <div class="seg-merge"><div class="stu-seg" id="fxBrSeg"><button type="button" data-br="하이엔드관" onclick="fxBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="fxBrTab('N수관')">N수관</button></div><div class="stu-seg"><button type="button" id="fxSegOk" onclick="fxTab('ok')">확정 스케줄</button><button type="button" id="fxSegPend" onclick="fxTab('pend')">변경 대기 <span class="stu-badge" id="fxPendCount" style="display:none;"></span></button><button type="button" id="fxSegLog" onclick="fxTab('log')">누적 기록</button></div></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="fxSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="fxQ=this.value;fxRender()"><div class="stu-dd" id="fxDdBranch"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="fxDdSort"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="fxSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="fxQ=this.value;fxRender()"><div class="stu-dd" id="fxDdSort"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
               <div class="stu-list" id="fxList"></div>
               </div>
@@ -13227,8 +13234,9 @@
           </div>
           <div class="stu-wrap">
             <section class="stu-left">
+              <div class="stu-seg" id="rzBrSeg"><button type="button" data-br="하이엔드관" onclick="rzBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="rzBrTab('N수관')">N수관</button></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="rzSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="rzQ=this.value;rzRender()"><div class="stu-dd" id="rzDdBranch"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="rzDdSort"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="rzSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="rzQ=this.value;rzRender()"><div class="stu-dd" id="rzDdSort"><button type="button" class="stu-dd-btn" onclick="rzDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span><span>배포 현황</span></div>
               <div class="stu-list" id="rzList"></div>
               </div>
@@ -22717,7 +22725,7 @@
   function stuSetTab(t) { stuEdit = false; stuTab = t; if (t !== "cum") stuStatusF = ""; stuDdClose(); stuSel = ""; stuMode = "detail"; renderStudents(); }
   // 안내문 PDF — 포스터를 A4 한 장으로 인쇄한다. 인쇄 창에서 '대상'을 'PDF로 저장'으로 고르면 PDF로 받을 수 있다
   // ── 플래너 (학생 플래너 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 플래너 ──
-  let pvSid = "", pvDay = "", pvSeq = 0, pvQ = "", pvBranch = "", pvSortKey = "name";
+  let pvSid = "", pvDay = "", pvSeq = 0, pvQ = "", pvBranch = "하이엔드관", pvSortKey = "name";
   window.pvSid = "";
   // ── 학습 관리 Home: 학생 명단(이번 주·누적 점수) · 선택 학생 그래프 · 오늘 미제출 4칸 ──
   let shQ = "", shBranch = "", shSortKey = "name", shWeekF = "", shTotalF = "", shSid = "", shScores = null, shLoadedAt = 0;
@@ -22811,6 +22819,7 @@
     if (!pvDay) pvDay = getLocalDateKey();
     pvRender(); pvLoad();
   }
+  function pvBrTab(b) { pvBranch = b; pvRender(); }
   function pvDdClose() { document.querySelectorAll("#pvDdBranch .stu-dd-menu, #pvDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function pvDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "pvDdBranch" : "pvDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -22833,8 +22842,7 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelector("#pvDdBranch .stu-dd-btn span").textContent = pvBranch ? pvBranch : "학습관";
-    document.querySelector("#pvDdBranch .stu-dd-btn").classList.toggle("on", !!pvBranch);
+    document.querySelectorAll("#pvBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === pvBranch));
     document.querySelector("#pvDdSort .stu-dd-btn span").textContent = pvSortKey === "name" ? "정렬 기준" : sortLabel[pvSortKey];
     document.querySelector("#pvDdSort .stu-dd-btn").classList.toggle("on", pvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
@@ -22989,13 +22997,14 @@
     }).catch(() => { if (seq === pvSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
   }
   // ── 공부일기 (학생 공부일기 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
-  let dvSid = "", dvDay = "", dvSeq = 0, dvQ = "", dvBranch = "", dvSortKey = "name";
+  let dvSid = "", dvDay = "", dvSeq = 0, dvQ = "", dvBranch = "하이엔드관", dvSortKey = "name";
   window.dvSid = "";
   function dvInit() {
     window.dvSid = dvSid;
     if (!dvDay) dvDay = getLocalDateKey();
     dvRender(); dvLoad();
   }
+  function dvBrTab(b) { dvBranch = b; dvRender(); }
   function dvDdClose() { document.querySelectorAll("#dvDdBranch .stu-dd-menu, #dvDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function dvDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "dvDdBranch" : "dvDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -23018,9 +23027,8 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelector("#dvDdBranch .stu-dd-btn span").textContent = dvBranch ? dvBranch : "학습관";
+    document.querySelectorAll("#dvBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === dvBranch));
     document.querySelector("#dvDdSort .stu-dd-btn span").textContent = dvSortKey === "name" ? "정렬 기준" : sortLabel[dvSortKey];
-    document.querySelector("#dvDdBranch .stu-dd-btn").classList.toggle("on", !!dvBranch);
     document.querySelector("#dvDdSort .stu-dd-btn").classList.toggle("on", dvSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === dvSid ? " on" : "") + '" onclick="dvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
@@ -23034,13 +23042,14 @@
     dvDay = next; dvLoad();
   }
   // ── 어휘력 test (학생 응시 기록 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
-  let vqSid = "", vqDay = "", vqSeq = 0, vqQ = "", vqBranch = "", vqSortKey = "name";
+  let vqSid = "", vqDay = "", vqSeq = 0, vqQ = "", vqBranch = "하이엔드관", vqSortKey = "name";
   window.vqSid = "";
   function vqInit() {
     
     if (!vqDay) vqDay = getLocalDateKey();
     vqRender(); vqLoad();
   }
+  function vqBrTab(b) { vqBranch = b; vqRender(); }
   function vqDdClose() { document.querySelectorAll("#vqDdBranch .stu-dd-menu, #vqDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function vqDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "vqDdBranch" : "vqDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -23063,9 +23072,8 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelector("#vqDdBranch .stu-dd-btn span").textContent = vqBranch ? vqBranch : "학습관";
+    document.querySelectorAll("#vqBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === vqBranch));
     document.querySelector("#vqDdSort .stu-dd-btn span").textContent = vqSortKey === "name" ? "정렬 기준" : sortLabel[vqSortKey];
-    document.querySelector("#vqDdBranch .stu-dd-btn").classList.toggle("on", !!vqBranch);
     document.querySelector("#vqDdSort .stu-dd-btn").classList.toggle("on", vqSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === vqSid ? " on" : "") + '" onclick="vqSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
@@ -23132,9 +23140,10 @@
     }).catch(() => { if (seq === dvSeq) body.innerHTML = '<div class="recv-empty">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'; });
   }
   // ── 공부일기 (학생 공부일기 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 일기 · 자기평가(읽기만) ──
-  let rzSid = "", rzDay = "", rzSeq = 0, rzQ = "", rzBranch = "", rzSortKey = "name";
+  let rzSid = "", rzDay = "", rzSeq = 0, rzQ = "", rzBranch = "하이엔드관", rzSortKey = "name";
   window.rzSid = "";
   function rzInit() { window.rzSid = rzSid; rzRender(); rzLoad(); rzPubLoad(); }
+  function rzBrTab(b) { rzBranch = b; rzRender(); }
   function rzDdClose() { document.querySelectorAll("#rzDdBranch .stu-dd-menu, #rzDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function rzDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "rzDdBranch" : "rzDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -23157,9 +23166,8 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelector("#rzDdBranch .stu-dd-btn span").textContent = rzBranch ? rzBranch : "학습관";
+    document.querySelectorAll("#rzBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === rzBranch));
     document.querySelector("#rzDdSort .stu-dd-btn span").textContent = rzSortKey === "name" ? "정렬 기준" : sortLabel[rzSortKey];
-    document.querySelector("#rzDdBranch .stu-dd-btn").classList.toggle("on", !!rzBranch);
     document.querySelector("#rzDdSort .stu-dd-btn").classList.toggle("on", rzSortKey !== "name");
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === rzSid ? " on" : "") + '" onclick="rzSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
@@ -23438,7 +23446,7 @@
     box.dataset.sid = rsSelId;
   }
   // ── 고정 스케줄 (학생별 확정 스케줄 · 변경 대기 · 누적 기록) ──
-  let fxSid = "", fxQ = "", fxBranch = "", fxSortKey = "name", fxTabNow = "ok", fxEdit = false, fxDraft = null, fxData = { fixed: {}, reqs: [] }, fxSeq = 0;
+  let fxSid = "", fxQ = "", fxBranch = "하이엔드관", fxSortKey = "name", fxTabNow = "ok", fxEdit = false, fxDraft = null, fxData = { fixed: {}, reqs: [] }, fxSeq = 0;
   function fxInit() { fxLoad(); fxRender(); }
   function fxLoad() {
     const seq = ++fxSeq;
@@ -23449,6 +23457,7 @@
     }).catch(() => {});
   }
   function fxTab(t) { fxTabNow = t; fxSid = ""; fxEdit = false; fxEditCancel(); fxRender(); }
+  function fxBrTab(b) { fxBranch = b; fxRender(); }
   function fxDdClose() { document.querySelectorAll("#fxDdBranch .stu-dd-menu, #fxDdSort .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function fxDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "fxDdBranch" : "fxDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -23474,9 +23483,8 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelector("#fxDdBranch .stu-dd-btn span").textContent = fxBranch ? fxBranch : "학습관";
+    document.querySelectorAll("#fxBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === fxBranch));
     document.querySelector("#fxDdSort .stu-dd-btn span").textContent = fxSortKey === "name" ? "정렬 기준" : sortLabel[fxSortKey];
-    document.querySelector("#fxDdBranch .stu-dd-btn").classList.toggle("on", !!fxBranch);
     document.querySelector("#fxDdSort .stu-dd-btn").classList.toggle("on", fxSortKey !== "name");
     [["fxSegOk", "ok"], ["fxSegPend", "pend"], ["fxSegLog", "log"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", fxTabNow === x[1]));
     const bd = document.getElementById("fxPendCount"); if (bd) { bd.textContent = pend.size; bd.style.display = pend.size ? "inline-block" : "none"; }
