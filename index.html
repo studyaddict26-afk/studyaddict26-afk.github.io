@@ -7228,6 +7228,10 @@
   #adminDashboard .admin-sidebar { padding-top: clamp(14px, 4.5vh, 56px); padding-bottom: clamp(10px, 2vh, 22px); }
   #adminDashboard .admin-sidebar-top { padding-bottom: clamp(8px, 1.6vh, 20px); margin-bottom: clamp(8px, 1.4vh, 16px); }
   #adminDashboard .admin-nav { gap: clamp(1px, 0.3vh, 4px); }
+  /* 세 덩어리 위 · 사이 · 아래 여백을 똑같이 — 남는 높이를 네 칸으로 균등 분배 */
+  #adminDashboard .admin-nav-group { margin-top: auto !important; }
+  #adminDashboard .admin-nav::after { content: ""; margin-top: auto; }
+  #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] { flex: none; margin-bottom: 0 !important; }
   #adminDashboard .admin-nav-group { gap: clamp(1px, 0.3vh, 4px); margin-top: clamp(8px, 2.2vh, 24px); }
   #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"] { margin-bottom: clamp(0px, 0.8vh, 8px); }
   #adminDashboard .admin-nav-item.admin-nav-group-title { padding: clamp(5px, 0.9vh, 8px) 26px; font-size: 0.82rem; margin-bottom: 2px; }
