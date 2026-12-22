@@ -16849,12 +16849,18 @@
   // 홈을 보고 있는 동안: 처리가 안 끝난 요청이 있으면 5초마다, 모두 끝났으면 30초마다 새 답장 · 읽음을 읽는다
   function hdkStartPoll() {
     if (hdkPollTimer) return;
-    let tick = 0;
+    let tick = 0, key = "", busy = false;
     hdkPollTimer = setInterval(() => {
-      if (document.hidden || currentView !== "home" || !hdkDeskItems.length) return;
+      if (document.hidden || currentView !== "home" || !hdkDeskItems.length || busy) return;
       tick++;
-      if (hdkDeskItems.some(m => m.status !== "done") || tick % 6 === 0) hdkDeskLoad();
-    }, 5000);
+      // 30초마다는 무조건 새로 받아 두고(놓친 것 보정), 그 사이엔 1초마다 번호만 확인해서 바뀔 때만 받는다
+      if (tick % 30 === 0) { hdkDeskLoad(); return; }
+      busy = true;
+      planApi({ action: "desk_ping" }).then(d => {
+        if (!d || !d.ok) { hdkDeskLoad(); return; }
+        if (d.key !== key) { key = d.key; hdkDeskLoad(); }
+      }).catch(() => {}).then(() => { busy = false; });
+    }, 1000);
   }
   function hdkStopPoll() { if (hdkPollTimer) { clearInterval(hdkPollTimer); hdkPollTimer = null; } }
 
@@ -24838,9 +24844,19 @@
   }
   function adkBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n > 99 ? "99+" : String(n); }
   // 관리자 화면이 열려 있는 동안 20초마다: 데스크 요청 · 승인 대기 수를 새로 읽고, 새 요청이면 소리
-  function adkTick() {
-    if (typeof syncSignupProfiles === "function") syncSignupProfiles();
-    if (typeof rdEnsure === "function") { rdEnsure(getLocalDateKey(), 55000); rdBadges(); }
+  // 1초마다 "새 글이 생겼나?"만 가볍게 물어보고, 번호가 바뀌었을 때만 전체 목록을 새로 받는다
+  let adkPingKey = "", adkPingBusy = false;
+  function adkPingChat() {
+    if (adkPingBusy) return; adkPingBusy = true;
+    adminAuthPost({ action: "admin_desk_ping" }).then(r => {
+      if (!r || !r.ok) { adkPollChat(); return; }
+      const k = r.msg + ":" + r.req;
+      if (k !== adkPingKey) { adkPingKey = k; adkPollChat(); }
+    }).catch(() => {}).then(() => { adkPingBusy = false; });
+  }
+  let adkChatBusy = false;
+  function adkPollChat() {
+    if (adkChatBusy) return; adkChatBusy = true;
     adminAuthPost({ action: "admin_desk_list" }).then(r => {
       if (!r || !r.ok) return;
       adkReqItems = r.items || [];
@@ -24852,16 +24868,22 @@
       adkSeenIds = ids;
       adkBadge("adkReqBadge", adkReqItems.filter(x => adkUnread(x) > 0).length);
       if (adkPanel === "deskReq") adkRenderReq();
-    }).catch(() => {});
+    }).catch(() => {}).then(() => { adkChatBusy = false; });
+  }
+  function adkTick() {
+    if (typeof syncSignupProfiles === "function") syncSignupProfiles();
+    if (typeof rdEnsure === "function") { rdEnsure(getLocalDateKey(), 55000); rdBadges(); }
+    adkPollChat();
     adminAuthPost({ action: "admin_desk_sched_list", status: "pending" }).then(r => {
       if (!r || !r.ok) return;
       adkSchedBadges(r.items || []);
       if (adkPanel === "deskSched" && adkSchedMode === "pending") { adkSchedItems = r.items || []; adkRenderSched(); }
     }).catch(() => {});
   }
-  function adkStart() { if (adkTimer) return; adkTick(); adkTimer = setInterval(() => { if (!document.hidden) adkTick(); }, 20000); }
+  function adkStart() { if (adkTimer) return; adkTick(); adkTimer = setInterval(() => { if (!document.hidden) adkTick(); }, 20000); let n = 0; adkChatTimer = setInterval(() => { n++; if (document.hidden ? n % 10 === 0 : true) adkPingChat(); }, 1000); }
+  let adkChatTimer = null;
   let adkMsgCnt = null;
-  function adkStop() { if (adkTimer) { clearInterval(adkTimer); adkTimer = null; } adkSeenIds = null; adkMsgCnt = null; }
+  function adkStop() { if (adkTimer) { clearInterval(adkTimer); adkTimer = null; } if (adkChatTimer) { clearInterval(adkChatTimer); adkChatTimer = null; } adkSeenIds = null; adkMsgCnt = null; }
 
   function adkLoadReq() { adkLoadSeats(); document.getElementById("adkReqList").innerHTML = '<div class="admin-empty" style="display:block">불러오는 중…</div>'; adkTick(); }
   // ── 데스크 요청: 카톡 같은 채팅 화면(왼쪽 대화 목록 · 오른쪽 대화창, AI 없음) ──
