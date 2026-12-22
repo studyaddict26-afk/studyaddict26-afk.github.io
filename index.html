@@ -7025,6 +7025,40 @@
   }
   .admin-nav-group-items { border-left: 2px solid rgba(255,255,255,0.3); }
   .admin-nav-group-items .admin-nav-item { font-size: 0.82rem; padding: 9px 10px; }
+  .sh-wrap { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 18px; height: calc(100vh - 150px); min-height: 420px; margin-top: 18px; }
+  .sh-left { display: flex; flex-direction: column; gap: 30px; min-height: 0; }
+  .sh-listbox { flex: 1.7; min-height: 0; }
+  .sh-listbox .stu-tools { padding: 8px 12px; gap: 6px; }
+  .sh-listbox .stu-tools input { min-width: 0; }
+  .sh-listbox .stu-dd-btn { padding: 8px 8px; gap: 4px; }
+  #shDdBranch .stu-dd-btn { width: 82px; } #shDdSort .stu-dd-btn { width: 80px; } #shDdWeek .stu-dd-btn, #shDdTotal .stu-dd-btn { width: 86px; }
+  #shDdWeek .stu-dd-btn.on, #shDdTotal .stu-dd-btn.on { background: #0D2155; color: #fff; border-color: #0D2155; } #shDdWeek .stu-dd-btn.on i, #shDdTotal .stu-dd-btn.on i { color: #fff; }
+  #adminPanelStudyHome .sh-head, #shList .stu-row { grid-template-columns: 0.95fr 1.1fr 0.7fr 1.25fr 0.5fr 0.65fr 0.65fr; padding-left: 10px; padding-right: 10px; text-align: center; }
+  #shList .stu-row span, .sh-head span { text-align: center; }
+  #shList .stu-row { font-size: 0.74rem; } #shList .stu-row.on { background: #EEF1F8; }
+  .sh-chart { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 6px; }
+  .sh-none { margin: auto; color: var(--ink-soft); font-size: 0.84rem; }
+  .sh-jh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+  .sh-jt { display: flex; align-items: center; gap: 10px; }
+  .sh-ring { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1F6BFF; box-shadow: 0 0 10px rgba(31,107,255,.45), inset 0 0 8px rgba(31,107,255,.3); position: relative; flex: none; }
+  .sh-ring:after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #1F6BFF; opacity: .55; }
+  .sh-jt em, .sh-jn em { display: block; font-style: normal; font-size: 8.5px; letter-spacing: .18em; color: #6A7BA8; font-weight: 700; }
+  .sh-jt b { font-size: 0.9rem; font-weight: 900; color: #0D2155; }
+  .sh-jn { display: flex; gap: 22px; } .sh-jn div { text-align: right; }
+  .sh-jn b { font-size: 1.6rem; font-weight: 300; color: #1F6BFF; text-shadow: 0 0 12px rgba(31,107,255,.4); line-height: 1.1; }
+  .sh-chart svg { flex: 1; min-height: 0; width: 100%; }
+  .sh-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; min-height: 0; padding: 22px 26px; }
+  .sh-rb { display: flex; flex-direction: column; min-height: 0; padding: 16px 16px 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+  .sh-rb:hover { border-color: #C9CFDD; }
+  .sh-rb h3 { margin: 0 0 12px; text-align: center; font-size: 0.95rem; font-weight: 900; }
+  .sh-cream { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); background: #F4F1EA; border-radius: 12px; padding: 10px 4px; }
+  .sh-vl { background: #D9D4C7; }
+  .sh-col { padding: 0 10px; overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: #CFC9B8 transparent; }
+  .sh-col h4 { margin: 0 0 6px; text-align: center; font-size: 0.74rem; font-weight: 900; color: #0D2155; position: sticky; top: 0; background: #F4F1EA; padding: 2px 0 6px; z-index: 1; }
+  .sh-col p { margin: 0; display: flex; justify-content: space-between; font-size: 0.72rem; padding: 3px 2px; border-bottom: 1px dashed #DDD8CB; }
+  .sh-col p span { color: #6A6F7A; } .sh-col .sh-ok { color: #9aa0ab; justify-content: center; border: 0; padding-top: 10px; }
+  .sh-cnt { text-align: center; font-size: 0.7rem; color: #6A6F7A; margin-top: 8px; font-weight: 700; }
+  @media (max-width: 1100px) { .sh-wrap { grid-template-columns: 1fr; height: auto; } }
   .sec-home-wrap { padding: 80px 20px; text-align: center; color: #6A6F7A; font-size: 0.9rem; }
   .sec-home-wrap h2 { margin: 0 0 14px; font-size: 1.25rem; font-weight: 900; color: #17181A; }
   .admin-sidebar-bottom { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); }
@@ -12619,6 +12653,20 @@
       </aside>
 
       <main class="admin-main">
+        <div class="admin-panel" id="adminPanelStudyHome" style="display:none;">
+          <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>학습 관리 Home</h2></div></div>
+          <div class="sh-wrap">
+            <section class="sh-left">
+              <div class="stu-lbox sh-listbox">
+                <div class="stu-tools"><input type="search" id="shSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="shQ=this.value;shRender()"><div class="stu-dd" id="shDdBranch"><button type="button" class="stu-dd-btn" onclick="shDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdSort"><button type="button" class="stu-dd-btn" onclick="shDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdWeek"><button type="button" class="stu-dd-btn" onclick="shDdToggle('week')"><span>이번 주 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdTotal"><button type="button" class="stu-dd-btn" onclick="shDdToggle('total')"><span>누적 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+                <div class="stu-list-head sh-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>학교</span><span>학년</span><span>이번 주</span><span>누적</span></div>
+                <div class="stu-list" id="shList"></div>
+              </div>
+              <div class="sh-chart" id="shChart"></div>
+            </section>
+            <section class="sh-right"><div class="sh-rb" onclick="showAdminPanel('planner')"><h3>플래너 확인하기 ›</h3><div class="sh-cream" id="shBox_plan"></div><div class="sh-cnt" id="shCnt_plan"></div></div><div class="sh-rb" onclick="showAdminPanel('vocab')"><h3>어휘력 test 확인하기 ›</h3><div class="sh-cream" id="shBox_vocab"></div><div class="sh-cnt" id="shCnt_vocab"></div></div><div class="sh-rb" onclick="showAdminPanel('diary')"><h3>공부일기 확인하기 ›</h3><div class="sh-cream" id="shBox_diary"></div><div class="sh-cnt" id="shCnt_diary"></div></div><div class="sh-rb" onclick="showAdminPanel('tscore')"><h3>6일 분석지 확인하기 ›</h3><div class="sh-cream" id="shBox_report"></div><div class="sh-cnt" id="shCnt_report"></div></div></section>
+          </div>
+        </div>
         <div class="admin-panel" id="adminPanelSecHome" style="display:none"><div class="sec-home-wrap"><h2 id="secHomeTitle">홈</h2><p>준비 중입니다.</p></div></div>
         <div class="admin-panel" id="adminPanelHome">
           <!-- 학생 OT 기간 임시 홈: 옛 홈(오늘 할 일 · 사용 방법 · 전달 사항)은 아래 숨김 칸에 그대로 두었다. 관리자 페이지를 다시 열 때 hidden만 지우면 돌아온다. -->
@@ -22525,6 +22573,7 @@
         if (adkPanel === "plannerScore") apcRefresh();
         if (adkPanel === "records") arcRender();
         if (adkPanel === "sboard") sbdRender();
+        if (adkPanel === "homeStudy" && typeof shRender === "function") shRender();
         ahmRender();
         syncPublicStudentCount();
         syncSignupProfiles();
@@ -22666,6 +22715,93 @@
   // ── 플래너 (학생 플래너 누적 보기): 왼쪽 등록 학생 명단 · 오른쪽 학생 화면 그대로의 하루치 플래너 ──
   let pvSid = "", pvDay = "", pvSeq = 0, pvQ = "", pvBranch = "", pvSortKey = "name";
   window.pvSid = "";
+  // ── 학습 관리 Home: 학생 명단(이번 주·누적 점수) · 선택 학생 그래프 · 오늘 미제출 4칸 ──
+  let shQ = "", shBranch = "", shSortKey = "name", shWeekF = "", shTotalF = "", shSid = "", shScores = null, shLoadedAt = 0;
+  const shSeat = x => String(adkSeats[x.id] || "").replace(/^[A-Za-z]+-?/, "");
+  function shScoreLists(sid) {
+    const m = (shScores || {})[sid] || {}, today = getLocalDateKey(), st = (adminAllStudents || []).find(x => x.id === sid), sk = st ? admStartKey(st) : "";
+    const ok = k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k <= today && (!sk || k >= sk);
+    const week = getMonToSatDates(today).filter(ok).map(k => typeof m[k] === "number" ? m[k] : null);
+    const wv = week.filter(v => v !== null), all = Object.keys(m).filter(k => ok(k) && new Date(k + "T00:00:00").getDay() !== 0).map(k => m[k]);
+    return { week: week, weekAvg: wv.length ? wv.reduce((a, b) => a + b, 0) / wv.length : null, allAvg: all.length ? all.reduce((a, b) => a + b, 0) / all.length : null };
+  }
+  function shInit() {
+    shRender();
+    if (Date.now() - shLoadedAt < 20000 && shScores) return;
+    shLoadedAt = Date.now();
+    adminAuthPost({ action: "admin_desk_scores" }).then(r => {
+      if (!r || !r.ok) return;
+      const m = {}; (r.rows || []).forEach(x => { (m[x[0]] = m[x[0]] || {})[x[1]] = x[2]; });
+      shScores = m; shRender();
+    }).catch(() => {});
+    rdEnsure(getLocalDateKey(), 1);
+    rzPubLoad();
+  }
+  function shDdClose() { document.querySelectorAll("#shDdBranch .stu-dd-menu, #shDdSort .stu-dd-menu, #shDdWeek .stu-dd-menu, #shDdTotal .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function shDdToggle(which) {
+    const id = { branch: "shDdBranch", sort: "shDdSort", week: "shDdWeek", total: "shDdTotal" }[which], m = document.getElementById(id).querySelector(".stu-dd-menu"), open = m.hidden;
+    shDdClose(); stuDdClose();
+    if (!open) return;
+    const opts = { branch: [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], sort: [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]], week: [["", "전체"], ["hi", "96점 이상"], ["lo", "95점 이하"]], total: [["", "전체"], ["hi", "96점 이상"], ["lo", "95점 이하"]] }[which];
+    const cur = { branch: shBranch, sort: shSortKey, week: shWeekF, total: shTotalF }[which];
+    m.innerHTML = opts.map(o => '<button type="button" class="' + (cur === o[0] ? "on" : "") + '" onclick="shPick(\'' + which + "\',\'" + o[0] + "\')\">" + o[1] + "</button>").join("");
+    m.hidden = false;
+  }
+  function shPick(which, v) { if (which === "branch") shBranch = v; else if (which === "sort") shSortKey = v; else if (which === "week") shWeekF = v; else shTotalF = v; shDdClose(); shRender(); }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#shDdBranch, #shDdSort, #shDdWeek, #shDdTotal")) shDdClose(); });
+  function shSelect(id) { shSid = id; shRender(); }
+  const shFmt = v => v === null || v === undefined ? "-" : v.toFixed(1);
+  function shRender() {
+    const listEl = document.getElementById("shList"); if (!listEl) return;
+    const nm = x => String(x.name || x.id), kq = shQ.trim().toLowerCase();
+    const pass = (v, f) => !f || (v !== null && (f === "hi" ? v >= 96 : v < 96));
+    const rows = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!shBranch || x.branch === shBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().includes(kq))).map(x => ({ x: x, sc: shScoreLists(x.id) })).filter(o => pass(o.sc.weekAvg, shWeekF) && pass(o.sc.allAvg, shTotalF));
+    rows.sort((a, b) => {
+      const A = a.x, B = b.x, c = shSortKey === "seat" ? (shSeat(A) ? 0 : 1) - (shSeat(B) ? 0 : 1) || shSeat(A).localeCompare(shSeat(B), "ko", { numeric: true }) : shSortKey === "school" ? String(A.school || "").localeCompare(String(B.school || ""), "ko") : shSortKey === "grade" ? String(A.grade || "").localeCompare(String(B.grade || ""), "ko", { numeric: true }) : 0;
+      return c || nm(A).localeCompare(nm(B), "ko");
+    });
+    const lab = { name: "정렬 기준", school: "학교", grade: "학년", seat: "좌석번호" };
+    const setDd = (id, text, on) => { const b = document.querySelector("#" + id + " .stu-dd-btn"); b.querySelector("span").textContent = text; b.classList.toggle("on", on); };
+    setDd("shDdBranch", shBranch || "학습관", !!shBranch); setDd("shDdSort", lab[shSortKey], shSortKey !== "name");
+    setDd("shDdWeek", shWeekF ? (shWeekF === "hi" ? "96점 이상" : "95점 이하") : "이번 주 점수", !!shWeekF); setDd("shDdTotal", shTotalF ? (shTotalF === "hi" ? "96점 이상" : "95점 이하") : "누적 점수", !!shTotalF);
+    listEl.innerHTML = rows.length ? rows.map(o => { const x = o.x;
+      return '<button type="button" class="stu-row' + (x.id === shSid ? " on" : "") + '" onclick="shSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')"><span>' + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(shSeat(x) || "-") + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + shFmt(o.sc.weekAvg) + "</span><span>" + shFmt(o.sc.allAvg) + "</span></button>"; }).join("")
+      : '<div class="stu-empty">' + (kq || shBranch || shWeekF || shTotalF ? "조건에 맞는 학생이 없어요." : "등록된 학생이 없어요.") + "</div>";
+    shChartRender(); shBoxes();
+  }
+  function shChartRender() {
+    const el = document.getElementById("shChart"); if (!el) return;
+    const st = (adminAllStudents || []).find(x => x.id === shSid);
+    if (!st) { el.innerHTML = '<div class="sh-none">왼쪽 명단에서 학생을 선택하면 이번 주 점수가 나와요.</div>'; return; }
+    const sc = shScoreLists(shSid), today = getLocalDateKey(), dates = getMonToSatDates(today), m = (shScores || {})[shSid] || {}, sk = admStartKey(st);
+    const pts = dates.map((d, i) => { const v = d <= today && (!sk || d >= sk) && typeof m[d] === "number" ? m[d] : null; return { x: 40 + i * 72, v: v, d: HWO_DAY_LABELS[i] }; });
+    const Y = v => 118 - Math.min(Math.max(v, 0), 100) / 100 * 96, got = pts.filter(p => p.v !== null);
+    const poly = got.map(p => p.x + "," + Y(p.v)).join(" ");
+    const area = got.length > 1 ? '<path d="M' + got[0].x + ",140 L" + got.map(p => p.x + "," + Y(p.v)).join(" L") + " L" + got[got.length - 1].x + ',140 Z" fill="url(#shAr)"/>' : "";
+    const grid = [30, 60, 90, 120].map(y => '<line x1="20" y1="' + y + '" x2="420" y2="' + y + '" stroke="#1F6BFF" stroke-opacity=".14" stroke-dasharray="2 5"/>').join("");
+    const dots = pts.map(p => (p.v !== null ? '<line x1="' + p.x + '" y1="' + Y(p.v) + '" x2="' + p.x + '" y2="140" stroke="#1F6BFF" stroke-opacity=".22" stroke-dasharray="1 4"/><circle cx="' + p.x + '" cy="' + Y(p.v) + '" r="9" fill="none" stroke="#1F6BFF" stroke-opacity=".35"/><circle cx="' + p.x + '" cy="' + Y(p.v) + '" r="4" fill="#fff" stroke="#1F6BFF" stroke-width="2" filter="url(#shGl)"/><text x="' + p.x + '" y="' + (Y(p.v) - 15) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#0D2155">' + p.v + "</text>" : '<circle cx="' + p.x + '" cy="140" r="2.5" fill="#C9D3EA"/>') + '<text x="' + p.x + '" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#6A7BA8">' + p.d + "</text>").join("");
+    el.innerHTML = '<div class="sh-jh"><div class="sh-jt"><span class="sh-ring"></span><div><em>WEEKLY STATUS</em><b>' + escapeHtml(st.name || st.id) + ' · 이번 주 학습 현황</b></div></div><div class="sh-jn"><div><em>THIS WEEK AVG</em><b>' + (sc.weekAvg === null ? "-" : sc.weekAvg.toFixed(1)) + "</b></div><div><em>DAILY AVG</em><b>" + (sc.allAvg === null ? "-" : sc.allAvg.toFixed(1)) + "</b></div></div></div>"
+      + '<svg viewBox="0 0 440 165" preserveAspectRatio="xMidYMid meet"><defs><filter id="shGl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="shAr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F6BFF" stop-opacity=".22"/><stop offset="1" stop-color="#1F6BFF" stop-opacity="0"/></linearGradient></defs>' + grid + area + (got.length > 1 ? '<polyline points="' + poly + '" fill="none" stroke="#1F6BFF" stroke-width="2.4" filter="url(#shGl)"/>' : "") + '<line x1="20" y1="140" x2="420" y2="140" stroke="#1F6BFF" stroke-opacity=".5"/>' + dots + "</svg>";
+  }
+  function shBoxes() {
+    const today = getLocalDateKey(), data = rdData(today), seatCmp = (a, b) => a[1].localeCompare(b[1], "ko", { numeric: true }) || a[0].localeCompare(b[0], "ko");
+    const pend = st => st === "penalty" || st === "wait";
+    const fill = (k, pred) => {
+      const el = document.getElementById("shBox_" + k), cnt = document.getElementById("shCnt_" + k); if (!el) return;
+      if (pred === null) { el.innerHTML = '<div class="sh-col" style="grid-column:1/-1"><p class="sh-ok">불러오는 중…</p></div>'; cnt.textContent = ""; return; }
+      const by = { "하이엔드관": [], "N수관": [] };
+      rdRegular().forEach(s => { if (pred(s) && by[s.branch]) by[s.branch].push([String(s.name || s.id), shSeat(s)]); });
+      Object.keys(by).forEach(b => by[b].sort(seatCmp));
+      const col = (t, a) => '<div class="sh-col"><h4>' + t + "</h4>" + (a.length ? a.map(x => "<p>" + escapeHtml(x[0]) + "<span>" + escapeHtml(x[1] || "-") + "</span></p>").join("") : '<p class="sh-ok">모두 제출</p>') + "</div>";
+      el.innerHTML = col("하이엔드관", by["하이엔드관"]) + '<div class="sh-vl"></div>' + col("N수관", by["N수관"]);
+      cnt.textContent = "미제출 " + (by["하이엔드관"].length + by["N수관"].length) + "명";
+    };
+    const row = (s) => (data.rows || {})[s.id] || {};
+    fill("plan", data ? s => pend(rdState(s, today, !!row(s).submitted)) : null);
+    fill("vocab", data ? s => pend(rdState(s, today, false)) && !row(s).vocabTry : null);
+    fill("diary", data ? s => pend(rdState(s, today, typeof row(s).diaryAt === "string")) : null);
+    fill("report", rzPub.map ? s => !(s.startDate && String(s.startDate) > rzPub.end) && !rzPub.map[s.id] : null);
+  }
   function pvInit() {
     window.pvSid = pvSid;
     if (!pvDay) pvDay = getLocalDateKey();
@@ -22716,6 +22852,7 @@
       if (typeof vqRender === "function" && date === (vqDay || getLocalDateKey())) vqRender();
       if (typeof dvRender === "function" && date === (dvDay || getLocalDateKey())) dvRender();
       rdBadges();
+      if (adkPanel === "homeStudy" && typeof shRender === "function") shRender();
     }).catch(() => {});
   }
   function rdRegular() { return (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn"); }
@@ -23037,7 +23174,7 @@
     adminAuthPost({ action: "teacher_score_list", periodEnd: end }).then(r => {
       if (!r || !r.ok) return;
       const m = {}; Object.keys(r.hasReport || {}).forEach(k => { m[k] = true; }); Object.keys(r.status || {}).forEach(k => { m[k] = true; });
-      rzPub = { end: end, map: m }; rzRender();
+      rzPub = { end: end, map: m }; rzRender(); if (adkPanel === "homeStudy" && typeof shRender === "function") shRender();
     }).catch(() => {});
   }
   function rzPubCell(x) {
@@ -23862,7 +23999,8 @@
     document.querySelectorAll(".admin-nav-item").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     document.getElementById("adminPanelHome").style.display = name === "home" ? "block" : "none";
-    { const sh = document.getElementById("adminPanelSecHome"), on = /^home(Life|Study|Class)$/.test(name); sh.style.display = on ? "block" : "none"; if (on) document.getElementById("secHomeTitle").textContent = { homeLife: "생활 관리 Home", homeStudy: "학습 관리 Home", homeClass: "수업 관리 Home" }[name]; }
+    document.getElementById("adminPanelStudyHome").style.display = name === "homeStudy" ? "block" : "none";
+    { const sh = document.getElementById("adminPanelSecHome"), on = /^home(Life|Class)$/.test(name); sh.style.display = on ? "block" : "none"; if (on) document.getElementById("secHomeTitle").textContent = { homeLife: "생활 관리 Home", homeStudy: "학습 관리 Home", homeClass: "수업 관리 Home" }[name]; }
     document.getElementById("adminPanelAvailability").style.display = name === "availability" ? "block" : "none";
     document.getElementById("adminPanelReservations").style.display = name === "reservations" ? "block" : "none";
     document.getElementById("adminPanelResView").style.display = name === "resView" ? "block" : "none";
@@ -23882,6 +24020,7 @@
     document.getElementById("adminPanelVocab").style.display = name === "vocab" ? "block" : "none";
     document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
+    if (name === "homeStudy") { loadStudents(); adkStart(); shInit(); }
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
     if (name === "resView") { loadReservations(); rsInit(menu === "resInq" ? "inquiry" : "apply"); }
     if (menu === "schedAdh") adkSetSchedKind("adhoc");
