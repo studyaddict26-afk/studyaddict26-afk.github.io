@@ -7453,7 +7453,45 @@
   .stu-actions.stu-bottom1 { grid-template-columns: 1fr; margin-top: auto; }
   .stu-addform { height: 100%; display: flex; flex-direction: column; }
   .stu-addform input[type=text].stu-in, .stu-addform input[type=tel].stu-in, .stu-addform input[type=date].stu-in, .stu-addform select.stu-in { margin: 0; }
-  .gp-view { display: flex; justify-content: center; align-items: flex-start; }
+  .gp-view { display: flex; justify-content: center; align-items: flex-start; position: relative; }
+  .gq-win { width: 595px; height: 842px; overflow: hidden; background: #fff; }
+  .gq-track { display: flex; width: 1190px; height: 842px; transition: transform 0.3s ease; }
+  .gq-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #D9D5C9; background: #fff; color: #0D2155; font-size: 1.5rem; line-height: 1; padding: 0 0 3px; cursor: pointer; box-shadow: 0 2px 8px rgba(13,33,85,0.18); }
+  .gq-prev { left: 4px; } .gq-next { right: 4px; } .gq-nav:disabled { opacity: 0.25; cursor: default; }
+  .gq-pgn { position: absolute; top: 6px; left: 6px; z-index: 3; background: rgba(13,33,85,0.85); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 3px 12px; border-radius: 999px; }
+  .gq { width: 595px; height: 842px; flex: none; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; display: flex; flex-direction: column; overflow: hidden; word-break: keep-all; white-space: nowrap; }
+  .gq *, .gq *::before { box-sizing: border-box; }
+  .gq-top { background: #0D2155; color: #fff; padding: 12px 26px; text-align: center; font-size: 17px; font-weight: 900; }
+  .gq-sub { text-align: center; padding-top: 30px; }
+  .gq-sub span { display: inline-block; border: 1.5px solid #0D2155; color: #0D2155; border-radius: 999px; padding: 5px 18px; font-size: 12.5px; font-weight: 900; background: #F3F5FB; }
+  .gq-sec { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 26px 74px; }
+  .gq-must { border: 1.5px solid #C0392B; background: #FDF3F1; border-radius: 11px; padding: 18px 20px; margin-top: 6px; }
+  .gq-mh { color: #C0392B; font-weight: 900; font-size: 16px; text-align: center; margin-bottom: 10px; }
+  .gq-must ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .gq-must li { position: relative; padding-left: 12px; color: #B03020; font-weight: 800; font-size: 11.5px; line-height: 19px; }
+  .gq-must li::before { content: "•"; position: absolute; left: 2px; top: 0; color: #C0392B; font-size: 11px; }
+  .gq-darr { flex: 1; display: flex; align-items: center; justify-content: center; color: #0D2155; opacity: 0.85; }
+  .gq-darr svg { width: 78px; height: 86px; }
+  .gq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gq-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; }
+  .gq-lg { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.01em; background: linear-gradient(135deg, #0D2155 0%, #2B4FC7 55%, #7B97F5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gq-lg span { color: transparent; }
+  .gq-tg { font-size: 10.5px; font-weight: 700; color: #6A6F7A; }
+  .gq-hero a { display: block; background: #0D2155; color: #fff; font-weight: 900; font-size: 17px; text-decoration: none; border-radius: 999px; padding: 9px 22px; box-shadow: 0 3px 10px rgba(13,33,85,0.28); }
+  .gq-hero small { font-size: 9.5px; font-weight: 700; color: #6A6F7A; }
+  .gq-card { background: #F4F1EA; border-radius: 14px; padding: 9px 12px; }
+  .gq-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-size: 12px; font-weight: 900; }
+  .gq-hd svg { width: 20px; height: 20px; color: #0D2155; }
+  .gq-card ol { list-style: none; margin: 0; padding: 0; counter-reset: n; display: flex; flex-direction: column; gap: 3px; }
+  .gq-card li { counter-increment: n; position: relative; padding-left: 19px; font-size: 10px; line-height: 16px; }
+  .gq-card li::before { content: counter(n); position: absolute; left: 0; top: 1.5px; width: 14px; height: 14px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 8.5px; font-weight: 800; text-align: center; line-height: 14px; }
+  .gq-card li b { font-weight: 900; } .gq-card li svg { width: 12px; height: 12px; vertical-align: -2px; margin: 0 1px; color: #0D2155; }
+  .gq-sec2 { padding: 18px 26px 0; }
+  .gq-rows { display: flex; flex-direction: column; gap: 9px; }
+  .gq-q { border: 1px solid #E4E1D8; border-radius: 10px; padding: 6px 14px; display: flex; align-items: center; gap: 12px; }
+  .gq-q i { font-style: normal; font-weight: 900; color: #fff; background: #0D2155; border-radius: 50%; width: 20px; height: 20px; text-align: center; line-height: 20px; font-size: 11px; flex: none; }
+  .gq-q div { flex: 1; } .gq-q b { display: block; font-size: 12.5px; font-weight: 900; } .gq-q span { display: block; margin-top: 2px; font-size: 10.5px; color: #444A55; }
+  .gq-q img { height: 98px; width: auto; border-radius: 8px; border: 1px solid #E4E1D8; flex: none; }
   .gp-fit { box-shadow: 0 1px 8px rgba(20,24,40,0.14); border-radius: 6px; overflow: hidden; }
   .gp { width: 595px; height: 842px; box-sizing: border-box; background: #fff; color: #17181A; font-family: inherit; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden; }
   .gp * { box-sizing: border-box; }
@@ -7487,7 +7525,7 @@
   .gp-st span { font-size: 11px; line-height: 1.4; color: #444A55; }
   .gp-st u { text-decoration: none; font-weight: 800; color: #0D2155; }
   @page poster { size: A4; margin: 0; }
-  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea { margin: 0 !important; padding: 0 !important; height: auto !important; max-height: 1100px; overflow: hidden; break-inside: avoid; page-break-after: avoid; } body.gp-printing #mexPrintArea .gp-fit { width: fit-content; margin: 32px auto 0 !important; } body.gp-printing #mexPrintArea .gp { zoom: 1.24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
+  @media print { body.gp-printing #mexPrintArea { page: poster; } body.gp-printing #mexPrintArea { margin: 0 !important; padding: 0 !important; height: auto !important; } body.gp-printing #mexPrintArea .gq-pp { break-after: page; page-break-after: always; } body.gp-printing #mexPrintArea .gq-pp:last-child { break-after: auto; page-break-after: auto; } body.gp-printing #mexPrintArea .gp-fit { width: fit-content; margin: 32px auto 0 !important; } body.gp-printing #mexPrintArea .gq { zoom: 1.24 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.gp-printing #mexPrintArea .gp-fit { box-shadow: none; border-radius: 0; } }
   .stu-list-head > span, .stu-row > span { text-align: center; }
   #pvDdBranch .stu-dd-btn { width: 90px; }
   #pvDdSort .stu-dd-btn { width: 84px; }
@@ -13473,26 +13511,7 @@
                 <div id="stuPaneGuide" style="display:none;">
                   <div class="stu-guide">
                     <div class="stu-guide-head"><h3 class="stu-h" style="flex:1;margin:0;border:0;padding:0;text-align:center;justify-content:center;">HOLO 설치 및 회원 가입 안내문</h3><button type="button" class="stu-edit-btn" style="position:absolute;right:0;top:0;" onclick="stuGuideDownload()">다운받기 →</button></div>
-                    <div class="gp-view" id="stuGuideView"><div class="gp-fit"><div class="gp" id="stuGuidePoster">
-  <div class="gp-top"><div class="gp-word"><span>홀로</span> HOLO</div><div class="gp-link">studyholo.com</div><div class="gp-title">설치 · 회원 가입 안내</div></div>
-  <div class="gp-sec"><div class="gp-sh"><em>STEP 1</em><b>HOLO 설치하기</b><small>카카오톡 안에서는 설치할 수 없어요. 사파리 · 크롬에서 위 주소로 접속해 주세요.</small></div>
-    <div class="gp-cards">
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">PC</div><div class="gp-cs">크롬 · 엣지 · 웨일</div></div></div><ol><li><b>studyholo.com</b> 접속하기</li><li>주소창 오른쪽 끝 <b>설치 아이콘</b> 누르기</li><li>안 보이면 메뉴(점 세 개) 누르기</li><li><b>저장 및 공유</b> → <b>HOLO 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg></div><div><div class="gp-ct">iPad · iPhone</div><div class="gp-cs">사파리</div></div></div><ol><li><b>사파리</b>로 <b>studyholo.com</b> 접속</li><li><b>공유 버튼</b> 누르기 (아이폰은 아래, 아이패드는 위)</li><li>목록을 올려 <b>홈 화면에 추가</b></li><li>이름이 HOLO인지 보기</li><li>오른쪽 위 <b>추가</b> 누르기</li></ol></div>
-      <div class="gp-card"><div class="gp-chd"><div class="gp-ci"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="gp-ct">Android</div><div class="gp-cs">크롬 · 삼성 인터넷</div></div></div><ol><li><b>크롬</b>으로 <b>studyholo.com</b> 접속</li><li>오른쪽 위 메뉴(점 세 개) 누르기</li><li>삼성 인터넷은 줄 세 개 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li></ol></div>
-    </div>
-  </div>
-  <div class="gp-sec"><div class="gp-sh"><em>STEP 2</em><b>회원 가입하기</b></div>
-    <div class="gp-steps">
-      <div class="gp-st"><i>1</i><div><b>회원가입 누르기</b><span>로그인 화면 아래 <u>회원가입하기</u></span></div></div>
-      <div class="gp-st"><i>2</i><div><b>독서실 학생 확인</b><span>“학생이 맞나요?”에서 <u>네</u></span></div></div>
-      <div class="gp-st"><i>3</i><div><b>아이디 · 비밀번호</b><span>정하고 <u>다음</u></span></div></div>
-      <div class="gp-st"><i>4</i><div><b>내 정보 입력</b><span>이름 · 학교 · 학년 · 생년월일 · 성별 · 학습관</span></div></div>
-      <div class="gp-st"><i>5</i><div><b>가입 신청하기</b><span>누르면 끝! 승인 후 로그인</span></div></div>
-      <div class="gp-st"><i>6</i><div><b>비밀번호를 잊었다면</b><span><u>데스크</u>로 오세요. 새 비밀번호를 정해 드려요</span></div></div>
-    </div>
-  </div>
-</div></div>
+                    <div class="gp-view" id="stuGuideView"><button type="button" class="gq-nav gq-prev" id="stuGuidePrev" onclick="stuGuidePage(-1)" aria-label="이전 장">‹</button><button type="button" class="gq-nav gq-next" id="stuGuideNext" onclick="stuGuidePage(1)" aria-label="다음 장">›</button><div class="gq-pgn" id="stuGuidePgn">1 / 2</div><div class="gp-fit"><div class="gq-win" id="stuGuidePoster"><div class="gq-track" id="stuGuideTrack"><div class="gq" data-p="1"><div class="gq-top">로드맵 독서실 안내문</div><div class="gq-sub"><span>학습 프로그램 홀로 설치 방법을 안내드립니다.</span></div><div class="gq-sec"><div class="gq-must"><div class="gq-mh">⚠ 필독사항</div><ul><li>‘홀로(HOLO)’ 학습 프로그램 앱은 로드맵 독서실 내부에서 공부할 때 사용하기 위한 용도입니다.</li><li>독서실에서는 핸드폰을 사용하지 못하니 핸드폰에는 설치하지 마시기 바랍니다.</li><li>현재 앱은 아이패드, 갤럭시 탭, 노트북에서만 지원합니다.</li><li>아이패드 · 갤럭시 탭 · 노트북 중 학습할 때 자주 사용하는 기기에 다운받으시길 바랍니다.</li><li>카카오톡 안에서는 설치할 수 없습니다. 아래의 내용을 그대로 따라해 주세요.</li></ul></div><div class="gq-darr"><svg viewBox="0 0 64 72" fill="currentColor"><path d="M22 2h20v32h18L32 70 4 34h18z"/></svg></div><div class="gq-grid"><div class="gq-hero"><div class="gq-lg"><span>홀로</span> HOLO</div><div class="gq-tg">로드맵 독서실 학습 프로그램</div><a href="https://studyholo.com" target="_blank" rel="noopener">studyholo.com</a></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>PC</div><ol><li><b>크롬·엣지·웨일</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>주소창 끝 설치 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 7v6M9.5 10.5L12 13l2.5-2.5M8 20h8"/></svg> 누르기</li><li>없으면 메뉴 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> → <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li><li>바탕화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg>iPad</div><ol><li>크롬 말고 꼭 <b>사파리</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>위쪽 공유 버튼 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> 누르기</li><li><b>홈 화면에 추가</b> 누르기</li><li>이름 HOLO 확인 후 <b>추가</b> 누르기</li><li>홈 화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>갤럭시 탭</div><ol><li><b>크롬·삼성 인터넷</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>오른쪽 위 메뉴 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> 누르기</li><li><b>홈 화면에 추가</b> / <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li><li>홈 화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div></div></div></div><div class="gq" data-p="2"><div class="gq-top">로드맵 독서실 안내문</div><div class="gq-sub"><span>학습 프로그램 홀로 회원가입 방법을 안내드립니다.</span></div><div class="gq-sec gq-sec2"><div class="gq-rows"><div class="gq-q"><i>1</i><div><b>회원가입 누르기</b><span>로그인 화면 맨 아래 “회원가입하기” 누르기</span></div><img src="guide/s1.png" alt=""></div><div class="gq-q"><i>2</i><div><b>독서실 학생 확인</b><span>“로드맵 독서실 학생이 맞나요?” 물으면 “네” 누르기</span></div><img src="guide/s2.png" alt=""></div><div class="gq-q"><i>3</i><div><b>아이디 · 비밀번호 정하기</b><span>원하는 아이디와 비밀번호를 적고 “다음” 누르기</span></div><img src="guide/s3.png" alt=""></div><div class="gq-q"><i>4</i><div><b>내 정보 입력</b><span>이름 · 학교 · 학년 · 생년월일 · 성별 적기</span></div><img src="guide/s4.png" alt=""></div><div class="gq-q"><i>5</i><div><b>가입 신청하기</b><span>“가입 신청하기” 누르면 끝! 선생님이 승인하면 로그인돼요</span></div><img src="guide/s5.png" alt=""></div><div class="gq-q"><i>6</i><div><b>비밀번호를 잊었다면</b><span>데스크로 오세요. 새 비밀번호를 정해 드려요</span></div><img src="guide/s6.png" alt=""></div></div></div></div></div></div></div></div>
                     </div>
                   </div>
                 </div>
@@ -23985,8 +24004,16 @@
     const availH = box.clientHeight - parseFloat(cs.paddingBottom) - top - 6;
     stuGuideBase = Math.max(0.2, Math.min(v.clientWidth / 595, availH / 842, 2));
     p.style.zoom = String(stuGuideBase * stuGuideUser);
+    stuGuidePage(0 * 0);
   }
-  let stuGuideBase = 1, stuGuideUser = 1;
+  let stuGuideBase = 1, stuGuideUser = 1, stuGuidePg = 0;
+  // 안내문은 두 장(설치 · 회원가입): 화살표로 좌우로 넘긴다
+  function stuGuidePage(d) {
+    stuGuidePg = Math.max(0, Math.min(1, stuGuidePg + d));
+    const t = document.getElementById("stuGuideTrack"); if (t) t.style.transform = "translateX(" + (-595 * stuGuidePg) + "px)";
+    const pv = document.getElementById("stuGuidePrev"), nx = document.getElementById("stuGuideNext"), pg = document.getElementById("stuGuidePgn");
+    if (pv) pv.disabled = stuGuidePg === 0; if (nx) nx.disabled = stuGuidePg === 1; if (pg) pg.textContent = (stuGuidePg + 1) + " / 2";
+  }
   function stuGuideZoom(f) { stuGuideUser = Math.max(1, Math.min(3, stuGuideUser * f)); stuGuideFit(); }
   // 안내문 박스 안에서만 확대: Ctrl+휠(노트북 터치패드 벌리기), 두 손가락 벌리기, 애플 제스처를 가로채서 박스 안 확대로 바꾼다
   function stuGuideBind(box) {
@@ -24004,7 +24031,7 @@
   function stuGuideDownload() {
     let area = document.getElementById("mexPrintArea");
     if (!area) { area = document.createElement("div"); area.id = "mexPrintArea"; document.body.appendChild(area); }
-    area.innerHTML = '<div class="gp-fit">' + document.getElementById("stuGuidePoster").outerHTML + "</div>";
+    area.innerHTML = [...document.querySelectorAll("#stuGuideTrack .gq")].map(q => '<div class="gq-pp"><div class="gp-fit">' + q.outerHTML + "</div></div>").join("");
     const cleanup = () => document.body.classList.remove("mex-printing", "gp-printing");
     window.addEventListener("afterprint", cleanup, { once: true });
     document.body.classList.add("mex-printing", "gp-printing");
@@ -24094,8 +24121,8 @@
         + row("좌석", ed ? inp("seat", adkSeats[s.id], "-") : txt(adkSeats[s.id]))
         + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
         + row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone))
-        + row("HOLO 등록일", ed ? inp("start", start, "", "date") : txt(start))
-        + row("탈퇴일", "-")
+        + row("HOLO 등록일", ed ? inp("start", start, "", "date") : (start ? txt(start) : (pend ? '<span style="color:#8A8F99;">승인하면 자동 입력</span>' : "-")))
+        + (pend ? "" : row("탈퇴일", "-"))
         + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
         + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div>"
@@ -24106,13 +24133,21 @@
     }
   }
   function approveStudent(id) {
+    // 승인하려면 선생님이 채우는 칸(학생 연락처 · 학부모 연락처 · 관 · 좌석)이 모두 있어야 한다 — 이름 · 학교 · 학년 · 생년월일 · 성별은 학생이 가입할 때 적는다
+    const st = (adminAllStudents || []).find(x => x.id === id) || {}, miss = [];
+    if (!String(st.phone || "").trim()) miss.push("학생 연락처");
+    if (!String(st.parentPhone || "").trim()) miss.push("학부모 연락처");
+    if (st.branch !== "하이엔드관" && st.branch !== "N수관") miss.push("관");
+    if (!String(adkSeats[id] || "").trim()) miss.push("좌석");
+    if (miss.length) { showToast(miss.join(" · ") + "을(를) 입력해 주세요. '수정하기'에서 적고 저장한 뒤 승인할 수 있어요."); if (!stuEdit && typeof stuEditStart === "function") stuEditStart(); return; }
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 승인한 날이 HOLO 등록일(비어 있을 때만)
     // status 필드를 아예 지운다 — 관리자가 직접 만든 기존 계정들도 status 필드가
     // 없는 상태로 승인된 것으로 취급하고 있으므로(studentLogin() 참고), 같은 규칙을
     // 그대로 따른다.
     adminAuthPost({ action: "admin_auth_set", role: "student", id: id, status: "approved" }).catch(err => console.error(err)); // 아직 서버로 옮기지 않은 예전 계정이면 서버가 알아서 무시한다
-    db.collection("students").doc(id).update({
-      status: firebase.firestore.FieldValue.delete()
-    }).catch(err => console.error(err));
+    const up = { status: firebase.firestore.FieldValue.delete() };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(st.startDate || "")) up.startDate = today;
+    db.collection("students").doc(id).update(up).catch(err => console.error(err));
   }
   function submitStudentAdd(e) {
     e.preventDefault();
