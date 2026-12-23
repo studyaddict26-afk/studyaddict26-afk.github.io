@@ -4501,6 +4501,8 @@
   /* 시간표 박스는 낮게(사진은 눌러서 크게 보므로), 남는 높이는 위의 금일 스케줄 박스가 아래로 늘어나 채운다 — 고정 · 돌발 두 페이지 공통 */
   #view-schedFixed .sched-sidebar, #view-schedAdhoc .sched-sidebar { flex: 1 1 0; min-height: 0; }
   #view-schedFixed .sched-timetable-box, #view-schedAdhoc .sched-timetable-box { flex: 0 0 240px; }
+  /* 금일 날짜는 맨 위, 최초 입실 · 외출 · 재입실 · 퇴실과 시간은 누런 박스 안에서 위아래 가운데 */
+  #view-schedFixed .sched-sidebar-events, #view-schedAdhoc .sched-sidebar-events { flex: 1 1 0; min-height: 0; max-height: none; align-content: safe center; overflow-y: auto; }
   /* 돌발 스케줄 내역: 승인 대기 | 확정 스케줄(타임라인). 박스 안에서 넘치면 스크롤 */
   /* 고정 스케줄 페이지와 오른쪽 큰 카드 높이를 같게(왼쪽 두 박스도 그래서 똑같아진다) — 남는 높이는 내역 세 칸이 채운다 */
   #view-schedFixed .sf-onecard, #view-schedAdhoc .sf-onecard { min-height: 501px; }
@@ -8465,7 +8467,11 @@
   #view-plannerPage .consult-page { max-width: 648px; }
   #view-plannerPage .sched-manage-layout { flex: none; height: var(--rec-box-h); min-height: 0; }
   #view-plannerPage .pp-layout .sched-sidebar { flex: 1 1 0; min-height: 0; }
-  #view-plannerPage .pp-layout .pp-plan-blocks { flex: 1 1 0; height: auto; min-height: 0; overflow-y: auto; }
+  /* 날짜 줄 아래 영역을 위 2/3는 오전 · 오후 · 저녁(똑같은 세 칸), 아래 1/3은 특이사항 메모로 나누고, 내용이 많으면 각 칸 안에서만 스크롤 */
+  #view-plannerPage .pp-layout .pp-plan-blocks { flex: 2 1 0; height: auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  #view-plannerPage .pp-layout .pp-plan-blocks > .planner-block { flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; scrollbar-width: thin; padding-top: 6px; padding-bottom: 6px; }
+  #view-plannerPage .pp-layout .pp-note-box { flex: 1 1 0; min-height: 0; }
+  #view-plannerPage .pp-layout .pp-note-box .planner-special-note-input { flex: 1 1 0; height: auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   #view-cumulative .chat-head, #view-cumulative .rec-wrap { max-width: 640px; }
   #view-cumulative .recv-stage { position: relative; margin: 0 -50px; }
   #view-cumulative .recv-card { flex: 0 0 600px; height: var(--rec-box-h); display: flex; flex-direction: column; box-sizing: border-box; }
@@ -9695,6 +9701,10 @@
   /* 영어 단어장 카드뉴스 */
   .vbc > .vcat-btn { width: calc(100% - 104px); margin: 0 52px 10px; }
   #view-vocab.vbc-on.vhub .chat-head { max-width: 696px; }
+  #view-vocab.gr-on.vhub .chat-head, #view-vocab.gr-on.vhub .vocab-wrap { max-width: 600px; }
+  .gr-on .gr-card { padding: 16px 16px; }
+  .gr-on .vocab-days.gr-days { gap: 8px; }
+  .gr-on .gr-card .vocab-days.gr-days .vocab-day { padding: 12px 12px; }
   #view-vocab.vbc-on.vhub .vocab-wrap { max-width: 800px; }
   .vbc { max-width: 760px; margin: 0 auto; }
   .vbc-seg, .vbc-tools { margin-left: 52px; margin-right: 52px; }
@@ -9707,16 +9717,16 @@
   .vbc-card { flex: 1; min-width: 0; background: #fff; border: 1px solid #E3E1DA; border-radius: 16px; padding: 14px 16px 10px; box-sizing: border-box; }
   .vbc-ch { position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: 8px; min-height: 36px; }
   .vbc-dsel { position: relative; }
-  .vbc-dbtn { font-family: inherit; border: 1px solid #D5D9E1; background: #fff; border-radius: 10px; padding: 8px 16px; font-size: 0.8rem; font-weight: 900; color: var(--ink); cursor: pointer; }
-  .vbc-dd { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; background: #fff; border: 1px solid #D5D9E1; border-radius: 12px; box-shadow: 0 10px 28px rgba(13,33,85,0.18); padding: 8px; z-index: 6; width: 300px; max-height: 260px; overflow-y: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .vbc-dbtn { font-family: inherit; border: 1px solid #D5D9E1; background: #fff; border-radius: 9px; padding: 4px 14px; font-size: 0.78rem; font-weight: 900; color: var(--ink); cursor: pointer; }
+  .vbc-dd { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; background: #0D2155; border: 1px solid #0D2155; border-radius: 12px; box-shadow: 0 10px 28px rgba(13,33,85,0.35); padding: 8px; z-index: 6; width: 300px; max-height: 260px; overflow-y: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .vbc-dd[hidden] { display: none; }
   .vbc-dd.modes { width: 170px; grid-template-columns: 1fr; }
-  .vbc-dd button { font-family: inherit; border: none; background: none; border-radius: 8px; padding: 7px 4px; font-size: 0.72rem; font-weight: 800; color: var(--ink); cursor: pointer; }
-  .vbc-dd button:hover { background: #F4F1EA; }
-  .vbc-dd button.on { background: #EEF1F8; color: #0D2155; }
+  .vbc-dd button { font-family: inherit; border: none; background: none; border-radius: 8px; padding: 7px 4px; font-size: 0.72rem; font-weight: 800; color: rgba(255,255,255,0.82); cursor: pointer; }
+  .vbc-dd button:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .vbc-dd button.on { background: #fff; color: #0D2155; }
   .vbc-dl { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 4px; font-family: inherit; font-size: 0.64rem; font-weight: 800; color: #fff; background: #0D2155; border: 1px solid #0D2155; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
   .vbc-line { height: 2px; background: #0D2155; border-radius: 2px; margin-bottom: 2px; }
-  .vbc-rows { height: 336px; overflow-y: auto; scrollbar-width: thin; }
+  .vbc-rows { min-height: 352px; max-height: 400px; overflow-y: auto; scrollbar-width: thin; }
   .vbc-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #EFEDE6; }
   .vbc-w { display: grid; grid-template-columns: 20px minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 0 6px; padding: 7px 8px; align-items: center; min-height: 33px; box-sizing: border-box; }
   .vbc-row .vbc-w:nth-child(2) { border-left: 1px solid #E3E1DA; }
@@ -9821,7 +9831,9 @@
   .vocab-day.done .vd-name { color: #1F5E2E; }
   .vocab-day .vd-check { position: absolute; top: 5px; right: 7px; font-size: 0.7rem; font-weight: 800; color: #2E9B4A; }
   .vocab-day.vocab-day-rand { background: var(--green-deep); border-color: var(--green-deep); } .vocab-day.vocab-day-rand:hover { background: #17306f; } .vocab-day.vocab-day-rand .vd-name, .vocab-day.vocab-day-rand .vd-sub { color: #fff; }
-  .vocab-days.gr-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vocab-days.gr-days { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gr-card { background: #fff; border: 1px solid #E3E1DA; border-radius: 16px; padding: 22px 24px; box-sizing: border-box; }
+  .gr-card .vocab-days.gr-days .vocab-day { border-color: #E3E1DA; padding: 14px 16px; }
   @media (max-width: 560px) { .vocab-days.gr-days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .vocab-days.gr-days .vocab-day { flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; text-align: left; }
   .vocab-days.gr-days .vd-name { font-size: 0.76rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -11251,9 +11263,9 @@
       </ul></div>
       <div class="vhome vhome4">
         <button type="button" id="pickBtn-word" onclick="go('vocab');vocabPickSubject('word')"><em class="vpick-req">필수</em><em class="vpick-badge" id="pickStatus-word">미응시</em><b>영어 단어</b><span>단어장 · TEST 연습 · TEST 응시</span></button>
-        <button type="button" id="pickBtn-grammar" onclick="go('vocab');vocabPickSubject('grammar')"><em class="vpick-badge" id="pickStatus-grammar">미응시</em><b>영어 문법</b><span>TEST 연습 · TEST 응시</span></button>
-        <button type="button" id="pickBtn-nf" onclick="go('vocab');vocabPickSubject('nf')"><em class="vpick-badge" id="pickStatus-nf">미응시</em><b>국어 비문학 어휘</b><span>단어장 · TEST 연습 · TEST 응시</span></button>
-        <button type="button" id="pickBtn-lit" onclick="go('vocab');vocabPickSubject('lit')"><em class="vpick-badge" id="pickStatus-lit">미응시</em><b>국어 문학 어휘</b><span>단어장 · TEST 연습 · TEST 응시</span></button>
+        <button type="button" id="pickBtn-grammar" onclick="go('vocab');vocabPickSubject('grammar')"><em class="vpick-badge" id="pickStatus-grammar">미응시</em><b>영어 문법</b><span>공부하기</span></button>
+        <button type="button" id="pickBtn-nf" onclick="go('vocab');vocabPickSubject('nf')"><em class="vpick-badge" id="pickStatus-nf">미응시</em><b>국어 비문학 어휘</b><span>단어장 · 공부하기</span></button>
+        <button type="button" id="pickBtn-lit" onclick="go('vocab');vocabPickSubject('lit')"><em class="vpick-badge" id="pickStatus-lit">미응시</em><b>국어 문학 어휘</b><span>단어장 · 공부하기</span></button>
       </div>
     </div>
   </section>
@@ -15000,13 +15012,20 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") vbcDlClose(); });
   function vocabRenderHub() {
     const vv = document.getElementById("view-vocab");
+    if (vv) vv.classList.toggle("gr-on", vocabStage === "hub" && vocabSubject === "grammar"); // 영어 문법: 좁은 상자에 맞춰 제목·탭 줄도 같이 좁힌다
     if (vv) vv.classList.toggle("vbc-on", vocabStage === "hub" && vocabTab === "book" && vocabSubject !== "grammar"); // 영어 단어장: 제목·탭 줄을 카드뉴스 좌우 끝에 맞춘다
     const vt = document.getElementById("vocabTitle");
     if (vt) vt.textContent = vocabStage === "home" ? "영어" : vocabSubjectName();
     const ht = document.getElementById("vocabHeadTabs");
     if (ht) {
       ht.style.display = vocabStage === "hub" ? "" : "none";
-      ht.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.t === vocabTab); if (b.dataset.t === "book") b.hidden = vocabSubject === "grammar"; }); // 문법은 단어장이 없다
+      if (vocabSubject !== "word" && vocabTab === "test") vocabTab = "study"; // 영어 단어만 TEST 응시가 있다
+      ht.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("on", b.dataset.t === vocabTab);
+        if (b.dataset.t === "book") b.hidden = vocabSubject === "grammar"; // 문법은 단어장이 없다
+        if (b.dataset.t === "test") b.hidden = vocabSubject !== "word";
+        if (b.dataset.t === "study") b.textContent = vocabSubject === "word" ? "TEST 연습" : "공부하기";
+      });
     }
     document.getElementById("view-vocab").classList.toggle("vhub", vocabStage === "hub");
     if (vocabStage === "home") { vocabWrap().innerHTML = vocabHomeHtml(); return; }
@@ -15034,10 +15053,10 @@
   }
   // TEST 탭의 "문법" 칸 — 문법 세트도 여기서 응시한다(통과하면 ✓, 최고 점수 표시, 응시하면 오늘 응시 완료로 기록).
   function grammarTestGridHtml(st) {
-    return '<div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
+    return '<div class="gr-card"><div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
       const b = st.best["g:" + g.id];
       return '<button type="button" class="vocab-day' + (b && b.pass ? " done" : "") + (b && !b.pass ? " fail" : "") + '" onclick="grammarStart(\'' + g.id + '\', true)"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + (b ? b.score + "점" : g.qs.length + "문제") + '</span>' + (b && b.pass ? '<span class="vd-check">✓</span>' : b ? '<span class="vd-retry"><b>' + b.score + ' / ' + (b.total || 20) + '점</b>미통과 · 재응시</span>' : "") + '</button>';
-    }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\'all\', true)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div>';
+    }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\'all\', true)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div></div>';
   }
 
   // ── 클래스카드 공부 ──
@@ -15170,16 +15189,16 @@
   function grammarSave(o) { try { localStorage.setItem(grammarKey(), JSON.stringify(o)); } catch (e) {} }
   function grammarHubHtml() {
     const rec = grammarLoad();
-    return '<p class="vocab-hint" style="margin-bottom:20px">객관식 3지선다로 영어 문법을 공부하세요!</p><div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
+    return '<div class="gr-card"><div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
         const r = rec[g.id], full = !!r; // 끝까지 한 번이라도 풀었으면 공부한 것으로 친다(점수는 보이지 않는다)
         return '<button type="button" class="vocab-day' + (full ? " done" : "") + '" onclick="grammarStart(\'' + g.id + '\')"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + g.qs.length + '문제</span>' + (full ? '<span class="vd-check">✓</span>' : "") + '</button>';
-      }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\x27all\x27)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div>';
+      }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\x27all\x27)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div></div>';
   }
   function grammarStart(id, asTest) {
     let pool, label;
     if (id === "all") { pool = []; HOLO_GRAMMAR.forEach(g => g.qs.forEach(q => pool.push(q))); pool = vocabShuffle(pool).slice(0, 20); label = "문법 전체 무작위"; }
     else { const g = HOLO_GRAMMAR.find(x => x.id === id); if (!g) return; pool = vocabShuffle(g.qs); label = g.label; }
-    const qs = pool.map(q => { const opts = vocabShuffle([{ t: q[1], ok: true }, { t: q[2] }, { t: q[3] }]); return { stem: q[0], opts: opts, answer: opts.findIndex(o => o.ok), ex: q[4], ko: (typeof HOLO_GRAMMAR_KO !== "undefined" && HOLO_GRAMMAR_KO[q[0]]) || "" }; });
+    const qs = pool.map(q => { const opts = vocabShuffle([{ t: q[1], ok: true }, { t: q[2] }, { t: q[3] }]); return { stem: q[0].replace(/\s*\((?!~)[^()]*[가-힣][^()]*\)\s*$/, ""), opts: opts, answer: opts.findIndex(o => o.ok), ex: q[4], ko: (typeof HOLO_GRAMMAR_KO !== "undefined" && HOLO_GRAMMAR_KO[q[0]]) || "" }; });
     vocabRun = { mode: "grammar", scope: id, label: label, qs: qs, i: 0, score: 0, wrong: [], done: false, test: !!asTest };
     vocabSplash(asTest ? "vtest" : "vgrammar", function () { vocabLiveOpen(); grammarRender(); });
   }
@@ -17104,7 +17123,7 @@
     if (hdkSig(old) !== hdkSig(items) || !box || !box.children.length) hdkRenderMsgs();
   }
   // 선생님이 아직 안 읽은 내 글인가 ('1'). 읽음 시각이 없는 예전 요청은 '미확인'일 때만
-  function hdkUnreadAt(m, at) { return m.admin_read_at ? String(at) > String(m.admin_read_at) : m.status === "new"; }
+  function hdkUnreadAt(m, at) { if (m.kind === "pdf") return false; /* 프린트 요청은 메일 주소를 바로 안내해서 이미 답을 받은 것이라 1을 띄우지 않는다 */ return m.admin_read_at ? String(at) > String(m.admin_read_at) : m.status === "new"; }
   // 내 요청 · 선생님 답장 · 내 답장을 보낸 시각 순서로 한 줄로 늘어놓는다
   function hdkTimeline(items) {
     const out = [];
