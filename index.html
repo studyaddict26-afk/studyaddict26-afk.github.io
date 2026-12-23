@@ -4311,12 +4311,11 @@
   .adkc-chat > .adkc-empty { margin: auto; }
   /* 목록은 흰색, 대화창은 연한 푸른 회색 — 두 영역이 한눈에 구분되게 */
   .adkc-list { border-right: 1px solid #DCE2EE; }
-  .adkc-chat { background: #EEF2F9; }
-  .adkc-head { background: #E6ECF6; border-bottom-color: #DCE2EE; }
+  .adkc-chat { background: #E2F0FB; }
+  .adkc-head { background: #D5E8F8; border-bottom-color: #C3DBF0; }
   .adkc-item.on { background: #EEF1F8; }
   .adkc-row.stu .adkc-b { background: #fff; }
-  .adkc-day { background: rgba(13,33,85,0.07); }
-  .adkc-bar { background: #fff; }
+  .adkc-day { background: rgba(13,33,85,0.08); }
   .adkc-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 18px 22px; border-bottom: 1px solid #ECEDEF; }
   .adkc-back { display: none; border: none; background: none; color: #1A1A1A; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 6px 4px 0; }
   .adkc-hn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -4345,9 +4344,9 @@
   .adkc-st.on.s-new { background: #6B6B72; border-color: #6B6B72; }
   .adkc-st.on.s-doing { background: #C27C0E; border-color: #C27C0E; }
   .adkc-st.on.s-done { background: #2E7D4F; border-color: #2E7D4F; }
-  .adkc-bar { display: flex; align-items: center; gap: 8px; background: #F1F2F4; border-radius: 999px; padding: 6px 8px 6px 18px; }
+  .adkc-bar { display: flex; align-items: center; gap: 8px; background: #fff; border: 1.5px solid #8FA8CC; border-radius: 999px; padding: 5px 7px 5px 18px; box-shadow: 0 1px 4px rgba(13,33,85,0.10); }
   .adkc-bar input { flex: 1; min-width: 0; border: none; background: none; outline: none; color: #111; font-family: inherit; font-size: 0.9rem; padding: 6px 0; }
-  .adkc-bar input::placeholder { color: #9A9EA6; }
+  .adkc-bar input::placeholder { color: #6A7384; }
   .adkc-send { flex: none; width: 34px; height: 34px; border: none; border-radius: 50%; background: #FEE500; color: #1A1A1A; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
   .adkc-send[hidden] { display: none; }
   @media (max-width: 760px) {
@@ -7098,7 +7097,8 @@
   .sh-jn { display: flex; gap: 22px; } .sh-jn div { text-align: right; }
   .sh-jn b { font-size: 1.6rem; font-weight: 300; color: #1F6BFF; text-shadow: 0 0 12px rgba(31,107,255,.4); line-height: 1.1; }
   .sh-chart svg { flex: 1; min-height: 0; width: 100%; }
-  .sh-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; min-height: 0; padding: 22px 26px; }
+  /* 오른쪽 4칸은 크기를 그대로 두고(옛 높이), 늘어난 칸 안에서 위·아래 여백이 같게 가운데로 */
+  .sh-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; min-height: 0; padding: 22px 26px; align-self: center; height: min(100%, calc(100vh - 136px)); }
   .sh-rb { display: flex; flex-direction: column; min-height: 0; padding: 16px 16px 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
   .sh-rb:hover { border-color: #C9CFDD; }
   .sh-rb h3 { margin: 0 0 12px; text-align: center; font-size: 0.95rem; font-weight: 900; }
@@ -13118,8 +13118,8 @@
             <div class="adkc-list">
               <div class="adkc-list-h"><b>채팅</b></div>
               <div class="adkc-search"><input type="text" id="adkSearch" placeholder="학생 이름 · 좌석 번호 검색" autocomplete="off" oninput="adkSetQuery(this.value)"></div>
-              <div class="adkc-mode" id="adkMode"><button type="button" class="on" data-m="all" onclick="adkSetMode('all')">모든 채팅 보기</button><button type="button" data-m="unread" onclick="adkSetMode('unread')">미확인 채팅만 보기</button></div>
               <div class="adkc-tabs" id="adkTabs"></div>
+              <div class="adkc-mode" id="adkMode"><button type="button" class="on" data-m="all" onclick="adkSetMode('all')">모든 채팅 보기</button><button type="button" data-m="unread" onclick="adkSetMode('unread')">미확인 채팅만 보기</button></div>
               <div id="adkReqList" class="adkc-items"></div>
             </div>
             <div class="adkc-chat" id="adkChat"><div class="adkc-empty">왼쪽에서 대화를 선택해 주세요.</div></div>
@@ -23062,8 +23062,16 @@
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#shDdBranch, #shDdSort, #shDdWeek, #shDdTotal")) shDdClose(); });
   function shSelect(id) { shSid = id; shRender(); }
   const shFmt = v => v === null || v === undefined ? "-" : v.toFixed(1);
+  // 화면 아래 끝까지 학생 명단·그래프 칸이 내려오게(아래 여백이 위 여백과 비슷하게) 높이를 잰다
+  function shFit() {
+    const w = document.querySelector(".sh-wrap"); if (!w || !w.offsetParent) return;
+    if (window.innerWidth <= 1100) { w.style.height = ""; return; }
+    const top = w.getBoundingClientRect().top; w.style.height = Math.max(420, window.innerHeight - top - 22) + "px";
+  }
+  window.addEventListener("resize", () => shFit());
   function shRender() {
     const listEl = document.getElementById("shList"); if (!listEl) return;
+    shFit();
     const nm = x => String(x.name || x.id), kq = shQ.trim().toLowerCase();
     const pass = (v, f) => !f || (v !== null && (f === "hi" ? v >= 96 : v < 96));
     const rows = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && (!shBranch || x.branch === shBranch) && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().includes(kq))).map(x => ({ x: x, sc: shScoreLists(x.id) })).filter(o => pass(o.sc.weekAvg, shWeekF) && pass(o.sc.allAvg, shTotalF));
@@ -23957,10 +23965,28 @@
   function stuGuideFit() {
     const v = document.getElementById("stuGuideView"), p = document.getElementById("stuGuidePoster"), box = v ? v.closest(".stu-box") : null;
     if (!v || !p || !box || !v.clientWidth) return;
-    box.style.overflow = "hidden"; // 안내문은 스크롤바 없이 박스 안에 한 장이 통째로 들어가게 맞춘다
+    box.style.overflow = stuGuideUser > 1.01 ? "auto" : "hidden"; // 기본은 한 장이 통째로 들어가게, 확대하면 박스 안에서만 스크롤
+    box.style.touchAction = "pan-x pan-y"; // 안내문 위에서 두 손가락으로 벌려도 화면 전체가 확대되지 않게
+    stuGuideBind(box);
+    p.style.zoom = "1";
     const cs = getComputedStyle(box), top = v.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientTop + box.scrollTop;
     const availH = box.clientHeight - parseFloat(cs.paddingBottom) - top - 6;
-    p.style.zoom = String(Math.max(0.2, Math.min(v.clientWidth / 595, availH / 842, 2)));
+    stuGuideBase = Math.max(0.2, Math.min(v.clientWidth / 595, availH / 842, 2));
+    p.style.zoom = String(stuGuideBase * stuGuideUser);
+  }
+  let stuGuideBase = 1, stuGuideUser = 1;
+  function stuGuideZoom(f) { stuGuideUser = Math.max(1, Math.min(3, stuGuideUser * f)); stuGuideFit(); }
+  // 안내문 박스 안에서만 확대: Ctrl+휠(노트북 터치패드 벌리기), 두 손가락 벌리기, 애플 제스처를 가로채서 박스 안 확대로 바꾼다
+  function stuGuideBind(box) {
+    if (box._gb) return; box._gb = 1;
+    box.addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); stuGuideZoom(e.deltaY < 0 ? 1.08 : 1 / 1.08); } }, { passive: false });
+    let d0 = 0;
+    const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    box.addEventListener("touchstart", e => { if (e.touches.length === 2) d0 = dist(e.touches); }, { passive: true });
+    box.addEventListener("touchmove", e => { if (e.touches.length === 2 && d0) { e.preventDefault(); const d = dist(e.touches); stuGuideZoom(d / d0); d0 = d; } }, { passive: false });
+    box.addEventListener("touchend", () => { d0 = 0; });
+    ["gesturestart", "gesturechange", "gestureend"].forEach(n => box.addEventListener(n, e => e.preventDefault()));
+    box.addEventListener("dblclick", () => { stuGuideUser = 1; box.scrollTop = box.scrollLeft = 0; stuGuideFit(); });
   }
   window.addEventListener("resize", () => { if (typeof stuMode !== "undefined" && stuMode === "guide") stuGuideFit(); });
   function stuGuideDownload() {
