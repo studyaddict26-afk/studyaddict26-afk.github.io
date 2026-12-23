@@ -2985,6 +2985,10 @@
   #slSignupPane .apply-field input, #slSignupPane .apply-field select { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }
   #slSignupPane .ss-radio-group .ss-radio-opt { padding-top: 4px; padding-bottom: 4px; font-size: 0.78rem; }
   #slSignupPane .apply-submit-btn { padding-top: 8px; padding-bottom: 8px; }
+  #slSignupContactPane .apply-field { margin-bottom: 8px; }
+  #slSignupContactPane .apply-field label { margin-bottom: 3px; font-size: 0.76rem; }
+  #slSignupContactPane .apply-field input { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }
+  #slSignupContactPane .apply-submit-btn { padding-top: 8px; padding-bottom: 8px; }
   #slSignupCredPane .apply-field { margin-bottom: 8px; }
   #slSignupCredPane .apply-field label { margin-bottom: 3px; font-size: 0.76rem; }
   #slSignupCredPane .apply-field input { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }
@@ -7366,6 +7370,9 @@
   .stu-lbox.cum .stu-list-head > span:first-child, .stu-lbox.cum .stu-row > span:first-child { order: 0; }
   .stu-lbox.cum .stu-list-head > .stu-cum-col, .stu-lbox.cum .stu-row > .stu-cum-col { order: 1; }
   .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
+  .stu-bulk-btn { flex: none; font-family: inherit; font-size: 0.7rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 8px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+  .stu-bulk-btn[hidden] { display: none; } .stu-bulk-btn:hover { background: #16306F; }
+  .stu-tools #stuSearch { min-width: 64px; }
   .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
   .stu-dd { position: relative; flex: none; }
   .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 9px; cursor: pointer; white-space: nowrap; }
@@ -10151,7 +10158,7 @@
     <div id="slSignupPane" style="display:none;">
       <h2>독서실 학생으로 회원가입</h2>
       <p class="sl-signup-hint">가입 신청 후 독서실에서 승인하면 로그인할 수 있어요.</p>
-      <form id="studentSignupForm" onsubmit="submitStudentSignup(event)">
+      <form id="studentSignupForm" onsubmit="submitSignupInfo(event)">
         <div class="ss-field-row">
           <div class="apply-field">
             <label for="ss-name">이름</label>
@@ -10190,10 +10197,27 @@
             </div>
           </div>
         </div>
+        <button type="submit" class="apply-submit-btn" id="studentInfoBtn" style="width:100%;">다음</button>
+        <div class="apply-status-msg" id="studentInfoMsg"></div>
+      </form>
+      <p class="sl-switch-link" id="slSignupBottomLink"><a href="#" onclick="showStudentSignupCredPane();return false;">← 이전으로</a></p>
+    </div>
+    <div id="slSignupContactPane" style="display:none;">
+      <h2>연락처 입력</h2>
+      <p class="sl-signup-hint">학생 본인과 학부모님의 연락처를 적어 주세요.</p>
+      <form id="studentContactForm" onsubmit="submitSignupContact(event)">
+        <div class="apply-field">
+          <label for="ss-phone">학생 연락처</label>
+          <input type="tel" id="ss-phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="off" required>
+        </div>
+        <div class="apply-field">
+          <label for="ss-pphone">학부모 연락처</label>
+          <input type="tel" id="ss-pphone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="off" required>
+        </div>
         <button type="submit" class="apply-submit-btn" id="studentSignupBtn" style="width:100%;">가입 신청하기</button>
         <div class="apply-status-msg" id="studentSignupMsg"></div>
       </form>
-      <p class="sl-switch-link" id="slSignupBottomLink"><a href="#" onclick="showStudentSignupCredPane();return false;">← 이전으로</a></p>
+      <p class="sl-switch-link" id="slContactBottomLink"><a href="#" onclick="showSignupInfoPane();return false;">← 이전으로</a></p>
     </div>
   </div>
   </div>
@@ -13188,7 +13212,7 @@
               <div class="fx-pop" id="fxPop" hidden></div>
               <div class="seg-merge"><div class="stu-seg" id="fxBrSeg"><button type="button" data-br="하이엔드관" onclick="fxBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="fxBrTab('N수관')">N수관</button></div><div class="stu-seg"><button type="button" id="fxSegOk" onclick="fxTab('ok')">확정 스케줄</button><button type="button" id="fxSegPend" onclick="fxTab('pend')">변경 대기 <span class="stu-badge" id="fxPendCount" style="display:none;"></span></button><button type="button" id="fxSegLog" onclick="fxTab('log')">누적 기록</button></div></div>
               <div class="stu-lbox">
-              <div class="stu-tools"><input type="search" id="fxSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="fxQ=this.value;fxRender()"><div class="stu-dd" id="fxDdSort"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="stu-tools"><input type="search" id="fxSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="fxQ=this.value;fxRender()"><div class="stu-dd" id="fxDdSort"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><button type="button" class="stu-bulk-btn" id="stuBulkBtn" hidden onclick="approveReady()">선별 승인하기</button></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
               <div class="stu-list" id="fxList"></div>
               </div>
@@ -13511,7 +13535,7 @@
                 <div id="stuPaneGuide" style="display:none;">
                   <div class="stu-guide">
                     <div class="stu-guide-head"><h3 class="stu-h" style="flex:1;margin:0;border:0;padding:0;text-align:center;justify-content:center;">HOLO 설치 및 회원 가입 안내문</h3><button type="button" class="stu-edit-btn" style="position:absolute;right:0;top:0;" onclick="stuGuideDownload()">다운받기 →</button></div>
-                    <div class="gp-view" id="stuGuideView"><button type="button" class="gq-nav gq-prev" id="stuGuidePrev" onclick="stuGuidePage(-1)" aria-label="이전 장">‹</button><button type="button" class="gq-nav gq-next" id="stuGuideNext" onclick="stuGuidePage(1)" aria-label="다음 장">›</button><div class="gq-pgn" id="stuGuidePgn">1 / 2</div><div class="gp-fit"><div class="gq-win" id="stuGuidePoster"><div class="gq-track" id="stuGuideTrack"><div class="gq" data-p="1"><div class="gq-top">로드맵 독서실 안내문</div><div class="gq-sub"><span>학습 프로그램 홀로 설치 방법을 안내드립니다.</span></div><div class="gq-sec"><div class="gq-must"><div class="gq-mh">⚠ 필독사항</div><ul><li>‘홀로(HOLO)’ 학습 프로그램 앱은 로드맵 독서실 내부에서 공부할 때 사용하기 위한 용도입니다.</li><li>독서실에서는 핸드폰을 사용하지 못하니 핸드폰에는 설치하지 마시기 바랍니다.</li><li>현재 앱은 아이패드, 갤럭시 탭, 노트북에서만 지원합니다.</li><li>아이패드 · 갤럭시 탭 · 노트북 중 학습할 때 자주 사용하는 기기에 다운받으시길 바랍니다.</li><li>카카오톡 안에서는 설치할 수 없습니다. 아래의 내용을 그대로 따라해 주세요.</li></ul></div><div class="gq-darr"><svg viewBox="0 0 64 72" fill="currentColor"><path d="M22 2h20v32h18L32 70 4 34h18z"/></svg></div><div class="gq-grid"><div class="gq-hero"><div class="gq-lg"><span>홀로</span> HOLO</div><div class="gq-tg">로드맵 독서실 학습 프로그램</div><a href="https://studyholo.com" target="_blank" rel="noopener">studyholo.com</a></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>PC</div><ol><li><b>크롬·엣지·웨일</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>주소창 끝 설치 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 7v6M9.5 10.5L12 13l2.5-2.5M8 20h8"/></svg> 누르기</li><li>없으면 메뉴 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> → <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li><li>바탕화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg>iPad</div><ol><li>크롬 말고 꼭 <b>사파리</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>위쪽 공유 버튼 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> 누르기</li><li><b>홈 화면에 추가</b> 누르기</li><li>이름 HOLO 확인 후 <b>추가</b> 누르기</li><li>홈 화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>갤럭시 탭</div><ol><li><b>크롬·삼성 인터넷</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>오른쪽 위 메뉴 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> 누르기</li><li><b>홈 화면에 추가</b> / <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li><li>홈 화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div></div></div></div><div class="gq" data-p="2"><div class="gq-top">로드맵 독서실 안내문</div><div class="gq-sub"><span>학습 프로그램 홀로 회원가입 방법을 안내드립니다.</span></div><div class="gq-sec gq-sec2"><div class="gq-rows"><div class="gq-q"><i>1</i><div><b>회원가입 누르기</b><span>로그인 화면 맨 아래 “회원가입하기” 누르기</span></div><img src="guide/s1.png" alt=""></div><div class="gq-q"><i>2</i><div><b>독서실 학생 확인</b><span>“로드맵 독서실 학생이 맞나요?” 물으면 “네” 누르기</span></div><img src="guide/s2.png" alt=""></div><div class="gq-q"><i>3</i><div><b>아이디 · 비밀번호 정하기</b><span>원하는 아이디와 비밀번호를 적고 “다음” 누르기</span></div><img src="guide/s3.png" alt=""></div><div class="gq-q"><i>4</i><div><b>내 정보 입력</b><span>이름 · 학교 · 학년 · 생년월일 · 성별 적기</span></div><img src="guide/s4.png" alt=""></div><div class="gq-q"><i>5</i><div><b>가입 신청하기</b><span>“가입 신청하기” 누르면 끝! 선생님이 승인하면 로그인돼요</span></div><img src="guide/s5.png" alt=""></div><div class="gq-q"><i>6</i><div><b>비밀번호를 잊었다면</b><span>데스크로 오세요. 새 비밀번호를 정해 드려요</span></div><img src="guide/s6.png" alt=""></div></div></div></div></div></div></div></div>
+                    <div class="gp-view" id="stuGuideView"><button type="button" class="gq-nav gq-prev" id="stuGuidePrev" onclick="stuGuidePage(-1)" aria-label="이전 장">‹</button><button type="button" class="gq-nav gq-next" id="stuGuideNext" onclick="stuGuidePage(1)" aria-label="다음 장">›</button><div class="gq-pgn" id="stuGuidePgn">1 / 2</div><div class="gp-fit"><div class="gq-win" id="stuGuidePoster"><div class="gq-track" id="stuGuideTrack"><div class="gq" data-p="1"><div class="gq-top">로드맵 독서실 안내문</div><div class="gq-sub"><span>학습 프로그램 홀로 설치 방법을 안내드립니다.</span></div><div class="gq-sec"><div class="gq-must"><div class="gq-mh">⚠ 필독사항</div><ul><li>‘홀로(HOLO)’ 학습 프로그램 앱은 로드맵 독서실 내부에서 공부할 때 사용하기 위한 용도입니다.</li><li>독서실에서는 핸드폰을 사용하지 못하니 핸드폰에는 설치하지 마시기 바랍니다.</li><li>현재 앱은 아이패드, 갤럭시 탭, 노트북에서만 지원합니다.</li><li>아이패드 · 갤럭시 탭 · 노트북 중 학습할 때 자주 사용하는 기기에 다운받으시길 바랍니다.</li><li>카카오톡 안에서는 설치할 수 없습니다. 아래의 내용을 그대로 따라해 주세요.</li></ul></div><div class="gq-darr"><svg viewBox="0 0 64 72" fill="currentColor"><path d="M22 2h20v32h18L32 70 4 34h18z"/></svg></div><div class="gq-grid"><div class="gq-hero"><div class="gq-lg"><span>홀로</span> HOLO</div><div class="gq-tg">로드맵 독서실 학습 프로그램</div><a href="https://studyholo.com" target="_blank" rel="noopener">studyholo.com</a></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 40h14M24 33v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>PC</div><ol><li><b>크롬·엣지·웨일</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>주소창 끝 설치 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 7v6M9.5 10.5L12 13l2.5-2.5M8 20h8"/></svg> 누르기</li><li>없으면 메뉴 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> → <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li><li>바탕화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="1.8" fill="currentColor"/></svg>iPad</div><ol><li>크롬 말고 꼭 <b>사파리</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>위쪽 공유 버튼 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> 누르기</li><li><b>홈 화면에 추가</b> 누르기</li><li>이름 HOLO 확인 후 <b>추가</b> 누르기</li><li>홈 화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div><div class="gq-card"><div class="gq-hd"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 9h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>갤럭시 탭</div><ol><li><b>크롬·삼성 인터넷</b> 열기</li><li><b>studyholo.com</b> 접속</li><li>오른쪽 위 메뉴 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> 누르기</li><li><b>홈 화면에 추가</b> / <b>앱 설치</b></li><li>나타나는 창에서 <b>설치</b> 누르기</li><li>홈 화면 <b>HOLO</b> 아이콘으로 열기</li></ol></div></div></div></div><div class="gq" data-p="2"><div class="gq-top">로드맵 독서실 안내문</div><div class="gq-sub"><span>학습 프로그램 홀로 회원가입 방법을 안내드립니다.</span></div><div class="gq-sec gq-sec2"><div class="gq-rows"><div class="gq-q"><i>1</i><div><b>회원가입 누르기</b><span>로그인 화면 맨 아래 “회원가입하기” 누르기</span></div><img src="guide/s1.png" alt=""></div><div class="gq-q"><i>2</i><div><b>독서실 학생 확인</b><span>“로드맵 독서실 학생이 맞나요?” 물으면 “네” 누르기</span></div><img src="guide/s2.png" alt=""></div><div class="gq-q"><i>3</i><div><b>아이디 · 비밀번호 정하기</b><span>원하는 아이디와 비밀번호를 적고 “다음” 누르기</span></div><img src="guide/s3.png" alt=""></div><div class="gq-q"><i>4</i><div><b>내 정보 입력</b><span>이름 · 학교 · 학년 · 생년월일 · 성별을 적고 “다음” 누르기</span></div><img src="guide/s4.png" alt=""></div><div class="gq-q"><i>5</i><div><b>연락처 입력</b><span>학생 연락처 · 학부모 연락처를 적고 “가입 신청하기” 누르기</span></div><img src="guide/s5.png" alt=""></div><div class="gq-q"><i>6</i><div><b>내용 확인</b><span>“맞나요?” 창에서 확인하고 “맞습니다” 누르면 끝! 선생님이 승인하면 로그인돼요</span></div><img src="guide/s6.png" alt=""></div></div></div></div></div></div></div></div>
                     </div>
                   </div>
                 </div>
@@ -22921,7 +22945,7 @@
       const items = (r && r.items) || [];
       return Promise.all(items.map(p => {
         if ((adminAllStudents || []).some(x => x.id === p.id) || adminWithdrawn.some(x => x.id === p.id)) return adminAuthPost({ action: "admin_auth_signup_done", id: p.id });
-        return db.collection("students").doc(p.id).set({ school: p.school || "", name: p.name || "", birth: p.birth || "", gender: p.gender || "", grade: p.grade || "", status: "pending", academy: "로드맵 입시 관리형 독서실", createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+        return db.collection("students").doc(p.id).set({ school: p.school || "", name: p.name || "", birth: p.birth || "", gender: p.gender || "", grade: p.grade || "", phone: p.phone || "", parentPhone: p.parentPhone || "", status: "pending", academy: "로드맵 입시 관리형 독서실", createdAt: firebase.firestore.FieldValue.serverTimestamp() })
           .then(() => adminAuthPost({ action: "admin_auth_signup_done", id: p.id }));
       }));
     }).catch(err => console.error(err)).then(() => { signupSyncing = false; });
@@ -23029,7 +23053,9 @@
     const g = k => { const e = document.getElementById("se-" + k); return e ? (e.value || "").trim() : ""; };
     const name = g("name"), school = g("school"), grade = g("grade");
     if (!name) { showToast("이름은 비울 수 없어요"); return; }
-    const start = g("start");
+    const cur = (adminAllStudents || []).find(x => x.id === id) || {};
+    let start = g("start");
+    if (cur.status === "pending") start = /^\d{4}-\d{2}-\d{2}$/.test(cur.startDate || "") ? cur.startDate : new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 대기 중 학생은 저장하는 날이 HOLO 등록일(자동, 직접 고치지 않음)
     if (start && !/^\d{4}-\d{2}-\d{2}$/.test(start)) { showToast("HOLO 등록일을 다시 골라 주세요"); return; }
     const D = firebase.firestore.FieldValue.delete(), opt = v => v ? v : D;
     const up = { name: name, school: school, grade: grade, birth: g("birth"), gender: g("gender"), branch: g("branch"), phone: opt(g("phone")), parentPhone: opt(g("pphone")), startDate: opt(start), note: opt(g("note")), grades: opt(g("grades")) };
@@ -24028,15 +24054,12 @@
     box.addEventListener("dblclick", () => { stuGuideUser = 1; box.scrollTop = box.scrollLeft = 0; stuGuideFit(); });
   }
   window.addEventListener("resize", () => { if (typeof stuMode !== "undefined" && stuMode === "guide") stuGuideFit(); });
+  // 안내문 다운받기: 1쪽(설치) · 2쪽(회원가입) 이미지를 그대로 내려받는다(안내문을 고치면 guide/notice-1.png · notice-2.png도 같이 다시 만든다)
   function stuGuideDownload() {
-    let area = document.getElementById("mexPrintArea");
-    if (!area) { area = document.createElement("div"); area.id = "mexPrintArea"; document.body.appendChild(area); }
-    area.innerHTML = [...document.querySelectorAll("#stuGuideTrack .gq")].map(q => '<div class="gq-pp"><div class="gp-fit">' + q.outerHTML + "</div></div>").join("");
-    const cleanup = () => document.body.classList.remove("mex-printing", "gp-printing");
-    window.addEventListener("afterprint", cleanup, { once: true });
-    document.body.classList.add("mex-printing", "gp-printing");
-    showToast("열리는 창에서 '대상'을 'PDF로 저장'으로 고르면 PDF로 받을 수 있어요");
-    setTimeout(() => window.print(), 150);
+    [["notice-1.png", "로드맵 독서실 안내문 1쪽(설치).png"], ["notice-2.png", "로드맵 독서실 안내문 2쪽(회원가입).png"]].forEach((f, k) => {
+      setTimeout(() => { const a = document.createElement("a"); a.href = "guide/" + f[0]; a.download = f[1]; document.body.appendChild(a); a.click(); a.remove(); }, k * 400);
+    });
+    showToast("안내문 이미지 2장(설치 · 회원가입)을 내려받아요");
   }
   function stuSetMode(m) { stuMode = stuMode === m ? "detail" : m; if (stuMode === "add") { const t = document.getElementById("stu-today"); if (t) t.textContent = new Date().toISOString().slice(0, 10); } renderStudents(); }
   function stuSelect(id) { stuEdit = false; stuSel = id; stuMode = "detail"; renderStudents(); }
@@ -24063,6 +24086,7 @@
     document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch);
     document.querySelector("#stuDdSort .stu-dd-btn").classList.toggle("on", stuSortKey !== "name");
     document.getElementById("stuDdStatus").hidden = stuTab !== "cum";
+    { const bb = document.getElementById("stuBulkBtn"); if (bb) bb.hidden = stuTab !== "pending"; }
     document.querySelector("#stuDdStatus .stu-dd-btn span").textContent = stuStatusF ? stuStatusLabel[stuStatusF] : "상태";
     document.querySelector("#stuDdStatus .stu-dd-btn").classList.toggle("on", !!stuStatusF);
     document.querySelector("#adminPanelStudents .stu-lbox").classList.toggle("cum", stuTab === "cum");
@@ -24111,17 +24135,17 @@
         + (disabled ? ' <span class="admin-status-pill status-취소">이용 중지</span>' : "")
         + "" + "</span>" + btns + "</h3>"
         + '<dl class="stu-dl">'
-        + row(pend ? "가입일" : "등록일", created)
+        + row(pend ? "회원가입" : "등록일", created)
         + row("아이디", escapeHtml(s.id))
         + row("성별", ed ? sel("gender", [["male", "남"], ["female", "여"]], s.gender) : stuGender(s.gender))
         + row("생년월일", ed ? inp("birth", s.birth, "2008-05-14") : escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")")
         + row("학교", ed ? inp("school", s.school) : txt(s.school))
         + row("학년", ed ? inp("grade", s.grade, "고2") : txt(s.grade))
-        + row("관", ed ? sel("branch", [["", "선택"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], s.branch || "") : (s.branch ? escapeHtml(s.branch) : '<span style="color:#B03A2E;">선택 필요</span>'))
-        + row("좌석", ed ? inp("seat", adkSeats[s.id], "-") : txt(adkSeats[s.id]))
         + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
         + row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone))
-        + row("HOLO 등록일", ed ? inp("start", start, "", "date") : (start ? txt(start) : (pend ? '<span style="color:#8A8F99;">승인하면 자동 입력</span>' : "-")))
+        + row("관", ed ? sel("branch", [["", "선택"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], s.branch || "") : (s.branch ? escapeHtml(s.branch) : '<span style="color:#B03A2E;">선택 필요</span>'))
+        + row("좌석", ed ? inp("seat", adkSeats[s.id], "-") : txt(adkSeats[s.id]))
+        + row("HOLO 등록일", pend ? (start ? txt(start) : '<span style="color:#8A8F99;">저장하면 오늘 날짜가 자동 입력돼요</span>') : (ed ? inp("start", start, "", "date") : (start ? txt(start) : "-")))
         + (pend ? "" : row("탈퇴일", "-"))
         + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
@@ -24132,13 +24156,26 @@
         + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>');
     }
   }
-  function approveStudent(id) {
-    // 승인하려면 선생님이 채우는 칸(학생 연락처 · 학부모 연락처 · 관 · 좌석)이 모두 있어야 한다 — 이름 · 학교 · 학년 · 생년월일 · 성별은 학생이 가입할 때 적는다
+  // 승인하려면 학생 연락처 · 학부모 연락처 · 관 · 좌석이 모두 있어야 한다(연락처는 학생이 가입할 때 적고, 관 · 좌석은 선생님이 적는다)
+  function approveMissing(id) {
     const st = (adminAllStudents || []).find(x => x.id === id) || {}, miss = [];
+    if (!["name", "school", "grade", "birth", "gender"].every(k => String(st[k] || "").trim())) miss.push("기본 정보(이름 · 학교 · 학년 · 생년월일 · 성별)");
     if (!String(st.phone || "").trim()) miss.push("학생 연락처");
     if (!String(st.parentPhone || "").trim()) miss.push("학부모 연락처");
     if (st.branch !== "하이엔드관" && st.branch !== "N수관") miss.push("관");
     if (!String(adkSeats[id] || "").trim()) miss.push("좌석");
+    return miss;
+  }
+  function approveReady() {
+    const list = (adminAllStudents || []).filter(x => x.status === "pending"), ready = list.filter(x => !approveMissing(x.id).length);
+    if (!ready.length) { showToast(list.length ? "연락처 · 관 · 좌석이 모두 입력된 학생이 아직 없어요." : "승인할 대기 학생이 없어요."); return; }
+    const names = ready.map(x => x.name || x.id), skip = list.length - ready.length;
+    if (!confirm("연락처 · 관 · 좌석이 모두 입력된 " + ready.length + "명을 승인할까요?\n\n" + names.join(", ") + (skip ? "\n\n(입력이 덜 된 " + skip + "명은 그대로 대기해요)" : ""))) return;
+    ready.forEach(x => approveStudent(x.id, true));
+    showToast(ready.length + "명을 승인했어요" + (skip ? " · " + skip + "명은 입력이 덜 돼 대기 중" : ""));
+  }
+  function approveStudent(id, bulk) {
+    const st = (adminAllStudents || []).find(x => x.id === id) || {}, miss = approveMissing(id);
     if (miss.length) { showToast(miss.join(" · ") + "을(를) 입력해 주세요. '수정하기'에서 적고 저장한 뒤 승인할 수 있어요."); if (!stuEdit && typeof stuEditStart === "function") stuEditStart(); return; }
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 승인한 날이 HOLO 등록일(비어 있을 때만)
     // status 필드를 아예 지운다 — 관리자가 직접 만든 기존 계정들도 status 필드가
@@ -26101,7 +26138,7 @@
   // 패널들을 전부 감춘 뒤, 보여줄 패널 하나만 다시 켠다. 독서실이 여러 곳으로 늘어나면
   // slSignupBranchPane 안의 버튼 목록에 한 줄씩 추가하면 된다.
   function hideAllStudentGatePanes() {
-    ["slLoginPane", "slSignupTypePane", "slSignupCredPane", "slSignupPane"].forEach(id => {
+    ["slLoginPane", "slSignupTypePane", "slSignupCredPane", "slSignupPane", "slSignupContactPane"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
@@ -26119,6 +26156,9 @@
     if (bottomLink) {
       bottomLink.innerHTML = '<a href="#" onclick="showStudentSignupCredPane();return false;">← 이전으로</a>';
     }
+    const cLink = document.getElementById("slContactBottomLink");
+    if (cLink) cLink.innerHTML = '<a href="#" onclick="showSignupInfoPane();return false;">← 이전으로</a>';
+    const cm = document.getElementById("studentSignupMsg"); if (cm) { cm.textContent = ""; cm.className = "apply-status-msg"; }
   }
   let selectedSignupAcademy = "";
   function selectSignupBranch(academyName) {
@@ -26210,23 +26250,58 @@
   // 저장해서 독서실이 승인하기 전까지는 로그인이 막히게 한다(studentLogin의 status 체크 참고).
   // 아이디/비밀번호는 이전 화면(submitSignupCred)에서 이미 확정해뒀으므로 여기서는 나머지
   // 정보만 받는다.
-  function submitStudentSignup(e) {
+  let pendingSignupInfo = null, pendingSignupContact = null;
+  function showSignupInfoPane() { hideAllStudentGatePanes(); document.getElementById("slSignupPane").style.display = "block"; }
+  // 1단계: 내 정보 입력 → "다음"
+  function submitSignupInfo(e) {
     e.preventDefault();
+    const name = document.getElementById("ss-name").value.trim(), school = document.getElementById("ss-school").value.trim();
+    const birth = document.getElementById("ss-birth").value.trim(), grade = document.getElementById("ss-grade").value.trim();
+    const genderInput = document.querySelector('input[name="ss-gender"]:checked'), gender = genderInput ? genderInput.value : "";
+    if (!name || !school || !birth || !gender || !grade) return;
+    pendingSignupInfo = { name: name, school: school, birth: birth, gender: gender, grade: grade };
+    hideAllStudentGatePanes();
+    document.getElementById("slSignupContactPane").style.display = "block";
+  }
+  function signupPhoneNorm(v) {
+    const d = String(v || "").replace(/\D/g, "");
+    if (!/^0\d{8,10}$/.test(d)) return "";
+    return d.length === 11 ? d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7) : d.length === 10 && d.slice(0, 2) === "02" ? d : d.length === 10 ? d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6) : d;
+  }
+  // 2단계: 연락처 입력 → "가입 신청하기" → 지금까지 적은 내용을 크게 보여 주고 "맞나요?"
+  function submitSignupContact(e) {
+    e.preventDefault();
+    const msg = document.getElementById("studentSignupMsg");
+    const ph = signupPhoneNorm(document.getElementById("ss-phone").value), pp = signupPhoneNorm(document.getElementById("ss-pphone").value);
+    if (!ph || !pp) { msg.textContent = !ph ? "학생 연락처를 숫자로 다시 적어 주세요. (예: 010-1234-5678)" : "학부모 연락처를 숫자로 다시 적어 주세요. (예: 010-1234-5678)"; msg.className = "apply-status-msg error"; return; }
+    msg.textContent = ""; msg.className = "apply-status-msg";
+    if (!pendingSignupId || !pendingSignupPw || !pendingSignupInfo) { msg.textContent = "처음부터 다시 진행해 주세요."; msg.className = "apply-status-msg error"; return; }
+    pendingSignupContact = { phone: ph, parentPhone: pp };
+    const old = document.getElementById("ssConfirmOv"); if (old) old.remove();
+    const i = pendingSignupInfo, row = (k, v) => '<div style="display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #ECEEF2;"><span style="color:#6A7384;flex:none;">' + k + '</span><b style="text-align:right;word-break:break-all;color:#17181A;">' + escapeHtml(v) + "</b></div>";
+    const ov = document.createElement("div"); ov.id = "ssConfirmOv";
+    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(20,22,28,0.5);display:flex;align-items:center;justify-content:center;padding:16px;";
+    ov.innerHTML = '<div role="dialog" aria-modal="true" style="background:#fff;border-radius:18px;width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,0.25);font-family:inherit;">'
+      + '<div style="padding:22px 24px 8px;text-align:center;"><div style="font-size:1.1rem;font-weight:800;color:#17181A;">입력하신 내용이 맞나요?</div><div style="font-size:0.8rem;color:#6A7384;margin-top:6px;">신청한 뒤에는 고칠 수 없으니 꼭 확인해 주세요.</div></div>'
+      + '<div style="padding:4px 24px 10px;overflow-y:auto;font-size:0.9rem;line-height:1.5;">'
+      + row("아이디", pendingSignupId) + row("비밀번호", "●".repeat(Math.min(pendingSignupPw.length, 14))) + row("이름", i.name) + row("학교", i.school) + row("학년", i.grade) + row("생년월일", i.birth) + row("성별", i.gender === "male" ? "남" : "여") + row("학생 연락처", pendingSignupContact.phone) + row("학부모 연락처", pendingSignupContact.parentPhone)
+      + '</div><div style="display:flex;gap:10px;padding:14px 24px 20px;">'
+      + '<button type="button" id="ssConfirmNo" style="flex:1;font-family:inherit;font-size:0.92rem;font-weight:700;color:#17181A;background:#fff;border:1.5px solid #D5D9E1;border-radius:11px;padding:12px 0;cursor:pointer;">다시 확인</button>'
+      + '<button type="button" id="ssConfirmYes" style="flex:1;font-family:inherit;font-size:0.92rem;font-weight:800;color:#fff;background:#0D2155;border:0;border-radius:11px;padding:12px 0;cursor:pointer;">맞습니다</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#ssConfirmNo").onclick = () => ov.remove();
+    ov.querySelector("#ssConfirmYes").onclick = () => { ov.remove(); submitStudentSignup(); };
+  }
+  function submitStudentSignup() {
     const btn = document.getElementById("studentSignupBtn");
     const msg = document.getElementById("studentSignupMsg");
     msg.textContent = "";
     msg.className = "apply-status-msg";
     const id = pendingSignupId;
     const pw = pendingSignupPw;
-    const name = document.getElementById("ss-name").value.trim();
-    const school = document.getElementById("ss-school").value.trim();
-    const birth = document.getElementById("ss-birth").value.trim();
-    const genderInput = document.querySelector('input[name="ss-gender"]:checked');
-    const gender = genderInput ? genderInput.value : "";
-
-
-    const grade = document.getElementById("ss-grade").value.trim();
-    if (!id || !pw || !name || !school || !birth || !gender || !grade) return;
+    const inf = pendingSignupInfo || {}, ct = pendingSignupContact || {};
+    const name = inf.name, school = inf.school, birth = inf.birth, gender = inf.gender, grade = inf.grade, phone = ct.phone, parentPhone = ct.parentPhone;
+    if (!id || !pw || !name || !school || !birth || !gender || !grade || !phone || !parentPhone) return;
     btn.disabled = true;
     btn.textContent = "신청 중...";
     // 아이디 중복이 절대 발생하지 않도록, "확인 후 저장"을 트랜잭션 하나로 묶는다 —
@@ -26234,7 +26309,7 @@
     // 나머지는 "이미 존재" 에러로 안전하게 막힌다(단순 get()→set() 방식은 그 사이에
     // 다른 요청이 끼어들 수 있는 이론적 경합 상태가 있어서 트랜잭션으로 완전히 막는다).
     const ref = db.collection("students").doc(id);
-    authPost({ action: "auth_register", role: "student", id: id, pw: pw, profile: { name: name, school: school, birth: birth, gender: gender, grade: grade } }).then(r => {
+    authPost({ action: "auth_register", role: "student", id: id, pw: pw, profile: { name: name, school: school, birth: birth, gender: gender, grade: grade, phone: phone, parentPhone: parentPhone } }).then(r => {
       if (!r || !r.ok) { throw new Error(r && r.error === "이미 존재하는 아이디입니다." ? "DUPLICATE_ID" : "AUTH:" + ((r && r.error) || "")); }
       return db.runTransaction(transaction => {
       return transaction.get(ref).then(doc => {
@@ -26243,7 +26318,7 @@
         }
         transaction.set(ref, {
           school: school, name: name, birth: birth, gender: gender,
-          grade: grade, status: "pending",
+          grade: grade, phone: phone, parentPhone: parentPhone, status: "pending",
           academy: selectedSignupAcademy || "로드맵 입시 관리형 독서실",
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
@@ -26253,13 +26328,15 @@
       btn.disabled = false;
       btn.textContent = "가입 신청하기";
       document.getElementById("studentSignupForm").reset();
+      document.getElementById("studentContactForm").reset();
       pendingSignupId = "";
       pendingSignupPw = "";
+      pendingSignupInfo = null; pendingSignupContact = null;
       msg.textContent = "접수됐습니다. 독서실에서 승인한 후, 로그인 가능합니다.";
       msg.className = "apply-status-msg success";
       // 신청 완료 후에는 "이전으로"(아이디 재설정 화면) 대신 로그인 화면으로 바로
       // 이어지는 링크로 바꿔준다.
-      document.getElementById("slSignupBottomLink").innerHTML =
+      document.getElementById("slContactBottomLink").innerHTML =
         '<a href="#" onclick="showStudentLoginPane();return false;">로그인 화면으로 →</a>';
     }).catch(err => {
       if (err && err.message === "DUPLICATE_ID") {
@@ -26866,6 +26943,31 @@
   }
   routeFromHash();
   window.addEventListener("hashchange", routeFromHash);
+</script>
+<script>
+  // 새 버전 알림: 사이트가 업데이트되면 쓰고 있던 학생 화면에 "업데이트되었습니다" 안내가 뜬다.
+  // 5분마다(그리고 앱으로 돌아올 때) 사이트 첫 파일의 꼬리표(ETag·수정 시각)만 가볍게 확인해서 처음 열었을 때와 달라졌는지 본다.
+  (function () {
+    if (location.protocol !== "https:" && location.hostname !== "127.0.0.1" && location.hostname !== "localhost") return;
+    var base = null, shown = false;
+    function tag() {
+      return fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
+        return (r.headers.get("etag") || "") + "|" + (r.headers.get("last-modified") || "");
+      }).catch(function () { return ""; });
+    }
+    function show() {
+      if (shown || document.getElementById("holoUpdBar")) return; shown = true;
+      var d = document.createElement("div"); d.id = "holoUpdBar";
+      d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 24px);background:#0D2155;color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);font:700 0.84rem/1.45 inherit;font-family:inherit;";
+      d.innerHTML = '<span>홀로가 업데이트되었습니다.<br><span style="font-weight:600;opacity:.85;">새로고침 버튼을 눌러주세요.</span></span><button type="button" style="flex:none;font-family:inherit;font-weight:800;font-size:0.8rem;color:#0D2155;background:#fff;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;">새로고침</button>';
+      d.querySelector("button").onclick = function () { location.reload(); };
+      document.body.appendChild(d);
+    }
+    function check() { if (shown || base === null) return; tag().then(function (t) { if (t && t !== "|" && base && t !== base) show(); }); }
+    window.addEventListener("load", function () { setTimeout(function () { tag().then(function (t) { base = t || ""; }); }, 4000); });
+    setInterval(check, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  })();
 </script>
 <script>
   // 홈 화면에 추가(앱 설치)가 되도록 서비스 워커를 등록한다(sw.js는 아무것도 저장하지 않는다)
