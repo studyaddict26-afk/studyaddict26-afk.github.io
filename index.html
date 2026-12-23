@@ -9699,7 +9699,13 @@
   .vb-star.on { color: #E0A800; }
   .vb-day { background: #EEF1FA; border-top: 1px solid #EEECE5; padding: 4px 14px; font-size: 0.62rem; font-weight: 800; color: #0D2155; scroll-margin-top: 12px; }
   /* 영어 단어장 카드뉴스 */
-  .vbc > .vcat-btn { width: calc(100% - 104px); margin: 0 52px 10px; }
+  /* 국어: 검색창(영어의 1/3 폭) · 분야 버튼 · 별표만 보기 · 뜻 가리기를 한 줄에 */
+  .vbc.ko .vbc-tools .vb-search { flex: 0 0 150px; min-width: 0; height: 30px; box-sizing: border-box; padding: 0 10px; }
+  .vbc.ko .vbc-tools .vcat-btn { flex: 1 1 0; min-width: 0; width: auto; height: 30px; box-sizing: border-box; padding: 0 8px; gap: 6px; border-radius: 8px; }
+  .vbc.ko .vbc-tools .vcat-btn small { font-size: 0.6rem; }
+  .vbc.ko .vbc-tools .vcat-btn b { font-size: 0.7rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vbc.ko .vbc-tools .vcat-btn em { font-size: 0.6rem; padding: 3px 8px; }
+  .vbc.ko .vbc-tools { margin-top: 0; }
   #view-vocab.vbc-on.vhub .chat-head { max-width: 696px; }
   #view-vocab.gr-on.vhub .chat-head, #view-vocab.gr-on.vhub .vocab-wrap { max-width: 600px; }
   .gr-on .gr-card { padding: 16px 16px; }
@@ -9726,7 +9732,7 @@
   .vbc-dd button.on { background: #fff; color: #0D2155; }
   .vbc-dl { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 4px; font-family: inherit; font-size: 0.64rem; font-weight: 800; color: #fff; background: #0D2155; border: 1px solid #0D2155; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
   .vbc-line { height: 2px; background: #0D2155; border-radius: 2px; margin-bottom: 2px; }
-  .vbc-rows { min-height: 352px; max-height: 400px; overflow-y: auto; scrollbar-width: thin; }
+  .vbc-rows { height: 384px; overflow-y: auto; scrollbar-width: thin; }
   .vbc-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #EFEDE6; }
   .vbc-w { display: grid; grid-template-columns: 20px minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 0 6px; padding: 7px 8px; align-items: center; min-height: 33px; box-sizing: border-box; }
   .vbc-row .vbc-w:nth-child(2) { border-left: 1px solid #E3E1DA; }
@@ -14743,9 +14749,9 @@
     }
     let start = s.start;
     if (!start) { start = vocabMidKey(new Date()); try { s.start = start; localStorage.setItem(vocabStateKey(), JSON.stringify(s)); } catch (e) {} } // 처음 연 날이 DAY 1
-    return { studied: s.studied || {}, tests: Array.isArray(s.tests) ? s.tests : [], best: s.best || {}, count: s.count || {}, start: start };
+    return { studied: s.studied || {}, tests: Array.isArray(s.tests) ? s.tests : [], best: s.best || {}, pbest: s.pbest || {}, count: s.count || {}, start: start };
   }
-  function vocabSave(s) { try { localStorage.setItem(vocabStateKey(), JSON.stringify({ studied: s.studied, tests: s.tests.slice(-60), best: s.best, count: s.count, start: s.start, koV: 2 })); } catch (e) {} }
+  function vocabSave(s) { try { localStorage.setItem(vocabStateKey(), JSON.stringify({ studied: s.studied, tests: s.tests.slice(-60), best: s.best, pbest: s.pbest || {}, count: s.count, start: s.start, koV: 2 })); } catch (e) {} }
   // 테스트 날짜 규칙: 처음 연 날이 DAY 1, 다음 날이 DAY 2…(자정 기준). DAY n 테스트는 그 날짜 밤 12시 전에 응시해야 "응시 완료"로 기록된다.
   function vocabMidKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function vocabTodayDayNo(start) {
@@ -14928,8 +14934,8 @@
       '<button type="button" class="vbc-dl" onclick="vbcDlOpen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>단어장 다운받기</button></div><div class="vbc-line"></div><div class="vbc-rows" id="vbcRows">' + rows + '</div><div class="vbc-foot">' + foot + '</div></div><button type="button" class="vbc-arr" onclick="vbcStep(1)" aria-label="다음">›</button>';
   }
   function vbcHtml() {
-    return '<div class="vbc">' + (vocabIsKo() ? vocabPickerHtml() : '<div class="stu-seg vbc-seg">' + VBC_LEVELS.map(l => '<button type="button" class="' + (vocabLevel === l.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + l.key + '\')">' + l.name + '</button>').join("") + '</div>') +
-      '<div class="vbc-tools"><input type="search" class="vb-search" placeholder="' + (vocabIsKo() ? "용어" : "단어") + ' · 뜻 검색" value="' + escapeHtml(vocabBook.q) + '" oninput="vbcSearch(this.value)" aria-label="검색">' +
+    return '<div class="vbc' + (vocabIsKo() ? " ko" : "") + '">' + (vocabIsKo() ? "" : '<div class="stu-seg vbc-seg">' + VBC_LEVELS.map(l => '<button type="button" class="' + (vocabLevel === l.key ? "on" : "") + '" onclick="vocabSetLevel(\'' + l.key + '\')">' + l.name + '</button>').join("") + '</div>') +
+      '<div class="vbc-tools"><input type="search" class="vb-search" placeholder="' + (vocabIsKo() ? "용어" : "단어") + ' · 뜻 검색" value="' + escapeHtml(vocabBook.q) + '" oninput="vbcSearch(this.value)" aria-label="검색">' + (vocabIsKo() ? vocabPickerHtml() : "") +
       '<button type="button" class="vb-chip' + (vocabBook.star ? " on" : "") + '" id="vbStarOnly" onclick="vbcToggle(\'star\')">★ 별표만 보기</button>' +
       '<button type="button" class="vb-switch' + (vocabBook.hide ? " on" : "") + '" id="vbHide" role="switch" aria-checked="' + vocabBook.hide + '" onclick="vbcToggle(\'hide\')"><i></i>뜻 가리기</button></div>' +
       '<div class="vbc-stage" id="vbcStage">' + vbcCardInner() + '</div></div>';
@@ -15038,11 +15044,12 @@
     if (vocabTab === "book") { vocabWrap().innerHTML = vbcHtml(); return; }
     const st = vocabLoad(), key = vocabCatKey();
     const dayBtn = s => {
-      const b = st.best[s.id], isTest = vocabTab !== "study";
+      const isTest = vocabTab !== "study", showRes = isTest || vocabSubject !== "word"; // 영어 단어 외의 "공부하기"도 통과 · 미통과를 보여 준다
+      const b = isTest ? st.best[s.id] : (vocabSubject !== "word" ? st.pbest[s.id] : st.best[s.id]);
       const passed = !!(b && b.pass);
-      const done = isTest ? passed : !!st.studied[s.id]; // TEST는 통과하면 초록, 응시했는데 통과 못 하면 빨강 + "재응시" 막
-      const failed = isTest && !!b && !passed;
-      return '<button type="button" class="vocab-day' + (done ? " done" : "") + (failed ? " fail" : "") + '" onclick="' + (vocabTab === "study" ? "vocabStartStudy" : "vocabStartTest") + "('" + s.id + "')" + '"><span class="vd-name">' + s.label.replace(/^.* DAY /, "DAY ") + '</span><span class="vd-sub">' + (isTest && b ? b.score + "점" : s.items.length + "개") + '</span>' + (isTest ? (passed ? '<span class="vd-check">✓</span>' : failed ? '<span class="vd-retry"><b>' + b.score + ' / ' + (b.total || 20) + '점</b>미통과 · 재응시</span>' : "") : (done ? '<span class="vd-check">✓</span>' : "")) + '</button>';
+      const done = showRes ? passed : !!st.studied[s.id]; // 통과하면 초록, 봤는데 통과 못 하면 빨강 + "재응시" 막
+      const failed = showRes && !!b && !passed;
+      return '<button type="button" class="vocab-day' + (done ? " done" : "") + (failed ? " fail" : "") + '" onclick="' + (vocabTab === "study" ? "vocabStartStudy" : "vocabStartTest") + "('" + s.id + "')" + '"><span class="vd-name">' + s.label.replace(/^.* DAY /, "DAY ") + '</span><span class="vd-sub">' + (showRes && b ? b.score + "점" : s.items.length + "개") + '</span>' + (showRes ? (passed ? '<span class="vd-check">✓</span>' : failed ? '<span class="vd-retry"><b>' + b.score + ' / ' + (b.total || 20) + '점</b>미통과 · 재응시</span>' : "") : (done ? '<span class="vd-check">✓</span>' : "")) + '</button>';
     };
     const side = vocabTab === "study"
       ? '<button type="button" class="vcat-star" onclick="vocabStartStudy(\'star\')">★ 별표 단어 모아 연습 (' + vocabStarList().length + ')</button>'
@@ -15156,10 +15163,11 @@
   }
   // TEST 결과: 기준(60%) 이상이면 축하, 미만이면 탈락 경고를 크게 보여준다.
   function vocabVerdictHtml(pass) {
-    const pct = Math.round(VOCAB_PASS_RATE * 100);
+    const pct = Math.round(VOCAB_PASS_RATE * 100), free = vocabSubject !== "word"; // 영어 단어 외에는 필수 테스트가 아니다
+    const nm = vocabSubject === "grammar" ? "영어 문법" : vocabSubjectName();
     return pass
-      ? '<div class="vverdict pass"><b>🎉 테스트에 통과했습니다!</b><span>축하해요. 정말 잘했어요.</span></div>'
-      : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + pct + '% 이상 맞혀야 통과해요. 틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.</span></div>';
+      ? '<div class="vverdict pass"><b>🎉 테스트에 통과했습니다!</b><span>' + (free ? nm + "은 필수 테스트가 아니에요. 자유롭게 공부해 보세요." : "축하해요. 정말 잘했어요.") + '</span></div>'
+      : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + (free ? nm + "은 필수 테스트가 아닙니다. 통과하고 싶다면 자유롭게 재응시하시면 됩니다." : pct + "% 이상 맞혀야 통과해요. 틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.") + '</span></div>';
   }
   // 응시 1회를 서버에도 남겨 선생님이 응시 과정을 볼 수 있게 한다(실패하면 조용히 넘어간다)
   function vocabAttemptUpload(scope, label, score, total) {
@@ -15171,14 +15179,20 @@
     const total = r.qs.length, score = r.qs.filter((q, i) => r.answers[i] === q.answer).length, pass = score / total >= VOCAB_PASS_RATE;
     const st = vocabLoad(), counted = pass; // 하루(밤 12시 전) 안에 아무 DAY나 하나를 60% 이상 맞혀 통과해야 응시 완료로 기록한다(미통과는 완료로 세지 않고, 통과할 때까지 다시 응시해도 된다)
     // 연습은 응시 기록 · 최고 점수에 남기지 않고, 그 DAY를 공부한 것(✓)으로만 표시한다
-    if (r.practice) { st.studied[r.scope] = getLocalDateKey(); st.count[r.scope] = (st.count[r.scope] || 0) + 1; }
+    if (r.practice) {
+      st.studied[r.scope] = getLocalDateKey(); st.count[r.scope] = (st.count[r.scope] || 0) + 1;
+      if (/^(nf|lit)-/.test(r.scope) && !/-all$/.test(r.scope)) { // 국어는 "공부하기"에서 본 시험의 통과 · 미통과(가장 좋은 점수 기준)를 목록에 표시한다
+        const pb = st.pbest[r.scope], bt = !pb || score / total >= pb.score / pb.total;
+        st.pbest[r.scope] = bt ? { score: score, total: total, pass: pass || !!(pb && pb.pass) } : { score: pb.score, total: pb.total, pass: pb.pass || pass };
+      }
+    }
     else { st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted }); vocabAttemptUpload(r.scope, r.label, score, total); }
     if (!r.practice && r.scope !== "all" && !/-all$/.test(r.scope)) { const pb = st.best[r.scope], cp = (counted && pass) || !!(pb && pb.pass), better = !pb || score / total >= pb.score / pb.total; st.best[r.scope] = better ? { score: score, total: total, pass: cp } : { score: pb.score, total: pb.total, pass: cp }; }
     vocabSave(st); engVocabRender();
     const wrong = r.qs.map((q, i) => ({ q: q, a: r.answers[i] })).filter(x => x.a !== x.q.answer);
     vocabWrap().innerHTML =
       '<div class="vocab-result ' + (pass ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + (r.practice ? ' 테스트 연습 결과' : ' 테스트 결과') + '</div><div class="vr-score">' + score + ' <span>/ ' + total + '</span></div><div class="vr-verdict">' + (pass ? "통과" : "미통과") + ' · ' + Math.round(score / total * 100) + '%</div></div>' +
-      vocabVerdictHtml(pass) + '<p class="vocab-hint" style="text-align:center">' + (r.practice ? "연습이라 Test 응시 기록에는 남지 않아요." : pass ? "오늘 응시 완료로 기록됐어요." : "통과해야 오늘 응시 완료로 기록돼요. 다시 응시해 보세요.") + '</p>' +
+      vocabVerdictHtml(pass) + (r.practice && vocabSubject !== "word" ? "" : '<p class="vocab-hint" style="text-align:center">') + (r.practice ? (vocabSubject !== "word" ? "" : "연습이라 Test 응시 기록에는 남지 않아요.") : pass ? "오늘 응시 완료로 기록됐어요." : "통과해야 오늘 응시 완료로 기록돼요. 다시 응시해 보세요.") + '</p>' +
       (wrong.length ? '<div class="vocab-group-title">틀린 문제 ' + wrong.length + '개</div><ul class="vocab-wrong">' + wrong.map(x => { const e = vocabE(x.q.idx); return '<li><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></li>'; }).join("") + '</ul>' : '<p class="vocab-hint">모두 맞혔어요!</p>') +
       '<div class="vocab-actions"><button type="button" class="vocab-btn ghost" onclick="initVocab()">목록으로</button><button type="button" class="vocab-btn" onclick="' + (r.practice ? 'vocabRetryPractice()' : 'vocabStartTest(\'' + r.scope + '\')') + '">다시 테스트</button></div>';
     vocabRun = null;
@@ -15190,8 +15204,8 @@
   function grammarHubHtml() {
     const rec = grammarLoad();
     return '<div class="gr-card"><div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
-        const r = rec[g.id], full = !!r; // 끝까지 한 번이라도 풀었으면 공부한 것으로 친다(점수는 보이지 않는다)
-        return '<button type="button" class="vocab-day' + (full ? " done" : "") + '" onclick="grammarStart(\'' + g.id + '\')"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + g.qs.length + '문제</span>' + (full ? '<span class="vd-check">✓</span>' : "") + '</button>';
+        const r = rec[g.id], tot = g.qs.length, pass = !!r && (r.best || 0) / tot >= VOCAB_PASS_RATE, fail = !!r && !pass; // 가장 좋은 점수가 60% 이상이면 통과(초록), 아니면 미통과(빨강)
+        return '<button type="button" class="vocab-day' + (pass ? " done" : "") + (fail ? " fail" : "") + '" onclick="grammarStart(\'' + g.id + '\')"><span class="vd-name">' + escapeHtml(g.label) + '</span><span class="vd-sub">' + (r ? r.best + "점" : tot + "문제") + '</span>' + (pass ? '<span class="vd-check">✓</span>' : fail ? '<span class="vd-retry"><b>' + r.best + ' / ' + tot + '점</b>미통과 · 재응시</span>' : "") + '</button>';
       }).join("") + '<button type="button" class="vocab-day vocab-day-rand" onclick="grammarStart(\x27all\x27)"><span class="vd-name">전체 무작위</span><span class="vd-sub">20문제</span></button></div></div>';
   }
   function grammarStart(id, asTest) {
