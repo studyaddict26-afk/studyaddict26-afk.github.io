@@ -2690,27 +2690,260 @@
   .lf-pf .two { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
   .lf-pb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } .lf-pb button { font-family: inherit; font-size: 0.78rem; font-weight: 800; border: 0; border-radius: 8px; padding: 7px 0; background: #0D2155; color: #fff; cursor: pointer; } .lf-pb button.g { background: #fff; color: #17181A; border: 1px solid #D5D9E1; }
   @media (max-width: 1100px) { .lf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; } .lf-wide { grid-column: span 2; } .lf-card { min-height: 260px; } }
-  .ad-bar { grid-template-columns: 1fr auto 1fr; } .ad-mid { display: flex; align-items: center; gap: 10px; } .ad-vseg { width: 130px; }
-  .ad-right { display: flex; gap: 8px; justify-content: flex-end; }
-  .ad-new, .ad-q { font-family: inherit; font-size: 0.74rem; font-weight: 800; border-radius: 8px; padding: 7px 12px; cursor: pointer; border: 0; } .ad-new { background: #0D2155; color: #fff; } .ad-q { background: #fff; color: #0D2155; border: 1px solid #D5D9E1; }
-  .ad-card { background: #F2F1ED; border: 1px solid #E4E1D8; border-radius: 14px; padding: 12px 16px 14px; }
-  .ad-filters { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
-  .ad-filters button { font-family: inherit; font-size: 0.72rem; font-weight: 700; color: #333; background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 6px 11px; cursor: pointer; } .ad-filters button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
-  .ad-head, .ad-row { display: grid; grid-template-columns: 30px 46px 64px 1fr 150px 108px 22px; gap: 8px; align-items: start; padding: 0 12px; text-align: center; }
-  .ad-head { font-size: 0.72rem; font-weight: 800; color: #555; padding-bottom: 8px; } .ad-head span:nth-child(4) { text-align: left; }
-  .ad-body { background: #fff; border: 1px solid #E4E1D8; border-radius: 10px; min-height: 340px; }
-  .ad-row { padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid #EEECE6; font-size: 0.8rem; } .ad-row:last-child { border-bottom: 0; }
-  .ad-row.done { color: #A4A9B3; } .ad-row .c { text-align: left; line-height: 1.5; } .ad-row .c b { color: #0D2155; margin-right: 6px; } .ad-row.done .c b { color: #A4A9B3; } .ad-row .c small { display: block; color: #8A8F99; font-size: 0.7rem; }
-  .ad-row .n { font-weight: 800; } .ad-row .s { color: #8A8F99; } .ad-row .src { color: #555; font-size: 0.76rem; }
-  .ad-row input[type=checkbox] { width: 16px; height: 16px; accent-color: #0D2155; margin: 2px 0 0; cursor: pointer; }
-  .ad-ev { font-family: inherit; font-size: 0.7rem; font-weight: 800; border-radius: 8px; padding: 4px 8px; background: #fff; cursor: pointer; width: 100%; } .ad-ev.no { border: 1px solid #B03A2E; color: #B03A2E; } .ad-ev.ok { border: 1px solid #D5D9E1; color: #2F6B45; background: #F4F1EA; } .ad-ev.na { border: 0; color: #B9BFCC; cursor: default; }
-  .ad-pc { display: block; margin-top: 5px; font-family: inherit; font-size: 0.66rem; font-weight: 800; border-radius: 8px; padding: 3px 8px; cursor: pointer; background: #fff; } .ad-pc.no { border: 1px solid #B03A2E; color: #B03A2E; } .ad-pc.yes { border: 1px solid #D5D9E1; color: #2F6B45; background: #F4F1EA; }
-  .ad-x { border: 0; background: none; color: #8A8F99; cursor: pointer; font-size: 0.9rem; }
-  .ad-day { padding: 10px 14px 4px; font-weight: 800; font-size: 0.9rem; color: #0D2155; cursor: pointer; border-top: 1px solid #EEECE6; } .ad-day small { color: #8A8F99; margin-left: 6px; font-weight: 700; } .ad-day:first-child { border-top: 0; }
-  .ad-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .ad-types button { font-family: inherit; font-size: 0.8rem; font-weight: 800; padding: 14px 6px; border: 1px solid #D5D9E1; border-radius: 10px; background: #fff; color: #0D2155; cursor: pointer; } .ad-types button.w { grid-column: span 1; }
-  .ad-types small { display: block; font-weight: 600; color: #8A8F99; font-size: 0.66rem; margin-top: 4px; }
-  .ad-segs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ad-segs span { border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 0; text-align: center; font-size: 0.78rem; font-weight: 800; background: #fff; color: #6A6F7A; cursor: pointer; } .ad-segs span.on { background: #0D2155; border-color: #0D2155; color: #fff; }
-  .ad-warn { color: #B03A2E; font-size: 0.72rem; font-weight: 800; text-align: center; }
+  #adminPanelAdhocLog .seg {display:flex;gap:4px;background:#ECEAE4;border-radius:10px;padding:3px;height:28px}
+  #adminPanelAdhocLog .seg b {flex:1;text-align:center;font-size:11.5px;font-weight:800;color:#6A6F7A;border-radius:8px;line-height:22px}
+  #adminPanelAdhocLog .seg b.on {background:#fff;color:#17181A;box-shadow:0 1px 3px rgba(23,24,26,.08)}
+  #adminPanelAdhocLog .bar {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:16px 0 12px}
+  #adminPanelAdhocLog .bar .l {width:300px}
+  #adminPanelAdhocLog .bar .r {justify-self:end;width:200px}
+  #adminPanelAdhocLog .date {display:flex;align-items:center;gap:6px}
+  #adminPanelAdhocLog .date i {font-style:normal;width:30px;height:30px;border:1px solid #D5D9E1;border-radius:8px;display:grid;place-items:center;font-weight:900;color:#6A6F7A}
+  #adminPanelAdhocLog .date b {font-size:14px;font-weight:900;padding:6px 16px;border:1px solid #D5D9E1;border-radius:8px;min-width:210px;text-align:center}
+  #adminPanelAdhocLog .date b small {font-weight:700;color:#8A8F99;font-size:11px;margin-left:6px}
+  #adminPanelAdhocLog .body {flex:1;display:grid;grid-template-columns:1fr 330px;gap:16px;min-height:0;padding-bottom:6px}
+  #adminPanelAdhocLog .card {border:1px solid #E4E1D8;border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  #adminPanelAdhocLog .tools {display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #E4E1D8;align-items:center}
+  #adminPanelAdhocLog .tools .s {flex:1;border:1px solid #D5D9E1;border-radius:8px;padding:7px 10px;font-size:11px;color:#9aa0ab;font-weight:500}
+  #adminPanelAdhocLog .tools .f {border:1px solid #D5D9E1;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+  #adminPanelAdhocLog .tools .f.on {background:#0D2155;border-color:#0D2155;color:#fff}
+  #adminPanelAdhocLog .cnt {margin-left:auto;font-size:11px;color:#8A8F99;font-weight:700;white-space:nowrap}
+  #adminPanelAdhocLog .hd, #adminPanelAdhocLog .rw {display:grid;grid-template-columns:34px 52px 74px 1.9fr 1fr 84px;gap:8px;align-items:center;padding:0 16px;text-align:center}
+  #adminPanelAdhocLog .hd {padding-top:10px;padding-bottom:9px;border-bottom:1px solid #17181A;font-size:11.5px;font-weight:800;color:#555}
+  #adminPanelAdhocLog .list {flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin}
+  #adminPanelAdhocLog .rw {padding-top:12px;padding-bottom:12px;border-bottom:0;font-size:12px}
+  #adminPanelAdhocLog .rw .c {text-align:left;line-height:1.5}
+  #adminPanelAdhocLog .rw .c em {font-style:normal;font-weight:900;color:#0D2155;margin-right:6px}
+  #adminPanelAdhocLog .rw .c small {display:block;color:#8A8F99;font-size:10.5px;font-weight:600}
+  #adminPanelAdhocLog .rw .nm {font-weight:900}
+  #adminPanelAdhocLog .rw .sr {color:#555}
+  #adminPanelAdhocLog .rw .src {color:#555;font-size:11.5px;text-align:left}
+  #adminPanelAdhocLog .ck {width:17px;height:17px;border:1.5px solid #B9BFCC;border-radius:5px;display:inline-block;vertical-align:middle}
+  #adminPanelAdhocLog .ck.on {background:#0D2155;border-color:#0D2155;position:relative}
+  #adminPanelAdhocLog .ck.on:after {content:"";position:absolute;left:4px;top:0px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  #adminPanelAdhocLog .rw.done {color:#A4A9B3}
+  #adminPanelAdhocLog .rw.done .nm, #adminPanelAdhocLog .rw.done .c em {color:#A4A9B3}
+  #adminPanelAdhocLog .rw.done .c span {text-decoration:line-through}
+  #adminPanelAdhocLog .ev {font-size:11px;font-weight:800;border-radius:8px;padding:4px 0;width:100%;font-family:inherit;border:1px solid}
+  #adminPanelAdhocLog .ev.no {border-color:#B03A2E;color:#B03A2E;background:#fff}
+  #adminPanelAdhocLog .ev.ok {border-color:#D5D9E1;color:#2F6B45;background:#F4F1EA}
+  #adminPanelAdhocLog .na {color:#B9BFCC;font-weight:700}
+  #adminPanelAdhocLog .gh {display:flex;align-items:center;gap:8px;padding:9px 16px;background:#F4F1EA;font-size:12px;font-weight:900;border-bottom:1px solid #E4E1D8}
+  #adminPanelAdhocLog .gh span {font-weight:700;color:#8A8F99;font-size:11px}
+  #adminPanelAdhocLog .form {padding:16px 18px;display:flex;flex-direction:column;gap:11px;flex:1;min-height:0}
+  #adminPanelAdhocLog .form h3 {margin:0;text-align:center;font-size:14px;font-weight:900;border-bottom:1px solid #17181A;padding-bottom:10px}
+  #adminPanelAdhocLog .fl {font-size:11px;font-weight:800;color:#6A6F7A;margin-bottom:4px;display:block}
+  #adminPanelAdhocLog .in {border:1px solid #D5D9E1;border-radius:8px;background:#F5F2EA;padding:8px 10px;font-size:12px;color:#17181A;font-weight:600;min-height:34px}
+  #adminPanelAdhocLog .in.ph {color:#A4A9B3;font-weight:500}
+  #adminPanelAdhocLog .ta {min-height:76px}
+  #adminPanelAdhocLog .two {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #adminPanelAdhocLog .opt {display:flex;gap:18px;font-size:12px;font-weight:700}
+  #adminPanelAdhocLog .opt span {display:flex;align-items:center;gap:7px}
+  #adminPanelAdhocLog .note {font-size:10.5px;color:#8A8F99;line-height:1.5}
+  #adminPanelAdhocLog .btm {margin-top:auto;display:grid;grid-template-columns:1fr}
+  #adminPanelAdhocLog .btm button {background:#0D2155;color:#fff;border:0;border-radius:8px;padding:5px 0;font-size:11px;font-weight:800;font-family:inherit}
+  #adminPanelAdhocLog .mi {padding:0;}
+  #adminPanelAdhocLog .fixnote {padding:8px 16px;font-size:11px;color:#6A6F7A;background:#FBF8F1;border-bottom:1px solid #E4E1D8}
+  #adminPanelAdhocLog .wrap {flex:1;display:grid;grid-template-columns:290px 1fr;gap:16px;min-height:0;margin-top:14px;padding-bottom:6px}
+  #adminPanelAdhocLog .lc {display:flex;flex-direction:column;gap:8px;min-height:0}
+  #adminPanelAdhocLog .lc .seg {flex:none}
+  #adminPanelAdhocLog .dl {flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+  #adminPanelAdhocLog .dh, #adminPanelAdhocLog .dr {display:grid;grid-template-columns:1fr 46px 46px;gap:6px;align-items:center;padding:0 14px;text-align:center}
+  #adminPanelAdhocLog .dh {padding-top:10px;padding-bottom:9px;border-bottom:1px solid #17181A;font-size:11.5px;font-weight:800;color:#555}
+  #adminPanelAdhocLog .dr {padding-top:11px;padding-bottom:11px;border-bottom:1px solid #EEEBE2;font-size:12px}
+  #adminPanelAdhocLog .dr .t {text-align:left;font-weight:800}
+  #adminPanelAdhocLog .dr .t small {display:block;font-weight:600;color:#9aa0ab;font-size:10.5px;margin-top:2px}
+  #adminPanelAdhocLog .dr.on {background:#EEF1F8}
+  #adminPanelAdhocLog .dr .n {color:#555;font-weight:700}
+  #adminPanelAdhocLog .dr .u {font-weight:900;color:#B03A2E}
+  #adminPanelAdhocLog .dr .u.z {color:#B9BFCC;font-weight:700}
+  #adminPanelAdhocLog .dr.today .t:after {content:" · 오늘";color:#0D2155;font-weight:900;font-size:10.5px}
+  #adminPanelAdhocLog .rt {display:flex;flex-direction:column;min-height:0}
+  #adminPanelAdhocLog .rt .ttl {display:flex;align-items:center;justify-content:center;position:relative;padding:14px 16px 12px;border-bottom:1px solid #17181A;margin:0 16px}
+  #adminPanelAdhocLog .rt .ttl b {font-size:15px;font-weight:900}
+  #adminPanelAdhocLog .rt .ttl span {position:absolute;right:0;font-size:11px;color:#8A8F99;font-weight:700}
+  #adminPanelAdhocLog .rt .tools {border-bottom:0;padding:12px 16px 10px}
+  #adminPanelAdhocLog .bt {padding:10px 16px 14px;border-top:1px solid #EEEBE2}
+  #adminPanelAdhocLog .bt button {width:100%;background:#0D2155;color:#fff;border:0;border-radius:8px;padding:5px 0;font-size:11px;font-weight:800;font-family:inherit}
+  #adminPanelAdhocLog .pop {position:fixed;inset:0;background:rgba(12,14,18,.45);display:flex;align-items:center;justify-content:center;z-index:9}
+  #adminPanelAdhocLog .pop .card {width:560px;max-height:92%}
+  #adminPanelAdhocLog .pop .form {padding:18px 22px}
+  #adminPanelAdhocLog .row3 {display:grid;grid-template-columns:130px 100px 1fr;gap:10px}
+  #adminPanelAdhocLog .pb {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #adminPanelAdhocLog .pb button {border:0;border-radius:8px;padding:5px 0;font-size:11px;font-weight:800;font-family:inherit;background:#0D2155;color:#fff}
+  #adminPanelAdhocLog .pb button.g {background:#fff;color:#17181A;border:1px solid #D5D9E1}
+  #adminPanelAdhocLog .gh2 {background:#F4F1EA;padding:9px 16px;font-size:12px;font-weight:900;border-bottom:1px solid #E4E1D8;display:flex;gap:8px;align-items:center}
+  #adminPanelAdhocLog .gh2 span {font-weight:700;color:#8A8F99;font-size:11px}
+  #adminPanelAdhocLog .wk {font-size:12px}
+  #adminPanelAdhocLog .wk small {display:block;font-weight:600;color:#9aa0ab;font-size:10.5px;margin-top:2px}
+  #adminPanelAdhocLog .mh {padding:10px 14px 6px;font-size:12px;font-weight:900;color:#0D2155;background:#fff;border-bottom:1px solid #EEEBE2}
+  #adminPanelAdhocLog .dbtn {display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:700;color:#17181A;background:#fff;border:1px solid #D5D9E1;border-radius:8px;padding:7px 12px;white-space:nowrap}
+  #adminPanelAdhocLog .dbtn svg {color:#6A6F7A}
+  #adminPanelAdhocLog .dbtn i {font-style:normal;font-size:10px;color:#6A6F7A}
+  #adminPanelAdhocLog .rhead {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 16px 4px}
+  #adminPanelAdhocLog .rhead .cn {justify-self:end;font-size:11px;color:#8A8F99;font-weight:700}
+  #adminPanelAdhocLog .ftl {display:flex;gap:6px;justify-content:center;padding:12px 16px 10px}
+  #adminPanelAdhocLog .ftl .f {border:1px solid #D5D9E1;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+  #adminPanelAdhocLog .ftl .f.on {background:#0D2155;border-color:#0D2155;color:#fff}
+  #adminPanelAdhocLog .rt {background:#F2F1ED}
+  #adminPanelAdhocLog .rt .tools, #adminPanelAdhocLog .rt .ftl2 {background:transparent}
+  #adminPanelAdhocLog .ftl2 {display:flex;gap:6px;padding:10px 16px 10px;align-items:center}
+  #adminPanelAdhocLog .ftl2 .s {flex:1;min-width:0;border:1px solid #D5D9E1;border-radius:8px;padding:7px 10px;font-size:11px;color:#9aa0ab;font-weight:500;background:#fff;overflow:hidden;white-space:nowrap}
+  #adminPanelAdhocLog .ftl2 .f {border:1px solid #D5D9E1;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}
+  #adminPanelAdhocLog .ftl2 .f.on {background:#0D2155;border-color:#0D2155;color:#fff}
+  #adminPanelAdhocLog .rt .hd {border-bottom:1px solid #D9D6CC}
+  #adminPanelAdhocLog .rt .gh2 {background:#E7E5DE;border-bottom:0}
+  #adminPanelAdhocLog .rt .bt {border-top:0}
+  #adminPanelAdhocLog .rt .ev.ok {background:#fff}
+  #adminPanelAdhocLog .ck {background:#fff}
+  #adminPanelAdhocLog .ck.on {background:#0D2155}
+  #adminPanelAdhocLog .rw.done {opacity:.85}
+  #adminPanelAdhocLog .grp {display:grid;grid-template-columns:52px 74px 1fr;gap:8px;align-items:start;padding:0 16px;font-size:12px}
+  #adminPanelAdhocLog .grp+.grp {margin-top:6px}
+  #adminPanelAdhocLog .gb {font-size:12px;background:transparent;margin:0 12px;padding:4px 0}
+  #adminPanelAdhocLog .gr {display:grid;grid-template-columns:52px 74px 1fr;gap:8px;padding:10px 4px 10px 4px;align-items:start;text-align:center}
+  #adminPanelAdhocLog .gr .sr {color:#555;padding-top:9px}
+  #adminPanelAdhocLog .gr .nm {font-weight:900;padding-top:9px}
+  #adminPanelAdhocLog .its {display:flex;flex-direction:column;gap:2px;text-align:left}
+  #adminPanelAdhocLog .it2 {display:grid;grid-template-columns:40px 1.9fr 1fr 92px;gap:8px;align-items:start;padding:7px 0}
+  #adminPanelAdhocLog .it2+.it2 {border-top:0}
+  #adminPanelAdhocLog .it2 .c {line-height:1.5}
+  #adminPanelAdhocLog .it2 .c em {font-style:normal;font-weight:900;color:#0D2155;margin-right:6px}
+  #adminPanelAdhocLog .it2 .c small {display:block;color:#8A8F99;font-size:10.8px;font-weight:600}
+  #adminPanelAdhocLog .it2.done {color:#A4A9B3}
+  #adminPanelAdhocLog .it2.done .c em {color:#A4A9B3}
+  #adminPanelAdhocLog .it2.done .c span {text-decoration:line-through}
+  #adminPanelAdhocLog .it2 .src {color:#555;font-size:11.5px}
+  #adminPanelAdhocLog .it2 .nov {color:#B9BFCC}
+  #adminPanelAdhocLog .hd2 {display:grid;grid-template-columns:52px 74px 1fr;gap:8px;padding:10px 16px 9px;border-bottom:1px solid #D9D6CC;font-size:11.5px;font-weight:800;color:#555;text-align:center}
+  #adminPanelAdhocLog .hd2 .h3 {display:grid;grid-template-columns:40px 1.9fr 1fr 92px;gap:8px}
+  #adminPanelAdhocLog .gr2 {margin:0 16px}
+  #adminPanelAdhocLog .gh3 {display:flex;align-items:center;gap:8px;padding:11px 16px 6px;font-size:12px;font-weight:900}
+  #adminPanelAdhocLog .gh3 span {font-weight:700;color:#8A8F99;font-size:11px}
+  #adminPanelAdhocLog .sel {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:6px 0}
+  #adminPanelAdhocLog .sel button {grid-column:span 2;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;border:1px solid #D5D9E1;background:#fff;border-radius:10px;padding:13px 16px;cursor:pointer}
+  #adminPanelAdhocLog .sel button.w {grid-column:span 3}
+  #adminPanelAdhocLog .sel b {display:block;font-size:13px;font-weight:900}
+  #adminPanelAdhocLog .sel span {display:block;font-size:11px;color:#6A6F7A;margin-top:3px}
+  #adminPanelAdhocLog .bk {font-size:11px;font-weight:700;color:#6A6F7A}
+  #adminPanelAdhocLog .seg2 {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #adminPanelAdhocLog .seg2 span {border:1px solid #D5D9E1;border-radius:8px;padding:9px 0;text-align:center;font-size:12px;font-weight:800;background:#fff;color:#6A6F7A}
+  #adminPanelAdhocLog .seg2 span.on {background:#0D2155;border-color:#0D2155;color:#fff}
+  #adminPanelAdhocLog .must {color:#B03A2E;font-weight:800;font-size:10.5px;margin-left:6px}
+  #adminPanelAdhocLog .arrow {display:inline-block;font-size:10px;color:#6A6F7A;margin:0 4px}
+  #adminPanelAdhocLog .two2 {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #adminPanelAdhocLog .pop .card {width:520px}
+  #adminPanelAdhocLog .pop .form {text-align:center}
+  #adminPanelAdhocLog .pop .in {text-align:center}
+  #adminPanelAdhocLog .pop .fl {text-align:center}
+  #adminPanelAdhocLog .four {display:grid;grid-template-columns:1.3fr 1.1fr .8fr 1fr;gap:10px}
+  #adminPanelAdhocLog .pop .in.ph {text-align:center}
+  #adminPanelAdhocLog .warn {color:#B03A2E;font-size:12px;font-weight:800;min-height:16px;margin-top:-2px}
+  #adminPanelAdhocLog .th {position:relative;display:flex;align-items:center;justify-content:center}
+  #adminPanelAdhocLog .th .back {position:absolute;left:0;font-size:11px;font-weight:700;color:#6A6F7A}
+  #adminPanelAdhocLog .th .x {position:absolute;right:0;font-size:13px;color:#6A6F7A}
+  #adminPanelAdhocLog .evq {text-align:center}
+  #adminPanelAdhocLog .evl {color:#B03A2E;font-size:12px;font-weight:800;margin-bottom:5px}
+  #adminPanelAdhocLog .seg3 {display:flex;justify-content:center;gap:6px}
+  #adminPanelAdhocLog .seg3 span {border:1px solid #D5D9E1;border-radius:7px;padding:3px 0;width:84px;text-align:center;font-size:11px;font-weight:800;background:#fff;color:#6A6F7A}
+  #adminPanelAdhocLog .seg3 span.on {background:#0D2155;border-color:#0D2155;color:#fff}
+  #adminPanelAdhocLog .ddm {position:absolute;top:52px;left:50%;transform:translateX(-50%);width:230px;background:#fff;border:1px solid #D5D9E1;border-radius:10px;box-shadow:0 8px 24px rgba(13,33,85,.15);padding:4px;z-index:5;text-align:center}
+  #adminPanelAdhocLog .ddm div {padding:8px 6px;font-size:12px;font-weight:700;border-radius:7px}
+  #adminPanelAdhocLog .ddm div small {color:#8A8F99;font-weight:600;margin-left:6px;font-size:10.5px}
+  #adminPanelAdhocLog .ddm div.on {background:#EEF1F8;font-weight:900}
+  #adminPanelAdhocLog .addb {justify-self:end;font-family:inherit;background:#0D2155;color:#fff;border:0;border-radius:8px;padding:5px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+  #adminPanelAdhocLog .it2>span:first-child {text-align:center;line-height:1}
+  #adminPanelAdhocLog .it2>span:first-child .ck {display:block;margin:2px auto 0}
+  #adminPanelAdhocLog .it2 .src {text-align:center}
+  #adminPanelAdhocLog .it2>span:last-child {text-align:center}
+  #adminPanelAdhocLog .it2>span:last-child .ev {width:auto;padding:4px 12px}
+  #adminPanelAdhocLog .hd2 .h3 span {text-align:center}
+  #adminPanelAdhocLog .hd2 .h3 span:nth-child(2) {text-align:center}
+  #adminPanelAdhocLog .ftl2 .s {padding:5px 10px !important;line-height:1.2}
+  #adminPanelAdhocLog .ftl2 .f {padding:5px 11px !important;line-height:1.2}
+  #adminPanelAdhocLog .ftl2 {padding-top:6px !important;padding-bottom:6px !important}
+  #adminPanelAdhocLog .pop {background:rgba(12,14,18,.5)}
+  #adminPanelAdhocLog .pop .card {background:#F2F1ED;border:0;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+  #adminPanelAdhocLog .pop .in {background:#fff;border-color:#DAD7CE}
+  #adminPanelAdhocLog .pop .sel button {background:#fff;border-color:#DAD7CE}
+  #adminPanelAdhocLog .pop .sel button.w {min-height:60px}
+  #adminPanelAdhocLog .pop .sel button {min-height:60px}
+  #adminPanelAdhocLog .pop h3 {border-bottom-color:#17181A}
+  #adminPanelAdhocLog .pop .seg3 span, #adminPanelAdhocLog .pop .pb button.g {background:#fff}
+  #adminPanelAdhocLog .gh3 {border-top:1px solid #C9C6BC;margin-top:10px;padding-top:12px}
+  #adminPanelAdhocLog .list .gh3:first-child {border-top:0;margin-top:0}
+  #adminPanelAdhocLog .gh3 {border-top:0 !important;margin:0 !important;padding:0 0 4px !important}
+  #adminPanelAdhocLog .dbx {border:1px solid #C9C6BC;border-radius:10px;padding:10px 14px 6px;margin-bottom:12px}
+  #adminPanelAdhocLog .mo .it2>span:first-child {text-align:left}
+  #adminPanelAdhocLog .mo .gr .sr, #adminPanelAdhocLog .mo .gr .nm {padding-top:8px}
+  #adminPanelAdhocLog .fx {display:block;margin-top:2px;overflow-x:auto;white-space:nowrap;max-width:100%;padding-bottom:2px}
+  #adminPanelAdhocLog .fx::-webkit-scrollbar {height:5px}
+  #adminPanelAdhocLog .fx::-webkit-scrollbar-thumb {background:#C9C6BC;border-radius:3px}
+  #adminPanelAdhocLog .fr {display:block;font-size:11px;color:#6A6F7A;font-weight:600}
+  #adminPanelAdhocLog .fr b {display:inline-block;width:62px;color:#0D2155;font-weight:900}
+  #adminPanelAdhocLog .wpop {display:none;position:fixed;inset:0;background:rgba(12,14,18,.5);align-items:center;justify-content:center;z-index:50}
+  #adminPanelAdhocLog .wpop.on {display:flex}
+  #adminPanelAdhocLog .wc {background:#F2F1ED;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.4);padding:22px 26px 16px;text-align:center;width:320px}
+  #adminPanelAdhocLog .wc p {margin:0 0 14px;font-size:13px;font-weight:900;color:#B03A2E}
+  #adminPanelAdhocLog .wc button {font-family:inherit;width:100%;background:#0D2155;color:#fff;border:0;border-radius:8px;padding:6px 0;font-size:11px;font-weight:800}
+  #adminPanelAdhocLog .list.mo {padding:14px 14px 10px}
+  #adminPanelAdhocLog .mo .dbx {margin-bottom:14px;padding:12px 16px 10px}
+  #adminPanelAdhocLog .pop .seg3 span.on {background:#0D2155;border-color:#0D2155;color:#fff}
+  #adminPanelAdhocLog .chk {font-family:inherit;background:#fff;border:1px solid #D5D9E1;border-radius:7px;padding:2px 10px;font-size:11px;font-weight:800;color:#0D2155;margin-top:3px}
+  #adminPanelAdhocLog .wc.sc {width:380px}
+  #adminPanelAdhocLog .sc h4 {margin:0 0 2px;font-size:14px;font-weight:900;color:#17181A}
+  #adminPanelAdhocLog .sc .who {font-size:11px;color:#6A6F7A;font-weight:700;margin-bottom:10px}
+  #adminPanelAdhocLog .sg {display:grid;grid-template-columns:1fr 44px 1fr;gap:6px 8px;margin-bottom:14px}
+  #adminPanelAdhocLog .sg b {font-size:11px;font-weight:900;color:#0D2155;border-bottom:1px solid #17181A;padding-bottom:4px}
+  #adminPanelAdhocLog .sg span {background:#fff;border:1px solid #DAD7CE;border-radius:7px;padding:4px 0;font-size:11.5px;font-weight:600;color:#6A6F7A}
+  #adminPanelAdhocLog .sg span.ch {color:#17181A;font-weight:900}
+  #adminPanelAdhocLog .sg em {font-style:normal;font-size:12px;font-weight:900;align-self:center}
+  #adminPanelAdhocLog .list:not(.mo) {padding:12px 0 14px}
+  #adminPanelAdhocLog .mo .gh3 {font-size:16px;font-weight:900;color:#0D2155;padding-bottom:6px !important}
+  #adminPanelAdhocLog .mo .gh3 span {font-size:12px;font-weight:800;color:#6A6F7A;margin-left:8px}
+  #adminPanelAdhocLog .mo .gr .sr {text-align:left;padding-left:0}
+  #adminPanelAdhocLog .mo .gr .nm {text-align:left}
+  #adminPanelAdhocLog .wc.sc.big {width:1040px;max-width:94vw;max-height:84vh;display:flex;flex-direction:column;text-align:center}
+  #adminPanelAdhocLog .scr {overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;padding:4px 2px 8px;margin-bottom:10px}
+  #adminPanelAdhocLog .dd {text-align:left}
+  #adminPanelAdhocLog .dh2 {font-size:13px;font-weight:900;color:#17181A;border-bottom:1px solid #D5D2C8;padding-bottom:4px;margin-bottom:8px}
+  #adminPanelAdhocLog .dh2 small {margin-left:6px;color:#B03A2E;font-size:10.5px;font-weight:800}
+  #adminPanelAdhocLog .pr {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #adminPanelAdhocLog .dc {background:#fff;border:1px solid #DAD7CE;border-radius:10px;padding:10px 8px;text-align:center}
+  #adminPanelAdhocLog .dc b {display:block;font-size:11px;color:#6A6F7A;font-weight:800;margin-bottom:6px;border-bottom:1px solid #EEECE6;padding-bottom:5px}
+  #adminPanelAdhocLog .dc span {font-size:13px;font-weight:700;color:#6A6F7A}
+  #adminPanelAdhocLog .dc.ch {border:1.5px solid #0D2155}
+  #adminPanelAdhocLog .dc.ch span {color:#17181A;font-weight:900}
+  #adminPanelAdhocLog .mo .gh3 span {font-size:16px !important;font-weight:900 !important;color:#0D2155 !important;margin-left:10px !important}
+  #adminPanelAdhocLog .mo .gr2 {margin:0 !important}
+  #adminPanelAdhocLog .mo .gr {padding-left:0 !important;padding-right:0 !important}
+  #adminPanelAdhocLog .wc.sc.big {height:92vh;max-height:92vh}
+  #adminPanelAdhocLog .scr {overflow:visible !important;grid-template-rows:repeat(3,minmax(0,1fr));flex:1;min-height:0}
+  #adminPanelAdhocLog .dd {display:flex;flex-direction:column;min-height:0}
+  #adminPanelAdhocLog .pr {flex:1;min-height:0}
+  #adminPanelAdhocLog .dc {display:flex;flex-direction:column;min-height:0}
+  #adminPanelAdhocLog .dc span {overflow-y:auto;flex:1;font-size:11px !important;text-align:center;padding:2px 0}
+  #adminPanelAdhocLog .dc b {flex:none}
+  #adminPanelAdhocLog .wc.sc.big {padding:0;overflow:hidden}
+  #adminPanelAdhocLog .scbar {position:relative;background:#0D2155;color:#fff;text-align:center;padding:15px 18px;font-size:14px;flex:none}
+  #adminPanelAdhocLog .scbar b {font-weight:900}
+  #adminPanelAdhocLog .scbar .x {position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:19px;opacity:.85;width:auto;padding:0;cursor:pointer}
+  #adminPanelAdhocLog .sc.big .who {margin:12px 0 8px;flex:none}
+  #adminPanelAdhocLog .sc.big .scr {padding:16px 24px 22px}
+  #adminPanelAdhocLog .it2 .c { line-height: 1.6; } #adminPanelAdhocLog .it2 .c small { margin-top: 3px; line-height: 1.4; }
+  #adminPanelAdhocLog .wrap { height: calc(100vh - 120px); min-height: 560px; display: grid; }
+  #adminPanelAdhocLog .pop { position: fixed; inset: 0; z-index: 9000; }
+  #adminPanelAdhocLog .wpop { z-index: 9100; }
+  #adminPanelAdhocLog .ftl2 input.s { font-family: inherit; }
+  #adminPanelAdhocLog .dr { cursor: pointer; }
+  #adminPanelAdhocLog .qbtn { font-family: inherit; font-size: 11px; font-weight: 800; color: #0D2155; background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 5px 12px; cursor: pointer; justify-self: start; }
+  #adminPanelAdhocLog .rhead > span { justify-self: start; }
+  #adminPanelAdhocLog .addb { cursor: pointer; }
+  #adminPanelAdhocLog .adpc { display: block; margin: 4px auto 0; font-family: inherit; font-size: 10px; font-weight: 800; border-radius: 8px; padding: 2px 8px; background: #fff; cursor: pointer; }
+  #adminPanelAdhocLog .adpc.no { border: 1px solid #B03A2E; color: #B03A2E; } #adminPanelAdhocLog .adpc.yes { border: 1px solid #D5D9E1; color: #2F6B45; background: #F4F1EA; }
+  #adminPanelAdhocLog .adx { border: 0; background: none; color: #8A8F99; cursor: pointer; margin-left: 4px; font-size: 13px; }
+  #adminPanelAdhocLog .adnone { text-align: center; color: #8A8F99; font-size: 12px; padding: 40px 0; }
+  #adminPanelAdhocLog .adin { width: 100%; font-family: inherit; outline: 0; }
+  #adminPanelAdhocLog .ck { cursor: pointer; } #adminPanelAdhocLog .seg b, #adminPanelAdhocLog .ftl2 .f, #adminPanelAdhocLog .seg3 span, #adminPanelAdhocLog .sel button { cursor: pointer; }
   .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; padding: 32px 48px 0; box-sizing: border-box; align-items: start; }
   .hm-box { border: 1px solid #E4E1D8; border-radius: 14px; padding: 22px 24px; min-height: 520px; background: #fff; }
   .hm-label { text-align: center; font-size: 1rem; font-weight: 800; color: #0D2155; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #17181A; }
@@ -13399,17 +13632,6 @@
         </div>
         <div class="admin-panel" id="adminPanelAdhocLog" style="display:none;">
           <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></span>돌발 스케줄</h2></div></div>
-          <div class="lf-bar ad-bar">
-            <div class="stu-seg" id="adBrSeg"><button type="button" data-br="하이엔드관" onclick="adBr('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="adBr('N수관')">N수관</button></div>
-            <div class="ad-mid"><div class="stu-seg ad-vseg" id="adVSeg"><button type="button" data-v="day" onclick="adView('day')">일별</button><button type="button" data-v="month" onclick="adView('month')">월별</button></div><div class="apc-date"><button type="button" onclick="adShift(-1)" aria-label="이전">◀</button><input type="date" id="adDate" onchange="adSetDate(this.value)" onclick="try { this.showPicker(); } catch (e) {}" aria-label="날짜"><button type="button" onclick="adShift(1)" aria-label="다음">▶</button><button type="button" onclick="adSetDate(getLocalDateKey())">오늘</button></div></div>
-            <div class="ad-right"><button type="button" class="ad-q" id="adQueue" onclick="showAdminPanel('schedQueue')">승인 대기 ›</button><button type="button" class="ad-new" onclick="adNew()">+ 돌발 스케줄 입력</button></div>
-          </div>
-          <div class="ad-card">
-            <div class="ad-filters" id="adFilters"></div>
-            <div class="ad-head"><span></span><span>좌석</span><span>이름</span><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span><span></span></div>
-            <div class="ad-body" id="adBody"></div>
-          </div>
-          <div class="lf-pop" id="adPop" hidden><div class="lf-popbox" id="adPopBox"></div></div>
         </div>
 
         <div class="admin-panel" id="adminPanelDeskSched" style="display:none;">
@@ -25194,117 +25416,177 @@
 
 
 
-  // ── 돌발 스케줄(기록): 선생님이 직접 적은 것 + 학생이 낸 요청 + 고정 스케줄 변경을 한 곳에 ──
-  const ad = { date: "", branch: "하이엔드관", view: "day", filter: "", hideDone: false, manual: [], board: null, req: 0, kind: "", pc: "na", ev: "na" };
-  function adInit() { if (!ad.date) ad.date = getCalendarDateKey(); adLoad(); }
-  function adBr(b) { ad.branch = b; adRender(); adSyncBar(); }
-  function adView(v) { ad.view = v; adLoad(); }
-  function adSetDate(v) { ad.date = v || ad.date; adLoad(); }
-  function adShift(n) { if (ad.view === "month") { const d = new Date(ad.date + "T12:00:00"); d.setMonth(d.getMonth() + n); ad.date = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-01"; adLoad(); } else adSetDate(admShiftKey(ad.date, n)); }
-  function adSyncBar() {
-    document.getElementById("adDate").value = ad.date;
-    document.querySelectorAll("#adBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === ad.branch));
-    document.querySelectorAll("#adVSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === ad.view));
+  // ── 돌발 스케줄: 시안(ad-v5)과 같은 모양. 선생님이 적은 기록 + 학생 요청 + 돌발 조퇴 + 고정 스케줄 변경을 한 곳에 ──
+  const ad = { date: "", branch: "하이엔드관", view: "day", filter: "", q: "", hideDone: false, manual: [], board: null, fixedAll: null, wk: null, pick: "", dd: false, req: 0, kind: "", ev: "na", pc: "no" };
+  const AD_KINDS = ["조퇴", "결석", "외출권", "고정 스케줄 변경", "단순 돌발"];
+  const adFull = k => { const d = new Date(k + "T12:00:00"); return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + SCHED_WD[d.getDay()] + ")"; };
+  const adMD = k => { const d = new Date(k + "T12:00:00"); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + SCHED_WD[d.getDay()] + ")"; };
+  function adInit() { if (!ad.date) ad.date = getCalendarDateKey(); adEnsure(); adLoad(); }
+  function adEnsure() {
+    if (document.getElementById("adRoot")) return;
+    const p = document.getElementById("adminPanelAdhocLog");
+    p.insertAdjacentHTML("beforeend", '<div class="wrap" id="adRoot"></div><div class="pop" id="adPop" style="display:none"></div><div class="wpop" id="adWarn"><div class="wc"><p>증빙 자료가 확인되지 않았습니다.</p><button type="button" onclick="document.getElementById(\'adWarn\').classList.remove(\'on\')">확인</button></div></div><div class="wpop" id="adSched"></div><input type="date" id="adDateIn" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" onchange="adSetDate(this.value)">');
   }
+  function adBr(b) { ad.branch = b; adRender(); }
+  function adView(v) { ad.view = v; ad.dd = false; ad.pick = ""; ad.wk = null; adRender(); }
+  function adSetDate(v) { if (!v) return; ad.date = v; ad.pick = ""; ad.wk = null; adLoad(); }
   function adLoad() {
-    const req = ++ad.req; adSyncBar();
-    const from = ad.view === "month" ? ad.date.slice(0, 8) + "01" : ad.date, last = new Date(Number(ad.date.slice(0, 4)), Number(ad.date.slice(5, 7)), 0).getDate();
-    const to = ad.view === "month" ? ad.date.slice(0, 8) + String(last).padStart(2, "0") : ad.date;
-    adminAuthPost({ action: "admin_desk_adlog_list", from: from, to: to }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.manual = r.items; adRender(); } }).catch(() => {});
-    adminAuthPost({ action: "admin_desk_sched_board", date: ad.view === "month" ? from : ad.date }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.board = r; adRender(); } }).catch(() => {});
+    const req = ++ad.req;
+    adminAuthPost({ action: "admin_desk_adlog_list", from: admShiftKey(ad.date, -60), to: admShiftKey(ad.date, 60) }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.manual = r.items; adRender(); } }).catch(() => {});
+    adminAuthPost({ action: "admin_desk_sched_board", date: ad.date }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.board = r; adRender(); } }).catch(() => {});
+    if (!ad.fixedAll) adminAuthPost({ action: "admin_desk_fixed_all" }).then(r => { if (r && r.ok) ad.fixedAll = r.fixed || {}; }).catch(() => {});
   }
-  const AD_KINDS = ["전체", "조퇴", "결석", "외출권", "고정 스케줄 변경", "단순 돌발"];
-  function adRows() {
+  function adItems() {
     const st = id => (adminAllStudents || []).find(x => x.id === id) || {};
     const inBr = id => !st(id).branch || st(id).branch === ad.branch;
-    const rows = [];
-    ad.manual.filter(x => !x.branch || x.branch === ad.branch).forEach(x => rows.push({ date: x.date, kind: x.kind, seat: x.seat, name: x.name, text: x.reason, sub: x.timeText, src: x.source || "선생님", ev: x.evidence, pc: x.source === "학생" ? (x.parent === "na" ? "no" : x.parent) : "", done: x.done, mk: "m", id: x.id }));
+    const seatOf = id => (adkSeats || {})[id] || "", out = [];
+    ad.manual.filter(x => !x.branch || x.branch === ad.branch).forEach(x => out.push({ mk: "m", id: x.id, date: x.date, kind: x.kind, seat: x.seat, name: x.name, why: x.reason, when: x.timeText, src: x.source, ev: x.evidence === "need" ? "no" : x.evidence === "ok" ? "ok" : "", pc: x.source === "학생" ? (x.parent === "yes" ? "yes" : "no") : "", done: x.done }));
     const B = ad.board;
     if (B) {
-      B.adhoc.filter(a => (ad.view === "month" ? a.date.slice(0, 7) === ad.date.slice(0, 7) : a.date === ad.date) && inBr(a.studentId)).forEach(a => {
-        const needEv = a.evidenceMode === "admin" || a.evidenceMode === "later";
-        const k = a.type === "지각" || a.type === "기타" ? "단순 돌발" : a.type === "외출" ? "외출권" : (a.type || "단순 돌발");
-        rows.push({ date: a.date, kind: k, seat: (adkSeats || {})[a.studentId] || "", name: adkStudentName(a.studentId), text: a.reason || "", sub: a.text || (a.blocks && a.blocks.length ? schedBlocksText(a.blocks) : a.type === "결석" ? "하루 결석" : ""), src: "학생 요청", ev: needEv ? (a.evChecked ? "ok" : "need") : "na", pc: a.parentDone ? "yes" : "no", done: a.boardDone, mk: "b", id: a.id });
+      B.adhoc.filter(a => inBr(a.studentId)).forEach(a => {
+        const need = a.evidenceMode === "admin" || a.evidenceMode === "later";
+        out.push({ mk: "b", id: a.id, date: a.date, kind: a.type === "지각" || a.type === "기타" ? "단순 돌발" : a.type === "외출" ? "외출권" : (a.type || "단순 돌발"), seat: seatOf(a.studentId), name: adkStudentName(a.studentId), why: a.reason || "", when: a.text || (a.blocks && a.blocks.length ? schedBlocksText(a.blocks) : a.type === "결석" ? "하루 결석" : ""), src: "학생 요청", ev: need ? (a.evChecked ? "ok" : "no") : "", pc: a.parentDone ? "yes" : "no", done: a.boardDone });
       });
-      if (ad.view === "day") {
-        (B.early || []).filter(x => inBr(x.studentId)).forEach(x => rows.push({ date: ad.date, kind: "조퇴", seat: (adkSeats || {})[x.studentId] || "", name: adkStudentName(x.studentId), text: x.text || "", sub: "", src: "선생님", ev: "na", pc: "", done: x.done, mk: "e", id: x.id }));
-        (B.fixed || []).filter(f => inBr(f.studentId)).forEach(f => rows.push({ date: ad.date, kind: "고정 스케줄 변경", seat: (adkSeats || {})[f.studentId] || "", name: adkStudentName(f.studentId), text: "바뀐 일정에 금일 일정도 포함됩니다.", sub: f.isFirst ? "처음 제출" : (f.why || ""), src: "자동 변경", ev: "na", pc: "", done: f.boardDone, mk: "f", id: f.id }));
-      }
+      (B.early || []).filter(x => inBr(x.studentId)).forEach(x => out.push({ mk: "e", id: x.id, date: B.date, kind: "조퇴", seat: seatOf(x.studentId), name: adkStudentName(x.studentId), why: x.text || "", when: "", src: "선생님", ev: "", pc: "", done: x.done }));
+      (B.fixed || []).filter(f => inBr(f.studentId)).forEach(f => out.push({ mk: "f", id: f.id, date: B.date, kind: "고정 스케줄 변경", seat: seatOf(f.studentId), name: adkStudentName(f.studentId), why: "바뀐 일정에 금일 일정도 포함됩니다.", when: "", src: f.status === "pending" ? "수동 변경" : "자동 변경", ev: f.evChecked ? "ok" : "no", pc: "", done: f.boardDone, fx: f }));
     }
-    return rows;
+    return out;
+  }
+  const adEvBtn = (o) => o.ev === "no" ? '<button type="button" class="ev no" onclick="adEv(\'' + o.mk + '\',' + o.id + ',true)">증빙 미확인</button>' : o.ev === "ok" ? '<button type="button" class="ev ok" onclick="adEv(\'' + o.mk + '\',' + o.id + ',false)">증빙 확인</button>' : '<span class="na">증빙 불필요</span>';
+  function adItem(o, box) {
+    const pcb = o.pc ? '<button type="button" class="adpc ' + o.pc + '" onclick="adPc(\'' + o.mk + '\',' + o.id + ',' + (o.pc !== "yes") + ')">' + (o.pc === "yes" ? "학부모 연락 완료" : "학부모 연락 안 함") + '</button>' : "";
+    const when = o.kind === "고정 스케줄 변경" ? '<button type="button" class="chk" onclick="adSchedOpen(' + o.id + ')">일정 확인하기 ›</button>' : escapeHtml(o.when || "");
+    const del = (o.mk === "m" || o.mk === "e") ? '<button type="button" class="adx" onclick="adDel(\'' + o.mk + '\',' + o.id + ')" aria-label="지우기">×</button>' : "";
+    return '<div class="it2' + (o.done ? " done" : "") + '"' + (box ? "" : ' style="grid-template-columns:1.9fr 1fr 92px"') + '>' + (box ? '<span><i class="ck' + (o.done ? " on" : "") + '" onclick="adCk(\'' + o.mk + '\',' + o.id + ')"></i></span>' : "") + '<span class="c"><em>' + escapeHtml(o.kind) + '</em><span>' + escapeHtml(o.why) + '</span>' + (when ? '<small>' + when + '</small>' : "") + '</span><span class="src' + (o.src ? "" : " nov") + '">' + escapeHtml(o.src || "-") + pcb + '</span><span>' + adEvBtn(o) + del + '</span></div>';
+  }
+  function adGroups(items, box) {
+    const m = {}, order = [];
+    items.forEach(o => { const k = o.seat + "|" + o.name; if (!m[k]) { m[k] = { seat: o.seat, name: o.name, items: [] }; order.push(k); } m[k].items.push(o); });
+    order.sort((a, b) => String(m[a].seat).localeCompare(String(m[b].seat), "ko", { numeric: true }));
+    return order.map(k => '<div class="gb"><div class="gr"><span class="sr">' + escapeHtml(m[k].seat) + '</span><span class="nm">' + escapeHtml(m[k].name) + '</span><div class="its">' + m[k].items.map(o => adItem(o, box)).join("") + '</div></div></div>').join("");
+  }
+  function adWeeks(all) {
+    // 월~일을 한 주로 묶되 달이 바뀌면 달마다 나눈다
+    const dates = all.map(o => o.date).concat([ad.date]).sort(), first = dates[0], last = dates[dates.length - 1];
+    const segs = {}; let k = first;
+    for (let i = 0; i < 400 && k <= last; i++, k = admShiftKey(k, 1)) {
+      const d = new Date(k + "T12:00:00"), dow = (d.getDay() + 6) % 7, mon = admShiftKey(k, -dow), id = k.slice(0, 7) + "|" + mon;
+      (segs[id] = segs[id] || { id: id, month: k.slice(0, 7), from: k, to: k, days: [] });
+      segs[id].to = k; if (d.getDay() !== 0) segs[id].days.push(k);
+    }
+    const list = Object.values(segs).sort((a, b) => b.from.localeCompare(a.from));
+    const byMonth = {}; Object.values(segs).sort((a, b) => a.from.localeCompare(b.from)).forEach(s => { byMonth[s.month] = (byMonth[s.month] || 0) + 1; s.no = byMonth[s.month]; });
+    list.forEach(s => { s.days = s.days.length ? s.days : [s.from]; s.items = all.filter(o => o.date >= s.from && o.date <= s.to); });
+    return list;
   }
   function adRender() {
-    const body = document.getElementById("adBody"); if (!body) return;
-    adSyncBar();
-    const all = adRows();
-    const pend = (ad.board && ad.board.adhoc ? ad.board.adhoc.filter(a => a.status === "pending").length : 0);
-    document.getElementById("adQueue").textContent = "승인 대기" + (pend ? " " + pend + "건" : "") + " ›";
-    document.getElementById("adFilters").innerHTML = AD_KINDS.map(k => '<button type="button" class="' + ((ad.filter || "전체") === k ? "on" : "") + '" onclick="adFilter(\'' + k + '\')">' + k + '</button>').join("") + '<button type="button" class="' + (ad.hideDone ? "on" : "") + '" onclick="ad.hideDone=!ad.hideDone;adRender()">완료 숨기기</button>';
-    let rows = all.filter(r => (!ad.filter || ad.filter === "전체" || r.kind === ad.filter) && !(ad.hideDone && r.done));
-    if (!rows.length) { body.innerHTML = '<div class="lf-none">돌발 스케줄이 없어요.</div>'; return; }
-    rows.sort((a, b) => a.date.localeCompare(b.date) || String(a.name).localeCompare(String(b.name), "ko"));
-    const line = r => {
-      const evb = r.ev === "need" ? '<button type="button" class="ad-ev no" onclick="adEv(\'' + r.mk + '\',' + r.id + ',\'ok\')">증빙 미확인</button>' : r.ev === "ok" ? '<button type="button" class="ad-ev ok" onclick="adEv(\'' + r.mk + '\',' + r.id + ',\'need\')">증빙 확인</button>' : '<span class="ad-ev na">증빙 불필요</span>';
-      const pcb = r.pc ? '<button type="button" class="ad-pc ' + r.pc + '" onclick="adPc(\'' + r.mk + '\',' + r.id + ',\'' + (r.pc === "yes" ? "no" : "yes") + '\')">' + (r.pc === "yes" ? "학부모 연락 완료" : "학부모 연락 안 함") + '</button>' : "";
-      return '<div class="ad-row' + (r.done ? " done" : "") + '"><input type="checkbox"' + (r.done ? " checked" : "") + ' onchange="adDone(\'' + r.mk + '\',' + r.id + ',this)" aria-label="완료"><span class="s">' + escapeHtml(r.seat) + '</span><span class="n">' + escapeHtml(r.name) + '</span><span class="c"><b>' + escapeHtml(r.kind) + '</b><span>' + escapeHtml(r.text) + '</span>' + (r.sub ? '<small>' + escapeHtml(r.sub) + '</small>' : "") + (r.kind === "고정 스케줄 변경" ? '<small><a href="#" onclick="showAdminPanel(\'schedFix\');return false;">일정 확인하기 ›</a></small>' : "") + '</span><span class="src">' + escapeHtml(r.src) + pcb + '</span><span>' + evb + '</span>' + (r.mk === "m" || r.mk === "e" ? '<button type="button" class="ad-x" onclick="adDel(\'' + r.mk + '\',' + r.id + ')" aria-label="지우기">×</button>' : "<span></span>") + '</div>';
-    };
-    if (ad.view === "month") {
-      const byDay = {}; rows.forEach(r => { (byDay[r.date] = byDay[r.date] || []).push(r); });
-      body.innerHTML = Object.keys(byDay).sort().map(d => '<div class="ad-day" onclick="ad.view=\'day\';adSetDate(\'' + d + '\')">' + admDayLabel(d) + '<small>' + byDay[d].length + '건</small></div>' + byDay[d].map(line).join("")).join("");
-    } else body.innerHTML = rows.map(line).join("");
+    const root = document.getElementById("adRoot"); if (!root) return;
+    const all = adItems(), pend = ad.board && ad.board.adhoc ? ad.board.adhoc.filter(a => a.status === "pending").length : 0;
+    const br = '<div class="seg"><b class="' + (ad.branch === "하이엔드관" ? "on" : "") + '" onclick="adBr(\'하이엔드관\')">하이엔드관</b><b class="' + (ad.branch === "N수관" ? "on" : "") + '" onclick="adBr(\'N수관\')">N수관</b></div>';
+    const vs = '<div class="seg"><b class="' + (ad.view === "day" ? "on" : "") + '" onclick="adView(\'day\')">일별</b><b class="' + (ad.view === "month" ? "on" : "") + '" onclick="adView(\'month\')">월별</b></div>';
+    const cal = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+    const q = ad.q.trim().toLowerCase();
+    const pass = o => (!ad.filter || o.kind === ad.filter) && !(ad.hideDone && o.done) && (!q || (o.name + " " + o.why + " " + o.seat + " " + o.when).toLowerCase().includes(q));
+    const today = getCalendarDateKey();
+    let left = "", scope = [], headLabel = "", addLabel = "+ 돌발 스케줄 입력", bodyHtml = "", hd = "";
+    if (ad.view === "day") {
+      const byDate = {}; all.forEach(o => { (byDate[o.date] = byDate[o.date] || []).push(o); });
+      byDate[ad.date] = byDate[ad.date] || [];
+      const dr = d => { const it = byDate[d], n = it.length, u = it.filter(o => !o.done).length; return '<div class="dr' + (d === ad.date ? " on" : "") + (d === today ? " today" : "") + '" onclick="adSetDate(\'' + d + '\')" style="cursor:pointer"><span class="t">' + adFull(d) + '</span><span class="n">' + n + '</span><span class="u' + (u ? "" : " z") + '">' + (u || "-") + '</span></div>'; };
+      left = '<div class="dh"><span>날짜</span><span>건수</span><span>미완료</span></div><div class="dl">' + Object.keys(byDate).sort().reverse().map(dr).join("") + '</div>';
+      scope = byDate[ad.date]; headLabel = adFull(ad.date);
+      hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3"><span>완료</span><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span></div></div>';
+    } else {
+      const wks = adWeeks(all);
+      let cur = wks.find(s => ad.wk ? s.id === ad.wk : (ad.date >= s.from && ad.date <= s.to)) || wks[0];
+      ad.wk = cur ? cur.id : null;
+      let mh = "";
+      left = '<div class="dh"><span>기간</span><span>건수</span><span>미완료</span></div><div class="dl">' + wks.map(s => { const head = s.month !== mh ? '<div class="mh">' + s.month.slice(0, 4) + '년 ' + Number(s.month.slice(5)) + '월</div>' : ""; mh = s.month; const n = s.items.length, u = s.items.filter(o => !o.done).length; return head + '<div class="dr' + (s.id === ad.wk ? " on" : "") + '" onclick="adWk(\'' + s.id + '\')" style="cursor:pointer"><span class="t">' + Number(s.month.slice(5)) + '월 ' + s.no + '주차<small>' + Number(s.from.slice(8)) + '일 ~ ' + Number((s.days[s.days.length - 1] || s.to).slice(8)) + '일</small></span><span class="n">' + n + '</span><span class="u' + (u ? "" : " z") + '">' + (u || "-") + '</span></div>'; }).join("") + '</div>';
+      scope = cur ? cur.items.filter(o => !ad.pick || o.date === ad.pick) : [];
+      headLabel = cur ? Number(cur.month.slice(5)) + "월 " + cur.no + "주차 · " + (ad.pick ? Number(ad.pick.slice(8)) + "일" : "전체") + " (" + Number(cur.from.slice(8)) + "일 ~ " + Number((cur.days[cur.days.length - 1] || cur.to).slice(8)) + "일)" : "-";
+      addLabel = "+ 월별 입력";
+      hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3" style="grid-template-columns:1.9fr 1fr 92px"><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span></div></div>';
+      ad.curWeek = cur;
+    }
+    const cnt = k => scope.filter(o => o.kind === k).length;
+    const filt = '<div class="ftl2"><input type="text" class="s" placeholder="이름 · 내용 검색" value="' + escapeHtml(ad.q) + '" oninput="ad.q=this.value;adRenderKeep()"><span class="f' + (ad.filter ? "" : " on") + '" onclick="adFilter(\'\')">전체</span>' + AD_KINDS.map(k => '<span class="f' + (ad.filter === k ? " on" : "") + '" onclick="adFilter(\'' + k + '\')">' + (k === "고정 스케줄 변경" ? "고정 변경" : k) + " " + cnt(k) + '</span>').join("") + '<span class="f' + (ad.hideDone ? " on" : "") + '" onclick="ad.hideDone=!ad.hideDone;adRender()">완료 숨기기</span></div>';
+    const shown = scope.filter(pass);
+    if (ad.view === "day") bodyHtml = '<div class="list">' + (shown.length ? adGroups(shown, true) : '<div class="adnone">돌발 스케줄이 없어요.</div>') + '</div>';
+    else {
+      const byD = {}; shown.forEach(o => { (byD[o.date] = byD[o.date] || []).push(o); });
+      bodyHtml = '<div class="list mo">' + (Object.keys(byD).length ? Object.keys(byD).sort().reverse().map(d => '<div class="dbx"><div class="gh3">' + adMD(d) + '<span>' + byD[d].length + '건</span></div>' + adGroups(byD[d], false) + '</div>').join("") : '<div class="adnone">돌발 스케줄이 없어요.</div>') + '</div>';
+    }
+    let dd = "";
+    if (ad.view === "month" && ad.dd && ad.curWeek) {
+      const cw = ad.curWeek;
+      dd = '<div class="ddm"><div class="' + (ad.pick ? "" : "on") + '" onclick="adPick(\'\')">전체 <small>' + Number(cw.from.slice(8)) + '일 ~ ' + Number((cw.days[cw.days.length - 1] || cw.to).slice(8)) + '일 · ' + cw.items.length + '건</small></div>' + cw.days.map(d => '<div class="' + (ad.pick === d ? "on" : "") + '" onclick="adPick(\'' + d + '\')">' + Number(d.slice(8)) + '일 (' + SCHED_WD[new Date(d + "T12:00:00").getDay()] + ') <small>' + cw.items.filter(o => o.date === d).length + '건</small></div>').join("") + '</div>';
+    }
+    const dbtnClick = ad.view === "day" ? "try{document.getElementById('adDateIn').value='" + ad.date + "';document.getElementById('adDateIn').showPicker()}catch(e){}" : "ad.dd=!ad.dd;adRender()";
+    root.innerHTML = '<div class="lc">' + br + vs + '<div class="card" style="flex:1">' + left + '</div></div><div class="card rt" style="position:relative"><div class="rhead"><span><button type="button" class="qbtn" onclick="showAdminPanel(\'schedQueue\')">승인 대기' + (pend ? " " + pend + "건" : "") + ' ›</button></span><button type="button" class="dbtn" onclick="' + dbtnClick + '">' + cal + ' ' + headLabel + ' <i>▾</i></button><button type="button" class="addb" onclick="adNew()">' + addLabel + '</button></div>' + dd + filt + hd + bodyHtml + '</div>';
   }
-  function adFilter(k) { ad.filter = k === "전체" ? "" : k; adRender(); }
+  function adRenderKeep() { const el = document.querySelector("#adRoot .ftl2 .s"), pos = el ? el.selectionStart : 0; adRender(); const n = document.querySelector("#adRoot .ftl2 .s"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }
+  function adFilter(k) { ad.filter = k; adRender(); }
+  function adWk(id) { ad.wk = id; ad.pick = ""; ad.dd = false; adRender(); }
+  function adPick(d) { ad.pick = d; ad.dd = false; adRender(); }
+  function adFind(mk, id) { return adItems().find(o => o.mk === mk && o.id === id); }
   function adSave(body, ok) { adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); adLoad(); return; } if (ok) ok(); }).catch(() => showToast("저장하지 못했어요.")); }
-  function adDone(mk, id, el) {
-    const row = adRows().find(r => r.mk === mk && r.id === id), on = el.checked;
-    if (on && row && row.ev === "need") { el.checked = false; alert("증빙 자료가 확인되지 않았습니다."); return; }
-    if (on && row && row.pc === "no" && !confirm("학부모에게 아직 연락하지 않았어요. 그래도 완료할까요?")) { el.checked = false; return; }
-    const v = on ? 1 : 0;
+  function adCk(mk, id) {
+    const o = adFind(mk, id); if (!o) return;
+    if (!o.done && o.ev === "no") { document.getElementById("adWarn").classList.add("on"); return; }
+    if (!o.done && o.pc === "no" && !confirm("학부모에게 아직 연락하지 않았어요. 그래도 완료할까요?")) return;
+    const on = !o.done;
     if (mk === "m") adSave({ action: "admin_desk_adlog_update", id: id, done: on }, adLoad);
     else if (mk === "e") adSave({ action: "admin_desk_early_done", id: id, value: on }, adLoad);
     else adSave({ action: "admin_desk_sched_board_mark", id: id, value: on }, adLoad);
   }
-  function adEv(mk, id, to) {
-    if (mk === "m") adSave({ action: "admin_desk_adlog_update", id: id, evidence: to }, adLoad);
-    else adSave({ action: "admin_desk_sched_mark", id: id, field: "ev_checked", value: to === "ok" }, adLoad);
+  function adEv(mk, id, ok) {
+    if (mk === "m") adSave({ action: "admin_desk_adlog_update", id: id, evidence: ok ? "ok" : "need" }, adLoad);
+    else adSave({ action: "admin_desk_sched_mark", id: id, field: "ev_checked", value: ok }, adLoad);
   }
-  function adPc(mk, id, to) {
-    if (mk === "m") adSave({ action: "admin_desk_adlog_update", id: id, parent: to }, adLoad);
-    else adSave({ action: "admin_desk_sched_mark", id: id, field: "parent_done", value: to === "yes" }, adLoad);
+  function adPc(mk, id, yes) {
+    if (mk === "m") adSave({ action: "admin_desk_adlog_update", id: id, parent: yes ? "yes" : "no" }, adLoad);
+    else adSave({ action: "admin_desk_sched_mark", id: id, field: "parent_done", value: yes }, adLoad);
   }
   function adDel(mk, id) { if (!confirm("이 기록을 지울까요?")) return; adSave({ action: mk === "m" ? "admin_desk_adlog_delete" : "admin_desk_early_delete", id: id }, adLoad); }
-  function adPopClose() { document.getElementById("adPop").hidden = true; }
+  function adPopClose() { document.getElementById("adPop").style.display = "none"; }
   function adNew() {
-    const types = [["단순 돌발", ""], ["조퇴", ""], ["결석", "미등원"], ["외출권", ""], ["고정 스케줄 변경", "기본적으로 자동 반영됩니다"]];
-    document.getElementById("adPopBox").innerHTML = '<div class="lf-pt">돌발 스케줄 입력</div><div class="ad-types">' + types.map(t => '<button type="button" onclick="adStep2(\'' + t[0] + '\')">' + t[0] + (t[1] ? '<small>' + t[1] + '</small>' : "") + '</button>').join("") + '</div><div class="lf-pb" style="grid-template-columns:1fr"><button type="button" class="g" onclick="adPopClose()">취소</button></div>';
-    document.getElementById("adPop").hidden = false;
+    const pop = document.getElementById("adPop");
+    pop.innerHTML = '<div class="card"><div class="form"><h3>돌발 스케줄 입력</h3><div class="fl" style="text-align:center;margin:0">어떤 건인가요? 먼저 골라 주세요.</div><div class="sel"><button type="button" onclick="adStep2(\'단순 돌발\')"><b>단순 돌발 스케줄</b></button><button type="button" onclick="adStep2(\'조퇴\')"><b>조퇴</b></button><button type="button" onclick="adStep2(\'결석\')"><b>결석 (미등원)</b></button><button type="button" class="w" onclick="adStep2(\'외출권\')"><b>외출권</b></button><button type="button" class="w" onclick="adStep2(\'고정 스케줄 변경\')"><b>고정 스케줄 변경</b><span>기본적으로 자동 반영됩니다</span></button></div><div class="pb" style="grid-template-columns:1fr"><button type="button" class="g" onclick="adPopClose()">취소</button></div></div></div>';
+    pop.style.display = "flex";
   }
   function adStep2(kind) {
     ad.kind = kind; ad.ev = "na"; ad.pc = "no";
-    document.getElementById("adPopBox").innerHTML = '<div class="lf-pt">' + escapeHtml(kind) + ' 입력</div><div class="lf-pf">' +
-      '<div class="two"><div><label>날짜</label><input type="text" id="adfDate" value="' + admDayLabel(ad.date) + '" readonly></div><div><label>학습관</label><input type="text" value="' + ad.branch + '" readonly></div></div>' +
-      '<div class="two"><div><label>좌석번호</label><input type="text" id="adfSeat" maxlength="6" oninput="adSeat()"></div><div><label>학생 이름</label><input type="text" id="adfName" maxlength="20" oninput="adSeat()"></div></div><div class="ad-warn" id="adfWarn"></div>' +
-      '<div class="two"><div><label>사유</label><input type="text" id="adfReason" maxlength="100"></div><div><label>출처</label><input type="text" id="adfSrc" maxlength="30" list="adSrcList" placeholder="학생 · 학부모 · 선생님" oninput="adSrcChange()"><datalist id="adSrcList"><option value="학생"><option value="학부모"><option value="선생님"></datalist></div></div>' +
-      '<div><label>시간 · 이후 계획</label><input type="text" id="adfTime" maxlength="100"></div>' +
-      '<div><label>증빙 자료 여부를 선택해 주세요.</label><div class="ad-segs"><span id="adEvNa" onclick="adSetEv(\'na\')">증빙 불필요</span><span id="adEvNeed" onclick="adSetEv(\'need\')">증빙 필요</span></div></div>' +
-      '<div id="adfPcWrap" hidden><label>학부모 연락</label><div class="ad-segs"><span id="adPcNo" onclick="adSetPc(\'no\')">연락 안 함</span><span id="adPcYes" onclick="adSetPc(\'yes\')">연락함</span></div></div>' +
-      '</div><div class="lf-pb"><button type="button" class="g" onclick="adNew()">‹ 종류 다시 고르기</button><button type="button" id="adfOk" onclick="adSubmit()">완료</button></div>';
-    adSetEv("na"); adSetPc("no");
+    const d = ad.view === "month" && ad.curWeek ? (ad.pick || ad.curWeek.days[0]) : ad.date;
+    document.getElementById("adPop").innerHTML = '<div class="card"><div class="form"><h3 class="th"><span class="back" style="cursor:pointer" onclick="adNew()">‹ 종류 다시 고르기</span>' + escapeHtml(kind) + ' 입력<span class="x" style="cursor:pointer" onclick="adPopClose()">✕</span></h3>' +
+      '<div class="four"><div><span class="fl">날짜</span><input type="date" class="in adin" id="adfDate" value="' + d + '"></div><div><span class="fl">학습관</span><div class="in">' + ad.branch + '</div></div><div><span class="fl">좌석번호</span><input type="text" class="in adin" id="adfSeat" maxlength="6" oninput="adSeat()"></div><div><span class="fl">학생 이름</span><input type="text" class="in adin" id="adfName" maxlength="20" oninput="adSeat()"></div></div>' +
+      '<div class="two2"><div><span class="fl">사유</span><input type="text" class="in adin" id="adfReason" maxlength="100"></div><div><span class="fl">출처</span><input type="text" class="in adin" id="adfSrc" maxlength="30" list="adSrcList" oninput="adSrcChange()"><datalist id="adSrcList"><option value="학생"><option value="학부모"><option value="선생님"></datalist></div></div>' +
+      '<div><span class="fl">시간 · 이후 계획</span><input type="text" class="in adin" id="adfTime" maxlength="100"></div>' +
+      '<div class="evq"><div class="evl">증빙 자료 여부를 선택해 주세요.</div><div class="seg3"><span id="adEvNa" class="on" onclick="adSetEv(\'na\')">증빙 불필요</span><span id="adEvNeed" onclick="adSetEv(\'need\')">증빙 필요</span></div></div>' +
+      '<div class="evq" id="adfPcWrap" hidden><div class="evl" style="color:#6A6F7A">학부모 연락 여부</div><div class="seg3"><span id="adPcNo" class="on" onclick="adSetPc(\'no\')">연락 안 함</span><span id="adPcYes" onclick="adSetPc(\'yes\')">연락함</span></div></div>' +
+      '<div class="warn" id="adfWarn">&nbsp;</div><div class="pb" style="grid-template-columns:1fr"><button type="button" id="adfOk" onclick="adSubmit()">완료</button></div></div></div>';
   }
   function adSetEv(v) { ad.ev = v; document.getElementById("adEvNa").classList.toggle("on", v === "na"); document.getElementById("adEvNeed").classList.toggle("on", v === "need"); }
   function adSetPc(v) { ad.pc = v; document.getElementById("adPcNo").classList.toggle("on", v === "no"); document.getElementById("adPcYes").classList.toggle("on", v === "yes"); }
   function adSrcChange() { document.getElementById("adfPcWrap").hidden = document.getElementById("adfSrc").value.trim() !== "학생"; }
   function adSeat() {
-    const seat = document.getElementById("adfSeat").value.trim(), nm = document.getElementById("adfName").value.trim(), w = document.getElementById("adfWarn");
+    const seat = document.getElementById("adfSeat").value.trim(), nmEl = document.getElementById("adfName"), nm = nmEl.value.trim(), w = document.getElementById("adfWarn"), ok = document.getElementById("adfOk");
     const hit = Object.keys(adkSeats || {}).find(id => String(adkSeats[id]) === seat);
-    if (hit && !nm) { document.getElementById("adfName").value = adkStudentName(hit); w.textContent = ""; document.getElementById("adfOk").disabled = false; return; }
-    const bad = hit && nm && adkStudentName(hit) !== nm;
-    w.textContent = bad ? "좌석번호와 학생 이름이 일치하지 않아요." : "";
-    document.getElementById("adfOk").disabled = !!bad; document.getElementById("adfOk").style.opacity = bad ? ".4" : "";
+    if (hit && !nm) { nmEl.value = adkStudentName(hit); w.innerHTML = "&nbsp;"; ok.disabled = false; ok.style.opacity = ""; return; }
+    const bad = !!(hit && nm && adkStudentName(hit) !== nm);
+    w.innerHTML = bad ? "좌석번호와 학생 이름이 일치하지 않아요." : "&nbsp;"; ok.disabled = bad; ok.style.opacity = bad ? ".45" : "";
   }
   function adSubmit() {
-    const v = id => document.getElementById(id).value.trim(), src = v("adfSrc");
-    adSave({ action: "admin_desk_adlog_add", date: ad.date, branch: ad.branch, kind: ad.kind, seat: v("adfSeat"), name: v("adfName"), reason: v("adfReason"), timeText: v("adfTime"), source: src, evidence: ad.ev, parent: src === "학생" ? ad.pc : "na" }, () => { adPopClose(); adLoad(); });
+    const v = id => document.getElementById(id).value.trim(), src = v("adfSrc"), d = v("adfDate") || ad.date;
+    adSave({ action: "admin_desk_adlog_add", date: d, branch: ad.branch, kind: ad.kind, seat: v("adfSeat"), name: v("adfName"), reason: v("adfReason"), timeText: v("adfTime"), source: src, evidence: ad.ev, parent: src === "학생" ? ad.pc : "na" }, () => { adPopClose(); ad.date = d; adLoad(); });
+  }
+  function adSchedOpen(id) {
+    const o = adFind("f", id); if (!o || !o.fx) return;
+    const f = o.fx, sp = document.getElementById("adSched"), cur = (ad.fixedAll || {})[f.studentId] || {};
+    const txt = b => (b && b.length) ? schedBlocksText(b) : "—";
+    const req = {}; (f.days || []).forEach(d => { req[String(d.weekday)] = d.mode === "off" ? "등원 안 함" : d.mode === "duty" ? "정상 학습" : txt(d.blocks); });
+    const order = [1, 4, 2, 5, 3, 6], card = (t, v, ch) => '<div class="dc' + (ch ? " ch" : "") + '"><b>' + t + '</b><span>' + escapeHtml(v) + '</span></div>';
+    sp.innerHTML = '<div class="wc sc big"><div class="scbar"><b>고정 스케줄 ' + (o.src === "자동 변경" ? "자동" : "수동") + ' 변경 확인 · ' + escapeHtml(o.name) + (o.seat ? ' (' + escapeHtml(o.seat) + '번)' : "") + '</b><button type="button" class="x" onclick="document.getElementById(\'adSched\').classList.remove(\'on\')">✕</button></div><div class="scr">' + order.map(w => { const orig = cur[String(w)] ? txt(cur[String(w)].blocks) : "—", nw = req[String(w)], ch = nw !== undefined; return '<div class="dd"><div class="dh2">' + SCHED_WD[w] + '요일' + (new Date().getDay() === w ? '<small>오늘</small>' : "") + '</div><div class="pr">' + card("원래 스케줄", orig, false) + card("수정 요청한 스케줄", ch ? nw : orig, ch) + '</div></div>'; }).join("") + '</div></div>';
+    sp.classList.add("on");
   }
 
   // ── 생활 관리 Home ── 오늘 하루 학생 관리: 전달 사항 · 돌발 스케줄 · 취침권 · 대여 물품 · 벌점 · 컴플레인
