@@ -2944,6 +2944,15 @@
   #adminPanelAdhocLog .sc.big .who, #adminPanelLifeHome .sc.big .who, #adPopHost .sc.big .who {margin:12px 0 8px;flex:none}
   #adminPanelAdhocLog .sc.big .scr, #adminPanelLifeHome .sc.big .scr, #adPopHost .sc.big .scr {padding:16px 24px 22px}
   #adminPanelAdhocLog .it2 .c, #adminPanelLifeHome .it2 .c, #adPopHost .it2 .c { line-height: 1.6; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } #adminPanelAdhocLog .it2 .c em { margin-right: 0; } #adminPanelAdhocLog .it2 .c small { display: inline-block; margin-top: 0; line-height: 1.6; } #adminPanelAdhocLog .it2 .chk { margin-top: 0; }
+  #adminPanelAdhocLog .it2, #adminPanelLifeHome .it2, #adPopHost .it2 { grid-template-columns: 40px 1.9fr .8fr 92px 30px; }
+  #adminPanelAdhocLog .hd2 .h3, #adminPanelLifeHome .hd2 .h3, #adPopHost .hd2 .h3 { grid-template-columns: 40px 1.9fr .8fr 92px 30px; }
+  #adminPanelAdhocLog .it2 .evc, #adminPanelLifeHome .it2 .evc, #adPopHost .it2 .evc { text-align: center; } #adminPanelAdhocLog .it2 .evc .ev, #adminPanelLifeHome .it2 .evc .ev, #adPopHost .it2 .evc .ev { width: auto; padding: 4px 12px; }
+  #adminPanelAdhocLog .it2 .dlc, #adminPanelLifeHome .it2 .dlc, #adPopHost .it2 .dlc { text-align: center; }
+  #adminPanelAdhocLog .it2 .adx, #adminPanelLifeHome .it2 .adx, #adPopHost .it2 .adx { width: 24px; height: 24px; line-height: 20px; padding: 0; margin: 0; border: 1px solid #E3B7B2; border-radius: 50%; background: #fff; color: #B03A2E; font-size: 15px; font-weight: 700; cursor: pointer; }
+  #adminPanelAdhocLog .it2 .adx:hover, #adminPanelLifeHome .it2 .adx:hover, #adPopHost .it2 .adx:hover { background: #B03A2E; border-color: #B03A2E; color: #fff; }
+  #adminPanelAdhocLog .qbtn, #adminPanelLifeHome .qbtn, #adPopHost .qbtn { cursor: default; }
+  #adminPanelAdhocLog .mo .gh3, #adminPanelLifeHome .mo .gh3, #adPopHost .mo .gh3 { display: inline-flex !important; align-items: center; gap: 6px; background: #fff; border: 1px solid #D5D9E1 !important; border-radius: 8px; padding: 4px 10px !important; margin: 0 0 4px !important; font-size: 12px !important; font-weight: 800 !important; color: #17181A !important; }
+  #adminPanelAdhocLog .mo .gh3 span, #adminPanelLifeHome .mo .gh3 span, #adPopHost .mo .gh3 span { font-size: 11px !important; font-weight: 700 !important; color: #6A6F7A !important; margin-left: 0 !important; }
   #adminPanelAdhocLog .wrap, #adminPanelLifeHome .wrap, #adPopHost .wrap { height: calc(100vh - 120px); min-height: 560px; display: grid; }
   #adminPanelAdhocLog .pop, #adminPanelLifeHome .pop, #adPopHost .pop { position: fixed; inset: 0; z-index: 9000; }
   #adminPanelAdhocLog .wpop, #adminPanelLifeHome .wpop, #adPopHost .wpop { z-index: 9100; }
@@ -8222,7 +8231,6 @@
   #adminDashboard .admin-nav-more .admin-nav-item { width: 100%; }
   .adr-why { white-space: normal !important; color: #4B5563; }
   #adminDashboard .arc-table tr.adr-open td { white-space: normal; background: #F7F8FB; padding: 4px 18px 14px; cursor: default; }
-  #adminDashboard #adkSchedList[hidden], #adminDashboard #adkFixedAll[hidden] { display: none; }
   .sfa td { vertical-align: middle; font-size: 0.76rem; line-height: 1.5; }
   .sfa tbody tr { cursor: default; }
   .sbd { max-width: 920px; }
@@ -13654,27 +13662,6 @@
           <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></span>돌발 스케줄</h2></div></div>
         </div>
 
-        <div class="admin-panel" id="adminPanelDeskSched" style="display:none;">
-          <div class="admin-page-head">
-            <span class="admin-page-ico">🗓️</span>
-            <div>
-              <h2 id="adkSchedTitle">돌발 스케줄</h2>
-              <div class="split"></div>
-              <p class="admin-page-sub" id="adkSchedSub"></p>
-            </div>
-          </div>
-          <div class="admin-toolbar">
-            <div class="admin-filter-tabs">
-              <button class="admin-filter-tab active" id="adkTabPending" onclick="adkSchedTab('pending')">승인 대기</button>
-              <button class="admin-filter-tab" id="adkTabDone" onclick="adkSchedTab('done')">처리한 요청</button>
-              <button class="admin-filter-tab" id="adkTabAll" onclick="adkSchedTab('all')" hidden>학생별 시간표</button>
-            </div>
-          </div>
-          <div id="adkSchedList" class="adk-list"></div>
-          <div id="adkFixedAll" hidden></div>
-        </div>
-
-        <!-- 독서실 관리: 방학 운영 기간 -->
         <div class="admin-panel" id="adminPanelDeskVac" style="display:none;">
           <div class="admin-page-head">
             <span class="admin-page-ico">🏖️</span>
@@ -24918,7 +24905,6 @@
     const menu = name;
     if (name === "resInq" || name === "resApp") name = "resView";
     if (name === "schedAdh") name = "adhocLog";
-    if (name === "schedQueue") name = "deskSched";
     if (name === "schedFix") name = "fixView";
     if (!btn) btn = document.querySelector('#adminDashboard [data-nav="' + (menu === "plannerScore" ? "planner" : menu) + '"]');
     if (btn && btn.closest("details")) btn.closest("details").open = true;
@@ -24939,7 +24925,6 @@
     document.getElementById("adminPanelMex").style.display = name === "mex" ? "block" : "none";
     document.getElementById("adminPanelTscore").style.display = name === "tscore" ? "block" : "none";
     document.getElementById("adminPanelDeskReq").style.display = name === "deskReq" ? "block" : "none";
-    document.getElementById("adminPanelDeskSched").style.display = name === "deskSched" ? "block" : "none";
     document.getElementById("adminPanelAdhocLog").style.display = name === "adhocLog" ? "block" : "none";
     document.getElementById("adminPanelFixView").style.display = name === "fixView" ? "block" : "none";
     document.getElementById("adminPanelDeskVac").style.display = name === "deskVac" ? "block" : "none";
@@ -24956,7 +24941,6 @@
     if (name === "homeClass") { loadStudents(); adkStart(); loadReservations(); chInit(); }
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
     if (name === "resView") { loadReservations(); rsInit(menu === "resInq" ? "inquiry" : "apply"); }
-    if (menu === "schedQueue") adkSetSchedKind("adhoc");
     if (name === "adhocLog") { loadStudents(); adkStart(); adInit(); }
     if (menu === "schedFix") { loadStudents(); adkStart(); fxInit(); }
     if (name === "diary") { loadStudents(); dvInit(); }
@@ -24968,9 +24952,8 @@
     if (name === "plannerScore") { loadStudents(); apcInit(); }
     if (name === "students") { loadStudents(); }
     if (name === "home") ahmLoad();
-    if (name === "deskReq" || name === "deskSched") { loadStudents(); adkStart(); }
+    if (name === "deskReq") { loadStudents(); adkStart(); }
     if (name === "deskReq") adkLoadReq();
-    if (name === "deskSched") adkLoadSched();
     if (name === "deskVac") { adkLoadVac(); admClosedLoad(); }
     if (name === "mex") loadAdminMex();
     window.rzSid = name === "tscore" ? rzSid : "";
@@ -25480,7 +25463,7 @@
     const pcb = o.pc ? '<button type="button" class="adpc ' + o.pc + '" onclick="adPc(\'' + o.mk + '\',' + o.id + ',' + (o.pc !== "yes") + ')">' + (o.pc === "yes" ? "학부모 연락 완료" : "학부모 연락 안 함") + '</button>' : "";
     const when = o.kind === "고정 스케줄 변경" ? '<button type="button" class="chk" onclick="adSchedOpen(' + o.id + ')">일정 확인하기 ›</button>' : escapeHtml(o.when || "");
     const del = (o.mk === "m" || o.mk === "e") ? '<button type="button" class="adx" onclick="adDel(\'' + o.mk + '\',' + o.id + ')" aria-label="지우기">×</button>' : "";
-    return '<div class="it2' + (o.done ? " done" : "") + '"' + (box ? "" : ' style="grid-template-columns:1.9fr 1fr 92px"') + '>' + (box ? '<span><i class="ck' + (o.done ? " on" : "") + '" onclick="adCk(\'' + o.mk + '\',' + o.id + ')"></i></span>' : "") + '<span class="c"><em>' + escapeHtml(o.kind) + '</em><span>' + escapeHtml(o.why) + '</span>' + (when ? '<small>' + when + '</small>' : "") + '</span><span class="src' + (o.src ? "" : " nov") + '">' + escapeHtml(o.src || "-") + pcb + '</span><span>' + adEvBtn(o) + del + '</span></div>';
+    return '<div class="it2' + (o.done ? " done" : "") + '"' + (box ? "" : ' style="grid-template-columns:1.9fr .8fr 92px 30px"') + '>' + (box ? '<span><i class="ck' + (o.done ? " on" : "") + '" onclick="adCk(\'' + o.mk + '\',' + o.id + ')"></i></span>' : "") + '<span class="c"><em>' + escapeHtml(o.kind) + '</em><span>' + escapeHtml(o.why) + '</span>' + (when ? '<small>' + when + '</small>' : "") + '</span><span class="src' + (o.src ? "" : " nov") + '">' + escapeHtml(o.src || "-") + pcb + '</span><span class="evc">' + adEvBtn(o) + '</span><span class="dlc">' + del + '</span></div>';
   }
   function adGroups(items, box) {
     const m = {}, order = [];
@@ -25520,7 +25503,7 @@
       const dr = d => { const it = byDate[d], n = it.length, u = it.filter(o => !o.done).length; return '<div class="dr' + (d === ad.date ? " on" : "") + (d === today ? " today" : "") + '" onclick="adSetDate(\'' + d + '\')" style="cursor:pointer"><span class="t">' + adFull(d) + '</span><span class="n">' + n + '</span><span class="u' + (u ? "" : " z") + '">' + (u || "-") + '</span></div>'; };
       left = '<div class="dh"><span>날짜</span><span>건수</span><span>미완료</span></div><div class="dl">' + Object.keys(byDate).sort().reverse().map(dr).join("") + '</div>';
       scope = byDate[ad.date]; headLabel = adFull(ad.date);
-      hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3"><span>완료</span><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span></div></div>';
+      hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3"><span>완료</span><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span><span></span></div></div>';
     } else {
       const wks = adWeeks(all);
       let cur = wks.find(s => ad.wk ? s.id === ad.wk : (ad.date >= s.from && ad.date <= s.to)) || wks[0];
@@ -25530,7 +25513,7 @@
       scope = cur ? cur.items.filter(o => !ad.pick || o.date === ad.pick) : [];
       headLabel = cur ? Number(cur.month.slice(5)) + "월 " + cur.no + "주차 · " + (ad.pick ? Number(ad.pick.slice(8)) + "일" : "전체") + " (" + Number(cur.from.slice(8)) + "일 ~ " + Number((cur.days[cur.days.length - 1] || cur.to).slice(8)) + "일)" : "-";
       addLabel = "+ 월별 입력";
-      hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3" style="grid-template-columns:1.9fr 1fr 92px"><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span></div></div>';
+      hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3" style="grid-template-columns:1.9fr .8fr 92px 30px"><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span><span></span></div></div>';
       ad.curWeek = cur;
     }
     ad.keepScroll = null;
@@ -25548,7 +25531,7 @@
       dd = '<div class="ddm"><div class="' + (ad.pick ? "" : "on") + '" onclick="adPick(\'\')">전체 <small>' + Number(cw.from.slice(8)) + '일 ~ ' + Number((cw.days[cw.days.length - 1] || cw.to).slice(8)) + '일 · ' + cw.items.length + '건</small></div>' + cw.days.map(d => '<div class="' + (ad.pick === d ? "on" : "") + '" onclick="adPick(\'' + d + '\')">' + Number(d.slice(8)) + '일 (' + SCHED_WD[new Date(d + "T12:00:00").getDay()] + ') <small>' + cw.items.filter(o => o.date === d).length + '건</small></div>').join("") + '</div>';
     }
     const dbtnClick = embed ? "" : view === "day" ? "try{document.getElementById('adDateIn').value='" + ad.date + "';document.getElementById('adDateIn').showPicker()}catch(e){}" : "ad.dd=!ad.dd;adRender()";
-    const rightHtml = '<div class="card rt" style="position:relative"><div class="rhead"><span><button type="button" class="qbtn" onclick="showAdminPanel(\'schedQueue\')">승인 대기' + (pend ? " " + pend + "건" : "") + ' ›</button></span>' + (embed ? '<b class="lftt">오늘의 돌발 스케줄</b>' : '<button type="button" class="dbtn" onclick="' + dbtnClick + '">' + cal + ' ' + headLabel + ' <i>▾</i></button>') + '<button type="button" class="addb" onclick="adNew()">' + addLabel + '</button></div>' + dd + filt + hd + bodyHtml + '</div>';
+    const rightHtml = '<div class="card rt" style="position:relative"><div class="rhead"><span><span class="qbtn">승인 대기' + (pend ? " " + pend + "건" : "") + '</span></span>' + (embed ? '<b class="lftt">오늘의 돌발 스케줄</b>' : '<button type="button" class="dbtn" onclick="' + dbtnClick + '">' + cal + ' ' + headLabel + ' <i>▾</i></button>') + '<button type="button" class="addb" onclick="adNew()">' + addLabel + '</button></div>' + dd + filt + hd + bodyHtml + '</div>';
     root.innerHTML = embed ? rightHtml : '<div class="lc">' + br + vs + '<div class="card" style="flex:1">' + left + '</div></div>' + rightHtml;
     if (ad.scr) { adScrollSel(); clearTimeout(ad.scrT); ad.scrT = setTimeout(() => { ad.scr = false; }, 2500); } else { const nd = root.querySelector(".dl"); if (nd) nd.scrollTop = keepTop; }
   }
@@ -25717,7 +25700,7 @@
     const needEv = a.evidenceMode === "admin" || a.evidenceMode === "later";
     return '<li class="' + (a.boardDone ? "done" : "") + '"><input type="checkbox"' + (a.boardDone ? " checked" : "") + ' onchange="sbdMark(' + Number(a.id) + ', this.checked)" aria-label="확인">' +
       '<span>' + sbdWho(a.studentId) + ' ' + sbdText(a) + ' <em>(학생)</em>' +
-      (a.status === "pending" ? ' <button type="button" class="sbd-flag warn" onclick="showAdminPanel(\'schedQueue\')">승인 대기 ›</button>' : "") +
+      (a.status === "pending" ? ' <span class="sbd-flag warn">승인 대기</span>' : "") +
       (needEv ? ' <label class="sbd-flag ' + (a.evChecked ? "ok" : "bad") + '"><input type="checkbox"' + (a.evChecked ? " checked" : "") + ' onchange="sbdEvidence(' + Number(a.id) + ', this.checked)"> ' + (a.evChecked ? "증빙 확인 완료" : "증빙 자료 확인 필요") + '</label>' : "") + '</span></li>';
   }
   const sbdSection = (title, guide, body) => '<section class="sbd-sec"><h3>' + title + '</h3>' + (guide ? '<p class="sbd-guide">' + guide + '</p>' : "") + body + '</section>';
@@ -25882,7 +25865,7 @@
       add("오늘 플래너 제출" + ((ahm.today.off || {}).all ? " (" + escapeHtml(ahm.today.off.all) + ")" : ""), here.length, sub + " / " + here.length + "명", "arcOpen(getLocalDateKey())");
     }
     const count = (label, n, unit, panel, alert) => add(label, n, n + unit, "showAdminPanel('" + panel + "', admNav('" + panel + "'))", alert);
-    count("돌발 스케줄 승인 대기", badge("adkSchedBadge"), "건", "schedQueue");
+    count("돌발 스케줄 승인 대기", badge("adkSchedBadge"), "건", "schedAdh");
     count("고정 스케줄 승인 대기", badge("adkFixBadge"), "건", "schedFix");
     count("상담 문의 대기", badge("resInqBadge"), "건", "resInq");
     count("수업 신청 대기", badge("resAppBadge"), "건", "resApp");
@@ -26237,7 +26220,6 @@
         const old = adkExtra, first = !Object.keys(old).length; adkExtra = { sched: r.sched, res: r.res, rec: r.rec };
         if (!first && r.sched !== old.sched) adminAuthPost({ action: "admin_desk_sched_list", status: "pending" }).then(x => {
           if (!x || !x.ok) return; adkSchedBadges(x.items || []);
-          if (adkPanel === "deskSched" && adkSchedMode === "pending") { adkSchedItems = x.items || []; adkRenderSched(); }
         }).catch(() => {});
         if (!first && r.res !== old.res && typeof window.holoRefreshSnapshots === "function") window.holoRefreshSnapshots();
         if (!first && r.rec !== old.rec && typeof rdEnsure === "function") rdEnsure(getLocalDateKey(), 1);
@@ -26267,7 +26249,6 @@
     adminAuthPost({ action: "admin_desk_sched_list", status: "pending" }).then(r => {
       if (!r || !r.ok) return;
       adkSchedBadges(r.items || []);
-      if (adkPanel === "deskSched" && adkSchedMode === "pending") { adkSchedItems = r.items || []; adkRenderSched(); }
     }).catch(() => {});
   }
   function adkStart() { if (adkTimer) return; adkTick(); adkTimer = setInterval(() => { if (!document.hidden) adkTick(); }, 20000); let n = 0; adkChatTimer = setInterval(() => { n++; if (document.hidden ? n % 10 === 0 : true) adkPingChat(); }, 1000); }
@@ -26385,191 +26366,10 @@
     adminAuthPost({ action: "admin_desk_status", id: id, status: status }).then(r => { if (!r || !r.ok) { alert((r && r.error) || "바꾸지 못했어요."); adkTick(); } });
   }
 
-  let adkSchedKind = "adhoc";
   function adkSchedBadges(pending) {
     adkBadge("adkFixBadge", pending.filter(x => x.kind === "fixed").length);
     adkBadge("adkSchedBadge", pending.filter(x => x.kind === "adhoc").length);
   }
-  function adkSetSchedKind(kind) {
-    adkSchedKind = kind;
-    document.getElementById("adkSchedTitle").innerHTML = kind === "fixed" ? "고정 스케줄" : '돌발 스케줄 <span class="fx-when" style="margin-left:8px;">준비 중입니다</span>';
-    document.getElementById("adkSchedSub").textContent = kind === "fixed" ? "학생이 낸 고정 스케줄(처음 제출 · 수정)이에요. 승인하면 학생 스케줄에 바로 반영돼요. 반려 사유는 학생 화면에 보여요."
-      : "학생이 낸 돌발 스케줄이에요. 내용을 확인하고 승인해 주세요. 반려 사유는 학생 화면에 보여요.";
-    document.getElementById("adkTabAll").hidden = kind !== "fixed";
-    adkSchedMode = "pending"; adkSchedItems = [];
-    adkSchedTabPaint();
-  }
-  function adkSchedTabPaint() {
-    [["adkTabPending", "pending"], ["adkTabDone", "done"], ["adkTabAll", "all"]].forEach(x => document.getElementById(x[0]).classList.toggle("active", adkSchedMode === x[1]));
-    document.getElementById("adkSchedList").hidden = adkSchedMode === "all";
-    document.getElementById("adkFixedAll").hidden = adkSchedMode !== "all";
-  }
-  function adkSchedTab(mode) {
-    adkSchedMode = mode;
-    adkSchedTabPaint();
-    if (mode === "all") adkLoadFixedAll(); else adkLoadSched();
-  }
-  // 학생별 확정(승인된) 고정 스케줄 — 월~토
-  function adkLoadFixedAll() {
-    const el = document.getElementById("adkFixedAll");
-    el.innerHTML = '<div class="apc-none">불러오는 중…</div>';
-    adminAuthPost({ action: "admin_desk_fixed_all" }).then(r => {
-      if (!r || !r.ok) throw new Error("fail");
-      const cell = f => !f ? '<i>정상 학습</i>' : !f.blocks.length ? '<span class="t-mute">등원 안 함</span>' : f.blocks.map(b => escapeHtml(b.start + "–" + b.end)).join("<br>");
-      const rows = admActive().slice().sort(admSeatSort).map(s => '<tr><td>' + (escapeHtml((adkSeats || {})[s.id] || "") || ADM_DASH) + '</td><td><button type="button" class="adm-link strong" data-sid="' + escapeHtml(s.id) + '" onclick="astOpen(this.dataset.sid)">' + escapeHtml(s.name || s.id) + '</button></td>' +
-        [1, 2, 3, 4, 5, 6].map(w => '<td>' + cell((r.fixed[s.id] || {})[String(w)]) + '</td>').join("") + '</tr>').join("");
-      el.innerHTML = '<div class="admin-table-wrap"><table class="admin-table arc-table sfa"><thead><tr><th>좌석</th><th>이름</th>' + [1, 2, 3, 4, 5, 6].map(w => '<th>' + SCHED_WD[w] + '</th>').join("") + '</tr></thead><tbody>' + (rows || '<tr><td colspan="8" class="arc-empty">승인된 학생이 없어요.</td></tr>') + '</tbody></table></div>';
-    }).catch(() => { el.innerHTML = '<div class="apc-none">불러오지 못했어요.</div>'; });
-  }
-  function adkLoadSched() {
-    document.getElementById("adkSchedList").innerHTML = '<div class="admin-empty" style="display:block">불러오는 중…</div>';
-    adminAuthPost({ action: "admin_desk_sched_list", status: adkSchedMode }).then(r => {
-      adkSchedItems = (r && r.items) || [];
-      if (adkSchedMode === "pending") adkSchedBadges(adkSchedItems);
-      adkRenderSched();
-    }).catch(() => { document.getElementById("adkSchedList").innerHTML = '<div class="admin-empty" style="display:block">불러오지 못했어요.</div>'; });
-  }
-  const ADK_EV_LABEL = { none: "증빙 없음", admin: "필요하면 관리 선생님이 직접 확인(학생이 안내 확인함)", now: "사진 제출", later: "재입실 때 데스크에 직접 제출 (관리 선생님 허락 필요)", parent: "가족 일정 · 학부모님이 직접 연락하기로 함" };
-  const ADK_ST_LABEL = { approved: "승인함", rejected: "반려함", canceled: "학생이 취소함", pending: "승인 대기" };
-  // 외출 · 조퇴를 그날 구간 위에 덧씌운 모습(서버 applyAdj와 같은 계산) — 승인하면 이렇게 반영된다고 미리 보여 주기 위해
-  function adkApplyAdj(blocks, adj) {
-    const sorted = blocks.slice().sort((x, y) => x.start.localeCompare(y.start)), out = [];
-    if (adj.exit) { sorted.forEach(b => { if (b.start >= adj.exit) return; out.push({ start: b.start, end: b.end > adj.exit ? adj.exit : b.end }); }); }
-    else if (adj.out && adj.back) {
-      sorted.forEach(b => {
-        if (b.end <= adj.out || b.start >= adj.back) { out.push(b); return; }
-        if (b.start < adj.out) out.push({ start: b.start, end: adj.out });
-        if (b.end > adj.back) out.push({ start: adj.back, end: b.end });
-      });
-    } else return sorted;
-    return out;
-  }
-  const adkKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  // 요청이 승인 즉시 스케줄 표에 자동 반영되는지(외출 · 조퇴 + 그날 구간을 아는 경우)
-  function adkAutoApplies(r) {
-    const p = r.payload || {}, c = r.ctx || {};
-    if (r.kind === "fixed" || p.cancel) return true;
-    if (p.adj) return !!(c.base && c.base.length && adkApplyAdj(c.base, p.adj).length);
-    return !p.request; // 예전 방식(시각 구간을 직접 받은 것)은 자동 반영
-  }
-  // 글로 받은 돌발 요청: 승인 전에 선생님이 내용을 다듬는다. 목록이 20초마다 다시 그려져도 쓰던 글은 남긴다
-  let adkDrafts = {};
-  const adkEditable = r => { const p = r.payload || {}; return r.kind === "adhoc" && r.status === "pending" && !p.cancel && !!p.request && !(p.blocks || []).length; };
-  const adkFinalText = r => adkDrafts[r.id] !== undefined ? adkDrafts[r.id] : String((r.payload || {}).request || "");
-  function adkDraft(id, v) { adkDrafts[id] = v; }
-  function adkRenderSched() {
-    const el = document.getElementById("adkSchedList"); if (!el) return;
-    if (el.contains(document.activeElement) && document.activeElement.classList.contains("adk-final-in")) return; // 입력 중에는 다시 그리지 않는다
-    const ofKind = adkSchedItems.filter(x => x.kind === adkSchedKind);
-    if (!ofKind.length) { el.innerHTML = '<div class="admin-empty" style="display:block">' + (adkSchedMode === "pending" ? "승인을 기다리는 요청이 없습니다." : "처리한 요청이 없습니다.") + '</div>'; return; }
-    const today = adkKey(new Date());
-    // 오늘 날짜 돌발 스케줄 요청을 맨 위로(급한 것 먼저), 나머지는 들어온 순서
-    const list = ofKind.slice().sort((x, y) => {
-      const ux = adkSchedMode === "pending" && x.kind === "adhoc" && (x.payload || {}).date === today ? 0 : 1, uy = adkSchedMode === "pending" && y.kind === "adhoc" && (y.payload || {}).date === today ? 0 : 1;
-      return ux - uy;
-    });
-    el.innerHTML = list.map(r => {
-      const p = r.payload || {}, c = r.ctx || {}, id = Number(r.id);
-      let title, body, badges = "";
-      if (r.kind === "fixed") {
-        title = Number(r.is_first) ? "고정 스케줄 · 처음 제출" : "고정 스케줄 · 수정";
-        const now = c.now || null;
-        const rows = [1, 2, 3, 4, 5, 6].map(wd => {
-          const f = (p.days || []).find(x => Number(x.weekday) === wd);
-          const reqTxt = !f || f.mode === "duty" ? "정상 학습" : f.mode === "off" ? "등원 안 함" : schedBlocksText(f.blocks);
-          const curTxt = now ? (now[String(wd)] === undefined ? "정상 학습" : (now[String(wd)].length ? schedBlocksText(now[String(wd)]) : "등원 안 함")) : null;
-          if (curTxt !== null && curTxt === reqTxt) return '<div class="adk-same"><b>' + SCHED_WD[wd] + '</b> 변경 없음 (' + escapeHtml(reqTxt) + ')</div>';
-          return '<div class="adk-chg"><b>' + SCHED_WD[wd] + '</b> ' + (curTxt !== null ? '<span class="adk-dim">' + escapeHtml(curTxt) + '</span> → ' : "") + '<strong>' + escapeHtml(reqTxt) + '</strong>' + (f && f.reason ? ' <span class="adk-dim">(' + escapeHtml(f.reason) + ')</span>' : "") + '</div>';
-        });
-        body = '<div class="adk-days">' + rows.join("") + '</div>';
-      } else {
-        title = "돌발 스케줄 · " + (p.cancel ? "취소" : p.replaces ? "수정" : "등록") + " · " + escapeHtml(p.date || "") + " (" + SCHED_WD[new Date((p.date || "") + "T12:00:00").getDay()] + ")";
-        const cd = new Date(r.created_at);
-        if (!isNaN(cd) && adkKey(cd) === p.date) badges += '<span class="adk-badge urgent">당일 신청</span>';
-        const baseTxt = c.baseKind === "duty" ? "의무 시간표대로 학습" : c.baseKind === "off" ? "등원 안 함" : schedBlocksText(c.base || []);
-        const baseNote = { adhoc: "승인된 돌발 스케줄 반영분", fixed: "고정 스케줄", off: "고정 스케줄", duty: "고정 스케줄 없음" }[c.baseKind] || "";
-        let after = "";
-        if (!p.cancel) {
-          if (p.adj && c.base && c.base.length) { const nb = adkApplyAdj(c.base, p.adj); after = nb.length ? "승인하면 " + schedBlocksText(nb) + " 로 자동 반영돼요" : "그날 스케줄 밖의 시각이라 자동 반영이 안 돼요 — 직접 반영해 주세요"; }
-          else if (p.type === "결석") after = "승인하면 그날은 등원 안 함으로 자동 반영돼요";
-          else if (p.adj || p.request) after = "그날 시각 정보가 없거나 글로 받은 요청이라, 승인해도 스케줄 표는 안 바뀌어요 — 직접 반영해 주세요";
-          if (adkEditable(r) && !p.adj) after = "아래에 다듬은 내용이 학생의 확정 스케줄에 나와요. 금일 스케줄 표는 자동으로 안 바뀌어요";
-        }
-        body = (p.cancel ? '<div>승인된 돌발 스케줄을 취소하겠다는 요청이에요.</div>' : p.request ? '<div>' + (p.type ? '<b>' + escapeHtml(p.type) + '</b> · ' : "") + '요청: ' + escapeHtml(p.request) + '</div>' : p.type === "결석" ? '<div><b>결석</b> · 하루 결석(등원 안 함)</div>' : '<div><b>' + escapeHtml(p.type || "") + '</b> · ' + escapeHtml(schedBlocksText(p.blocks)) + '</div>') +
-          (r.ctx ? '<div class="adk-ctx"><div><span>그날 스케줄</span>' + escapeHtml(baseTxt || "-") + ' <span class="adk-dim">(' + baseNote + ')</span></div>' + (after ? '<div><span>승인 후</span>' + escapeHtml(after) + '</div>' : "") + '<div><span>돌발 횟수</span>승인된 것 기준 이번 달 ' + Number(c.month || 0) + '회 · 누적 ' + Number(c.total || 0) + '회</div></div>' : "");
-      }
-      const seat = adkSeats[r.student_id], br = adkStuBranch(r.student_id);
-      const who = '<b>' + escapeHtml(adkStudentName(r.student_id)) + '</b><span class="adk-dim">' + escapeHtml(r.student_id) + (br ? " · " + escapeHtml(br) : "") + (seat ? " · 좌석 " + escapeHtml(seat) : "") + ' · ' + adkTime(r.created_at) + ' 신청</span>';
-      const ev = r.evidence_mode && r.evidence_mode !== "none" ? '<div class="adk-ev"><span>증빙: ' + escapeHtml(ADK_EV_LABEL[r.evidence_mode] || r.evidence_mode) + '</span>' + (r.has_evidence ? ' <button type="button" class="adk-btn" onclick="adkShowEvidence(' + id + ', this)">증빙 사진 보기</button>' : "") + '<div class="adk-ev-img" id="adkEv' + id + '"></div></div>' : "";
-      const chk = (field, label, on) => '<label class="adk-chk"><input type="checkbox"' + (Number(on) ? " checked" : "") + ' onchange="adkMark(' + id + ',\'' + field + '\',this.checked)"> ' + label + '</label>';
-      const procs = r.kind === "adhoc" && !p.cancel ? '<div class="adk-proc">' + (r.evidence_mode === "admin" || r.evidence_mode === "later" ? chk("ev_checked", "증빙자료 확인", r.ev_checked) : "") + chk("parent_done", "학부모대화 발송 완료", r.parent_done) +
-        '<button type="button" class="adk-btn" onclick="adkCopy(' + id + ',\'note\')">비고 복사</button><button type="button" class="adk-btn" onclick="adkCopy(' + id + ',\'parent\')">학부모대화 문구 복사</button></div>' : "";
-      const actions = r.status === "pending"
-        ? '<div class="adk-acts"><button type="button" class="adk-btn adk-btn-ok" onclick="adkDecide(' + id + ',\'approved\')">승인</button><button type="button" class="adk-btn adk-btn-no" onclick="adkDecide(' + id + ',\'rejected\')">반려</button></div>'
-        : '<div class="adk-dim">' + (ADK_ST_LABEL[r.status] || r.status) + (r.decided_at ? " · " + adkTime(r.decided_at) : "") + (r.admin_note ? " · 사유: " + escapeHtml(r.admin_note) : "") + '</div>';
-      const finalBox = adkEditable(r) ? '<div class="adk-final"><label for="adkFinal' + id + '">학생의 확정 스케줄에 보일 내용 <span class="adk-dim">깔끔하게 다듬은 뒤 승인해 주세요</span></label><textarea id="adkFinal' + id + '" class="adk-final-in" rows="2" maxlength="300" oninput="adkDraft(' + id + ', this.value)">' + escapeHtml(adkFinalText(r)) + '</textarea></div>' : "";
-      const origin = r.status !== "pending" && p.original ? '<div class="adk-dim">학생이 처음 보낸 내용: ' + escapeHtml(p.original) + '</div>' : "";
-      return '<div class="adk-item">' +
-        '<div class="adk-item-top">' + who + badges + '<span class="adk-kind">' + title + '</span></div>' +
-        body + origin + (r.reason && r.reason !== "최초 제출" ? '<div class="adk-reason">사유: ' + escapeHtml(r.reason) + '</div>' : "") + ev + finalBox + procs + actions + '</div>';
-    }).join("");
-  }
-  // 처리 체크(증빙자료 확인 · 학부모대화 발송)
-  function adkMark(id, field, on) {
-    const it = adkSchedItems.find(x => Number(x.id) === Number(id)); if (it) it[field] = on ? 1 : 0;
-    adminAuthPost({ action: "admin_desk_sched_mark", id: id, field: field, value: on }).catch(() => { showToast("저장하지 못했어요."); });
-  }
-  // 에듀패밀리 · 노션 비고 한 줄 / 학부모대화 문구를 복사
-  function adkCopy(id, what) {
-    const r = adkSchedItems.find(x => Number(x.id) === Number(id)); if (!r) return;
-    const p = adkEditable(r) ? Object.assign({}, r.payload, { request: adkFinalText(r) }) : (r.payload || {}), name = adkStudentName(r.student_id), md = schedMd(p.date), wd = SCHED_WD[new Date((p.date || "") + "T12:00:00").getDay()];
-    const content = p.request ? (String(p.request).indexOf(p.type || "0000") === 0 ? p.request : (p.type || "") + " " + p.request) : (p.type || "") + " " + schedBlocksText(p.blocks || []);
-    const needEv = r.evidence_mode === "admin" || r.evidence_mode === "later";
-    let text;
-    if (what === "note") {
-      text = md + "(" + wd + ") " + content.trim() + (r.reason ? " · " + r.reason : "") + " (학생)" + (needEv ? (Number(r.ev_checked) ? "(증빙자료 확인o)" : "(증빙자료 확인x)") : "") + (Number(r.parent_done) ? "(학부모대화 완료)" : "");
-    } else {
-      text = "[돌발 스케줄 안내]\n" + name + " 학생이 " + md + "(" + wd + ") " + content.trim() + " 일정을 신청했어요.\n" + (r.reason ? "사유: " + r.reason + "\n" : "") +
-        (r.evidence_mode === "parent" ? "학부모님께서 독서실로 연락 주시면 해당 일정으로 처리됩니다." : needEv ? "증빙자료는 " + (Number(r.ev_checked) ? "확인 완료했습니다." : "확인 예정입니다.") : "");
-    }
-    const done = () => showToast("복사했어요.");
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => { prompt("복사해서 쓰세요.", text); });
-    else prompt("복사해서 쓰세요.", text);
-  }
-  function adkShowEvidence(id, btn) {
-    const box = document.getElementById("adkEv" + id); if (!box) return;
-    if (box.innerHTML) { box.innerHTML = ""; return; }
-    box.textContent = "불러오는 중…";
-    adminAuthPost({ action: "admin_desk_sched_evidence", id: id }).then(r => {
-      box.innerHTML = r && r.evidence ? '<a href="' + r.evidence + '" target="_blank" rel="noopener"><img src="' + r.evidence + '" alt="증빙자료"></a>' : "사진이 없어요.";
-    }).catch(() => { box.textContent = "불러오지 못했어요."; });
-  }
-  function adkDecide(id, decision) {
-    let note = "", finalText = "";
-    if (decision === "rejected") {
-      note = prompt("반려 사유를 적어 주세요. (학생 화면에 보여요)", "");
-      if (note === null) return;
-    } else {
-      const it = adkSchedItems.find(x => Number(x.id) === Number(id));
-      if (it && adkEditable(it)) {
-        finalText = adkFinalText(it).trim();
-        if (!finalText) { alert("학생에게 보일 내용을 적어 주세요."); return; }
-        if (!confirm("승인할까요? 학생의 확정 스케줄에 이렇게 나와요.\n\n" + finalText + "\n\n금일 스케줄 표는 자동으로 바뀌지 않아요.")) return;
-      } else {
-        const auto = it ? adkAutoApplies(it) : true;
-        if (!confirm(auto ? "승인할까요? 승인하면 학생 스케줄에 바로 반영돼요." : "승인할까요? 이 요청은 승인해도 스케줄 표가 자동으로 바뀌지 않아요. 직접 반영해 주세요.")) return;
-      }
-    }
-    adminAuthPost({ action: "admin_desk_sched_decide", id: id, decision: decision, note: note, finalText: finalText }).then(r => {
-      if (!r || !r.ok) { alert((r && r.error) || "처리하지 못했어요."); return; }
-      delete adkDrafts[id];
-      if (finalText) showToast("승인했어요. 학생의 확정 스케줄에 반영됐어요.");
-      else if (r.apply === "manual") alert("승인했어요. 이 요청은 스케줄 표가 자동으로 바뀌지 않았어요. 직접 반영해 주세요.");
-      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-      adkLoadSched();
-    });
-  }
-
   function adkLoadVac() {
     adminAuthPost({ action: "admin_desk_vac_list" }).then(r => {
       const items = (r && r.items) || [];
