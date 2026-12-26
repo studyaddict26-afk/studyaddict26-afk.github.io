@@ -10169,7 +10169,7 @@
   @media print {
     body.rp-printing > *:not(#print-area) { display: none !important; }
     body.rp-printing #print-area.on { page: rpa4; position: static; padding: 0; }
-    body.rp-printing #print-area .rp-pg { display: flex !important; height: 1121px; margin: 0; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.rp-printing #print-area .rp-pg { display: flex !important; width: 210mm; height: 296.7mm; margin: 0 auto; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body.rp-printing #print-area .rp-pg:last-child { break-after: auto; }
   }
 
@@ -20510,6 +20510,13 @@
       area.innerHTML = rptvStore[id].join("");
       area.classList.add("on");
       document.body.classList.add("rp-printing");
+      // 이름 있는 용지(page: rpa4)를 모르는 브라우저도 A4 · 여백 없음으로 뽑히게, 인쇄하는 동안만 기본 용지를 정해 준다
+      if (!document.getElementById("rpPageStyle")) {
+        const st = document.createElement("style");
+        st.id = "rpPageStyle";
+        st.textContent = "@page { size: 210mm 297mm; margin: 0; } @media print { html, body { margin: 0 !important; padding: 0 !important; min-width: 0 !important; min-height: 0 !important; zoom: 1 !important; } }";
+        document.head.appendChild(st);
+      }
       window.print();
       return;
     }
@@ -20536,6 +20543,7 @@
     const area = document.getElementById("print-area");
     if (area) { area.classList.remove("on"); area.innerHTML = ""; }
     document.body.classList.remove("rp-printing");
+    const rpPage = document.getElementById("rpPageStyle"); if (rpPage) rpPage.remove();
   });
 
   // ── 누적된 학습 기록 ──
