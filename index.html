@@ -2973,6 +2973,7 @@
   .hm-btns { display: flex; flex-direction: column; gap: 12px; }
   .hm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .hm-col { padding: 0 18px; } .hm-col + .hm-col { border-left: 1px solid #E4E1D8; }
+  .hm-box:has(> .hm-cols) { display: flex; flex-direction: column; } .hm-box > .hm-cols { flex: 1; }
   .hm-label small { font-size: 0.72rem; font-weight: 700; color: #8A8F99; margin-left: 6px; }
   .hm-ct { display: flex; gap: 8px; margin: -2px 0 12px; } .hm-ct input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.78rem; font-weight: 600; color: #0D2155; border: 1px solid #D5D9E1; border-radius: 8px; padding: 6px 9px; background: #F5F2EA; text-align: center; }
   .hm-btn { font-family: inherit; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; background: #F6F3EC; border: 1px solid #E4E1D8; border-radius: 14px; padding: 20px 14px; color: #0D2155; }
@@ -9902,6 +9903,205 @@
   .day-detail-body { font-size: 0.85rem; color: var(--ink); line-height: 1.7; white-space: pre-line; }
   .day-detail-loading { font-size: 0.82rem; color: var(--ink-soft); padding: 4px 20px; }
 
+  /* ── 6일 분석지 A4 보기 ── */
+  .rp-pg, .rp-pg * { box-sizing: border-box; }
+  .rp-pg { font-family: Pretendard, system-ui, sans-serif; color: #17181A; text-align: left; line-height: normal; letter-spacing: normal; }
+  .rp-pg h1, .rp-pg h3 { font-family: inherit; line-height: 1.3; letter-spacing: normal; }
+  .rp-pg p, .rp-pg ul { font-family: inherit; }
+  .rp-pg table { margin: 0; background: none; }
+  .rp-pg{width:794px;height:1123px;background:#fff;margin:0 auto 24px;padding:46px 52px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .rp-pg .ft{position:absolute;left:52px;right:52px;bottom:26px;display:flex;justify-content:space-between;font-size:10px;color:#9AA0AB;border-top:1px solid #E4E1D8;padding-top:8px}
+  .rp-pg h1{font-size:20px;font-weight:900;margin:0 0 4px;color:#0D2155}
+  .rp-pg .sub{font-size:11.5px;color:#6A6F7A;font-weight:600;margin-bottom:14px}
+  .rp-pg .hd{border-bottom:2px solid #17181A;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}
+  .rp-pg .hd small{font-size:11px;color:#6A6F7A;font-weight:700}
+  .rp-pg.cover{justify-content:center;align-items:center;text-align:center;background:#0D2155;color:#fff}
+  .rp-pg.cover .ey{font-size:12px;letter-spacing:.3em;color:#9FB2EE;font-weight:800}
+  .rp-pg.cover h1{color:#fff;font-size:40px;margin:18px 0 8px}
+  .rp-pg.cover .nm{font-size:26px;font-weight:900;margin-top:46px}
+  .rp-pg.cover .pr{font-size:14px;color:#C9CFDD;margin-top:8px;font-weight:600}
+  .rp-pg.cover .ln{width:60px;height:3px;background:#7B97F5;margin:26px auto}
+  .rp-pg.cover .ft{border-color:rgba(255,255,255,.2);color:#9FB2EE}
+  .rp-pg .one{background:#F2F1ED;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:800;line-height:1.55;margin-bottom:12px}
+  .rp-pg .one i{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#0D2155;border-radius:5px;padding:2px 6px;margin-right:8px;vertical-align:2px}
+  .rp-pg .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rp-pg .bx{border:1px solid #E4E1D8;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .rp-pg .bx h3{margin:0 0 8px;font-size:12.5px;font-weight:900;color:#0D2155;display:flex;justify-content:space-between;align-items:center}
+  .rp-pg .tag{font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 6px}
+  .rp-pg .tag.ai{background:#0D2155;color:#fff}
+  .rp-pg .tag.rec{background:#ECEAE4;color:#6A6F7A}
+  .rp-pg .bx p,.rp-pg .bx li{font-size:11.5px;line-height:1.6;margin:0;color:#333}
+  .rp-pg .bx ul{margin:0;padding-left:16px}
+  .rp-pg .cons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .rp-pg .cons div{text-align:center;border:1px solid #E4E1D8;border-radius:8px;padding:6px 0;font-size:10.5px;font-weight:700}
+  .rp-pg .cons b{display:block;font-size:10px;color:#6A6F7A;margin-bottom:4px}
+  .rp-pg .cons span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#0D2155;margin:0 1px}
+  .rp-pg .cons span.x{background:#fff;border:1.5px solid #C9C6BC}
+  .rp-pg .cons .bad{background:#FBF3F2;border-color:#E3B7B2}
+  .rp-pg .cm{border:1.5px solid #0D2155;border-radius:12px;padding:12px 14px}
+  .rp-pg .cm h3{margin:0 0 6px;font-size:12.5px;color:#0D2155}
+  .rp-pg .cm .ln2{border-bottom:1px solid #D5D9E1;height:24px}
+  .rp-pg .day{border:1px solid #E4E1D8;border-radius:10px;margin-bottom:8px;overflow:hidden}
+  .rp-pg .day .dh{display:flex;justify-content:space-between;background:#F2F1ED;padding:6px 12px;font-size:11.5px;font-weight:900}
+  .rp-pg .day .dh span{color:#0D2155}
+  .rp-pg .day .db{padding:7px 12px;font-size:10.5px;line-height:1.6;color:#333}
+  .rp-pg .ck{color:#0D2155;font-weight:900}
+  .rp-pg .un{color:#B9BFCC}
+  .rp-pg table{width:100%;border-collapse:collapse;font-size:11px}
+  .rp-pg th,.rp-pg td{padding:7px 8px;border-bottom:1px solid #EEECE6;text-align:center}
+  .rp-pg th{border-bottom:1.5px solid #17181A;font-size:10.5px;color:#555;font-weight:800}
+  .rp-pg td.l{text-align:left}
+  .rp-pg .avg{background:#F2F1ED;border-radius:10px;padding:9px 14px;margin-top:10px;font-size:12px;font-weight:800;display:flex;justify-content:space-between}
+  .rp-pg .dy{border:1px solid #E4E1D8;border-radius:10px;margin-bottom:8px}
+  .rp-pg .dy .dh{display:flex;justify-content:space-between;background:#F2F1ED;padding:6px 12px;font-size:11.5px;font-weight:900;border-radius:10px 10px 0 0}
+  .rp-pg .dy .tx{padding:8px 12px;font-size:10.8px;line-height:1.7;color:#333}
+  .rp-pg .g23{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .rp-pg .pc{border:1px solid #E4E1D8;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .rp-pg .pc .ph{background:#F4F1EA;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;border-bottom:1px solid #E4E1D8}
+  .rp-pg .pc .ph span{font-size:10px;color:#0D2155;background:#EEF1F8;border-radius:999px;padding:2px 8px;font-weight:800}
+  .rp-pg .pc .tm{text-align:center;font-size:9.5px;color:#6A6F7A;padding:6px 0 2px}
+  .rp-pg .pc .tm b{color:#0D2155;font-size:10.5px}
+  .rp-pg .pb{display:grid;grid-template-columns:30px 1fr;border-top:1px solid #EEECE6;padding:6px 8px;min-height:70px}
+  .rp-pg .pb:first-of-type{border-top:0}
+  .rp-pg .pb>b{font-size:10px;font-weight:900;padding-top:2px}
+  .rp-pg .pb ul{list-style:none;margin:0;padding:0 0 0 8px;border-left:1px solid #E4E1D8}
+  .rp-pg .pb li{font-size:9.6px;line-height:1.4;margin-bottom:5px;display:flex;gap:4px;align-items:flex-start}
+  .rp-pg .pb li i{flex:none;width:10px;height:10px;border:1.3px solid #B9BFCC;border-radius:3px;margin-top:2px}
+  .rp-pg .pb li.d i{background:#0D2155;border-color:#0D2155}
+  .rp-pg .pb li.d span{color:#9AA0AB;text-decoration:line-through}
+  .rp-pg .pb li em{font-style:normal;font-weight:900;color:#17181A}
+  .rp-pg .pb li u{text-decoration:none;font-size:8.5px;color:#0D2155;background:#EEF1F8;border-radius:5px;padding:1px 5px;margin-left:auto;flex:none}
+  .rp-pg .pc .mm{margin:auto 8px 8px;background:#F5F2EA;border-radius:8px;padding:6px 8px;font-size:9.4px;line-height:1.5;color:#555;min-height:48px}
+  .rp-pg .pc .mm b{display:block;text-align:center;font-size:9.5px;color:#17181A;margin-bottom:2px}
+  .rp-pg .dc2 .tx{padding:12px 13px;font-size:12px;line-height:1.9;color:#333;flex:1}
+  .rp-pg .dc2 .sc{margin:0 10px 10px;border-top:1px solid #EEECE6;padding-top:7px;display:flex;justify-content:space-between;font-size:10px;font-weight:800}
+  .rp-pg .dc2 .sc span{color:#0D2155}
+  .rp-pg .g23{flex:1;grid-template-rows:1fr 1fr;margin-bottom:40px}
+  .rp-pg .pc{min-height:0}
+  .rp-pg .pc .pb{flex:1}
+  .rp-pg .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}
+  .rp-pg .tl div{border:1px solid #E4E1D8;border-radius:10px;padding:10px 12px;background:#F4F1EA}
+  .rp-pg .tl small{display:block;font-size:9.5px;color:#6A6F7A;font-weight:700}
+  .rp-pg .tl b{font-size:19px;font-weight:900;color:#0D2155}
+  .rp-pg .tl b i{font-style:normal;font-size:11px;color:#6A6F7A;margin-left:2px}
+  .rp-pg .vt th,.rp-pg .vt td{padding:14px 8px}
+  .rp-pg .vt td.ok{color:#2F6B45;font-weight:800}
+  .rp-pg .vt td.no{color:#B03A2E;font-weight:800}
+  .rp-pg .vt td.na{color:#B9BFCC}
+  .rp-pg .vt td.sc{font-weight:900}
+  .rp-pg .wsec{margin-top:14px}
+  .rp-pg .wsec h2{margin:0 0 3px;font-size:13px;font-weight:900;color:#0D2155;display:flex;justify-content:space-between;align-items:baseline}
+  .rp-pg .wsec h2 small{font-size:10px;color:#6A6F7A;font-weight:700}
+  .rp-pg .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .rp-pg .wc2{border:1px solid #E4E1D8;border-radius:10px;padding:8px 10px;background:#fff}
+  .rp-pg .wc2 .k{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#6A6F7A;margin-bottom:3px}
+  .rp-pg .wc2 .k b{color:#B03A2E}
+  .rp-pg .wc2 .q{font-size:12px;font-weight:900;color:#17181A;line-height:1.35}
+  .rp-pg .wc2 .a{font-size:10.3px;color:#333;margin-top:3px;line-height:1.45}
+  .rp-pg .wc2 .a em{font-style:normal;font-weight:800;color:#0D2155}
+  .rp-pg .wc2 .m{font-size:9.6px;color:#B03A2E;margin-top:2px}
+  .rp-pg .fn{font-size:9.6px;color:#8A8F99;line-height:1.6;margin-top:10px}
+  .rp-pg .sh{background:#0D2155;color:#fff;border-radius:12px;padding:16px 20px;text-align:center;margin-bottom:6px}
+  .rp-pg .sh small{display:block;font-size:10px;letter-spacing:.25em;color:#9FB2EE;font-weight:800;margin-bottom:4px}
+  .rp-pg .sh h1{color:#fff;font-size:22px;margin:0}
+  .rp-pg .nt{text-align:center;font-size:10.5px;color:#6A6F7A;font-weight:700;margin:8px 0 6px}
+  .rp-pg .lg{position:relative;border:1px solid #C9C6BC;border-radius:12px;padding:20px 16px 14px;margin-top:14px}
+  .rp-pg .lg>h3{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;margin:0;font-size:12px;font-weight:900;color:#0D2155;white-space:nowrap}
+  .rp-pg .lg p,.rp-pg .lg li{font-size:11.2px;line-height:1.65;margin:0;color:#333}
+  .rp-pg .lg ul{margin:0;padding-left:16px}
+  .rp-pg .lg.one1{background:#F7F6F2;margin-top:12px}
+  .rp-pg .lg.one1 p{font-size:13.33px;font-weight:800;text-align:center;line-height:1.6;color:#17181A}
+  .rp-pg .fl{display:flex;flex-direction:column;flex:1;justify-content:space-between;padding:16px 0 40px}
+  .rp-pg .fl .lg{margin-top:0}
+  .rp-pg .fl .row2 .lg{height:100%}
+  .rp-pg .lg.one1 p{padding-top:4px}
+  .rp-pg .ac div{font-size:12px}
+  .rp-pg .lg p,.rp-pg .lg li{font-size:11.8px}
+  .rp-pg .wk div{font-size:11.8px;padding-bottom:8px}
+  .rp-pg .ct th,.rp-pg .ct td{padding:8px 0}
+  .rp-pg .fl .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rp-pg .ct{width:100%;border-collapse:collapse;font-size:10.5px}
+  .rp-pg .ct th,.rp-pg .ct td{padding:5px 0;text-align:center;border-bottom:1px solid #EEECE6}
+  .rp-pg .ct th{font-size:10px;color:#6A6F7A;border-bottom:1px solid #C9C6BC}
+  .rp-pg .ct td:first-child,.rp-pg .ct th:first-child{text-align:left;font-weight:800;padding-left:2px;width:46px}
+  .rp-pg .ct .o{color:#0D2155;font-weight:900}
+  .rp-pg .ct .x{color:#C9C6BC}
+  .rp-pg .ct tr:last-child td{border-bottom:0}
+  .rp-pg .ct .miss{background:#FBF3F2}
+  .rp-pg .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .rp-pg .kw span{border:1px solid #D5D9E1;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:800;color:#0D2155;background:#fff}
+  .rp-pg .wk{display:grid;gap:6px}
+  .rp-pg .wk div{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:11px;line-height:1.5;border-bottom:1px solid #EEECE6;padding-bottom:5px}
+  .rp-pg .wk div:last-child{border-bottom:0}
+  .rp-pg .wk b{color:#0D2155;font-weight:900}
+  .rp-pg .ac{counter-reset:a;display:grid;gap:6px}
+  .rp-pg .ac div{counter-increment:a;display:grid;grid-template-columns:22px 1fr;font-size:11.5px;line-height:1.55}
+  .rp-pg .ac div:before{content:counter(a);width:18px;height:18px;border-radius:50%;background:#0D2155;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+  .rp-pg .sh.t3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin-bottom:26px}
+  .rp-pg .sh.t3 .l{}
+  .rp-pg .sh.t3 .r{justify-self:end;text-align:right;font-size:10.5px;color:#C9CFDD;font-weight:700;line-height:1.3}
+  .rp-pg .sh.t3 .r b{display:block;font-size:20px;color:#fff;font-weight:900}
+  .rp-pg .wl{width:100%;border-collapse:collapse;font-size:11px}
+  .rp-pg .wl th{font-size:9.5px;color:#6A6F7A;border-bottom:1.5px solid #17181A;padding:6px 4px;text-align:left}
+  .rp-pg .wl td{padding:9px 4px;border-bottom:1px solid #EEECE6;text-align:left}
+  .rp-pg .wl td.n{width:22px;color:#9AA0AB;font-weight:700}
+  .rp-pg .wl td.w{font-weight:900;font-size:12.5px;color:#17181A}
+  .rp-pg .wl td.m{color:#333}
+  .rp-pg .wl td.c{width:38px;text-align:right;font-weight:800;color:#B03A2E}
+  .rp-pg .wl th:last-child{text-align:right}
+  .rp-pg .wcol{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .rp-pg .g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .rp-pg .g3c .wl td.m{font-size:10px}
+  .rp-pg .g3c .wl td.w{font-size:11px}
+  .rp-pg .g3c .lg{padding:20px 10px 8px}
+  .rp-pg .lg .wl td{padding:8px 4px}
+  .rp-pg .lg .wl td.w{font-size:12px}
+  .rp-pg .tl div{text-align:center}
+  .rp-pg .tl b.na{color:#B9BFCC;font-size:17px}
+  .rp-pg .lg .none{text-align:center;color:#B9BFCC;font-weight:800;font-size:13px;padding:46px 0 52px}
+  .rp-pg .wl td.w{word-break:keep-all;white-space:nowrap}
+  .rp-pg .g3c .wl td.w{white-space:normal;word-break:keep-all}
+  .rp-pg .wl td.m{word-break:keep-all}
+  .rp-pg .lg .wl{font-size:9.5px}
+  .rp-pg .lg .wl th{font-size:8.5px}
+  .rp-pg .lg .wl td{padding:6px 4px}
+  .rp-pg .lg .wl td.w{font-size:10.5px}
+  .rp-pg .lg .wl td.m{font-size:9.5px}
+  .rp-pg .g3c .lg .wl td.w{font-size:10px}
+  .rp-pg .g3c .lg .wl td.m{font-size:9px}
+  .rp-pg { margin: 0; }
+  .rp-pg .wcol { align-items: start; }
+  .rp-pg .dc2 .tx { white-space: pre-line; overflow: hidden; min-height: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .rp-pg .dc2 .tx.sm { font-size: 10.5px; line-height: 1.65; }
+  .rp-pg .dc2 .tx.xs { font-size: 9px; line-height: 1.5; }
+  .rp-pg .dc2 .tx.empty { color: #9AA0AB; }
+  .rp-pg .pc { overflow: hidden; }
+  .rp-pg .g23 { min-height: 0; }
+  .rpv { margin: 0 auto; }
+  .report-card.rp-a4 { padding: 0 0 10px; }
+  .report-card.rp-a4 .report-card-head { padding: 10px 12px; }
+  .rpv-more > summary { cursor: pointer; padding: 8px 12px; font-size: 0.8rem; font-weight: 700; color: #0D2155; }
+  .rpv-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .rpv-stage { overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(13,33,85,.08); touch-action: pan-y; }
+  .rpv-stage.zoomed { overflow: auto; touch-action: auto; }
+  .rpv-sizer { position: relative; overflow: hidden; }
+  .rpv-pages { position: absolute; left: 0; top: 0; width: 794px; height: 1123px; transform-origin: 0 0; }
+  .rpv-pages > .rp-pg { display: none; }
+  .rpv-pages > .rp-pg.on { display: flex; }
+  .rpv-arr { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: #0D2155; font-size: 1.3rem; line-height: 1; cursor: pointer; font-family: inherit; }
+  .rpv-arr:disabled { opacity: .28; cursor: default; }
+  .rpv-bar { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 0 2px; font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); }
+  .rpv-zoom { display: flex; align-items: center; gap: 8px; }
+  .rpv-zoom button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: #0D2155; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .rpv-zoom b { min-width: 44px; text-align: center; }
+  @page rpa4 { size: A4; margin: 0; }
+  @media print {
+    body.rp-printing > *:not(#print-area) { display: none !important; }
+    body.rp-printing #print-area.on { page: rpa4; position: static; padding: 0; }
+    body.rp-printing #print-area .rp-pg { display: flex !important; height: 1121px; margin: 0; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.rp-printing #print-area .rp-pg:last-child { break-after: auto; }
+  }
+
   #print-area { display: none; }
   @media print {
     body * { visibility: hidden; }
@@ -13298,8 +13498,8 @@
           <div class="hm-wrap">
             <div class="hm-box">
               <div class="hm-cols">
-                <div class="hm-col"><div class="hm-label">하이엔드관 전달 사항 <small>A동 6층</small></div><div class="hm-ct"><input type="text" id="noticePhone_highend" placeholder="전화번호" onchange="saveNoticeContact('highend','phone',this.value)"><input type="text" id="noticeEmail_highend" placeholder="이메일" onchange="saveNoticeContact('highend','email',this.value)"></div><div class="admin-notice-list" id="noticeListHighend"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('highend')">+ 항목 추가</button></div>
-                <div class="hm-col"><div class="hm-label">N수관 전달 사항 <small>B동 10층</small></div><div class="hm-ct"><input type="text" id="noticePhone_nsu" placeholder="전화번호" onchange="saveNoticeContact('nsu','phone',this.value)"><input type="text" id="noticeEmail_nsu" placeholder="이메일" onchange="saveNoticeContact('nsu','email',this.value)"></div><div class="admin-notice-list" id="noticeListNsu"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('nsu')">+ 항목 추가</button></div>
+                <div class="hm-col"><div class="hm-label">하이엔드관 전달 사항 <small>A동 6층</small></div><div class="hm-ct"><input type="text" id="noticePhone_highend" readonly tabindex="-1"><input type="text" id="noticeEmail_highend" readonly tabindex="-1"></div><div class="admin-notice-list" id="noticeListHighend"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('highend')">+ 항목 추가</button></div>
+                <div class="hm-col"><div class="hm-label">N수관 전달 사항 <small>B동 10층</small></div><div class="hm-ct"><input type="text" id="noticePhone_nsu" readonly tabindex="-1"><input type="text" id="noticeEmail_nsu" readonly tabindex="-1"></div><div class="admin-notice-list" id="noticeListNsu"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('nsu')">+ 항목 추가</button></div>
               </div>
             </div>
             <div class="hm-btns">
@@ -15609,9 +15809,9 @@
       : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + (free ? nm + "은 필수 테스트가 아닙니다. 통과하고 싶다면 자유롭게 재응시하시면 됩니다." : pct + "% 이상 맞혀야 통과해요. 틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.") + '</span></div>';
   }
   // 응시 1회를 서버에도 남겨 선생님이 응시 과정을 볼 수 있게 한다(실패하면 조용히 넘어간다)
-  function vocabAttemptUpload(scope, label, score, total) {
+  function vocabAttemptUpload(scope, label, score, total, wrong) {
     if (!localStorage.getItem("holoStudentId")) return;
-    try { planApi({ action: "vocab_attempt_save", date: getLocalDateKey(), scope: scope, label: String(label || ""), score: score, total: total }).catch(() => {}); } catch (e) {}
+    try { planApi({ action: "vocab_attempt_save", date: getLocalDateKey(), scope: scope, label: String(label || ""), score: score, total: total, wrong: wrong || [] }).catch(() => {}); } catch (e) {}
   }
   function vocabFinishTest() {
     const r = vocabRun; if (!r) return;
@@ -15625,7 +15825,7 @@
         st.pbest[r.scope] = bt ? { score: score, total: total, pass: pass || !!(pb && pb.pass) } : { score: pb.score, total: pb.total, pass: pb.pass || pass };
       }
     }
-    else { st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted }); vocabAttemptUpload(r.scope, r.label, score, total); }
+    else { st.tests.push({ date: getLocalDateKey(), scope: r.scope, score: score, total: total, pass: pass, counted: counted }); vocabAttemptUpload(r.scope, r.label, score, total, r.qs.filter((q, i) => r.answers[i] !== q.answer).map(q => ({ w: vocabE(q.idx)[0], m: vocabE(q.idx)[2] }))); }
     if (!r.practice && r.scope !== "all" && !/-all$/.test(r.scope)) { const pb = st.best[r.scope], cp = (counted && pass) || !!(pb && pb.pass), better = !pb || score / total >= pb.score / pb.total; st.best[r.scope] = better ? { score: score, total: total, pass: cp } : { score: pb.score, total: pb.total, pass: cp }; }
     vocabSave(st); engVocabRender();
     const wrong = r.qs.map((q, i) => ({ q: q, a: r.answers[i] })).filter(x => x.a !== x.q.answer);
@@ -15683,7 +15883,7 @@
     if (r.test) { // 문법 TEST: 단어 TEST와 같은 기록(오늘 응시 완료 · 세트별 최고 점수/통과)
       const st = vocabLoad(), pass = r.score / r.qs.length >= VOCAB_PASS_RATE;
       st.tests.push({ date: getLocalDateKey(), scope: "g:" + r.scope, score: r.score, total: r.qs.length, pass: pass, counted: pass });
-      vocabAttemptUpload("g:" + r.scope, r.label, r.score, r.qs.length);
+      vocabAttemptUpload("g:" + r.scope, r.label, r.score, r.qs.length, r.wrong.map(q => ({ w: q.opts[q.answer].t, m: q.ex })));
       if (r.scope !== "all") { const k = "g:" + r.scope, pb = st.best[k], better = !pb || r.score / r.qs.length >= pb.score / pb.total; st.best[k] = better ? { score: r.score, total: r.qs.length, pass: pass || !!(pb && pb.pass) } : { score: pb.score, total: pb.total, pass: pb.pass || pass }; }
       vocabSave(st); engVocabRender();
     }
@@ -15906,7 +16106,8 @@
     const detailEl = document.getElementById("rh2Detail");
     const r = rhReports.find(x => String(x.id) === String(id));
     if (!detailEl || !r) return;
-    detailEl.innerHTML = renderReportCards([r], ""); // 기존 분석지 카드(기간 · 인쇄 버튼 · 내용)를 그대로 재사용한다
+    detailEl.innerHTML = renderReportCards([r], "");
+    rptvInit(detailEl); // 기존 분석지 카드(기간 · 인쇄 버튼 · 내용)를 그대로 재사용한다
     detailEl.scrollTop = 0;
   }
 
@@ -19914,9 +20115,203 @@
       return '<section class="rpt-sec rpt-' + kind + '"><h3 class="rpt-h">' + escapeHtml(title) + '</h3><div class="rpt-b">' + body + '</div></section>';
     }).join("");
   }
+  // ── 6일 분석지 A4 보기: 6쪽을 상자 안에서 좌우로 넘기고 확대한다 ──
+  const rptvStore = {};
+  function rptvSections(text) {
+    const out = {};
+    String(text || "").split(/\n(?=#{1,4}\s)/).forEach(p => { const m = p.match(/^#{1,4}\s+(.*)\n?([\s\S]*)$/); if (m) out[m[1].trim()] = m[2].trim(); });
+    return out;
+  }
+  const rptvPlain = s => String(s || "").replace(/\*\*/g, "").replace(/\[추천:[^\]]*\]/g, "").trim();
+  const rptvEsc = s => escapeHtml(String(s == null ? "" : s));
+  function rptvDateLabel(k) { const d = new Date(String(k).slice(0, 10) + "T00:00:00"); return (d.getMonth() + 1) + "/" + d.getDate() + " (" + "일월화수목금토"[d.getDay()] + ")"; }
+  function rptvKind(scope) { const s = String(scope || ""); return s.indexOf("g:") === 0 ? "g" : /^nf/.test(s) ? "nf" : /^lit/.test(s) ? "lit" : "word"; }
+  function rptvPages(r) {
+    const d = rptData(r), ex = r.extra, S = d.summary, E = rptvEsc;
+    const sec = rptvSections(r.content);
+    const stu = ex.student || {}, name = stu.name || "";
+    const days = d.days.slice(0, 7);
+    const byDate = list => { const m = {}; (list || []).forEach(x => { m[String(x.date).slice(0, 10)] = x; }); return m; };
+    const checks = byDate(ex.checks), selfs = byDate(ex.selfs), notes = byDate(ex.notes), diaries = byDate(ex.diaries);
+    const teacher = x => checks[x.date] && checks[x.date].score !== "" && checks[x.date].score != null ? Number(checks[x.date].score) : (typeof x.dayScore === "number" ? x.dayScore : null);
+    const self = x => selfs[x.date] ? Number(selfs[x.date].score) : (typeof x.selfScore === "number" ? x.selfScore : null);
+    const avg = a => a.length ? Math.round(a.reduce((s, v) => s + v, 0) / a.length) : null;
+    const tAvg = avg(days.map(teacher).filter(v => v !== null)), sAvg = avg(days.map(self).filter(v => v !== null));
+    const total = 6;
+    const foot = n => '<div class="ft"><span>로드맵 입시관리형 독서실 · ' + E(name) + ' 학생</span><span>' + n + ' / ' + total + '</span></div>';
+    const bar = (kick, title, right) => '<div class="sh t3"><span></span><div><small>' + kick + '</small><h1>' + title + '</h1></div><div class="r">' + (right || "") + '</div></div>';
+    const lg = (title, body, cls) => '<div class="lg ' + (cls || "") + '"><h3>' + title + '</h3>' + body + '</div>';
+    const full = k => { const t = new Date(String(k).slice(0, 10) + "T00:00:00"); return t.getFullYear() + ". " + (t.getMonth() + 1) + ". " + t.getDate() + ". (" + "일월화수목금토"[t.getDay()] + ")"; };
+    const info = [stu.branch, stu.seat ? "좌석 " + stu.seat + "번" : "", stu.grade].filter(Boolean).join(" · ");
+    const p1 = '<div class="rp-pg cover"><div class="ey">ROADMAP STUDY CENTER</div><h1>6일 학습 분석지</h1><div class="ln"></div><div class="nm">' + E(name) + ' 학생</div>' +
+      (info ? '<div class="pr">' + E(info) + '</div>' : "") + '<div class="pr">분석 기간 ' + full(r.period_start) + ' ~ ' + full(r.period_end) + '</div><div class="ft" style="justify-content:center"><span>로드맵 입시관리형 독서실</span></div></div>';
+
+    // ── 2쪽: 총 요약 ──
+    const one = rptvPlain(sec["한 줄 요약"] || Object.values(sec)[0] || "") || S.simpleNotice || "이번 6일 기록을 정리했어요.";
+    const xs = i => 70 + i * (days.length > 1 ? 540 / (days.length - 1) : 0), ys = v => 100 - v * 0.8;
+    const line = (f, color, dash) => {
+      const pts = days.map((x, i) => ({ x: xs(i), v: f(x) })).filter(p => p.v !== null);
+      return (pts.length > 1 ? '<polyline fill="none" stroke="' + color + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="5 4"' : "") + ' points="' + pts.map(p => p.x + "," + ys(p.v)).join(" ") + '"/>' : "") +
+        pts.map(p => '<circle cx="' + p.x + '" cy="' + ys(p.v) + '" r="3" fill="' + color + '"/>').join("");
+    };
+    const chart = '<svg viewBox="0 0 640 120" width="100%" height="110"><g stroke="#E4E1D8"><line x1="40" y1="20" x2="620" y2="20"/><line x1="40" y1="60" x2="620" y2="60"/><line x1="40" y1="100" x2="620" y2="100"/></g><g font-size="10" fill="#8A8F99"><text x="6" y="24">100</text><text x="12" y="64">50</text><text x="18" y="104">0</text></g>' +
+      line(teacher, "#0D2155") + line(self, "#B03A2E", true) + '<g font-size="10" fill="#555" text-anchor="middle">' + days.map((x, i) => '<text x="' + xs(i) + '" y="116">' + E(x.weekday ? String(x.weekday).slice(0, 1) : "") + '</text>').join("") + '</g></svg>' +
+      '<p style="font-size:10.5px;color:#6A6F7A;text-align:center"><b style="color:#0D2155">━</b> 플래너(선생님 점수) <b style="color:#B03A2E">┅</b> 자기평가 · 플래너 평균 ' + (tAvg === null ? "-" : tAvg + "점") + ' / 자기평가 평균 ' + (sAvg === null ? "-" : sAvg + "점") + '</p>';
+    const rows = [["플래너", "plannerSubmitted"], ["일기", "diarySubmitted"], ["영단어", "vocabWord"]];
+    const mark = (x, k) => x.enrolled === false ? '<td class="x">-</td>' : x[k] ? '<td class="o">●</td>' : '<td class="x miss">○</td>';
+    const en = days.filter(x => x.enrolled !== false), allDone = en.filter(x => x.plannerSubmitted && x.diarySubmitted && x.vocabWord).length;
+    const cons = '<table class="ct"><thead><tr><th></th>' + days.map(x => '<th>' + E(String(x.weekday || "").slice(0, 1)) + '</th>').join("") + '</tr></thead><tbody>' +
+      rows.map(row => '<tr><td>' + row[0] + '</td>' + days.map(x => mark(x, row[1])).join("") + '</tr>').join("") + '</tbody></table><p style="margin-top:8px;text-align:center">필수 루틴 3가지를 모두 채운 날 <b>' + allDone + '일 / ' + en.length + '일</b></p>';
+    const gaps = [];
+    days.forEach(x => {
+      const t = teacher(x), s = self(x), w = x.weekday ? String(x.weekday).slice(0, 1) + "요일" : rptvDateLabel(x.date);
+      if (t !== null && s !== null && Math.abs(t - s) >= 25) gaps.push(w + ": 자기평가 " + s + "점인데 플래너 점수는 " + t + "점이에요.");
+      else if (x.enrolled !== false && !x.diarySubmitted && s !== null) gaps.push(w + ": 일기를 쓰지 않았는데 자기평가가 " + s + "점으로 남아 있어요.");
+    });
+    const gapHtml = gaps.length ? '<ul>' + gaps.slice(0, 4).map(g => '<li>' + E(g) + '</li>').join("") + '</ul>' : '<p style="text-align:center">눈에 띄는 불일치가 없어요.</p>';
+    const att = (ex.attempts || []).map(a => ({ date: String(a.date).slice(0, 10), kind: rptvKind(a.scope), pct: Number(a.total) ? Math.round(Number(a.score) / Number(a.total) * 100) : 0, miss: Math.max(0, Number(a.total) - Number(a.score)), wrong: a.wrong }));
+    const wordByDay = {}; att.filter(a => a.kind === "word").forEach(a => { (wordByDay[a.date] = wordByDay[a.date] || []).push(a); });
+    const passPct = Math.round(VOCAB_PASS_RATE * 100);
+    const passed = x => (wordByDay[x.date] || []).some(a => a.pct >= passPct) || !!x.vocabWord;
+    const passDays = en.filter(passed).length;
+    const weak = [["영단어", passDays + "일 통과 / " + en.length + "일"]];
+    [["g", "영문법"], ["nf", "비문학"], ["lit", "문학"]].forEach(k => {
+      const list = att.filter(a => a.kind === k[0]);
+      weak.push([k[1], list.length ? "평균 " + avg(list.map(a => a.pct)) + "점 · 틀린 문제 " + list.reduce((s, a) => s + a.miss, 0) + "개" : "미응시"]);
+    });
+    const weakHtml = '<div class="wk">' + weak.map(w => '<div><b>' + w[0] + '</b><span>' + E(w[1]) + '</span></div>').join("") + '</div>';
+    const kwRaw = rptvPlain(sec["일기 키워드"] || "");
+    const kwLine = (kwRaw.match(/키워드\s*[:：]\s*(.+)/) || [])[1] || "";
+    const kwRest = kwRaw.split("\n").filter(l => !/키워드\s*[:：]/.test(l)).join(" ").trim();
+    const kwHtml = kwLine ? '<div class="kw">' + kwLine.split(/[,，·]/).map(s => s.trim()).filter(Boolean).slice(0, 4).map(s => '<span>' + E(s.replace(/["“”]/g, "")) + '</span>').join("") + '</div><p>' + E(kwRest) + '</p>'
+      : '<p style="text-align:center">' + ((ex.diaries || []).length ? "이번 분석지에는 키워드 정리가 없어요." : "작성한 일기가 없어요.") + '</p>';
+    const actSec = sec["다음 주 액션"] || sec["이렇게 해 보면 좋겠어요"] || "";
+    let acts = actSec.split("\n").map(l => rptvPlain(l.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, ""))).filter(Boolean).slice(0, 3);
+    const actHtml = acts.length ? '<div class="ac">' + acts.map(a => '<div>' + E(a) + '</div>').join("") + '</div>' : '<p style="text-align:center">이번에는 제안이 없어요.</p>';
+    const p2 = '<div class="rp-pg">' + bar("SUMMARY", "6일 분석 결과") + '<div class="fl">' +
+      lg("6일 학습 한 줄 평", '<p>' + E(one) + '</p>', "one1") + lg("6일 추이", chart) +
+      '<div class="row2">' + lg("일관성 지표", cons) + lg("불일치 포인트", gapHtml) + '</div>' +
+      '<div class="row2">' + lg("테스트 약점 분류", weakHtml) + lg("공부일기 키워드", kwHtml) + '</div>' +
+      lg("다음 주 액션", actHtml) + '</div>' + foot(2) + '</div>';
+
+    // ── 3쪽: 플래너 ──
+    const mins = m => { m = Number(m) || 0; if (!m) return ""; const h = Math.floor(m / 60), n = m % 60; return (h ? h + "시간" : "") + (h && n ? " " : "") + (n ? n + "분" : ""); };
+    const pcard = x => {
+      const items = (ex.plans || []).filter(p => String(p.date).slice(0, 10) === x.date);
+      const sum = items.reduce((s, p) => s + (Number(p.minutes) || 0), 0), t = teacher(x);
+      const block = b => {
+        const list = items.filter(p => p.block === b), show = list.slice(0, 5);
+        return '<div class="pb"><b>' + b + '</b><ul>' + show.map(p => '<li class="' + (Number(p.done) ? "d" : "") + '"><i></i><span>' + (p.subject ? '<em>[' + E(p.subject) + ']</em> ' : "") + E(String(p.text).slice(0, 40)) + '</span>' + (Number(p.minutes) ? '<u>' + mins(p.minutes) + '</u>' : "") + '</li>').join("") + (list.length > show.length ? '<li><span>… 외 ' + (list.length - show.length) + '개</span></li>' : "") + '</ul></div>';
+      };
+      const memo = notes[x.date] ? String(notes[x.date].text) : "";
+      return '<div class="pc"><div class="ph">' + rptvDateLabel(x.date) + (t === null ? "" : '<span>선생님 ' + t + '점</span>') + '</div><div class="tm">공부한 시간 <b>' + (mins(sum) || "-") + '</b></div>' + PLAN_BLOCKS.map(block).join("") +
+        '<div class="mm"><b>특이사항 메모</b>' + E(memo.slice(0, 90)) + '</div></div>';
+    };
+    const p3 = '<div class="rp-pg">' + bar("ROUTINE 1", "필수 루틴 ① 플래너", tAvg === null ? "" : '선생님 평균 점수<b>' + tAvg + '점</b>') + '<div class="g23">' + days.map(pcard).join("") + '</div>' + foot(3) + '</div>';
+
+    // ── 4쪽: 영단어 Test ──
+    const finals = [], tries = []; let retried = 0;
+    const trs = days.map(x => {
+      const list = wordByDay[x.date] || [];
+      if (!list.length) {
+        const ok = x.vocabWord;
+        return '<tr><td>' + rptvDateLabel(x.date) + '</td><td class="' + (ok ? "ok" : "na") + '">' + (ok ? "통과" : "미응시") + '</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>';
+      }
+      const first = list.findIndex(a => a.pct >= passPct), ok = first >= 0, fin = ok ? list[first].pct : list[list.length - 1].pct;
+      finals.push(fin); tries.push(ok ? first + 1 : list.length); if (list.length > 1 && (first !== 0)) retried++;
+      const sc = list.map(a => a.pct), shown = sc.length > 5 ? sc.slice(0, 4).join(" → ") + " → … → " + sc[sc.length - 1] : sc.join(" → ");
+      return '<tr><td>' + rptvDateLabel(x.date) + '</td><td class="' + (ok ? "ok" : "no") + '">' + (ok ? "통과" : "미통과") + '</td><td>' + (ok ? (first ? (first + 1) + "회째 통과" : "1회") : list.length + "회 응시") + '</td><td class="sc">' + shown + '</td><td class="sc">' + fin + '</td></tr>';
+    }).join("");
+    const tile = (l, v, u) => '<div><small>' + l + '</small>' + (v === null ? '<b class="na">미응시</b>' : '<b>' + v + '<i>' + u + '</i></b>') + '</div>';
+    const p4 = '<div class="rp-pg">' + bar("ROUTINE 2", "필수 루틴 ② 영단어 Test") + '<div class="tl">' + tile("통과한 날", passDays, "/ " + en.length + "일") + tile("평균 점수", avg(finals), "점") +
+      tile("평균 응시 횟수", tries.length ? Math.round(tries.reduce((a, b) => a + b, 0) / tries.length * 10) / 10 : null, "회") + tile("재응시한 날", tries.length ? retried : null, "일") + '</div>' +
+      '<table class="vt"><thead><tr><th>날짜</th><th>결과</th><th>통과까지 응시</th><th>응시별 점수</th><th>최종 점수</th></tr></thead><tbody>' + trs + '</tbody></table>' + foot(4) + '</div>';
+
+    // ── 5쪽: 틀린 단어 모음 (많이 틀린 순) ──
+    const words = (kind, max) => {
+      const m = new Map(); let seq = 0;
+      att.filter(a => a.kind === kind).forEach(a => {
+        let list = []; try { list = JSON.parse(a.wrong || "[]"); } catch (e) {}
+        list.forEach(w => { const o = m.get(w.w) || { w: w.w, m: w.m, n: 0, at: 0 }; o.n++; o.at = ++seq; m.set(w.w, o); });
+      });
+      return Array.from(m.values()).sort((a, b) => b.n - a.n || b.at - a.at).slice(0, max);
+    };
+    const emptyMsg = kind => !att.some(a => a.kind === kind) ? "미응시" : att.some(a => a.kind === kind && a.miss > 0) ? "오답 기록 없음" : "틀린 문제 없음";
+    const tbl = (head, list, st) => '<table class="wl"><thead><tr><th>#</th><th>' + head + '</th><th>뜻 · 핵심</th></tr></thead><tbody>' + list.map((w, i) => '<tr><td class="n">' + (st + i + 1) + '</td><td class="w">' + E(w.w) + '</td><td class="m">' + E(w.m) + '</td></tr>').join("") + '</tbody></table>';
+    const en20 = words("word", 20), half = Math.ceil(en20.length / 2);
+    const box = (title, kind, head) => { const l = words(kind, 8); return lg(title, l.length ? tbl(head, l, 0) : '<div class="none">' + emptyMsg(kind) + '</div>'); };
+    const p5 = '<div class="rp-pg">' + bar("ROUTINE 2", "틀린 단어 모음") +
+      '<div class="lg" style="margin-top:0"><h3>영단어</h3>' + (en20.length ? '<div class="wcol">' + tbl("단어", en20.slice(0, half), 0) + tbl("단어", en20.slice(half), half) + '</div>' : '<div class="none">' + emptyMsg("word") + '</div>') + '</div>' +
+      '<div class="g3c">' + box("영문법", "g", "정답") + box("국어 비문학", "nf", "어휘") + box("국어 문학", "lit", "용어") + '</div>' + foot(5) + '</div>';
+
+    // ── 6쪽: 공부일기 ──
+    const dcard = x => {
+      const v = diaries[x.date], s = self(x);
+      const text = v ? ["q1", "q2", "q3", "q4", "free_text"].map(k => String(v[k] || "").trim()).filter(Boolean).join("\n") : "";
+      const size = text.length > 420 ? "xs" : text.length > 220 ? "sm" : "";
+      return '<div class="pc dc2"><div class="ph">' + rptvDateLabel(x.date) + (s === null ? "" : '<span>자기평가 ' + s + '점</span>') + '</div><div class="tx ' + size + (text ? "" : " empty") + '">' + (text ? E(text) : "작성한 일기가 없어요.") + '</div><div class="sc"><b>자기평가</b><span>' + (s === null ? "-" : s + "점") + '</span></div></div>';
+    };
+    const p6 = '<div class="rp-pg">' + bar("ROUTINE 3", "필수 루틴 ③ 공부일기", sAvg === null ? "" : '자기평가 평균<b>' + sAvg + '점</b>') + '<div class="g23">' + days.map(dcard).join("") + '</div>' + foot(6) + '</div>';
+    return [p1, p2, p3, p4, p5, p6];
+  }
+  // 화면에 보이는 상자: 양옆 화살표로 넘기고, 아래 − + 로 확대한다
+  function rptvHtml(r) {
+    let pages;
+    try { pages = rptvPages(r); } catch (e) { console.error("분석지 보기 오류", e); return ""; }
+    rptvStore[r.id] = pages;
+    return '<div class="rpv" data-rid="' + Number(r.id) + '" data-i="0" data-z="1">' +
+      '<div class="rpv-row"><button type="button" class="rpv-arr" data-d="-1" aria-label="이전 쪽" onclick="rptvGo(this, -1)">‹</button>' +
+      '<div class="rpv-stage"><div class="rpv-sizer"><div class="rpv-pages">' + pages.join("") + '</div></div></div>' +
+      '<button type="button" class="rpv-arr" data-d="1" aria-label="다음 쪽" onclick="rptvGo(this, 1)">›</button></div>' +
+      '<div class="rpv-bar"><span class="rpv-num"></span><span class="rpv-zoom"><button type="button" aria-label="축소" onclick="rptvZoom(this, -0.5)">−</button><b></b><button type="button" aria-label="확대" onclick="rptvZoom(this, 0.5)">+</button></span></div></div>';
+  }
+  function rptvFit(v) {
+    const row = v.querySelector(".rpv-row"), st = v.querySelector(".rpv-stage"), sizer = v.querySelector(".rpv-sizer"), pages = v.querySelector(".rpv-pages");
+    const availW = row.clientWidth - 2 * 44;
+    if (availW <= 0) return;
+    const base = Math.min(availW / 794, Math.max(420, window.innerHeight - 200) / 1123, 1);
+    const i = Number(v.dataset.i), z = Number(v.dataset.z), s = base * z;
+    st.style.width = Math.floor(794 * base) + "px"; st.style.height = Math.floor(1123 * base) + "px";
+    sizer.style.width = Math.floor(794 * s) + "px"; sizer.style.height = Math.floor(1123 * s) + "px";
+    pages.style.transform = "scale(" + s + ")";
+    Array.from(pages.children).forEach((p, n) => p.classList.toggle("on", n === i));
+    st.classList.toggle("zoomed", z > 1);
+    v.querySelector(".rpv-num").textContent = (i + 1) + " / " + pages.children.length;
+    v.querySelector(".rpv-zoom b").textContent = Math.round(z * 100) + "%";
+    v.querySelector('.rpv-arr[data-d="-1"]').disabled = i <= 0;
+    v.querySelector('.rpv-arr[data-d="1"]').disabled = i >= pages.children.length - 1;
+  }
+  function rptvGo(el, d) {
+    const v = el.closest(".rpv"), n = v.querySelector(".rpv-pages").children.length;
+    v.dataset.i = Math.min(n - 1, Math.max(0, Number(v.dataset.i) + d));
+    const st = v.querySelector(".rpv-stage"); st.scrollTop = 0; st.scrollLeft = 0;
+    rptvFit(v);
+  }
+  function rptvZoom(el, d) {
+    const v = el.closest(".rpv");
+    v.dataset.z = Math.min(3, Math.max(1, Number(v.dataset.z) + d));
+    rptvFit(v);
+  }
+  function rptvInit(root) {
+    (root || document).querySelectorAll(".rpv").forEach(v => {
+      if (v.dataset.ready) return; v.dataset.ready = "1";
+      const st = v.querySelector(".rpv-stage");
+      let x0 = null, y0 = 0;
+      st.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+      st.addEventListener("touchend", e => {
+        if (x0 === null || Number(v.dataset.z) > 1) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) rptvGo(st, dx < 0 ? 1 : -1);
+      }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(() => rptvFit(v)).observe(v);
+      rptvFit(v);
+    });
+  }
+  window.addEventListener("resize", () => document.querySelectorAll(".rpv").forEach(rptvFit));
+
   function renderReportCards(reports, emptyMsg) {
     if (!reports.length) return '<div class="reports-empty">' + emptyMsg + '</div>';
-    return reports.map(r => {
+    return reports.map((r, ri) => {
       const start = (r.period_start || "").slice(0, 10);
       const end = (r.period_end || "").slice(0, 10);
       const period = start === end ? start : (start + " ~ " + end);
@@ -19928,6 +20323,17 @@
             '<button type="button" class="report-print-btn" onclick="printReport(' + r.id + ')">🖨️ 인쇄 / PDF로 저장</button>' +
           '</div>' +
           '<div class="report-body" id="report-content-' + r.id + '">' + formatAiAnswer(r.content || "") + '</div>' +
+        '</div>';
+      }
+      const viewer = r.extra && rptData(r) ? rptvHtml(r) : "";
+      if (viewer) {
+        return '<div class="report-card prose rp-a4">' +
+          '<div class="report-card-head">' +
+            '<div class="rpt-title"><span class="rpt-kicker">6일 분석지</span><span class="report-period">' + period + '</span></div>' +
+            '<button type="button" class="report-print-btn" onclick="printReport(' + r.id + ')">인쇄 / PDF로 저장</button>' +
+          '</div>' +
+          (ri === 0 ? '<div id="report-content-' + r.id + '">' + viewer + '</div>'
+            : '<details class="rpv-more" ontoggle="if(this.open)rptvInit(this)"><summary>펼쳐 보기</summary><div id="report-content-' + r.id + '">' + viewer + '</div></details>') +
         '</div>';
       }
       return '<div class="report-card prose">' +
@@ -19964,6 +20370,7 @@
         const reports = data.reports || [];
         const weekly = reports.filter(r => r.report_type !== "daily");
         weeklyWrap.innerHTML = renderReportCards(weekly, "아직 생성된 6일 분석지가 없어요. 매주 자동으로 만들어져요.");
+        rptvInit(weeklyWrap);
       })
       .catch(err => {
         console.error(err);
@@ -19975,6 +20382,14 @@
     const card = document.getElementById("report-content-" + id);
     const area = document.getElementById("print-area");
     if (!card || !area) return;
+    const v = card.querySelector(".rpv");
+    if (v && rptvStore[id]) {
+      area.innerHTML = rptvStore[id].join("");
+      area.classList.add("on");
+      document.body.classList.add("rp-printing");
+      window.print();
+      return;
+    }
     // 모의고사 인쇄 표지와 같은 디자인(.mexp-cover류 클래스)을 그대로 재사용하되, 제목·kicker를
     // 다르게 써서 "내 분석지"와 "모의고사 분석하기" 인쇄물을 표지만 보고도 구분할 수 있게 한다.
     const reportCardEl = card.closest(".report-card");
@@ -19997,6 +20412,7 @@
   window.addEventListener("afterprint", function () {
     const area = document.getElementById("print-area");
     if (area) { area.classList.remove("on"); area.innerHTML = ""; }
+    document.body.classList.remove("rp-printing");
   });
 
   // ── 누적된 학습 기록 ──
@@ -24064,6 +24480,8 @@
     const r = rzReports[rzIdx];
     if (!r) { body.innerHTML = '<div class="recv-empty">' + (rzSid ? "아직 만들어진 6일 분석지가 없어요." : "위쪽 명단에서 학생을 선택하면 6일 분석지가 여기에 나와요.") + "</div>"; return; }
     body.scrollTop = 0;
+    const viewer = r.data_json && r.extra && rptData(r) ? rptvHtml(r) : "";
+    if (viewer) { body.innerHTML = viewer; rptvInit(body); return; }
     body.innerHTML = r.data_json
       ? '<div class="report-card prose"><div class="report-body prose">' + reportDataHtml(r) + reportContentHtml(r.content || "") + reportTailHtml(r) + "</div></div>"
       : '<div class="report-card legacy"><div class="report-body" >' + formatAiAnswer(r.content || "") + "</div></div>";
@@ -24737,7 +25155,7 @@
       unsubscribeNotices[key] = db.collection("adminNotices").doc(key).onSnapshot(doc => {
         const data = doc.exists ? doc.data() : null;
         adminNotices[key] = (data && Array.isArray(data.items)) ? data.items : ["", ""];
-        if (adminNoticeContact[key]) { adminNoticeContact[key] = { phone: (data && data.phone) || (key === "nsu" ? "070-4833-5678" : key === "highend" ? "031-281-5678" : ""), email: (data && data.email) || (key === "nsu" ? "roadmapprint1@gmail.com" : key === "highend" ? "roadmapprint2@gmail.com" : "") }; ["phone", "email"].forEach(f => { const el = document.getElementById("notice" + (f === "phone" ? "Phone" : "Email") + "_" + key); if (el && document.activeElement !== el) el.value = adminNoticeContact[key][f]; }); }
+        if (adminNoticeContact[key]) { adminNoticeContact[key] = { phone: (key === "nsu" ? "070-4833-5678" : key === "highend" ? "031-281-5678" : ""), email: (key === "nsu" ? "roadmapprint1@gmail.com" : key === "highend" ? "roadmapprint2@gmail.com" : "") }; ["phone", "email"].forEach(f => { const el = document.getElementById("notice" + (f === "phone" ? "Phone" : "Email") + "_" + key); if (el && document.activeElement !== el) el.value = adminNoticeContact[key][f]; }); }
         renderNoticeList(key);
       }, err => console.error(err));
     });
