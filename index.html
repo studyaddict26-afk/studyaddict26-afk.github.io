@@ -2929,7 +2929,7 @@
   #adminPanelAdhocLog .scbar .x {position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:19px;opacity:.85;width:auto;padding:0;cursor:pointer}
   #adminPanelAdhocLog .sc.big .who {margin:12px 0 8px;flex:none}
   #adminPanelAdhocLog .sc.big .scr {padding:16px 24px 22px}
-  #adminPanelAdhocLog .it2 .c { line-height: 1.6; } #adminPanelAdhocLog .it2 .c small { margin-top: 3px; line-height: 1.4; }
+  #adminPanelAdhocLog .it2 .c { line-height: 1.6; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } #adminPanelAdhocLog .it2 .c em { margin-right: 0; } #adminPanelAdhocLog .it2 .c small { display: inline-block; margin-top: 0; line-height: 1.6; } #adminPanelAdhocLog .it2 .chk { margin-top: 0; }
   #adminPanelAdhocLog .wrap { height: calc(100vh - 120px); min-height: 560px; display: grid; }
   #adminPanelAdhocLog .pop { position: fixed; inset: 0; z-index: 9000; }
   #adminPanelAdhocLog .wpop { z-index: 9100; }
@@ -25419,20 +25419,22 @@
   // ── 돌발 스케줄: 시안(ad-v5)과 같은 모양. 선생님이 적은 기록 + 학생 요청 + 돌발 조퇴 + 고정 스케줄 변경을 한 곳에 ──
   const ad = { date: "", branch: "하이엔드관", view: "day", filter: "", q: "", hideDone: false, manual: [], board: null, fixedAll: null, wk: null, pick: "", dd: false, req: 0, kind: "", ev: "na", pc: "no" };
   const AD_KINDS = ["조퇴", "결석", "외출권", "고정 스케줄 변경", "단순 돌발"];
+  // 선택할 수 있는 날짜는 오늘부터 두 달 뒤 말일(지금 12월이면 2월 말)까지 미리 보여 준다
+  function adEnd() { const t = new Date(getCalendarDateKey() + "T12:00:00"), e = new Date(t.getFullYear(), t.getMonth() + 3, 0, 12); return e.getFullYear() + "-" + String(e.getMonth() + 1).padStart(2, "0") + "-" + String(e.getDate()).padStart(2, "0"); }
   const adFull = k => { const d = new Date(k + "T12:00:00"); return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + SCHED_WD[d.getDay()] + ")"; };
   const adMD = k => { const d = new Date(k + "T12:00:00"); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + SCHED_WD[d.getDay()] + ")"; };
-  function adInit() { if (!ad.date) ad.date = getCalendarDateKey(); adEnsure(); adLoad(); }
+  function adInit() { if (!ad.date) ad.date = getCalendarDateKey(); adEnsure(); ad.scr = true; adLoad(); }
   function adEnsure() {
     if (document.getElementById("adRoot")) return;
     const p = document.getElementById("adminPanelAdhocLog");
     p.insertAdjacentHTML("beforeend", '<div class="wrap" id="adRoot"></div><div class="pop" id="adPop" style="display:none"></div><div class="wpop" id="adWarn"><div class="wc"><p>증빙 자료가 확인되지 않았습니다.</p><button type="button" onclick="document.getElementById(\'adWarn\').classList.remove(\'on\')">확인</button></div></div><div class="wpop" id="adSched"></div><input type="date" id="adDateIn" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" onchange="adSetDate(this.value)">');
   }
   function adBr(b) { ad.branch = b; adRender(); }
-  function adView(v) { ad.view = v; ad.dd = false; ad.pick = ""; ad.wk = null; adRender(); }
+  function adView(v) { ad.view = v; ad.dd = false; ad.pick = ""; ad.wk = null; ad.scr = true; adRender(); }
   function adSetDate(v) { if (!v) return; ad.date = v; ad.pick = ""; ad.wk = null; adLoad(); }
   function adLoad() {
     const req = ++ad.req;
-    adminAuthPost({ action: "admin_desk_adlog_list", from: admShiftKey(ad.date, -60), to: admShiftKey(ad.date, 60) }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.manual = r.items; adRender(); } }).catch(() => {});
+    adminAuthPost({ action: "admin_desk_adlog_list", from: admShiftKey(ad.date, -60), to: adEnd() > admShiftKey(ad.date, 60) ? adEnd() : admShiftKey(ad.date, 60) }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.manual = r.items; adRender(); } }).catch(() => {});
     adminAuthPost({ action: "admin_desk_sched_board", date: ad.date }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.board = r; adRender(); } }).catch(() => {});
     if (!ad.fixedAll) adminAuthPost({ action: "admin_desk_fixed_all" }).then(r => { if (r && r.ok) ad.fixedAll = r.fixed || {}; }).catch(() => {});
   }
@@ -25467,7 +25469,7 @@
   }
   function adWeeks(all) {
     // 월~일을 한 주로 묶되 달이 바뀌면 달마다 나눈다
-    const dates = all.map(o => o.date).concat([ad.date]).sort(), first = dates[0], last = dates[dates.length - 1];
+    const dates = all.map(o => o.date).concat([ad.date, adEnd(), admShiftKey(getCalendarDateKey(), -14)]).sort(), first = dates[0], last = dates[dates.length - 1];
     const segs = {}; let k = first;
     for (let i = 0; i < 400 && k <= last; i++, k = admShiftKey(k, 1)) {
       const d = new Date(k + "T12:00:00"), dow = (d.getDay() + 6) % 7, mon = admShiftKey(k, -dow), id = k.slice(0, 7) + "|" + mon;
@@ -25481,6 +25483,7 @@
   }
   function adRender() {
     const root = document.getElementById("adRoot"); if (!root) return;
+    const oldDl = root.querySelector(".dl"), keepTop = oldDl ? oldDl.scrollTop : 0;
     const all = adItems(), pend = ad.board && ad.board.adhoc ? ad.board.adhoc.filter(a => a.status === "pending").length : 0;
     const br = '<div class="seg"><b class="' + (ad.branch === "하이엔드관" ? "on" : "") + '" onclick="adBr(\'하이엔드관\')">하이엔드관</b><b class="' + (ad.branch === "N수관" ? "on" : "") + '" onclick="adBr(\'N수관\')">N수관</b></div>';
     const vs = '<div class="seg"><b class="' + (ad.view === "day" ? "on" : "") + '" onclick="adView(\'day\')">일별</b><b class="' + (ad.view === "month" ? "on" : "") + '" onclick="adView(\'month\')">월별</b></div>';
@@ -25492,6 +25495,7 @@
     if (ad.view === "day") {
       const byDate = {}; all.forEach(o => { (byDate[o.date] = byDate[o.date] || []).push(o); });
       byDate[ad.date] = byDate[ad.date] || [];
+      { const endK = adEnd(); let k = admShiftKey(getCalendarDateKey(), -14); for (let i = 0; i < 200 && k <= endK; i++, k = admShiftKey(k, 1)) if (new Date(k + "T12:00:00").getDay() !== 0) byDate[k] = byDate[k] || []; }
       const dr = d => { const it = byDate[d], n = it.length, u = it.filter(o => !o.done).length; return '<div class="dr' + (d === ad.date ? " on" : "") + (d === today ? " today" : "") + '" onclick="adSetDate(\'' + d + '\')" style="cursor:pointer"><span class="t">' + adFull(d) + '</span><span class="n">' + n + '</span><span class="u' + (u ? "" : " z") + '">' + (u || "-") + '</span></div>'; };
       left = '<div class="dh"><span>날짜</span><span>건수</span><span>미완료</span></div><div class="dl">' + Object.keys(byDate).sort().reverse().map(dr).join("") + '</div>';
       scope = byDate[ad.date]; headLabel = adFull(ad.date);
@@ -25508,6 +25512,7 @@
       hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3" style="grid-template-columns:1.9fr 1fr 92px"><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span></div></div>';
       ad.curWeek = cur;
     }
+    ad.keepScroll = null;
     const cnt = k => scope.filter(o => o.kind === k).length;
     const filt = '<div class="ftl2"><input type="text" class="s" placeholder="이름 · 내용 검색" value="' + escapeHtml(ad.q) + '" oninput="ad.q=this.value;adRenderKeep()"><span class="f' + (ad.filter ? "" : " on") + '" onclick="adFilter(\'\')">전체</span>' + AD_KINDS.map(k => '<span class="f' + (ad.filter === k ? " on" : "") + '" onclick="adFilter(\'' + k + '\')">' + (k === "고정 스케줄 변경" ? "고정 변경" : k) + " " + cnt(k) + '</span>').join("") + '<span class="f' + (ad.hideDone ? " on" : "") + '" onclick="ad.hideDone=!ad.hideDone;adRender()">완료 숨기기</span></div>';
     const shown = scope.filter(pass);
@@ -25523,7 +25528,9 @@
     }
     const dbtnClick = ad.view === "day" ? "try{document.getElementById('adDateIn').value='" + ad.date + "';document.getElementById('adDateIn').showPicker()}catch(e){}" : "ad.dd=!ad.dd;adRender()";
     root.innerHTML = '<div class="lc">' + br + vs + '<div class="card" style="flex:1">' + left + '</div></div><div class="card rt" style="position:relative"><div class="rhead"><span><button type="button" class="qbtn" onclick="showAdminPanel(\'schedQueue\')">승인 대기' + (pend ? " " + pend + "건" : "") + ' ›</button></span><button type="button" class="dbtn" onclick="' + dbtnClick + '">' + cal + ' ' + headLabel + ' <i>▾</i></button><button type="button" class="addb" onclick="adNew()">' + addLabel + '</button></div>' + dd + filt + hd + bodyHtml + '</div>';
+    if (ad.scr) { adScrollSel(); clearTimeout(ad.scrT); ad.scrT = setTimeout(() => { ad.scr = false; }, 2500); } else { const nd = root.querySelector(".dl"); if (nd) nd.scrollTop = keepTop; }
   }
+  function adScrollSel() { const on = document.querySelector("#adRoot .dl .dr.on"), dl = document.querySelector("#adRoot .dl"); if (on && dl) dl.scrollTop = on.offsetTop - dl.clientHeight / 2 + on.offsetHeight / 2; }
   function adRenderKeep() { const el = document.querySelector("#adRoot .ftl2 .s"), pos = el ? el.selectionStart : 0; adRender(); const n = document.querySelector("#adRoot .ftl2 .s"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }
   function adFilter(k) { ad.filter = k; adRender(); }
   function adWk(id) { ad.wk = id; ad.pick = ""; ad.dd = false; adRender(); }
