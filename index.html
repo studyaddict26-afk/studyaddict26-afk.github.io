@@ -2967,7 +2967,7 @@
   #adminPanelAdhocLog .adnone, #adminPanelLifeHome .adnone, #adPopHost .adnone { text-align: center; color: #8A8F99; font-size: 12px; padding: 40px 0; }
   #adminPanelAdhocLog .adin, #adminPanelLifeHome .adin, #adPopHost .adin { width: 100%; font-family: inherit; outline: 0; }
   #adminPanelAdhocLog .ck, #adminPanelLifeHome .ck, #adPopHost .ck { cursor: pointer; } #adminPanelAdhocLog .seg b, #adminPanelAdhocLog .ftl2 .f, #adminPanelAdhocLog .seg3 span, #adminPanelAdhocLog .sel button { cursor: pointer; }
-  .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; padding: 32px 48px 0; box-sizing: border-box; align-items: start; }
+  .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 1400px; margin: 0 auto; gap: 28px; padding: 32px 48px 0; box-sizing: border-box; align-items: start; }
   .hm-box { border: 1px solid #E4E1D8; border-radius: 14px; padding: 22px 24px; min-height: 520px; background: #fff; }
   .hm-label { text-align: center; font-size: 1rem; font-weight: 800; color: #0D2155; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #17181A; }
   .hm-btns { display: flex; flex-direction: column; gap: 12px; }
@@ -4673,6 +4673,12 @@
   .adkc-row.me.auto .adkc-b { background: #F1F2F4; color: #1A1A1A; }
   .adkc-row.me .adkc-b { background: #FEE500; color: #1A1A1A; border-top-right-radius: 5px; }
   .adkc-row.me.adkc-sts-new .adkc-b { background: #6B6B72; color: #fff; }
+  /* 대화창 배경: 너무 진하지 않은 어두운 검정 */
+  .adkc .adkc-chat { background: #2B2D31; }
+  .adkc .adkc-chat .adkc-head { background: #232529; border-bottom-color: #3A3D43; }
+  .adkc .adkc-chat .adkc-hn b, .adkc .adkc-chat .adkc-back { color: #F2F3F5; }
+  .adkc .adkc-chat .adkc-hn span, .adkc .adkc-chat .adkc-t { color: #A6AAB2; }
+  .adkc .adkc-chat .adkc-day { background: rgba(255,255,255,0.1); color: #C4C7CD; }
   .adkc-row.me.adkc-sts-doing .adkc-b { background: #C27C0E; color: #fff; }
   .adkc-row.me.adkc-sts-done .adkc-b { background: #2E7D4F; color: #fff; font-weight: 700; }
   .adkc-kind { display: inline; font-weight: 700; color: inherit; }
@@ -7668,7 +7674,7 @@
   #adminDashboard .admin-sidebar-top { padding-bottom: clamp(8px, 1.6vh, 20px); margin-bottom: clamp(8px, 1.4vh, 16px); }
   #adminDashboard .admin-nav { gap: clamp(1px, 0.3vh, 4px); }
   /* 세 덩어리 위 · 사이 · 아래 여백을 똑같이 — 남는 높이를 네 칸으로 균등 분배 */
-  #adminDashboard .admin-nav-group { margin-top: auto !important; }
+  #adminDashboard .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav::after { content: ""; margin-top: auto; }
   #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] { flex: none; margin-bottom: 0 !important; }
   #adminDashboard .admin-nav-group { gap: clamp(1px, 0.3vh, 4px); margin-top: clamp(8px, 2.2vh, 24px); }
@@ -7680,7 +7686,7 @@
   /* 학생과의 채팅: 좁고 길게(아이콘 · 이름 · 새 요청 수를 세로로). 위(홈)와 아래(생활 관리 Home) 여백을 같게 */
   #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: -moz-fit-content; width: fit-content; min-width: 112px; flex: 0 0 auto !important; margin-top: 8px !important; margin-bottom: 0 !important; padding: 9px 14px !important; }
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { margin-left: 0; }
-  #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: var(--nav-gap, 15px) !important; }
+  #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
   #adminDashboard .admin-nav-item.home-item { padding: clamp(6px, 1.2vh, 11px) 12px; }
@@ -13531,12 +13537,6 @@
                 <div class="hm-col"><div class="hm-label">하이엔드관 전달 사항 <small>A동 6층</small></div><div class="hm-ct"><input type="text" id="noticePhone_highend" readonly tabindex="-1"><input type="text" id="noticeEmail_highend" readonly tabindex="-1"></div><div class="admin-notice-list" id="noticeListHighend"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('highend')">+ 항목 추가</button></div>
                 <div class="hm-col"><div class="hm-label">N수관 전달 사항 <small>B동 10층</small></div><div class="hm-ct"><input type="text" id="noticePhone_nsu" readonly tabindex="-1"><input type="text" id="noticeEmail_nsu" readonly tabindex="-1"></div><div class="admin-notice-list" id="noticeListNsu"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('nsu')">+ 항목 추가</button></div>
               </div>
-            </div>
-            <div class="hm-btns">
-              <button type="button" class="hm-btn" onclick="showAdminPanel('deskReq')"><b>학생과의 채팅</b><span>학생 요청 · 대화</span></button>
-              <button type="button" class="hm-btn" onclick="showAdminPanel('homeLife')"><b>생활 관리 Home</b><span>오늘 하루 학생 관리</span></button>
-              <button type="button" class="hm-btn" onclick="showAdminPanel('homeStudy')"><b>학습 관리 Home</b><span>플래너 · 어휘력 · 공부일기 · 분석지</span></button>
-              <button type="button" class="hm-btn" onclick="showAdminPanel('homeClass')"><b>수업 관리 Home</b><span>상담 문의 · 수업 신청</span></button>
             </div>
           </div>
           <div id="adminHomeOld" hidden>
