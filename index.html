@@ -4347,6 +4347,7 @@
   .adkc-row .adkc-t { flex: none; font-size: 0.64rem; color: #9A9EA6; white-space: nowrap; }
   .adkc-b { padding: 9px 13px; border-radius: 16px; font-size: 0.88rem; line-height: 1.5; word-break: break-all; }
   .adkc-row.stu .adkc-b { background: #F1F2F4; color: #1A1A1A; border-top-left-radius: 5px; }
+  .adkc-row.me.auto .adkc-b { background: #F1F2F4; color: #1A1A1A; }
   .adkc-row.me .adkc-b { background: #FEE500; color: #1A1A1A; border-top-right-radius: 5px; }
   .adkc-row.me.adkc-sts-new .adkc-b { background: #6B6B72; color: #fff; }
   .adkc-row.me.adkc-sts-doing .adkc-b { background: #C27C0E; color: #fff; }
@@ -25722,7 +25723,7 @@
     msgsEl.innerHTML = '<div class="adkc-day">' + adkTime(x.created_at).split(" ")[0] + '</div>' +
       row("stu", '<span class="adkc-kind k-' + escapeHtml(x.kind) + '">' + escapeHtml(DESK_KIND_LABEL[x.kind] || "요청") + '</span>' + (x.text ? " · " + escapeHtml(x.text) : ""), x.created_at) +
       // 학생 화면에서 자동으로 나가는 안내도 선생님이 보낸 것처럼 보여 준다
-      (x.kind === "pdf" ? row("me", "프린트할 자료를 아래 메일로 보내 주세요." + deskPdfEmailHtml(), x.created_at) : x.kind === "noise" ? row("me", "신고한 사람은 관리 선생님만 알 수 있어요.", x.created_at) : "") +
+      (x.kind === "pdf" ? row("me auto", "프린트할 자료를 아래 메일로 보내 주세요." + deskPdfEmailHtml(), x.created_at) : x.kind === "noise" ? row("me auto", "신고한 사람은 관리 선생님만 알 수 있어요.", x.created_at) : "") +
       (x.msgs || []).map(g => row(g.sender === "admin" ? "me" : "stu", escapeHtml(g.text), g.created_at)).join("");
     if (atBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
     adkMarkRead(x, box);
@@ -27084,14 +27085,13 @@
 </script>
 <script>
   // 새 버전 알림: 사이트가 업데이트되면 쓰고 있던 학생 화면에 "업데이트되었습니다" 안내가 뜬다.
-  // 5분마다(그리고 앱으로 돌아올 때) 사이트 첫 파일의 꼬리표(ETag·수정 시각)만 가볍게 확인해서 처음 열었을 때와 달라졌는지 본다.
+  // 5분마다(그리고 앱으로 돌아올 때) 번호표 파일(student-ver.txt, 몇 글자)만 가볍게 확인해서 처음 열었을 때와 달라졌는지 본다.
   (function () {
     if (location.protocol !== "https:" && location.hostname !== "127.0.0.1" && location.hostname !== "localhost") return;
     var base = null, shown = false;
+    // 관리자 화면만 고친 업데이트에는 안내가 뜨지 않도록, 학생 화면이 바뀔 때만 올리는 번호표(student-ver.txt)를 본다.
     function tag() {
-      return fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
-        return (r.headers.get("etag") || "") + "|" + (r.headers.get("last-modified") || "");
-      }).catch(function () { return ""; });
+      return fetch("student-ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { return String(t || "").trim(); }).catch(function () { return ""; });
     }
     function show() {
       if (shown || document.getElementById("holoUpdBar")) return; shown = true;
