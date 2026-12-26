@@ -6869,8 +6869,10 @@
     #view-recordhub .rh2-detail .rp-a4 .report-print-btn { background: #fff; box-shadow: 0 2px 10px rgba(13,33,85,.12); }
     /* 학생 등록의 안내문 보기와 같은 모양: 쪽 번호는 왼쪽 위, 화살표는 상자 양 끝 */
     #view-recordhub .rh2-detail .rpv { position: relative; }
+    #view-recordhub .rh2-detail .rpv-stage { border: 0; box-shadow: none; background: transparent; }
+    #view-recordhub .rh2-detail .rpv-sizer { margin: 0 auto; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 4px 18px rgba(13,33,85,.08); }
     #view-recordhub .rh2-detail .rpv-bar { position: absolute; top: 0; left: 6px; padding: 3px 12px; border-radius: 999px; background: rgba(13,33,85,0.85); color: #fff; font-size: 0.7rem; font-weight: 800; }
-    #view-recordhub .rh2-detail .rpv-row { position: relative; }
+    #view-recordhub .rh2-detail .rpv-row { position: relative; display: block; }
     #view-recordhub .rh2-detail .rpv-arr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; box-shadow: 0 2px 8px rgba(13,33,85,0.18); }
     #view-recordhub .rh2-detail .rpv-arr[data-d="-1"] { left: 4px; }
     #view-recordhub .rh2-detail .rpv-arr[data-d="1"] { right: 4px; }
@@ -20335,7 +20337,9 @@
     }
     const base = Math.min(availW / 794, availH / 1123, 1);
     const i = Number(v.dataset.i), z = Number(v.dataset.z), s = base * z;
-    st.style.width = Math.floor(794 * base) + "px"; st.style.height = Math.floor(1123 * base) + "px";
+    // 분석지 확인 화면은 안내문 보기처럼: 확대하면 A4 틀에 갇히지 않고 상자 전체로 커진다
+    const wide = !!box && window.innerWidth > 820;
+    st.style.width = wide ? "100%" : Math.floor(794 * base) + "px"; st.style.height = Math.floor(1123 * base) + "px";
     sizer.style.width = Math.floor(794 * s) + "px"; sizer.style.height = Math.floor(1123 * s) + "px";
     pages.style.transform = "scale(" + s + ")";
     Array.from(pages.children).forEach((p, n) => p.classList.toggle("on", n === i));
@@ -20356,11 +20360,12 @@
     const st = v.querySelector(".rpv-stage"), old = Number(v.dataset.z);
     z = Math.min(3, Math.max(1, z));
     if (z === old) return;
-    const r = st.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, k = z / old;
-    const left = (st.scrollLeft + x) * k - x, top = (st.scrollTop + y) * k - y;
+    const sizer = v.querySelector(".rpv-sizer"), a = sizer.getBoundingClientRect(), k = z / old;
+    const px = (cx - a.left) * k, py = (cy - a.top) * k;
     v.dataset.z = z;
     rptvFit(v);
-    st.scrollLeft = left; st.scrollTop = top;
+    const b = sizer.getBoundingClientRect();
+    st.scrollLeft += b.left + px - cx; st.scrollTop += b.top + py - cy;
   }
   function rptvInit(root) {
     (root || document).querySelectorAll(".rpv").forEach(v => {
@@ -20374,9 +20379,9 @@
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) rptvGo(st, dx < 0 ? 1 : -1);
       }, { passive: true });
       st.addEventListener("wheel", e => {
-        if (!e.ctrlKey && !v.closest("#rh2Detail")) return; // 다른 화면에서는 휠이 원래대로 화면을 내린다
+        if (!e.ctrlKey) return; // 그냥 휠은 원래대로(확대한 상태에서는 상자 안에서 내려본다)
         e.preventDefault();
-        rptvZoomTo(v, Number(v.dataset.z) * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.01 : 0.003)), e.clientX, e.clientY);
+        rptvZoomTo(v, Number(v.dataset.z) * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.01), e.clientX, e.clientY);
       }, { passive: false });
       let pinch = 0;
       const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -20388,6 +20393,7 @@
         pinch = d;
       }, { passive: false });
       st.addEventListener("touchend", () => { pinch = 0; }, { passive: true });
+      ["gesturestart", "gesturechange", "gestureend"].forEach(n => st.addEventListener(n, e => e.preventDefault()));
       st.addEventListener("dblclick", e => rptvZoomTo(v, Number(v.dataset.z) > 1 ? 1 : 2, e.clientX, e.clientY));
       st.addEventListener("mousedown", e => { // 확대한 상태에서는 끌어서 움직인다
         if (e.button !== 0 || Number(v.dataset.z) <= 1) return;
