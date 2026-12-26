@@ -7135,7 +7135,7 @@
   #chDdWeek .stu-dd-btn.on, #chDdTotal .stu-dd-btn.on { background: #0D2155; color: #fff; border-color: #0D2155; } #chDdWeek .stu-dd-btn.on i, #chDdTotal .stu-dd-btn.on i { color: #fff; }
   #adminPanelClassHome .sh-head, #chList .stu-row { grid-template-columns: 1.4fr 1fr 1.4fr 0.6fr 0.6fr; padding-left: 10px; padding-right: 10px; text-align: center; }
   #chList .stu-row span { text-align: center; } #chList .stu-row { font-size: 0.74rem; cursor: default; }
-  #adminPanelClassHome .sh-listbox { flex: 0 0 46%; } #adminPanelClassHome .sh-left > .stu-seg, #chBrSeg { margin: 0 0 -22px !important; }
+  #adminPanelClassHome .sh-listbox { flex: 0 0 46%; } #chSegs { margin: 0; } #adminPanelClassHome .sh-left { gap: 12px; } #chSegs { height: 108px !important; min-height: 108px; overflow: visible; } #chSegs .stu-seg, #chSegs .stu-seg + .stu-seg { height: 32px; flex: none; padding-top: 0; box-sizing: border-box; } .ch-cards { display: flex !important; margin-top: -4px !important; } .ch-note { flex: 1; min-width: 0; cursor: default !important; } .ch-note textarea { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; resize: none; border: 0; border-radius: 12px; background: #F4F1EA; padding: 10px 12px; font: inherit; font-size: 0.78rem; line-height: 1.6; outline: none; }
   .ch-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: -14px; }
   .ch-cards .sh-rb { padding: 12px 10px 10px; } .ch-cards .sh-rb h3 { font-size: 0.8rem; margin-bottom: 8px; }
   .ch-cream { flex: 1; min-height: 0; overflow-y: auto; background: #F4F1EA; border-radius: 12px; padding: 6px 10px; scrollbar-width: thin; scrollbar-color: #CFC9B8 transparent; }
@@ -12919,15 +12919,13 @@
           <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>수업 관리 Home</h2></div></div>
           <div class="sh-wrap" id="chWrap">
             <section class="sh-left">
-              <div class="stu-seg" id="chKindSeg"><button type="button" data-k="inq" onclick="chKindTab('inq')">상담 문의</button><button type="button" data-k="app" onclick="chKindTab('app')">수업 신청</button></div>
-              <div class="stu-seg" id="chBrSeg"><button type="button" data-br="" onclick="chBrTab('')">전체</button><button type="button" data-br="하이엔드관" onclick="chBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="chBrTab('N수관')">N수관</button></div>
-              <div class="stu-seg" id="chStSeg"><button type="button" data-st="wait" onclick="chStTab('wait')">대기</button><button type="button" data-st="ok" onclick="chStTab('ok')">확정</button><button type="button" data-st="all" onclick="chStTab('all')">전체</button></div>
+              <div class="seg-merge" id="chSegs"><div class="stu-seg" id="chKindSeg"><button type="button" data-k="inq" onclick="chKindTab('inq')">상담 문의</button><button type="button" data-k="app" onclick="chKindTab('app')">수업 신청</button></div><div class="stu-seg" id="chStSeg"><button type="button" data-st="wait" onclick="chStTab('wait')">대기</button><button type="button" data-st="ok" onclick="chStTab('ok')">확정</button><button type="button" data-st="all" onclick="chStTab('all')">전체</button></div><div class="stu-seg" id="chBrSeg"><button type="button" data-br="" onclick="chBrTab('')">전체</button><button type="button" data-br="하이엔드관" onclick="chBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="chBrTab('N수관')">N수관</button></div></div>
               <div class="stu-lbox sh-listbox">
                 <div class="stu-tools"><input type="search" id="chSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="chQ=this.value;chRender()"></div>
                 <div class="stu-list-head sh-head"><span>접수일시</span><span>이름</span><span>학교</span><span>학년</span><span>상태</span></div>
                 <div class="stu-list" id="chList"></div>
               </div>
-              <div class="ch-cards"></div>
+              <div class="ch-cards"><div class="sh-rb ch-note"><h3>송의준 T 전달 사항</h3><textarea id="chNote" placeholder="전달할 내용을 적어 두세요" oninput="chNoteSave(this.value)"></textarea></div></div>
             </section>
             <section class="ch-right"><div class="stu-box" id="chBox"></div></section>
           </div>
@@ -23151,6 +23149,7 @@
   window.addEventListener("resize", () => chFit());
   function chInit() {
     chRender(); chTable();
+    const nt = document.getElementById("chNote"); if (nt && !nt.value) { try { nt.value = localStorage.getItem("holoChNote") || ""; } catch (e) {} }
     if (Date.now() - chLoadedAt < 20000 && shScores) return;
     chLoadedAt = Date.now();
     adminAuthPost({ action: "admin_desk_scores" }).then(r => {
@@ -23173,6 +23172,7 @@
     chBoxes(); chRender(); const b = document.getElementById("chBox"); if (b && b.offsetParent !== null || b && document.getElementById("adminPanelClassHome").style.display === "block") rsTable("chBox"); }
   function chBrTab(b) { chBranch = b; chRender(); }
   function chKindTab(k) { chKind = k; chRender(); }
+  function chNoteSave(v) { try { localStorage.setItem("holoChNote", v); } catch (e) {} }
   function chStTab(t) { chSt = t; chRender(); }
   function chDdClose() { document.querySelectorAll("#chDdSort .stu-dd-menu, #chDdWeek .stu-dd-menu, #chDdTotal .stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function chDdToggle(which) {
@@ -25721,6 +25721,8 @@
     const atBottom = first || msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
     msgsEl.innerHTML = '<div class="adkc-day">' + adkTime(x.created_at).split(" ")[0] + '</div>' +
       row("stu", '<span class="adkc-kind k-' + escapeHtml(x.kind) + '">' + escapeHtml(DESK_KIND_LABEL[x.kind] || "요청") + '</span>' + (x.text ? " · " + escapeHtml(x.text) : ""), x.created_at) +
+      // 학생 화면에서 자동으로 나가는 안내도 선생님이 보낸 것처럼 보여 준다
+      (x.kind === "pdf" ? row("me", "프린트할 자료를 아래 메일로 보내 주세요." + deskPdfEmailHtml(), x.created_at) : x.kind === "noise" ? row("me", "신고한 사람은 관리 선생님만 알 수 있어요.", x.created_at) : "") +
       (x.msgs || []).map(g => row(g.sender === "admin" ? "me" : "stu", escapeHtml(g.text), g.created_at)).join("");
     if (atBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
     adkMarkRead(x, box);
