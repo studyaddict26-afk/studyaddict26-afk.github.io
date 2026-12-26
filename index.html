@@ -2661,11 +2661,16 @@
   #adminDashboard #admNavHome.admin-nav-item.home-item { background: #fff; color: #0D2155; font-weight: 800; width: 84%; margin: 0 auto clamp(0px, 0.8vh, 8px); padding: clamp(7px, 1.2vh, 11px) 8px; gap: 5px; white-space: nowrap; font-size: 0.74rem; box-shadow: none; }
   #adminDashboard #admNavHome.admin-nav-item.home-item:hover { background: #F1F3F9; color: #0D2155; }
   #adminDashboard #admNavHome.admin-nav-item.home-item.active { background: #fff; color: #0D2155; box-shadow: inset 0 0 0 2px #7C9CE8; }
-  .hm-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px 48px 0; box-sizing: border-box; align-items: start; }
-  .hm-box { border: 1px solid #E4E1D8; border-radius: 14px; padding: 22px 24px; min-height: 380px; background: #fff; }
+  .hm-head .aot-eyebrow { letter-spacing: 0.32em; font-size: 0.78rem; margin-bottom: 6px; }
+  .hm-title { font-size: 2.7rem; letter-spacing: -0.03em; }
+  .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; padding: 32px 48px 0; box-sizing: border-box; align-items: start; }
+  .hm-box { border: 1px solid #E4E1D8; border-radius: 14px; padding: 22px 24px; min-height: 520px; background: #fff; }
   .hm-label { text-align: center; font-size: 1rem; font-weight: 800; color: #0D2155; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #17181A; }
-  .hm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .hm-btn { font-family: inherit; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; background: #F6F3EC; border: 1px solid #E4E1D8; border-radius: 14px; padding: 20px 14px; color: #0D2155; }
+  .hm-btns { display: flex; flex-direction: column; gap: 12px; }
+  .hm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .hm-col { padding: 0 18px; } .hm-col + .hm-col { border-left: 1px solid #E4E1D8; }
+  .hm-ct { display: flex; gap: 8px; margin: -2px 0 12px; } .hm-ct input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.78rem; font-weight: 600; color: #0D2155; border: 1px solid #D5D9E1; border-radius: 8px; padding: 6px 9px; background: #F5F2EA; text-align: center; }
+  .hm-btn { font-family: inherit; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; background: #F6F3EC; border: 1px solid #E4E1D8; border-radius: 14px; padding: 20px 14px; color: #0D2155; }
   .hm-btn:hover { background: #EFEBE0; }
   .hm-btn b { font-size: 1.1rem; font-weight: 800; }
   .hm-btn span { font-size: 0.78rem; font-weight: 600; color: #6A6F7A; }
@@ -12961,9 +12966,14 @@
         <div class="admin-panel" id="adminPanelSecHome" style="display:none"><div class="sec-home-wrap"><h2 id="secHomeTitle">홈</h2><p>준비 중입니다.</p></div></div>
         <div class="admin-panel" id="adminPanelHome" style="display:none;">
           <!-- 학생 OT 기간 임시 홈: 옛 홈(오늘 할 일 · 사용 방법 · 전달 사항)은 아래 숨김 칸에 그대로 두었다. 관리자 페이지를 다시 열 때 hidden만 지우면 돌아온다. -->
-          <div class="aot-head"><div class="aot-brand"><div class="aot-eyebrow">학습 관리 시스템</div><div class="aot-title"><span class="accent">홀로</span> <span class="en">HOLO</span></div></div></div>
+          <div class="aot-head"><div class="aot-brand hm-head"><div class="aot-eyebrow">ROADMAP STUDY CENTER</div><div class="aot-title hm-title"><span class="accent">로드맵 독서실</span> <span class="en">관리자 페이지</span></div></div></div>
           <div class="hm-wrap">
-            <div class="hm-box"><div class="hm-label">관리 선생님 전달 사항</div><div class="admin-notice-list" id="noticeListAdmin"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('admin')">+ 항목 추가</button></div>
+            <div class="hm-box">
+              <div class="hm-cols">
+                <div class="hm-col"><div class="hm-label">하이엔드관 전달 사항</div><div class="hm-ct"><input type="text" id="noticePhone_highend" placeholder="전화번호" onchange="saveNoticeContact('highend','phone',this.value)"><input type="text" id="noticeEmail_highend" placeholder="이메일" onchange="saveNoticeContact('highend','email',this.value)"></div><div class="admin-notice-list" id="noticeListHighend"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('highend')">+ 항목 추가</button></div>
+                <div class="hm-col"><div class="hm-label">N수관 전달 사항</div><div class="hm-ct"><input type="text" id="noticePhone_nsu" placeholder="전화번호" onchange="saveNoticeContact('nsu','phone',this.value)"><input type="text" id="noticeEmail_nsu" placeholder="이메일" onchange="saveNoticeContact('nsu','email',this.value)"></div><div class="admin-notice-list" id="noticeListNsu"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('nsu')">+ 항목 추가</button></div>
+              </div>
+            </div>
             <div class="hm-btns">
               <button type="button" class="hm-btn" onclick="showAdminPanel('homeLife')"><b>생활 관리 Home</b><span>오늘 하루 학생 관리</span></button>
               <button type="button" class="hm-btn" onclick="showAdminPanel('homeStudy')"><b>학습 관리 Home</b><span>플래너 · 어휘력 · 공부일기 · 분석지</span></button>
@@ -24408,19 +24418,21 @@
 
   // ── 홈 화면 — 전달 사항 ──
   let unsubscribeNotices = {};
-  let adminNotices = { counselor: [], admin: [] };
+  let adminNotices = { counselor: [], admin: [], highend: [], nsu: [] };
+  let adminNoticeContact = { highend: {}, nsu: {} };
   function loadNotices() {
-    ["counselor", "admin"].forEach(key => {
+    ["counselor", "admin", "highend", "nsu"].forEach(key => {
       if (unsubscribeNotices[key]) return;
       unsubscribeNotices[key] = db.collection("adminNotices").doc(key).onSnapshot(doc => {
         const data = doc.exists ? doc.data() : null;
         adminNotices[key] = (data && Array.isArray(data.items)) ? data.items : ["", ""];
+        if (adminNoticeContact[key]) { adminNoticeContact[key] = { phone: (data && data.phone) || "", email: (data && data.email) || "" }; ["phone", "email"].forEach(f => { const el = document.getElementById("notice" + (f === "phone" ? "Phone" : "Email") + "_" + key); if (el && document.activeElement !== el) el.value = adminNoticeContact[key][f]; }); }
         renderNoticeList(key);
       }, err => console.error(err));
     });
   }
   function renderNoticeList(key) {
-    const container = document.getElementById(key === "counselor" ? "noticeListCounselor" : "noticeListAdmin");
+    const container = document.getElementById({ counselor: "noticeListCounselor", admin: "noticeListAdmin", highend: "noticeListHighend", nsu: "noticeListNsu" }[key]);
     if (!container) return;
     const items = adminNotices[key];
     container.innerHTML = items.map((text, i) =>
@@ -24431,6 +24443,10 @@
       + "<button type=\"button\" class=\"admin-notice-del\" onclick=\"deleteNoticeItem('" + key + "', " + i + ")\">×</button>"
       + "</div>"
     ).join("");
+  }
+  function saveNoticeContact(key, field, value) {
+    const o = {}; o[field] = value;
+    db.collection("adminNotices").doc(key).set(o, { merge: true }).catch(err => console.error(err));
   }
   function addNoticeItem(key) {
     const items = adminNotices[key].concat([""]);
