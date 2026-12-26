@@ -6833,6 +6833,20 @@
   .report-body.prose .rpt-b strong { color: #17294F; }
   .report-body.prose .rpt-lead .rpt-h { display: none; }
   .report-body.prose .rpt-lead .rpt-b { padding: 0; background: none; border: none; border-radius: 0; font-size: 1.04rem; font-weight: 800; line-height: 1.65; color: #17294F; }
+  /* 6일 분석지 확인하기: 위 숫자 칸 없이, 왼쪽은 제목 + 목록 · 오른쪽은 A4 가 화면 높이를 다 쓴다 */
+  #view-recordhub .rh2-stats { display: none; }
+  @media (min-width: 821px) {
+    #view-recordhub .consult-page { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 22px; width: 100%; max-width: 1180px; height: var(--rh-h, calc(100 * var(--vh, 1vh) - 90px)); box-sizing: border-box; padding-top: 14px; padding-bottom: 12px; align-content: stretch; }
+    #view-recordhub .consult-page > .eyebrow, #view-recordhub .consult-page > h2, #view-recordhub .consult-page > .split { grid-column: 1; justify-self: start; align-self: start; }
+    #view-recordhub .rh2-reports { display: contents; }
+    #view-recordhub .rh2-list { grid-column: 1; grid-row: 4; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; margin-top: 12px; }
+    #view-recordhub .rh2-detail { grid-column: 2; grid-row: 1 / -1; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px; max-height: none; min-height: 0; overflow: auto; }
+    #view-recordhub .rh2-detail .report-card.rp-a4 { padding: 0; margin: 0; border: 0; background: none; overflow: visible; }
+    #view-recordhub .rh2-detail .rp-a4 .report-card-head { position: absolute; top: 12px; right: 12px; z-index: 3; padding: 0; margin: 0; border: 0; background: none; }
+    #view-recordhub .rh2-detail .rp-a4 .rpt-title { display: none; }
+    #view-recordhub .rh2-detail .rp-a4 .report-print-btn { background: #fff; box-shadow: 0 2px 10px rgba(13,33,85,.12); }
+    #view-recordhub .rh2-detail .rpv-bar { padding: 6px 0 0; }
+  }
   .rh2-empty { color: var(--ink-soft); font-size: 0.8rem; padding: 40px 16px; text-align: center; }
   @media (max-width: 700px) {
     .rh2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -20145,7 +20159,7 @@
   function rptvPages(r) {
     const d = rptData(r), ex = r.extra, S = d.summary, E = rptvEsc;
     const sec = rptvSections(r.content);
-    const stu = ex.student || {}, name = stu.name || "";
+    const stu = ex.student || {}, name = String(stu.name || "").replace(/\s*학생$/, "");
     const days = d.days.slice(0, 7);
     const byDate = list => { const m = {}; (list || []).forEach(x => { m[String(x.date).slice(0, 10)] = x; }); return m; };
     const checks = byDate(ex.checks), selfs = byDate(ex.selfs), notes = byDate(ex.notes), diaries = byDate(ex.diaries);
@@ -20285,7 +20299,14 @@
     const row = v.querySelector(".rpv-row"), st = v.querySelector(".rpv-stage"), sizer = v.querySelector(".rpv-sizer"), pages = v.querySelector(".rpv-pages");
     const availW = row.clientWidth - 2 * 44;
     if (availW <= 0) return;
-    const base = Math.min(availW / 794, Math.max(420, window.innerHeight - 200) / 1123, 1);
+    let availH = Math.max(420, window.innerHeight - 200);
+    const box = v.closest("#rh2Detail");
+    if (box && window.innerWidth > 820) { // 분석지 확인 화면: 남는 높이를 다 써서 A4 가 스크롤 없이 보이게
+      const page = box.closest(".consult-page");
+      page.style.setProperty("--rh-h", Math.max(480, window.innerHeight - Math.max(0, page.getBoundingClientRect().top + window.scrollY) - 4) + "px");
+      availH = box.clientHeight - 22 - v.querySelector(".rpv-bar").offsetHeight;
+    }
+    const base = Math.min(availW / 794, availH / 1123, 1);
     const i = Number(v.dataset.i), z = Number(v.dataset.z), s = base * z;
     st.style.width = Math.floor(794 * base) + "px"; st.style.height = Math.floor(1123 * base) + "px";
     sizer.style.width = Math.floor(794 * s) + "px"; sizer.style.height = Math.floor(1123 * s) + "px";
