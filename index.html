@@ -7131,6 +7131,21 @@
   .sh-col p span { color: #6A6F7A; } .sh-col .sh-ok { color: #9aa0ab; justify-content: center; border: 0; padding-top: 10px; }
   .sh-cnt { text-align: center; font-size: 0.7rem; color: #6A6F7A; margin-top: 8px; font-weight: 700; }
   @media (max-width: 1100px) { .sh-wrap { grid-template-columns: 1fr; height: auto; } }
+  #chBrSeg { margin: 0 0 -20px; } #chDdSort .stu-dd-btn { width: 80px; } #chDdWeek .stu-dd-btn, #chDdTotal .stu-dd-btn { width: 86px; }
+  #chDdWeek .stu-dd-btn.on, #chDdTotal .stu-dd-btn.on { background: #0D2155; color: #fff; border-color: #0D2155; } #chDdWeek .stu-dd-btn.on i, #chDdTotal .stu-dd-btn.on i { color: #fff; }
+  #adminPanelClassHome .sh-head, #chList .stu-row { grid-template-columns: 0.95fr 1.1fr 0.7fr 1.25fr 0.5fr 0.65fr 0.65fr; padding-left: 10px; padding-right: 10px; text-align: center; }
+  #chList .stu-row span { text-align: center; } #chList .stu-row { font-size: 0.74rem; cursor: default; }
+  #adminPanelClassHome .sh-listbox { flex: 1; }
+  .ch-cards { flex: 1.15; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: -14px; }
+  .ch-cards .sh-rb { padding: 12px 10px 10px; } .ch-cards .sh-rb h3 { font-size: 0.8rem; margin-bottom: 8px; }
+  .ch-cream { flex: 1; min-height: 0; overflow-y: auto; background: #F4F1EA; border-radius: 12px; padding: 6px 10px; scrollbar-width: thin; scrollbar-color: #CFC9B8 transparent; }
+  .ch-it { display: flex; justify-content: space-between; gap: 6px; font-size: 0.7rem; padding: 4px 1px; border-bottom: 1px dashed #DDD8CB; font-weight: 700; } .ch-it span { color: #6A6F7A; font-weight: 600; white-space: nowrap; }
+  .ch-cream .sh-ok { text-align: center; color: #9aa0ab; font-size: 0.72rem; padding-top: 18px; margin: 0; }
+  .ch-lock { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #6A6F7A; gap: 8px; } .ch-lock p { margin: 0; font-size: 0.7rem; font-weight: 700; text-align: center; line-height: 1.5; }
+  .ch-right { min-height: 0; display: flex; flex-direction: column; }
+  #chBox { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  #chBox .rs-tt-h { position: relative; justify-content: center; } #chBox .rs-tt-h .fx-when { position: absolute; right: 0; top: 50%; transform: translateY(-70%); }
+  #chBox .rs-tt-blk { pointer-events: none; cursor: default; }
   .sec-home-wrap { padding: 80px 20px; text-align: center; color: #6A6F7A; font-size: 0.9rem; }
   .sec-home-wrap h2 { margin: 0 0 14px; font-size: 1.25rem; font-weight: 900; color: #17181A; }
   .admin-sidebar-bottom { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); }
@@ -12900,6 +12915,37 @@
             <section class="sh-right"><div class="sh-rb" onclick="showAdminPanel('planner')"><h3>플래너 확인하기 ›</h3><div class="sh-cream" id="shBox_plan"></div><div class="sh-cnt" id="shCnt_plan"></div></div><div class="sh-rb" onclick="showAdminPanel('vocab')"><h3>어휘력 test 확인하기 ›</h3><div class="sh-cream" id="shBox_vocab"></div><div class="sh-cnt" id="shCnt_vocab"></div></div><div class="sh-rb" onclick="showAdminPanel('diary')"><h3>공부일기 확인하기 ›</h3><div class="sh-cream" id="shBox_diary"></div><div class="sh-cnt" id="shCnt_diary"></div></div><div class="sh-rb" onclick="showAdminPanel('tscore')"><h3>6일 분석지 확인하기 ›</h3><div class="sh-cream" id="shBox_report"></div><div class="sh-cnt" id="shCnt_report"></div></div></section>
           </div>
         </div>
+        <div class="admin-panel" id="adminPanelClassHome" style="display:none;">
+          <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>수업 관리 Home</h2></div></div>
+          <div class="sh-wrap" id="chWrap">
+            <section class="sh-left">
+              <div class="stu-seg" id="chBrSeg"><button type="button" data-br="하이엔드관" onclick="chBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="chBrTab('N수관')">N수관</button></div>
+              <div class="stu-lbox sh-listbox">
+                <div class="stu-tools"><input type="search" id="chSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="chQ=this.value;chRender()"><div class="stu-dd" id="chDdSort"><button type="button" class="stu-dd-btn" onclick="chDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="chDdWeek"><button type="button" class="stu-dd-btn" onclick="chDdToggle('week')"><span>이번 주 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="chDdTotal"><button type="button" class="stu-dd-btn" onclick="chDdToggle('total')"><span>누적 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+                <div class="stu-list-head sh-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>학교</span><span>학년</span><span>이번 주</span><span>누적</span></div>
+                <div class="stu-list" id="chList"></div>
+              </div>
+              <div class="ch-cards">
+                <div class="sh-rb" onclick="showAdminPanel('resInq')"><h3>상담 문의 확인하기 ›</h3><div class="ch-cream" id="chBox_inq"></div><div class="sh-cnt" id="chCnt_inq"></div></div>
+                <div class="sh-rb" onclick="showAdminPanel('resApp')"><h3>수업 신청 확인하기 ›</h3><div class="ch-cream" id="chBox_app"></div><div class="sh-cnt" id="chCnt_app"></div></div>
+                <div class="sh-rb" onclick="chPinOpen()"><h3>송은준 T 수업 관리 ›</h3><div class="ch-cream ch-lock" id="chBox_mgr"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p>비밀번호를 입력하면<br>들어갈 수 있어요</p></div><div class="sh-cnt">&nbsp;</div></div>
+              </div>
+            </section>
+            <section class="ch-right"><div class="stu-box" id="chBox"></div></section>
+          </div>
+          <div class="rs-cf" id="chPin" hidden>
+            <div class="rs-cf-card" style="max-width:320px;">
+              <h3 class="stu-h" style="margin:0;padding:16px 22px 10px;text-align:center;" id="chPinTitle">수업 관리</h3>
+              <div class="rs-cf-body">
+                <div class="rs-cf-lab" id="chPinLab">비밀번호 숫자 4자리를 입력해 주세요.</div>
+                <input type="password" id="chPinIn" inputmode="numeric" autocomplete="off" maxlength="4" class="rs-cf-date" style="width:120px;text-align:center;letter-spacing:0.5em;font-size:1.1rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();chPinGo();}">
+                <div class="rs-cf-msg" id="chPinMsg" style="margin-top:10px;"></div>
+              </div>
+              <div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="stu-btn-ghost" onclick="chPinClose()">취소</button><button type="button" id="chPinOk" onclick="chPinGo()">확인</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-panel" id="adminPanelClassMgr" style="display:none;"><div class="sec-home-wrap"><h2>수업 관리</h2><p>준비 중입니다.</p></div></div>
         <div class="admin-panel" id="adminPanelSecHome" style="display:none"><div class="sec-home-wrap"><h2 id="secHomeTitle">홈</h2><p>준비 중입니다.</p></div></div>
         <div class="admin-panel" id="adminPanelHome">
           <!-- 학생 OT 기간 임시 홈: 옛 홈(오늘 할 일 · 사용 방법 · 전달 사항)은 아래 숨김 칸에 그대로 두었다. 관리자 페이지를 다시 열 때 hidden만 지우면 돌아온다. -->
@@ -23097,6 +23143,98 @@
   }
   // 6일 분석지 칸: 최근 3주차(월~토)의 배포 현황 — 대상 학생 모두에게 분석지가 나갔으면 "배포 완료", 아니면 "제작 중"
   function shAddDays(k, n) { const d = new Date(k + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  // ── 수업 관리 Home: 왼쪽은 학습 관리 Home과 같은 학생 명단, 오른쪽은 토·일 수업 일정표, 수업 관리는 숫자 4자리 비밀번호
+  let chQ = "", chBranch = "하이엔드관", chSortKey = "name", chWeekF = "", chTotalF = "", chLoadedAt = 0;
+  function chFit() {
+    const w = document.getElementById("chWrap"); if (!w || !w.offsetParent) return;
+    if (window.innerWidth <= 1100) { w.style.height = ""; return; }
+    const top = w.getBoundingClientRect().top; w.style.height = Math.max(420, window.innerHeight - top - 22) + "px";
+  }
+  window.addEventListener("resize", () => chFit());
+  function chInit() {
+    chRender(); chTable();
+    if (Date.now() - chLoadedAt < 20000 && shScores) return;
+    chLoadedAt = Date.now();
+    adminAuthPost({ action: "admin_desk_scores" }).then(r => {
+      if (!r || !r.ok) return;
+      const m = {}; (r.rows || []).forEach(x => { (m[x[0]] = m[x[0]] || {})[x[1]] = x[2]; });
+      shScores = m; chRender();
+    }).catch(() => {});
+  }
+  function chBoxes() {
+    const rs = adminAllReservations || [];
+    const fill = (k, inq) => {
+      const el = document.getElementById("chBox_" + k), cnt = document.getElementById("chCnt_" + k); if (!el) return;
+      const list = rs.filter(r => resIsInquiry(r) === inq && statusLabel(r.status) === "대기");
+      el.innerHTML = list.length ? list.map(r => '<div class="ch-it">' + escapeHtml(String(r.name || "-")) + "<span>" + escapeHtml(fmtDate(r.createdAt)) + "</span></div>").join("") : '<p class="sh-ok">대기 중인 ' + (inq ? "문의" : "신청") + "이 없어요</p>";
+      cnt.textContent = "대기 " + list.length + "건";
+    };
+    fill("inq", true); fill("app", false);
+  }
+  function chTable() {
+    chBoxes(); const b = document.getElementById("chBox"); if (b && b.offsetParent !== null || b && document.getElementById("adminPanelClassHome").style.display === "block") rsTable("chBox"); }
+  function chBrTab(b) { chBranch = b; chRender(); }
+  function chDdClose() { document.querySelectorAll("#chDdSort .stu-dd-menu, #chDdWeek .stu-dd-menu, #chDdTotal .stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  function chDdToggle(which) {
+    const id = { sort: "chDdSort", week: "chDdWeek", total: "chDdTotal" }[which], m = document.getElementById(id).querySelector(".stu-dd-menu"), open = m.hidden;
+    chDdClose(); stuDdClose();
+    if (!open) return;
+    const opts = { sort: [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]], week: [["", "전체"], ["hi", "96점 이상"], ["lo", "95점 이하"]], total: [["", "전체"], ["hi", "96점 이상"], ["lo", "95점 이하"]] }[which];
+    const cur = { sort: chSortKey, week: chWeekF, total: chTotalF }[which];
+    m.innerHTML = opts.map(o => '<button type="button" class="' + (cur === o[0] ? "on" : "") + '" onclick="chPick(\'' + which + "\',\'" + o[0] + "\')\">" + o[1] + "</button>").join("");
+    m.hidden = false;
+  }
+  function chPick(which, v) { if (which === "sort") chSortKey = v; else if (which === "week") chWeekF = v; else chTotalF = v; chDdClose(); chRender(); }
+  document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#chDdSort, #chDdWeek, #chDdTotal")) chDdClose(); });
+  function chRender() {
+    const listEl = document.getElementById("chList"); if (!listEl) return;
+    chFit();
+    const nm = x => String(x.name || x.id), kq = chQ.trim().toLowerCase();
+    const pass = (v, f) => !f || (v !== null && (f === "hi" ? v >= 96 : v < 96));
+    const rows = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && x.branch === chBranch && (!kq || (nm(x) + " " + (x.school || "") + " " + (x.grade || "")).toLowerCase().includes(kq)))
+      .map(x => ({ x: x, sc: shScoreLists(x.id) })).filter(o => pass(o.sc.weekAvg, chWeekF) && pass(o.sc.allAvg, chTotalF));
+    rows.sort((a, b) => {
+      const A = a.x, B = b.x, c = chSortKey === "seat" ? (shSeat(A) ? 0 : 1) - (shSeat(B) ? 0 : 1) || shSeat(A).localeCompare(shSeat(B), "ko", { numeric: true }) : chSortKey === "school" ? String(A.school || "").localeCompare(String(B.school || ""), "ko") : chSortKey === "grade" ? String(A.grade || "").localeCompare(String(B.grade || ""), "ko", { numeric: true }) : 0;
+      return c || nm(A).localeCompare(nm(B), "ko");
+    });
+    const lab = { name: "정렬 기준", school: "학교", grade: "학년", seat: "좌석번호" };
+    const setDd = (id, text, on) => { const b = document.querySelector("#" + id + " .stu-dd-btn"); b.querySelector("span").textContent = text; b.classList.toggle("on", on); };
+    document.querySelectorAll("#chBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === chBranch)); setDd("chDdSort", lab[chSortKey], chSortKey !== "name");
+    setDd("chDdWeek", chWeekF ? (chWeekF === "hi" ? "96점 이상" : "95점 이하") : "이번 주 점수", !!chWeekF); setDd("chDdTotal", chTotalF ? (chTotalF === "hi" ? "96점 이상" : "95점 이하") : "누적 점수", !!chTotalF);
+    listEl.innerHTML = rows.length ? rows.map(o => { const x = o.x;
+      return '<div class="stu-row"><span>' + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(shSeat(x) || "-") + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + shFmt(o.sc.weekAvg) + "</span><span>" + shFmt(o.sc.allAvg) + "</span></div>"; }).join("")
+      : '<div class="stu-empty">' + (kq || chWeekF || chTotalF ? "조건에 맞는 학생이 없어요." : "등록된 학생이 없어요.") + "</div>";
+  }
+  // 수업 관리 비밀번호(4자리): 비밀번호는 서버에만 암호화해서 저장한다. 처음 한 번은 여기서 직접 정한다.
+  let chPinMode = "check", chPinFirst = "";
+  function chPinClose() { document.getElementById("chPin").hidden = true; document.getElementById("chPinIn").value = ""; chPinFirst = ""; }
+  function chPinSet(mode) {
+    chPinMode = mode; chPinFirst = ""; const t = { check: "비밀번호 숫자 4자리를 입력해 주세요.", set: "처음이에요. 사용할 숫자 4자리를 정해 주세요.", again: "한 번 더 입력해 주세요." };
+    document.getElementById("chPinLab").textContent = t[mode]; document.getElementById("chPinMsg").textContent = ""; document.getElementById("chPinIn").value = "";
+    document.getElementById("chPinOk").textContent = mode === "check" ? "확인" : "다음";
+  }
+  function chPinOpen() {
+    document.getElementById("chPin").hidden = false; document.getElementById("chPinMsg").textContent = "";
+    adminAuthPost({ action: "admin_desk_class_pin", mode: "status" }).then(r => { chPinSet(r && r.ok && !r.set ? "set" : "check"); setTimeout(() => document.getElementById("chPinIn").focus(), 50); })
+      .catch(() => { document.getElementById("chPinMsg").textContent = "서버에 연결하지 못했어요."; });
+  }
+  function chPinGo() {
+    const inp = document.getElementById("chPinIn"), msg = document.getElementById("chPinMsg"), pin = inp.value.trim();
+    if (!/^\d{4}$/.test(pin)) { msg.textContent = "숫자 4자리를 입력해 주세요."; return; }
+    if (chPinMode === "set") { chPinFirst = pin; const m = "again"; chPinMode = m; document.getElementById("chPinLab").textContent = "한 번 더 입력해 주세요."; inp.value = ""; msg.textContent = ""; inp.focus(); return; }
+    if (chPinMode === "again") {
+      if (pin !== chPinFirst) { chPinSet("set"); msg.textContent = "두 번 입력한 숫자가 달라요. 처음부터 다시 정해 주세요."; return; }
+      adminAuthPost({ action: "admin_desk_class_pin", mode: "set", pin: pin }).then(r => {
+        if (!r || !r.ok) { msg.textContent = (r && r.error) || "저장하지 못했어요."; return; }
+        chPinClose(); showToast("비밀번호를 정했어요."); showAdminPanel("classMgr");
+      }).catch(() => { msg.textContent = "서버에 연결하지 못했어요."; });
+      return;
+    }
+    adminAuthPost({ action: "admin_desk_class_pin", mode: "check", pin: pin }).then(r => {
+      if (!r || !r.ok) { msg.textContent = (r && r.error) || "비밀번호가 맞지 않아요."; inp.value = ""; inp.focus(); return; }
+      chPinClose(); showAdminPanel("classMgr");
+    }).catch(() => { msg.textContent = "서버에 연결하지 못했어요."; });
+  }
   function shRzLoad() {
     const e0 = rzPubEnd(), ends = [e0, shAddDays(e0, -7), shAddDays(e0, -14)];
     Promise.all(ends.map(end => adminAuthPost({ action: "teacher_score_list", periodEnd: end }).then(r => {
@@ -23728,8 +23866,8 @@
   }
   const RS_DAYS = ["토", "일"], RS_H = 44;
   const rsMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "")); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
-  function rsTable() {
-    const box = document.getElementById("rsBox");
+  function rsTable(boxId) {
+    const box = document.getElementById(boxId || "rsBox"); if (!box) return;
     const items = (adminAllReservations || []).filter(r => !resIsInquiry(r) && statusLabel(r.status) === "확정" && RS_DAYS.indexOf(r.classDay) >= 0 && rsMin(r.classStart) !== null && rsMin(r.classEnd) !== null && rsMin(r.classEnd) > rsMin(r.classStart) && (rsCk === "all" || rsClassKind(r) === rsCk));
     let h0 = 9, h1 = 22; items.forEach(r => { h0 = Math.min(h0, Math.floor(rsMin(r.classStart) / 60)); h1 = Math.max(h1, Math.ceil(rsMin(r.classEnd) / 60)); });
     const span = (h1 - h0) * 60, pct = m => ((m - h0 * 60) / span * 100) + "%";
@@ -24391,6 +24529,7 @@
         adminAllReservations = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         renderAdminTable();
         if (typeof rsRender === "function") rsRender();
+        if (typeof chTable === "function") chTable();
         renderAdminSchedule();
         resBadges();
         ahmRender();
@@ -24433,7 +24572,9 @@
     if (btn) btn.classList.add("active");
     document.getElementById("adminPanelHome").style.display = name === "home" ? "block" : "none";
     document.getElementById("adminPanelStudyHome").style.display = name === "homeStudy" ? "block" : "none";
-    { const sh = document.getElementById("adminPanelSecHome"), on = /^home(Life|Class)$/.test(name); sh.style.display = on ? "block" : "none"; if (on) document.getElementById("secHomeTitle").textContent = { homeLife: "생활 관리 Home", homeStudy: "학습 관리 Home", homeClass: "수업 관리 Home" }[name]; }
+    document.getElementById("adminPanelClassHome").style.display = name === "homeClass" ? "block" : "none";
+    document.getElementById("adminPanelClassMgr").style.display = name === "classMgr" ? "block" : "none";
+    { const sh = document.getElementById("adminPanelSecHome"), on = /^homeLife$/.test(name); sh.style.display = on ? "block" : "none"; if (on) document.getElementById("secHomeTitle").textContent = { homeLife: "생활 관리 Home", homeStudy: "학습 관리 Home", homeClass: "수업 관리 Home" }[name]; }
     document.getElementById("adminPanelAvailability").style.display = name === "availability" ? "block" : "none";
     document.getElementById("adminPanelReservations").style.display = name === "reservations" ? "block" : "none";
     document.getElementById("adminPanelResView").style.display = name === "resView" ? "block" : "none";
@@ -24454,6 +24595,7 @@
     document.getElementById("adminPanelSboard").style.display = name === "sboard" ? "block" : "none";
     adkPanel = name;
     if (name === "homeStudy") { loadStudents(); adkStart(); shInit(); }
+    if (name === "homeClass") { loadStudents(); adkStart(); loadReservations(); chInit(); }
     if (name === "reservations") { loadReservations(); resSetKind(menu === "resInq" ? "inquiry" : "apply"); }
     if (name === "resView") { loadReservations(); rsInit(menu === "resInq" ? "inquiry" : "apply"); }
     if (menu === "schedAdh") adkSetSchedKind("adhoc");
