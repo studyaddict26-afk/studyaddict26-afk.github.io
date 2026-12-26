@@ -4673,9 +4673,25 @@
   .adkc-row.me.auto .adkc-b { background: #F1F2F4; color: #1A1A1A; }
   .adkc-row.me .adkc-b { background: #FEE500; color: #1A1A1A; border-top-right-radius: 5px; }
   .adkc-row.me.adkc-sts-new .adkc-b { background: #6B6B72; color: #fff; }
+  .adkc-row.stu .adkc-av { align-self: flex-start; }
+  /* 채팅 목록: 대화창보다 한 톤 더 어둡게(톤온톤) */
+  #adminDashboard .adkc .adkc-list { background: #1F2125; border-right: 1px solid #34373D; scrollbar-color: #464A52 transparent; }
+  #adminDashboard .adkc .adkc-list .adkc-items { scrollbar-color: #464A52 transparent; }
+  #adminDashboard .adkc .adkc-list .adkc-list-h b, #adminDashboard .adkc .adkc-list .adkc-name { color: #F2F3F5; }
+  #adminDashboard .adkc .adkc-list .adkc-search input { background: #2B2D31; color: #F2F3F5; }
+  #adminDashboard .adkc .adkc-list .adkc-tab { background: #2B2D31; color: #B9BDC5; }
+  #adminDashboard .adkc .adkc-list .adkc-mode button { background: transparent; border-color: #3A3D43; color: #B9BDC5; }
+  #adminDashboard .adkc .adkc-list .adkc-tab.on, #adminDashboard .adkc .adkc-list .adkc-mode button.on { background: #E6E8EC; border-color: #E6E8EC; color: #1F2125; }
+  #adminDashboard .adkc .adkc-list .adkc-item:hover { background: #292C31; }
+  #adminDashboard .adkc .adkc-list .adkc-item.on { background: #34373D; }
+  #adminDashboard .adkc .adkc-list .adkc-prev { color: #A6AAB2; }
+  #adminDashboard .adkc .adkc-list .adkc-seat, #adminDashboard .adkc .adkc-list .adkc-time { color: #7F848D; }
+  #adminDashboard .adkc .adkc-list .adkc-av { background: #3A3D44; }
   /* 대화창 배경: 너무 진하지 않은 어두운 검정 */
   .adkc .adkc-chat { background: #2B2D31; }
   .adkc .adkc-chat .adkc-head { background: #232529; border-bottom-color: #3A3D43; }
+  .adkc .adkc-chat .adkc-hn { flex-direction: row; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .adkc .adkc-chat .adkc-hn b { flex: none; } .adkc .adkc-chat .adkc-hn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .adkc .adkc-chat .adkc-hn b, .adkc .adkc-chat .adkc-back { color: #F2F3F5; }
   .adkc .adkc-chat .adkc-hn span, .adkc .adkc-chat .adkc-t { color: #A6AAB2; }
   .adkc .adkc-chat .adkc-day { background: rgba(255,255,255,0.1); color: #C4C7CD; }
@@ -6842,16 +6858,22 @@
   /* 6일 분석지 확인하기: 위 숫자 칸 없이, 왼쪽은 제목 + 목록 · 오른쪽은 A4 가 화면 높이를 다 쓴다 */
   #view-recordhub .rh2-stats { display: none; }
   @media (min-width: 821px) {
-    #view-recordhub .consult-page { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 22px; width: 100%; max-width: 1180px; height: var(--rh-h, calc(100 * var(--vh, 1vh) - 90px)); box-sizing: border-box; padding-top: 14px; padding-bottom: 12px; align-content: stretch; }
+    #view-recordhub .consult-page { display: grid; grid-template-columns: max-content max-content; justify-content: center; grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 22px; width: 100%; max-width: 1320px; height: var(--rh-h, calc(100 * var(--vh, 1vh) - 90px)); box-sizing: border-box; padding-top: 14px; padding-bottom: 12px; align-content: stretch; }
     #view-recordhub .consult-page > .eyebrow, #view-recordhub .consult-page > h2, #view-recordhub .consult-page > .split { grid-column: 1; justify-self: start; align-self: start; }
     #view-recordhub .rh2-reports { display: contents; }
     #view-recordhub .rh2-list { grid-column: 1; grid-row: 4; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; margin-top: 12px; }
-    #view-recordhub .rh2-detail { grid-column: 2; grid-row: 1 / -1; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px; max-height: none; min-height: 0; overflow: auto; }
+    #view-recordhub .rh2-detail { grid-column: 2; grid-row: 4; margin-top: 12px; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px; max-height: none; min-height: 0; overflow: visible; }
     #view-recordhub .rh2-detail .report-card.rp-a4 { padding: 0; margin: 0; border: 0; background: none; overflow: visible; }
-    #view-recordhub .rh2-detail .rp-a4 .report-card-head { position: absolute; top: 12px; right: 12px; z-index: 3; padding: 0; margin: 0; border: 0; background: none; }
+    #view-recordhub .rh2-detail .rp-a4 .report-card-head { display: flex; justify-content: center; white-space: nowrap; padding: 2px 0 10px; margin: 0 14px 12px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; }
     #view-recordhub .rh2-detail .rp-a4 .rpt-title { display: none; }
     #view-recordhub .rh2-detail .rp-a4 .report-print-btn { background: #fff; box-shadow: 0 2px 10px rgba(13,33,85,.12); }
-    #view-recordhub .rh2-detail .rpv-bar { padding: 6px 0 0; }
+    /* 학생 등록의 안내문 보기와 같은 모양: 쪽 번호는 왼쪽 위, 화살표는 상자 양 끝 */
+    #view-recordhub .rh2-detail .rpv { position: relative; }
+    #view-recordhub .rh2-detail .rpv-bar { position: absolute; top: 0; left: 6px; padding: 3px 12px; border-radius: 999px; background: rgba(13,33,85,0.85); color: #fff; font-size: 0.7rem; font-weight: 800; }
+    #view-recordhub .rh2-detail .rpv-row { position: relative; }
+    #view-recordhub .rh2-detail .rpv-arr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; box-shadow: 0 2px 8px rgba(13,33,85,0.18); }
+    #view-recordhub .rh2-detail .rpv-arr[data-d="-1"] { left: 4px; }
+    #view-recordhub .rh2-detail .rpv-arr[data-d="1"] { right: 4px; }
   }
   .rh2-empty { color: var(--ink-soft); font-size: 0.8rem; padding: 40px 16px; text-align: center; }
   @media (max-width: 700px) {
@@ -10119,7 +10141,7 @@
   .rpv-more > summary { cursor: pointer; padding: 8px 12px; font-size: 0.8rem; font-weight: 700; color: #0D2155; }
   .rpv-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
   .rpv-stage { overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(13,33,85,.08); touch-action: pan-y; }
-  .rpv-stage.zoomed { overflow: auto; touch-action: auto; }
+  .rpv-stage.zoomed { overflow: auto; touch-action: pan-x pan-y; cursor: grab; scrollbar-width: none; }
   .rpv-sizer { position: relative; overflow: hidden; }
   .rpv-pages { position: absolute; left: 0; top: 0; width: 794px; height: 1123px; transform-origin: 0 0; }
   .rpv-pages > .rp-pg { display: none; }
@@ -20293,18 +20315,23 @@
       '<div class="rpv-row"><button type="button" class="rpv-arr" data-d="-1" aria-label="이전 쪽" onclick="rptvGo(this, -1)">‹</button>' +
       '<div class="rpv-stage"><div class="rpv-sizer"><div class="rpv-pages">' + pages.join("") + '</div></div></div>' +
       '<button type="button" class="rpv-arr" data-d="1" aria-label="다음 쪽" onclick="rptvGo(this, 1)">›</button></div>' +
-      '<div class="rpv-bar"><span class="rpv-num"></span><span class="rpv-zoom"><button type="button" aria-label="축소" onclick="rptvZoom(this, -0.5)">−</button><b></b><button type="button" aria-label="확대" onclick="rptvZoom(this, 0.5)">+</button></span></div></div>';
+      '<div class="rpv-bar"><span class="rpv-num"></span></div></div>';
   }
   function rptvFit(v) {
     const row = v.querySelector(".rpv-row"), st = v.querySelector(".rpv-stage"), sizer = v.querySelector(".rpv-sizer"), pages = v.querySelector(".rpv-pages");
-    const availW = row.clientWidth - 2 * 44;
+    let availW = row.clientWidth - 2 * 44;
     if (availW <= 0) return;
     let availH = Math.max(420, window.innerHeight - 200);
     const box = v.closest("#rh2Detail");
     if (box && window.innerWidth > 820) { // 분석지 확인 화면: 남는 높이를 다 써서 A4 가 스크롤 없이 보이게
       const page = box.closest(".consult-page");
       page.style.setProperty("--rh-h", Math.max(480, window.innerHeight - Math.max(0, page.getBoundingClientRect().top + window.scrollY) - 4) + "px");
-      availH = box.clientHeight - 22 - v.querySelector(".rpv-bar").offsetHeight;
+      const head = box.querySelector(".report-card-head");
+      availH = box.clientHeight - 26 - (head ? head.offsetHeight + 12 : 0);
+      // 상자 폭은 A4 에 맞춘다(양옆에 화살표 자리만 남김)
+      const list = page.querySelector(".rh2-list");
+      var maxBox = page.clientWidth - (list ? list.offsetWidth : 200) - 22;
+      availW = maxBox - 130;
     }
     const base = Math.min(availW / 794, availH / 1123, 1);
     const i = Number(v.dataset.i), z = Number(v.dataset.z), s = base * z;
@@ -20313,8 +20340,8 @@
     pages.style.transform = "scale(" + s + ")";
     Array.from(pages.children).forEach((p, n) => p.classList.toggle("on", n === i));
     st.classList.toggle("zoomed", z > 1);
+    if (box) box.style.width = window.innerWidth > 820 ? Math.min(maxBox, Math.floor(794 * base) + 320) + "px" : "";
     v.querySelector(".rpv-num").textContent = (i + 1) + " / " + pages.children.length;
-    v.querySelector(".rpv-zoom b").textContent = Math.round(z * 100) + "%";
     v.querySelector('.rpv-arr[data-d="-1"]').disabled = i <= 0;
     v.querySelector('.rpv-arr[data-d="1"]').disabled = i >= pages.children.length - 1;
   }
@@ -20324,10 +20351,16 @@
     const st = v.querySelector(".rpv-stage"); st.scrollTop = 0; st.scrollLeft = 0;
     rptvFit(v);
   }
-  function rptvZoom(el, d) {
-    const v = el.closest(".rpv");
-    v.dataset.z = Math.min(3, Math.max(1, Number(v.dataset.z) + d));
+  // 확대·축소: 두 손가락 벌리기 · 터치패드 벌리기 · 마우스 휠. (cx, cy) 지점이 제자리에 남는다.
+  function rptvZoomTo(v, z, cx, cy) {
+    const st = v.querySelector(".rpv-stage"), old = Number(v.dataset.z);
+    z = Math.min(3, Math.max(1, z));
+    if (z === old) return;
+    const r = st.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, k = z / old;
+    const left = (st.scrollLeft + x) * k - x, top = (st.scrollTop + y) * k - y;
+    v.dataset.z = z;
     rptvFit(v);
+    st.scrollLeft = left; st.scrollTop = top;
   }
   function rptvInit(root) {
     (root || document).querySelectorAll(".rpv").forEach(v => {
@@ -20340,6 +20373,30 @@
         const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) rptvGo(st, dx < 0 ? 1 : -1);
       }, { passive: true });
+      st.addEventListener("wheel", e => {
+        if (!e.ctrlKey && !v.closest("#rh2Detail")) return; // 다른 화면에서는 휠이 원래대로 화면을 내린다
+        e.preventDefault();
+        rptvZoomTo(v, Number(v.dataset.z) * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.01 : 0.003)), e.clientX, e.clientY);
+      }, { passive: false });
+      let pinch = 0;
+      const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      st.addEventListener("touchmove", e => {
+        if (e.touches.length !== 2) return;
+        e.preventDefault(); x0 = null;
+        const d = gap(e.touches);
+        if (pinch) rptvZoomTo(v, Number(v.dataset.z) * d / pinch, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+        pinch = d;
+      }, { passive: false });
+      st.addEventListener("touchend", () => { pinch = 0; }, { passive: true });
+      st.addEventListener("dblclick", e => rptvZoomTo(v, Number(v.dataset.z) > 1 ? 1 : 2, e.clientX, e.clientY));
+      st.addEventListener("mousedown", e => { // 확대한 상태에서는 끌어서 움직인다
+        if (e.button !== 0 || Number(v.dataset.z) <= 1) return;
+        e.preventDefault();
+        const sx = e.clientX + st.scrollLeft, sy = e.clientY + st.scrollTop;
+        const move = m => { st.scrollLeft = sx - m.clientX; st.scrollTop = sy - m.clientY; };
+        const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
+        window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+      });
       if (window.ResizeObserver) new ResizeObserver(() => rptvFit(v)).observe(v);
       rptvFit(v);
     });
@@ -26852,6 +26909,11 @@
   const adkActive = x => { const g = adkLast(x); return g ? g.created_at : x.created_at; };
   const adkStuGender = id => { const s = adminAllStudents.find(x => x.id === id); return (s && s.gender) || ""; };
   const adkSeatOf = x => (adkSeats[x.student_id] || x.seat || "");
+  // 대화창 제목 옆 한 줄: 관 · 좌석 · 학교 · 학년 · 성별 (등록된 것만)
+  const adkStuInfo = x => {
+    const s = adminAllStudents.find(y => y.id === x.student_id) || {}, seat = String(adkSeatOf(x) || "");
+    return [s.branch, seat && seat.replace(/번$/, "") + "번", s.school, s.grade, s.gender === "male" ? "남학생" : s.gender === "female" ? "여학생" : ""].filter(Boolean).join(" · ");
+  };
   // 깔끔한 회색 사람 아이콘(남 · 여). 성별을 모르면 남녀 구분 없는 기본 모양
   const adkStuPhoto = id => { const s = adminAllStudents.find(x => x.id === id); return (s && s.photoData) || ""; };
   const adkAvatar = (g, photo) => photo ? '<img src="' + photo + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' : g === "female"
@@ -26910,8 +26972,12 @@
         '<div class="adkc-foot"><div class="adkc-bar"><input type="text" id="adkChIn" maxlength="300" placeholder="메시지 입력" autocomplete="off" onkeydown="adkAskKey(event)" oninput="adkInputChange()"><button type="button" class="adkc-send" id="adkChSend" onclick="adkAsk()" aria-label="보내기" hidden>↑</button></div></div>';
     }
     const nm = adkStudentName(x.student_id), br = adkStuBranch(x.student_id);
-    document.getElementById("adkChHead").innerHTML = '<button type="button" class="adkc-back" onclick="adkSelect(null)" aria-label="목록으로">‹</button><div class="adkc-hn"><b>' + escapeHtml(nm) + '</b><span>' + (br ? escapeHtml(br) + " · " : "") + (adkSeatOf(x) ? "좌석 " + escapeHtml(adkSeatOf(x)) + " · " : "") + escapeHtml(x.student_id) + '</span></div>';
-    const row = (who, text, t) => '<div class="adkc-row ' + who + '"><span class="adkc-t">' + adkClock(t) + '</span><div class="adkc-b">' + text + '</div></div>';
+    document.getElementById("adkChHead").innerHTML = '<button type="button" class="adkc-back" onclick="adkSelect(null)" aria-label="목록으로">‹</button><div class="adkc-hn"><b>' + escapeHtml(nm) + '</b><span>' + escapeHtml(adkStuInfo(x)) + '</span></div>';
+    const av = '<div class="adkc-av">' + adkAvatar(adkStuGender(x.student_id), adkStuPhoto(x.student_id)) + '</div>';
+    const row = (who, text, t) => { // 학생 말에는 목록과 같은 얼굴(사진 없으면 기본 그림)을 붙인다
+      const time = '<span class="adkc-t">' + adkClock(t) + '</span>', bubble = '<div class="adkc-b">' + text + '</div>';
+      return '<div class="adkc-row ' + who + '">' + (who === "stu" ? av : "") + bubble + time + '</div>'; // 내 말은 row-reverse 라 시각이 왼쪽에 온다
+    };
     const msgsEl = document.getElementById("adkChMsgs");
     const atBottom = first || msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
     msgsEl.innerHTML = '<div class="adkc-day">' + adkTime(x.created_at).split(" ")[0] + '</div>' +
