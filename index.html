@@ -12860,6 +12860,9 @@
           <button class="admin-nav-item home-item" type="button" data-nav="home" id="admNavHome" onclick="showAdminPanel('home', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span> 홈
               </button>
+          <button class="admin-nav-item home-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
+              </button>
 
           <div class="admin-nav-group">
             <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="homeLife" onclick="showAdminPanel('homeLife', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>생활 관리 Home</span><em>→</em></button>
@@ -12906,9 +12909,6 @@
             </div>
           </div>
 
-          <button class="admin-nav-item home-item chat-low" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
-              </button>
         </nav>
         <div class="admin-sidebar-bottom">
           <button type="button" class="admin-side-logout" onclick="adminLogout()">로그아웃</button>
