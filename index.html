@@ -7573,6 +7573,18 @@
     border-bottom: 1px solid transparent;
   }
   .admin-notice-input:hover, .admin-notice-input:focus { border-bottom: 1px solid var(--line); outline: none; }
+  .nt-ed { flex: 1; min-width: 0; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+  .nt-ed:empty::before { content: attr(data-ph); color: var(--ink-soft); opacity: .6; pointer-events: none; }
+  .nt-ed.done { text-decoration: line-through; opacity: .55; }
+  .nt-ck { flex: none; width: 16px; height: 16px; padding: 0; border: 1.5px solid #8A8F99; border-radius: 4px; background: #fff; cursor: pointer; }
+  .nt-ck.on { background: #0D2155; border-color: #0D2155; box-shadow: inset 0 0 0 2.5px #fff; }
+  .nt-num { flex: none; min-width: 16px; font-size: .84rem; font-weight: 800; color: #0D2155; }
+  .nt-pop { position: fixed; z-index: 100000; display: none; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(13,33,85,.14); padding: 4px; }
+  .nt-pop.on { display: flex; }
+  #ntMenu.on { flex-direction: column; min-width: 150px; }
+  .nt-pop button { font-family: inherit; font-size: .82rem; font-weight: 700; color: #17181A; background: none; border: 0; border-radius: 7px; padding: 7px 10px; cursor: pointer; text-align: left; }
+  .nt-pop button:hover, .nt-pop button.on { background: #F1EEE6; }
+  .nt-pop i { display: block; width: 14px; height: 14px; border-radius: 50%; }
   .admin-notice-input::placeholder { color: var(--ink-soft); opacity: 0.6; }
   .admin-notice-del {
     flex: none; background: none; border: none; cursor: pointer;
@@ -7651,6 +7663,10 @@
   #adminDashboard .admin-nav-item.admin-nav-group-title svg { width: 14px; height: 14px; left: 11px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.6vh, 6px) 10px; font-size: 0.76rem; }
   #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"] { padding-top: clamp(7px, 1.2vh, 11px); padding-bottom: clamp(7px, 1.2vh, 11px); }
+  /* 학생과의 채팅: 좁고 길게(아이콘 · 이름 · 새 요청 수를 세로로). 위(홈)와 아래(생활 관리 Home) 여백을 같게 */
+  #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: -moz-fit-content; width: fit-content; min-width: 112px; flex: 1 0 auto !important; max-height: 116px; margin-top: 8px !important; margin-bottom: 0 !important; padding-left: 14px; padding-right: 14px; }
+  #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { margin-left: 0; }
+  #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: var(--nav-gap, 15px) !important; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
   #adminDashboard .admin-nav-item.home-item { padding: clamp(6px, 1.2vh, 11px) 12px; }
@@ -13503,10 +13519,10 @@
               </div>
             </div>
             <div class="hm-btns">
+              <button type="button" class="hm-btn" onclick="showAdminPanel('deskReq')"><b>학생과의 채팅</b><span>학생 요청 · 대화</span></button>
               <button type="button" class="hm-btn" onclick="showAdminPanel('homeLife')"><b>생활 관리 Home</b><span>오늘 하루 학생 관리</span></button>
               <button type="button" class="hm-btn" onclick="showAdminPanel('homeStudy')"><b>학습 관리 Home</b><span>플래너 · 어휘력 · 공부일기 · 분석지</span></button>
               <button type="button" class="hm-btn" onclick="showAdminPanel('homeClass')"><b>수업 관리 Home</b><span>상담 문의 · 수업 신청</span></button>
-              <button type="button" class="hm-btn" onclick="showAdminPanel('deskReq')"><b>학생과의 채팅</b><span>학생 요청 · 대화</span></button>
             </div>
           </div>
           <div id="adminHomeOld" hidden>
@@ -25160,18 +25176,61 @@
       }, err => console.error(err));
     });
   }
-  function renderNoticeList(key) {
+  // 전달 사항 한 줄의 저장 모양: 옛 글은 그냥 문자열, 서식이 있는 글은 "r:종류:내용" (d 점 · c 체크 · x 체크됨 · n 번호)
+  const NT_COLORS = { "#17181A": "검정", "#B03A2E": "빨강", "#1F4FBF": "파랑", "#2F6B45": "초록" };
+  function ntHex(c) {
+    const m = String(c || "").match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    const h = m ? "#" + [1, 2, 3].map(i => Number(m[i]).toString(16).padStart(2, "0")).join("") : String(c || "");
+    return h.toUpperCase();
+  }
+  // 굵게 · 정해 둔 글자색만 남기고 나머지 태그는 모두 벗긴다
+  function ntClean(html) {
+    const doc = new DOMParser().parseFromString("<div>" + String(html || "") + "</div>", "text/html");
+    const walk = node => Array.from(node.childNodes).map(ch => {
+      if (ch.nodeType === 3) return escapeHtml(ch.textContent);
+      if (ch.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(ch.tagName)) return "";
+      let inner = walk(ch);
+      if (!inner) return "";
+      const color = ntHex(ch.style.color || ch.getAttribute("color"));
+      if (NT_COLORS[color]) inner = '<span style="color:' + color + '">' + inner + '</span>';
+      if (ch.tagName === "B" || ch.tagName === "STRONG" || /^(bold|[6-9]00)$/.test(ch.style.fontWeight)) inner = "<b>" + inner + "</b>";
+      return inner;
+    }).join("");
+    return walk(doc.body.firstChild);
+  }
+  function ntParse(s) {
+    const m = String(s || "").match(/^r:([dcxn]):([\s\S]*)$/);
+    return m ? { t: m[1], h: ntClean(m[2]) } : { t: "d", h: escapeHtml(String(s || "")) };
+  }
+  const ntPack = (t, h) => (t === "d" && !h) ? "" : "r:" + t + ":" + h;
+  function renderNoticeList(key, focusAt) {
     const container = document.getElementById({ counselor: "noticeListCounselor", admin: "noticeListAdmin", highend: "noticeListHighend", nsu: "noticeListNsu" }[key]);
     if (!container) return;
-    const items = adminNotices[key];
-    container.innerHTML = items.map((text, i) =>
-      "<div class=\"admin-notice-item\">"
-      + "<span class=\"admin-notice-dot\"></span>"
-      + "<input type=\"text\" class=\"admin-notice-input\" value=\"" + escapeHtml(text) + "\" placeholder=\"내용을 입력하세요\" "
-      + "onchange=\"saveNoticeItem('" + key + "', " + i + ", this.value)\">"
-      + "<button type=\"button\" class=\"admin-notice-del\" onclick=\"deleteNoticeItem('" + key + "', " + i + ")\">×</button>"
-      + "</div>"
-    ).join("");
+    if (focusAt === undefined && container.contains(document.activeElement)) return; // 쓰는 중에는 다시 그리지 않는다(커서 유지)
+    let num = 0;
+    container.innerHTML = adminNotices[key].map((raw, i) => {
+      const it = ntParse(raw);
+      num = it.t === "n" ? num + 1 : 0;
+      const mark = it.t === "c" || it.t === "x" ? '<button type="button" class="nt-ck' + (it.t === "x" ? " on" : "") + '" aria-label="체크" onclick="ntCheck(\'' + key + '\', ' + i + ')"></button>'
+        : it.t === "n" ? '<span class="nt-num">' + num + '.</span>' : '<span class="admin-notice-dot"></span>';
+      return '<div class="admin-notice-item" data-key="' + key + '" data-i="' + i + '" data-t="' + it.t + '">' + mark +
+        '<div class="admin-notice-input nt-ed' + (it.t === "x" ? " done" : "") + '" contenteditable="true" spellcheck="false" data-ph="내용을 입력하세요 ( / 로 모양 바꾸기)">' + it.h + '</div>' +
+        '<button type="button" class="admin-notice-del" onclick="deleteNoticeItem(\'' + key + '\', ' + i + ')">×</button></div>';
+    }).join("");
+    if (focusAt !== undefined) {
+      const ed = container.querySelectorAll(".nt-ed")[focusAt];
+      if (ed) { ed.focus(); const s = getSelection(), r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); s.removeAllRanges(); s.addRange(r); }
+    }
+  }
+  function ntSave(key, items) {
+    adminNotices[key] = items;
+    db.collection("adminNotices").doc(key).set({ items: items }, { merge: true }).catch(err => { console.error(err); showToast("저장하지 못했어요."); });
+  }
+  function ntValue(row) { return ntPack(row.dataset.t, ntClean(row.querySelector(".nt-ed").innerHTML)); }
+  function ntCommit(row) {
+    const key = row.dataset.key, i = Number(row.dataset.i), v = ntValue(row), items = adminNotices[key].slice();
+    if (i >= items.length || items[i] === v) return;
+    items[i] = v; ntSave(key, items);
   }
   function saveNoticeContact(key, field, value) {
     const o = {}; o[field] = value;
@@ -25179,18 +25238,104 @@
   }
   function addNoticeItem(key) {
     const items = adminNotices[key].concat([""]);
-    db.collection("adminNotices").doc(key).set({ items: items }, { merge: true }).catch(err => console.error(err));
-  }
-  function saveNoticeItem(key, index, value) {
-    const items = adminNotices[key].slice();
-    items[index] = value;
-    db.collection("adminNotices").doc(key).set({ items: items }, { merge: true }).catch(err => console.error(err));
+    ntSave(key, items); renderNoticeList(key, items.length - 1);
   }
   function deleteNoticeItem(key, index) {
     const items = adminNotices[key].slice();
     items.splice(index, 1);
-    db.collection("adminNotices").doc(key).set({ items: items }, { merge: true }).catch(err => console.error(err));
+    ntSave(key, items); renderNoticeList(key, -1);
   }
+  function ntCheck(key, index) {
+    const items = adminNotices[key].slice(), it = ntParse(items[index]);
+    items[index] = ntPack(it.t === "x" ? "c" : "x", it.h);
+    ntSave(key, items); renderNoticeList(key, -1);
+  }
+  // ── "/" 메뉴: 점 · 체크 · 번호 ──
+  let ntMenuRow = null, ntMenuSel = 0;
+  const NT_TYPES = [["d", "• 점 목록"], ["c", "☐ 체크 목록"], ["n", "1. 번호 목록"]];
+  function ntPop(id) {
+    let el = document.getElementById(id);
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "nt-pop"; el.addEventListener("mousedown", e => e.preventDefault()); document.body.appendChild(el); }
+    return el;
+  }
+  function ntPlace(el, rect, above) {
+    el.classList.add("on");
+    el.style.left = Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, rect.left)) + "px";
+    el.style.top = (above ? Math.max(8, rect.top - el.offsetHeight - 6) : Math.min(window.innerHeight - el.offsetHeight - 8, rect.bottom + 4)) + "px";
+  }
+  function ntMenuClose() { ntMenuRow = null; const m = document.getElementById("ntMenu"); if (m) m.classList.remove("on"); }
+  function ntMenuDraw() {
+    const m = ntPop("ntMenu");
+    m.innerHTML = NT_TYPES.map((t, i) => '<button type="button" class="' + (i === ntMenuSel ? "on" : "") + '" onclick="ntPick(\'' + t[0] + '\')">' + t[1] + '</button>').join("");
+    ntPlace(m, ntMenuRow.querySelector(".nt-ed").getBoundingClientRect(), false);
+  }
+  function ntPick(type) {
+    const row = ntMenuRow; if (!row) return;
+    const ed = row.querySelector(".nt-ed"), key = row.dataset.key, i = Number(row.dataset.i);
+    const walker = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT);
+    let n, last = null; while ((n = walker.nextNode())) if (n.textContent.indexOf("/") >= 0) last = n;
+    if (last) { const p = last.textContent.lastIndexOf("/"); last.textContent = last.textContent.slice(0, p) + last.textContent.slice(p + 1); }
+    row.dataset.t = type;
+    const items = adminNotices[key].slice(); items[i] = ntPack(type, ntClean(ed.innerHTML));
+    ntMenuClose(); ntSave(key, items); renderNoticeList(key, i);
+  }
+  // ── 글자를 드래그하면: 굵게 · 색 ──
+  function ntBar() {
+    const sel = getSelection(), bar = document.getElementById("ntBar");
+    const node = sel && sel.rangeCount && !sel.isCollapsed ? sel.anchorNode : null;
+    const ed = node && (node.nodeType === 1 ? node : node.parentElement).closest(".nt-ed");
+    if (!ed) { if (bar) bar.classList.remove("on"); return; }
+    const b = ntPop("ntBar");
+    b.innerHTML = '<button type="button" onclick="ntFormat(\'bold\')"><b>B</b></button>' +
+      Object.keys(NT_COLORS).map(c => '<button type="button" aria-label="' + NT_COLORS[c] + '" title="' + NT_COLORS[c] + '" onclick="ntFormat(\'foreColor\', \'' + c + '\')"><i style="background:' + c + '"></i></button>').join("");
+    ntPlace(b, sel.getRangeAt(0).getBoundingClientRect(), true);
+  }
+  function ntFormat(cmd, value) {
+    const a = getSelection().anchorNode; if (!a) return;
+    const ed = (a.nodeType === 1 ? a : a.parentElement).closest(".nt-ed"); if (!ed) return;
+    document.execCommand("styleWithCSS", false, false);
+    document.execCommand(cmd, false, value || null);
+    ntCommit(ed.closest(".admin-notice-item"));
+  }
+  document.addEventListener("selectionchange", ntBar);
+  document.addEventListener("input", e => {
+    const ed = e.target.closest && e.target.closest(".nt-ed"); if (!ed) return;
+    if (!ed.textContent) ed.innerHTML = "";
+    const s = getSelection(), before = s.anchorNode && s.anchorNode.nodeType === 3 ? s.anchorNode.textContent.slice(0, s.anchorOffset) : "";
+    if (before.endsWith("/")) { ntMenuRow = ed.closest(".admin-notice-item"); ntMenuSel = 0; ntMenuDraw(); }
+    else ntMenuClose();
+  });
+  document.addEventListener("keydown", e => {
+    const ed = e.target.closest && e.target.closest(".nt-ed"); if (!ed || e.isComposing) return;
+    if (ntMenuRow) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); ntMenuSel = (ntMenuSel + (e.key === "ArrowDown" ? 1 : NT_TYPES.length - 1)) % NT_TYPES.length; ntMenuDraw(); return; }
+      if (e.key === "Enter") { e.preventDefault(); ntPick(NT_TYPES[ntMenuSel][0]); return; }
+      if (e.key === "Escape") { ntMenuClose(); return; }
+    }
+    const row = ed.closest(".admin-notice-item"), key = row.dataset.key, i = Number(row.dataset.i);
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const items = adminNotices[key].slice();
+      items[i] = ntValue(row);
+      const t = row.dataset.t === "x" ? "c" : row.dataset.t;
+      items.splice(i + 1, 0, t === "d" ? "" : "r:" + t + ":");
+      ntSave(key, items); renderNoticeList(key, i + 1);
+    } else if (e.key === "Backspace" && !ed.textContent && adminNotices[key].length > 1) {
+      e.preventDefault();
+      const items = adminNotices[key].slice(); items.splice(i, 1);
+      ntSave(key, items); renderNoticeList(key, Math.max(0, i - 1));
+    }
+  });
+  document.addEventListener("focusout", e => {
+    const ed = e.target.closest && e.target.closest(".nt-ed"); if (!ed) return;
+    ntMenuClose();
+    const row = ed.closest(".admin-notice-item"); if (row) ntCommit(row);
+  });
+  document.addEventListener("paste", e => {
+    const ed = e.target.closest && e.target.closest(".nt-ed"); if (!ed) return;
+    e.preventDefault();
+    document.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s*\n\s*/g, " "));
+  });
 
   let unsubscribeAvailability = null;
   let adminAllAvailability = [];
