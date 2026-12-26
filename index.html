@@ -7091,13 +7091,13 @@
   }
   .admin-nav-group-items { border-left: 2px solid rgba(255,255,255,0.3); }
   .admin-nav-group-items .admin-nav-item { font-size: 0.82rem; padding: 9px 10px; }
-  .sh-wrap { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 18px; height: calc(100vh - 136px); min-height: 420px; margin-top: 14px; }
+  .sh-wrap { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 18px; height: calc(100vh - 136px); min-height: 420px; margin-top: 30px; }
   .sh-left { display: flex; flex-direction: column; gap: 30px; min-height: 0; }
   .sh-listbox { flex: 1.7; min-height: 0; }
   .sh-listbox .stu-tools { padding: 8px 12px; gap: 6px; }
   .sh-listbox .stu-tools input { min-width: 0; }
   .sh-listbox .stu-dd-btn { padding: 8px 8px; gap: 4px; }
-  #shDdBranch .stu-dd-btn { width: 82px; } #shDdSort .stu-dd-btn { width: 80px; } #shDdWeek .stu-dd-btn, #shDdTotal .stu-dd-btn { width: 86px; }
+  #shBrSeg { margin: 0 0 -20px; } #shDdSort .stu-dd-btn { width: 80px; } #shDdWeek .stu-dd-btn, #shDdTotal .stu-dd-btn { width: 86px; }
   #shDdWeek .stu-dd-btn.on, #shDdTotal .stu-dd-btn.on { background: #0D2155; color: #fff; border-color: #0D2155; } #shDdWeek .stu-dd-btn.on i, #shDdTotal .stu-dd-btn.on i { color: #fff; }
   #adminPanelStudyHome .sh-head, #shList .stu-row { grid-template-columns: 0.95fr 1.1fr 0.7fr 1.25fr 0.5fr 0.65fr 0.65fr; padding-left: 10px; padding-right: 10px; text-align: center; }
   #shList .stu-row span, .sh-head span { text-align: center; }
@@ -12889,8 +12889,9 @@
           <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>학습 관리 Home</h2></div></div>
           <div class="sh-wrap">
             <section class="sh-left">
+              <div class="stu-seg" id="shBrSeg"><button type="button" data-br="하이엔드관" onclick="shBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="shBrTab('N수관')">N수관</button></div>
               <div class="stu-lbox sh-listbox">
-                <div class="stu-tools"><input type="search" id="shSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="shQ=this.value;shRender()"><div class="stu-dd" id="shDdBranch"><button type="button" class="stu-dd-btn" onclick="shDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdSort"><button type="button" class="stu-dd-btn" onclick="shDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdWeek"><button type="button" class="stu-dd-btn" onclick="shDdToggle('week')"><span>이번 주 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdTotal"><button type="button" class="stu-dd-btn" onclick="shDdToggle('total')"><span>누적 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+                <div class="stu-tools"><input type="search" id="shSearch" placeholder="이름·학교·학년" autocomplete="off" oninput="shQ=this.value;shRender()"><div class="stu-dd" id="shDdSort"><button type="button" class="stu-dd-btn" onclick="shDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdWeek"><button type="button" class="stu-dd-btn" onclick="shDdToggle('week')"><span>이번 주 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="shDdTotal"><button type="button" class="stu-dd-btn" onclick="shDdToggle('total')"><span>누적 점수</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
                 <div class="stu-list-head sh-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>학교</span><span>학년</span><span>이번 주</span><span>누적</span></div>
                 <div class="stu-list" id="shList"></div>
               </div>
@@ -23072,7 +23073,7 @@
   window.pvSid = "";
   // ── 학습 관리 Home: 학생 명단(이번 주·누적 점수) · 선택 학생 그래프 · 오늘 미제출 4칸 ──
   let shRz = [], shRzAt = 0;
-  let shQ = "", shBranch = "", shSortKey = "name", shWeekF = "", shTotalF = "", shSid = "", shScores = null, shLoadedAt = 0;
+  let shQ = "", shBranch = "하이엔드관", shSortKey = "name", shWeekF = "", shTotalF = "", shSid = "", shScores = null, shLoadedAt = 0;
   const shSeat = x => String(adkSeats[x.id] || "").replace(/^[A-Za-z]+-?/, "");
   function shScoreLists(sid) {
     const m = (shScores || {})[sid] || {}, today = getLocalDateKey(), st = (adminAllStudents || []).find(x => x.id === sid), sk = st ? admStartKey(st) : "";
@@ -23116,6 +23117,7 @@
   }
   function shPick(which, v) { if (which === "branch") shBranch = v; else if (which === "sort") shSortKey = v; else if (which === "week") shWeekF = v; else shTotalF = v; shDdClose(); shRender(); }
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#shDdBranch, #shDdSort, #shDdWeek, #shDdTotal")) shDdClose(); });
+  function shBrTab(b) { shBranch = b; shSid = ""; shRender(); }
   function shSelect(id) { shSid = id; shRender(); }
   const shFmt = v => v === null || v === undefined ? "-" : v.toFixed(1);
   // 화면 아래 끝까지 학생 명단·그래프 칸이 내려오게(아래 여백이 위 여백과 비슷하게) 높이를 잰다
@@ -23137,7 +23139,7 @@
     });
     const lab = { name: "정렬 기준", school: "학교", grade: "학년", seat: "좌석번호" };
     const setDd = (id, text, on) => { const b = document.querySelector("#" + id + " .stu-dd-btn"); b.querySelector("span").textContent = text; b.classList.toggle("on", on); };
-    setDd("shDdBranch", shBranch || "학습관", !!shBranch); setDd("shDdSort", lab[shSortKey], shSortKey !== "name");
+    document.querySelectorAll("#shBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === shBranch)); setDd("shDdSort", lab[shSortKey], shSortKey !== "name");
     setDd("shDdWeek", shWeekF ? (shWeekF === "hi" ? "96점 이상" : "95점 이하") : "이번 주 점수", !!shWeekF); setDd("shDdTotal", shTotalF ? (shTotalF === "hi" ? "96점 이상" : "95점 이하") : "누적 점수", !!shTotalF);
     listEl.innerHTML = rows.length ? rows.map(o => { const x = o.x;
       return '<button type="button" class="stu-row' + (x.id === shSid ? " on" : "") + '" onclick="shSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')"><span>' + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(shSeat(x) || "-") + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span><span>" + shFmt(o.sc.weekAvg) + "</span><span>" + shFmt(o.sc.allAvg) + "</span></button>"; }).join("")
