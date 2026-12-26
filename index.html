@@ -2696,6 +2696,7 @@
   .hm-btns { display: flex; flex-direction: column; gap: 12px; }
   .hm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .hm-col { padding: 0 18px; } .hm-col + .hm-col { border-left: 1px solid #E4E1D8; }
+  .hm-label small { font-size: 0.72rem; font-weight: 700; color: #8A8F99; margin-left: 6px; }
   .hm-ct { display: flex; gap: 8px; margin: -2px 0 12px; } .hm-ct input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.78rem; font-weight: 600; color: #0D2155; border: 1px solid #D5D9E1; border-radius: 8px; padding: 6px 9px; background: #F5F2EA; text-align: center; }
   .hm-btn { font-family: inherit; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; background: #F6F3EC; border: 1px solid #E4E1D8; border-radius: 14px; padding: 20px 14px; color: #0D2155; }
   .hm-btn:hover { background: #EFEBE0; }
@@ -13015,8 +13016,8 @@
           <div class="hm-wrap">
             <div class="hm-box">
               <div class="hm-cols">
-                <div class="hm-col"><div class="hm-label">하이엔드관 전달 사항</div><div class="hm-ct"><input type="text" id="noticePhone_highend" placeholder="전화번호" onchange="saveNoticeContact('highend','phone',this.value)"><input type="text" id="noticeEmail_highend" placeholder="이메일" onchange="saveNoticeContact('highend','email',this.value)"></div><div class="admin-notice-list" id="noticeListHighend"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('highend')">+ 항목 추가</button></div>
-                <div class="hm-col"><div class="hm-label">N수관 전달 사항</div><div class="hm-ct"><input type="text" id="noticePhone_nsu" placeholder="전화번호" onchange="saveNoticeContact('nsu','phone',this.value)"><input type="text" id="noticeEmail_nsu" placeholder="이메일" onchange="saveNoticeContact('nsu','email',this.value)"></div><div class="admin-notice-list" id="noticeListNsu"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('nsu')">+ 항목 추가</button></div>
+                <div class="hm-col"><div class="hm-label">하이엔드관 전달 사항 <small>A동 6층</small></div><div class="hm-ct"><input type="text" id="noticePhone_highend" placeholder="전화번호" onchange="saveNoticeContact('highend','phone',this.value)"><input type="text" id="noticeEmail_highend" placeholder="이메일" onchange="saveNoticeContact('highend','email',this.value)"></div><div class="admin-notice-list" id="noticeListHighend"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('highend')">+ 항목 추가</button></div>
+                <div class="hm-col"><div class="hm-label">N수관 전달 사항 <small>B동 10층</small></div><div class="hm-ct"><input type="text" id="noticePhone_nsu" placeholder="전화번호" onchange="saveNoticeContact('nsu','phone',this.value)"><input type="text" id="noticeEmail_nsu" placeholder="이메일" onchange="saveNoticeContact('nsu','email',this.value)"></div><div class="admin-notice-list" id="noticeListNsu"></div><button type="button" class="admin-notice-add" onclick="addNoticeItem('nsu')">+ 항목 추가</button></div>
               </div>
             </div>
             <div class="hm-btns">
@@ -24471,7 +24472,7 @@
       unsubscribeNotices[key] = db.collection("adminNotices").doc(key).onSnapshot(doc => {
         const data = doc.exists ? doc.data() : null;
         adminNotices[key] = (data && Array.isArray(data.items)) ? data.items : ["", ""];
-        if (adminNoticeContact[key]) { adminNoticeContact[key] = { phone: (data && data.phone) || "", email: (data && data.email) || (key === "nsu" ? "roadmapprint1@gmail.com" : key === "highend" ? "roadmapprint2@gmail.com" : "") }; ["phone", "email"].forEach(f => { const el = document.getElementById("notice" + (f === "phone" ? "Phone" : "Email") + "_" + key); if (el && document.activeElement !== el) el.value = adminNoticeContact[key][f]; }); }
+        if (adminNoticeContact[key]) { adminNoticeContact[key] = { phone: (data && data.phone) || (key === "nsu" ? "070-4833-5678" : key === "highend" ? "031-281-5678" : ""), email: (data && data.email) || (key === "nsu" ? "roadmapprint1@gmail.com" : key === "highend" ? "roadmapprint2@gmail.com" : "") }; ["phone", "email"].forEach(f => { const el = document.getElementById("notice" + (f === "phone" ? "Phone" : "Email") + "_" + key); if (el && document.activeElement !== el) el.value = adminNoticeContact[key][f]; }); }
         renderNoticeList(key);
       }, err => console.error(err));
     });
