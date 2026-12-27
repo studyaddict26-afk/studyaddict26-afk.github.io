@@ -7957,6 +7957,12 @@
   .pc-pop .pc-head span { font-size: 0.74rem; color: #7A7F8C; }
   .pc-pop .pc-head button { margin-left: auto; font-family: inherit; font-size: 1.1rem; line-height: 1; background: none; border: 0; cursor: pointer; color: #4B5563; }
   .pc-pop .apc-grade { margin-top: 4px; border-top: 0; padding-top: 0; }
+  .pc-pop .pc-tabs { height: 34px; margin: 0 0 10px; flex: none; } .pc-pop .pc-tabs button { font-size: 0.8rem; }
+  .pc-pop .pp-guide-col.pc-goal { display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; overflow-y: auto; border: 0; padding: 0; width: auto; height: auto; }
+  .pc-goal .pc-goal-in { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.76rem; line-height: 1.5; color: #17181A; background: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 8px; padding: 7px 10px; resize: none; outline: none; }
+  .pc-goal .pgx-gcard .pc-goal-in { height: 34px; } .pc-goal .pgx-field .pc-goal-in { flex: 1; min-height: 0; }
+  .pc-goal .pgx-goals { flex: none; } .pc-goal section.pgx-card { flex: 1 1 0; min-height: 130px; } .pc-goal section.pgx-card:last-of-type { flex: 2 1 0; min-height: 230px; }
+  #adminPanelPlanView #pvStage { margin-top: auto; margin-bottom: auto; }
   /* 팝업 느낌: 고정 스케줄 수정 팝업과 같은 어두운 배경 · 큰 그림자 · 남색 제목줄 */
   .pc-pop { border: 0; border-radius: 16px; padding: 0 18px 14px; box-shadow: 0 0 0 100vmax rgba(12, 14, 18, 0.5), 0 24px 70px rgba(0, 0, 0, 0.4); animation: fxPopIn .18s ease-out; }
   #rzStage .recv-arrow[hidden] { display: none; }
@@ -24382,9 +24388,25 @@
       pcChk = { date: date, checks: r.checks || {} }; pcBtnUpdate();
     }).catch(() => {});
   }
+  // 점수 팝업의 두 번째 탭: 학생 화면의 '목표 설정하기' 상자를 그대로 가져와 읽기 전용으로 채워 보여 준다
+  let pcTab = "score", pcGoal = null;
+  function pcTabSet(t) { if (pcTab === t) return; pcTab = t; if (t === "goal") pcGoal = null; apcRenderMain(); }
+  function pcGoalHtml(sid) {
+    if (!pcGoal || pcGoal.sid !== sid) {
+      const req = pcGoal = { sid: sid, data: null, done: false };
+      adminAuthPost({ action: "plan_guide_admin_get", targetId: sid }).then(r => { if (pcGoal !== req) return; if (!r || !r.ok) { showToast("목표를 불러오지 못했어요."); return; } req.data = r.data || {}; req.done = true; apcRenderMain(); }).catch(() => showToast("목표를 불러오지 못했어요."));
+    }
+    const src = document.querySelector(".pp-guide-col.pgx");
+    if (!pcGoal.done || !src) return '<div class="apc-none">불러오는 중…</div>';
+    const box = src.cloneNode(true);
+    box.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    box.querySelectorAll("textarea, input").forEach(e => { const v = String(pcGoal.data[e.dataset.k] || ""); e.textContent = v; e.setAttribute("value", v); e.setAttribute("readonly", ""); e.setAttribute("placeholder", "아직 적지 않았어요"); e.removeAttribute("oninput"); e.classList.remove("ppg-input"); e.classList.add("pc-goal-in"); });
+    box.classList.add("pc-goal");
+    return box.outerHTML;
+  }
   function pcToggle() {
     if (pcOn) { pcClose(); return; }
-    pcOn = true; apc.date = pvDay || getLocalDateKey(); apc.data = null; apc.mode = "todo"; apc.branch = ""; apc.q = "";
+    pcOn = true; pcTab = "score"; pcGoal = null; apc.date = pvDay || getLocalDateKey(); apc.data = null; apc.mode = "todo"; apc.branch = ""; apc.q = "";
     apc.sel = pvSid || "";
     document.getElementById("pcPop").hidden = false; document.getElementById("pcPop").innerHTML = '<div class="apc-none">불러오는 중…</div>';
     apcLoad();
@@ -24396,7 +24418,8 @@
     const g = main.querySelector(".apc-grade"), st = (adminAllStudents || []).find(x => x.id === apc.sel);
     if (!g || !st) { pop.innerHTML = '<div class="pc-head"><b>플래너 점수</b><button type="button" onclick="pcClose()" aria-label="닫기">✕</button></div><div class="apc-none">' + (st ? "불러오는 중…" : "점수를 매길 학생이 없어요.") + '</div>'; main.innerHTML = ""; return; }
     const seat = (adkSeats || {})[st.id];
-    pop.innerHTML = '<div class="pc-head"><b>' + escapeHtml(st.name || st.id) + '</b><span>' + escapeHtml([seat ? "좌석 " + seat : "", st.branch || "", st.grade || ""].filter(Boolean).join(" · ")) + '</span><button type="button" onclick="pcClose()" aria-label="닫기">✕</button></div>' + g.outerHTML;
+    pop.innerHTML = '<div class="pc-head"><b>' + escapeHtml(st.name || st.id) + '</b><span>' + escapeHtml([seat ? "좌석 " + seat : "", st.branch || "", st.grade || ""].filter(Boolean).join(" · ")) + '</span><button type="button" onclick="pcClose()" aria-label="닫기">✕</button></div>' +
+      '<div class="stu-seg pc-tabs">' + [["score", "점수 입력하기"], ["goal", "목표 확인하기"]].map(t => '<button type="button" class="' + (pcTab === t[0] ? "on" : "") + '" onclick="pcTabSet(\'' + t[0] + '\')">' + t[1] + '</button>').join("") + '</div>' + (pcTab === "goal" ? pcGoalHtml(st.id) : g.outerHTML);
     main.innerHTML = "";
     if (apc.data) { pcChk = { date: apc.date, checks: apc.data.checks }; pcBtnUpdate(); }
     if (apc.sel !== pvSid) { pvSid = apc.sel; window.pvSid = apc.sel; pvRender(); pvLoad(); }
