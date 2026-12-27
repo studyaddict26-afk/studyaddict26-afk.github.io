@@ -591,7 +591,7 @@
     return ok({ ok: true });
   };
   H.desk_list = b => {
-    const since = new Date(Date.now() - 3 * 86400000).toISOString();
+    const since = new Date(Date.now() - 30 * 86400000).toISOString();
     return ok({ ok: true, items: withMsgs(where("holo_desk_req", r => r.student_id === sid(b) && r.created_at >= since).slice().sort(byAsc(r => r.created_at)).map(clone)), seat: seatOf(sid(b)) });
   };
   H.desk_reply = b => {
