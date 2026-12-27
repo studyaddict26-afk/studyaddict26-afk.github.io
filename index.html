@@ -10152,6 +10152,23 @@
   .rp-pg .g3c .lg .wl td.w{font-size:10px}
   .rp-pg .g3c .lg .wl td.m{font-size:9px}
   .rp-pg { margin: 0; }
+  .rp-pg .gl{border:1px solid #C9C6BC;border-radius:12px;padding:16px 20px;margin-bottom:14px;flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+  .rp-pg .gl .gh{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid #0D2155;padding-bottom:7px}
+  .rp-pg .gl .gh b{font-size:15px;font-weight:900;color:#0D2155} .rp-pg .gl .gh span{font-size:10.5px;color:#8A8F99;font-weight:700}
+  .rp-pg .gl .gp,.rp-pg .gl .gr{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start;align-content:start;flex:none;height:auto;min-height:0}
+  .rp-pg .gl em{font-style:normal;font-size:10.5px;font-weight:900;color:#6A6F7A;line-height:20px}
+  .rp-pg .gl p{margin:0;font-size:12px;line-height:20px;color:#333} .rp-pg .gl p.no{color:#A9AEBA}
+  .rp-pg .gl .gr{background:#F7F6F2;border-radius:8px;padding:10px 12px 10px 0;flex:1} .rp-pg .gl .gr em{padding-left:10px;color:#0D2155} .rp-pg .gl .gr p{font-weight:700;color:#17181A}
+  .rp-pg .gl.near{flex:.8}
+  .rp-pg .gf{font-size:11px;color:#6A6F7A;text-align:center;margin:2px 0 34px} .rp-pg .gf b{color:#0D2155;margin-right:6px}
+  .pgx .pgx-ex-btn{font-family:inherit;font-size:0.66rem;font-weight:800;color:#14213F;background:#fff;border:1px solid #C9CCD3;border-radius:999px;padding:3px 11px;cursor:pointer;margin-left:4px}
+  .pgx-ex{position:fixed;inset:0;z-index:4000;background:rgba(12,14,18,0.5);display:flex;align-items:center;justify-content:center;padding:16px}
+  .pgx-ex .card{width:560px;max-width:100%;max-height:100%;overflow-y:auto;background:#fff;border-radius:16px;padding:0 24px 20px;text-align:left}
+  .pgx-ex .hd{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:18px 0 12px;border-bottom:1px solid #17181A}
+  .pgx-ex .hd b{font-size:1rem;font-weight:800;color:#17181A} .pgx-ex .hd button{position:absolute;right:0;background:none;border:0;font-size:1.1rem;color:#6A6F7A;cursor:pointer}
+  .pgx-ex h4{margin:16px 0 6px;font-size:0.86rem;font-weight:800;color:#14213F} .pgx-ex h4 span{font-weight:600;font-size:0.72rem;color:#8E8E93;margin-left:8px}
+  .pgx-ex ul{margin:0;padding-left:18px} .pgx-ex li{font-size:0.8rem;line-height:1.75;color:#333}
+  .pgx-ex .tip{margin-top:16px;border-top:2px solid #14213F;padding-top:2px}
   .rp-pg .wcol { align-items: start; }
   .rp-pg .dc2 .tx { white-space: pre-line; overflow: hidden; min-height: 0; word-break: keep-all; overflow-wrap: anywhere; }
   .rp-pg .dc2 .tx.sm { font-size: 10.5px; line-height: 1.65; }
@@ -11892,7 +11909,7 @@
             </div>
           </section>
           <section class="pgx-card">
-            <div class="pgx-card-head">공부 계획</div>
+            <div class="pgx-card-head">공부 계획 <button type="button" class="pgx-ex-btn" onclick="pgxExOpen()">예시 확인하기 →</button></div>
             <div class="pgx-cols2">
               <div class="pgx-stack">
               <label class="pgx-field "><span class="pgx-flabel"><b>루틴</b><em>매일 하는 공부</em></span>
@@ -20263,7 +20280,8 @@
     const self = x => selfs[x.date] ? Number(selfs[x.date].score) : (typeof x.selfScore === "number" ? x.selfScore : null);
     const avg = a => a.length ? Math.round(a.reduce((s, v) => s + v, 0) / a.length) : null;
     const tAvg = avg(days.map(teacher).filter(v => v !== null)), sAvg = avg(days.map(self).filter(v => v !== null));
-    const total = 6;
+    const goalSec = sec["목표에 비추어 보면"] || "", add = goalSec ? 1 : 0;
+    const total = 6 + add;
     const foot = n => '<div class="ft"><span>로드맵 입시관리형 독서실 · ' + E(name) + ' 학생</span><span>' + n + ' / ' + total + '</span></div>';
     const bar = (kick, title, right) => '<div class="sh t3"><span></span><div><small>' + kick + '</small><h1>' + title + '</h1></div><div class="r">' + (right || "") + '</div></div>';
     const lg = (title, body, cls) => '<div class="lg ' + (cls || "") + '"><h3>' + title + '</h3>' + body + '</div>';
@@ -20320,7 +20338,20 @@
       '<div class="row2">' + lg("테스트 약점 분류", weakHtml) + lg("공부일기 키워드", kwHtml) + '</div>' +
       lg("다음 주 액션", actHtml) + '</div>' + foot(2) + '</div>';
 
-    // ── 3쪽: 플래너 ──
+    // ── 3쪽: 목표에 비추어 보면 (루틴 · 메인 · 서브가 먼저, 지금 목표, 최종 목표는 맨 아래 참고로만) ──
+    let pGoal = "";
+    if (goalSec) {
+      const G = S.goals || {}, said = {};
+      goalSec.split("\n").forEach(l => { const m = rptvPlain(l.replace(/^\s*[-•*]\s*/, "")).match(/^(루틴|메인|서브|지금 목표)\s*[:：]\s*(.+)$/); if (m) said[m[1]] = m[2]; });
+      const card = (label, sub, key, cls) => '<div class="gl ' + (cls || "") + '"><div class="gh"><b>' + label + '</b><span>' + sub + '</span></div>' +
+        '<div class="gp"><em>하기로 한 것</em><p class="' + (G[key] ? "" : "no") + '">' + (G[key] ? E(G[key]) : "아직 적지 않았어요") + '</p></div>' +
+        '<div class="gr"><em>이번 6일</em><p>' + E(said[label] || (G[key] ? "이번 기록만으로는 확인하기 어려웠어요." : "적어 두면 다음 분석지에서 함께 살펴볼게요.")) + '</p></div></div>';
+      const last = [G.univ, G.grade].filter(Boolean).join(" · ");
+      pGoal = '<div class="rp-pg">' + bar("MY PLAN", "목표에 비추어 보면") + card("루틴", "매일 하는 공부", "routine") + card("메인", "가장 핵심적인 공부", "main") + card("서브", "일주일에 한두 번 하는 공부", "sub") + card("지금 목표", "가까운 목표", "goal", "near") +
+        (last ? '<div class="gf"><b>최종 목표</b> ' + E(last) + '</div>' : "") + foot(3) + '</div>';
+    }
+
+    // ── 플래너 ──
     const mins = m => { m = Number(m) || 0; if (!m) return ""; const h = Math.floor(m / 60), n = m % 60; return (h ? h + "시간" : "") + (h && n ? " " : "") + (n ? n + "분" : ""); };
     const pcard = x => {
       const items = (ex.plans || []).filter(p => String(p.date).slice(0, 10) === x.date);
@@ -20333,7 +20364,7 @@
       return '<div class="pc"><div class="ph">' + rptvDateLabel(x.date) + (t === null ? "" : '<span>선생님 ' + t + '점</span>') + '</div><div class="tm">공부한 시간 <b>' + (mins(sum) || "-") + '</b></div>' + PLAN_BLOCKS.map(block).join("") +
         '<div class="mm"><b>특이사항 메모</b>' + E(memo.slice(0, 90)) + '</div></div>';
     };
-    const p3 = '<div class="rp-pg">' + bar("ROUTINE 1", "필수 루틴 ① 플래너", tAvg === null ? "" : '선생님 평균 점수<b>' + tAvg + '점</b>') + '<div class="g23">' + days.map(pcard).join("") + '</div>' + foot(3) + '</div>';
+    const p3 = '<div class="rp-pg">' + bar("ROUTINE 1", "필수 루틴 ① 플래너", tAvg === null ? "" : '선생님 평균 점수<b>' + tAvg + '점</b>') + '<div class="g23">' + days.map(pcard).join("") + '</div>' + foot(3 + add) + '</div>';
 
     // ── 4쪽: 영단어 Test ──
     const finals = [], tries = []; let retried = 0;
@@ -20351,7 +20382,7 @@
     const tile = (l, v, u) => '<div><small>' + l + '</small>' + (v === null ? '<b class="na">미응시</b>' : '<b>' + v + '<i>' + u + '</i></b>') + '</div>';
     const p4 = '<div class="rp-pg">' + bar("ROUTINE 2", "필수 루틴 ② 영단어 Test") + '<div class="tl">' + tile("통과한 날", passDays, "/ " + en.length + "일") + tile("평균 점수", avg(finals), "점") +
       tile("평균 응시 횟수", tries.length ? Math.round(tries.reduce((a, b) => a + b, 0) / tries.length * 10) / 10 : null, "회") + tile("재응시한 날", tries.length ? retried : null, "일") + '</div>' +
-      '<table class="vt"><thead><tr><th>날짜</th><th>결과</th><th>통과까지 응시</th><th>응시별 점수</th><th>최종 점수</th></tr></thead><tbody>' + trs + '</tbody></table>' + foot(4) + '</div>';
+      '<table class="vt"><thead><tr><th>날짜</th><th>결과</th><th>통과까지 응시</th><th>응시별 점수</th><th>최종 점수</th></tr></thead><tbody>' + trs + '</tbody></table>' + foot(4 + add) + '</div>';
 
     // ── 5쪽: 틀린 단어 모음 (많이 틀린 순) ──
     const words = (kind, max) => {
@@ -20368,7 +20399,7 @@
     const box = (title, kind, head) => { const l = words(kind, 8); return lg(title, l.length ? tbl(head, l, 0) : '<div class="none">' + emptyMsg(kind) + '</div>'); };
     const p5 = '<div class="rp-pg">' + bar("ROUTINE 2", "틀린 단어 모음") +
       '<div class="lg" style="margin-top:0"><h3>영단어</h3>' + (en20.length ? '<div class="wcol">' + tbl("단어", en20.slice(0, half), 0) + tbl("단어", en20.slice(half), half) + '</div>' : '<div class="none">' + emptyMsg("word") + '</div>') + '</div>' +
-      '<div class="g3c">' + box("영문법", "g", "정답") + box("국어 비문학", "nf", "어휘") + box("국어 문학", "lit", "용어") + '</div>' + foot(5) + '</div>';
+      '<div class="g3c">' + box("영문법", "g", "정답") + box("국어 비문학", "nf", "어휘") + box("국어 문학", "lit", "용어") + '</div>' + foot(5 + add) + '</div>';
 
     // ── 6쪽: 공부일기 ──
     const dcard = x => {
@@ -20377,8 +20408,8 @@
       const size = text.length > 420 ? "xs" : text.length > 220 ? "sm" : "";
       return '<div class="pc dc2"><div class="ph">' + rptvDateLabel(x.date) + (s === null ? "" : '<span>자기평가 ' + s + '점</span>') + '</div><div class="tx ' + size + (text ? "" : " empty") + '">' + (text ? E(text) : "작성한 일기가 없어요.") + '</div><div class="sc"><b>자기평가</b><span>' + (s === null ? "-" : s + "점") + '</span></div></div>';
     };
-    const p6 = '<div class="rp-pg">' + bar("ROUTINE 3", "필수 루틴 ③ 공부일기", sAvg === null ? "" : '자기평가 평균<b>' + sAvg + '점</b>') + '<div class="g23">' + days.map(dcard).join("") + '</div>' + foot(6) + '</div>';
-    return [p1, p2, p3, p4, p5, p6];
+    const p6 = '<div class="rp-pg">' + bar("ROUTINE 3", "필수 루틴 ③ 공부일기", sAvg === null ? "" : '자기평가 평균<b>' + sAvg + '점</b>') + '<div class="g23">' + days.map(dcard).join("") + '</div>' + foot(6 + add) + '</div>';
+    return [p1, p2, pGoal, p3, p4, p5, p6].filter(Boolean);
   }
   // 화면에 보이는 상자: 양옆 화살표로 넘기고, 아래 − + 로 확대한다
   function rptvHtml(r) {
@@ -24388,6 +24419,20 @@
       pcChk = { date: date, checks: r.checks || {} }; pcBtnUpdate();
     }).catch(() => {});
   }
+  // 학생 '목표 설정하기'의 작성 예시 팝업
+  function pgxExClose() { const e = document.getElementById("pgxEx"); if (e) e.remove(); }
+  function pgxExOpen() {
+    pgxExClose();
+    const sec = (title, sub, items) => '<h4>' + title + (sub ? '<span>' + sub + '</span>' : "") + '</h4><ul>' + items.map(i => '<li>' + i + '</li>').join("") + '</ul>';
+    const el = document.createElement("div"); el.id = "pgxEx"; el.className = "pgx-ex";
+    el.onclick = e => { if (e.target === el) pgxExClose(); };
+    el.innerHTML = '<div class="card" role="dialog" aria-label="공부 계획 작성 예시"><div class="hd"><b>공부 계획 작성 예시</b><button type="button" onclick="pgxExClose()" aria-label="닫기">✕</button></div>' +
+      sec("루틴", "매일 하는 공부", ["영어 단어 1 DAY 외우고 어휘력 Test 보기 (30분)", "국어 비문학 2지문 풀고, 어제 푼 지문 다시 읽기 (50분)", "수학 어제 틀린 문제 3개 다시 풀기 (30분)"]) +
+      sec("메인", "가장 핵심적인 공부", ["수학 수열 단원 끝내기: 개념 강의 1강 듣고 문제집 30문제 (매일 2시간 30분)", "국어 문학 현대시 정리하기: 강의 1강 듣고 기출 2지문 분석 (월·수·금 1시간 30분)"]) +
+      sec("서브", "일주일에 한두 번 하는 공부", ["통합과학 한 단원 개념 정리 (화·목 1시간)", "한국사 한 단원 읽고 요약하기 (토 1시간)", "국어 모의고사 1회 풀고 오답 정리 (2주에 한 번, 토요일)"]) +
+      '<div class="tip">' + sec("이렇게 쓰면 좋아요", "", ['"수학 공부"보다 <b>"수열 문제집 30문제"</b>처럼 무엇을 얼마나 할지 적어요.', "메인은 <b>한두 개만</b> 골라요. 지금 성적을 가장 많이 올려야 하는 과목이면 좋아요.", "해 보고 양이 많으면 줄여요. 계획은 언제든 고쳐도 돼요."]) + '</div></div>';
+    document.body.appendChild(el);
+  }
   // 점수 팝업의 두 번째 탭: 학생 화면의 '목표 설정하기' 상자를 그대로 가져와 읽기 전용으로 채워 보여 준다
   let pcTab = "score", pcGoal = null;
   function pcTabSet(t) { if (pcTab === t) return; pcTab = t; if (t === "goal") pcGoal = null; apcRenderMain(); }
@@ -24401,6 +24446,7 @@
     const box = src.cloneNode(true);
     box.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
     box.querySelectorAll("textarea, input").forEach(e => { const v = String(pcGoal.data[e.dataset.k] || ""); e.textContent = v; e.setAttribute("value", v); e.setAttribute("readonly", ""); e.setAttribute("placeholder", "아직 적지 않았어요"); e.removeAttribute("oninput"); e.classList.remove("ppg-input"); e.classList.add("pc-goal-in"); });
+    box.querySelectorAll("button").forEach(e => e.remove());
     box.classList.add("pc-goal");
     return box.outerHTML;
   }
