@@ -7716,7 +7716,7 @@
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { margin-left: 0; }
   /* 숫자가 없으면 그 자리(18px + 간격 4px)를 위아래 여백으로 나눠 버튼 크기는 그대로, 아이콘·글씨는 세로 가운데 */
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { height: 18px; } #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"]:has(#adkReqBadge[hidden]) { padding-top: 20px !important; padding-bottom: 20px !important; }
-  #adminDashboard .admin-nav > .home-item[data-nav="home"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
+  #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
   #adminDashboard .admin-nav-item.home-item { padding: clamp(6px, 1.2vh, 11px) 12px; }
@@ -13473,9 +13473,6 @@
         <nav class="admin-nav">
           <button class="admin-nav-item home-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
-              </button>
-          <button class="admin-nav-item home-item" type="button" data-nav="home" id="admNavHome" onclick="showAdminPanel('home', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span> 홈
               </button>
 
           <div class="admin-nav-group">
@@ -25720,6 +25717,7 @@
   function showAdminPanel(name, btn) {
     // 목차 이름 → 실제 화면(상담 문의 · 수업 신청, 고정 · 돌발 스케줄은 화면 하나를 나눠 쓴다)
     if (name === "records") name = "students"; // 옛 "학생 현황"은 "학생 등록"으로 합쳤다
+    if (name === "home") name = "homeLife"; // 관리자 홈 화면은 없앴다
     const menu = name;
     if (name === "resInq" || name === "resApp") name = "resView";
     if (name === "schedAdh") name = "adhocLog";
@@ -27316,8 +27314,8 @@
       loadNotices();
       adkStart();
       ahmLoad();
-      // 로그인 직후에는 홈(전달 사항 + 이동 버튼 4개)이 열린다
-      try { showAdminPanel("home", document.getElementById("admNavHome")); } catch (e) {}
+      // 로그인 직후에는 생활 관리 Home이 열린다
+      try { showAdminPanel("homeLife"); } catch (e) {}
     } else {
       loginBox.style.display = "block";
       dash.style.display = "none";
