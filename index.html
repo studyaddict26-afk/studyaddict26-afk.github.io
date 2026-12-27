@@ -13893,7 +13893,7 @@
           <div class="stu-wrap">
             <section class="stu-left" style="position:relative;">
               <div class="fx-pop" id="fxPop" hidden></div>
-              <div class="seg-merge"><div class="stu-seg" id="fxBrSeg"><button type="button" data-br="하이엔드관" onclick="fxBrTab('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="fxBrTab('N수관')">N수관</button></div><div class="stu-seg"><button type="button" id="fxSegOk" onclick="fxTab('ok')">확정 스케줄</button><button type="button" id="fxSegPend" onclick="fxTab('pend')">변경 대기 <span class="stu-badge" id="fxPendCount" style="display:none;"></span></button><button type="button" id="fxSegLog" onclick="fxTab('log')">누적 기록</button></div></div>
+              <div class="seg-merge"><div class="stu-seg" id="fxBrSeg"><button type="button" data-br="하이엔드관" onclick="fxBrTab('하이엔드관')">하이엔드관 <span class="stu-badge" style="display:none;"></span></button><button type="button" data-br="N수관" onclick="fxBrTab('N수관')">N수관 <span class="stu-badge" style="display:none;"></span></button></div><div class="stu-seg"><button type="button" id="fxSegOk" onclick="fxTab('ok')">확정 스케줄</button><button type="button" id="fxSegPend" onclick="fxTab('pend')">변경 대기 <span class="stu-badge" id="fxPendCount" style="display:none;"></span></button><button type="button" id="fxSegLog" onclick="fxTab('log')">누적 기록</button></div></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="fxSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="fxQ=this.value;fxRender()"><div class="stu-dd" id="fxDdSort"><button type="button" class="stu-dd-btn" onclick="fxDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><button type="button" class="stu-bulk-btn" id="stuBulkBtn" hidden onclick="approveReady()">선별 승인하기</button></div>
               <div class="stu-list-head"><span>이름</span><span>학습관</span><span>좌석번호</span><span>성별</span><span>학교</span><span>학년</span></div>
@@ -24966,7 +24966,11 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelectorAll("#fxBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === fxBranch));
+    document.querySelectorAll("#fxBrSeg button").forEach(b => {
+      b.classList.toggle("on", b.dataset.br === fxBranch);
+      const n = (adminAllStudents || []).filter(x => x.status !== "pending" && x.status !== "disabled" && x.status !== "withdrawn" && x.branch === b.dataset.br && pend.has(x.id)).length, m = b.querySelector(".stu-badge");
+      m.textContent = n; m.style.display = n ? "inline-block" : "none";
+    });
     document.querySelector("#fxDdSort .stu-dd-btn span").textContent = fxSortKey === "name" ? "정렬 기준" : sortLabel[fxSortKey];
     document.querySelector("#fxDdSort .stu-dd-btn").classList.toggle("on", fxSortKey !== "name");
     [["fxSegOk", "ok"], ["fxSegPend", "pend"], ["fxSegLog", "log"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", fxTabNow === x[1]));
