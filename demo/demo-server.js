@@ -155,6 +155,17 @@
   }
   function applyRequest(req) {
     const p = JSON.parse(req.payload_json), s = req.student_id;
+    if (req.kind === "fixed" && (p.days || []).some(d => d.from)) {
+      // 적용일이 있는 요일만 바꾼다. 아직 안 된 날짜는 예약으로 둔다
+      p.days.filter(d => d.from).forEach(d => {
+        const wd = Number(d.weekday), today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+        removeWhere("holo_fixed_next", r => r.student_id === s && r.weekday === wd && r.from >= d.from);
+        if (d.from > today) { T("holo_fixed_next").push({ student_id: s, weekday: wd, from: d.from, mode: d.mode, blocks: d.blocks || [], reason: d.reason || "" }); return; }
+        removeWhere("holo_schedule_fixed_days", r => r.student_id === s && r.weekday === wd);
+        if (d.mode !== "duty") T("holo_schedule_fixed_days").push({ student_id: s, weekday: wd, reason: d.mode === "off" ? "등원 안 함" : (str(d.reason, 300) || null), blocks_json: JSON.stringify(d.mode === "off" ? [] : (d.blocks || [])), updated_at: nowIso() });
+      });
+      return "auto";
+    }
     if (req.kind === "fixed") {
       removeWhere("holo_schedule_fixed_days", r => r.student_id === s && r.weekday >= 1 && r.weekday <= 6);
       (p.days || []).forEach(d => {
@@ -550,6 +561,7 @@
     const s = sid(b);
     return ok({
       ok: true, fixed: fixedMap(s),
+      next: where("holo_fixed_next", r => r.student_id === s).slice().sort(byAsc(r => r.from)).reduce((m, r) => { (m[r.weekday] = m[r.weekday] || []).push({ from: r.from, mode: r.mode, blocks: r.blocks, reason: r.reason }); return m; }, {}),
       adhoc: where("holo_schedule_adhoc", r => r.student_id === s).slice().sort(byDesc(r => r.event_date)).map(r => ({ id: r.id, date: r.event_date, start: r.start_time, end: r.end_time, reason: r.note || "", blocks: r.blocks_json ? JSON.parse(r.blocks_json) : null, type: r.kind || "" })),
       requests: where("holo_sched_req", r => r.student_id === s).slice().sort(byDesc(r => r.created_at)).map(reqOut),
       vacations: T("holo_vacation").slice().sort(byDesc(r => r.start_date)).map(clone), firstDone: hasFixed(s),
@@ -557,7 +569,7 @@
   };
   const addReq = o => { const id = insert("holo_sched_req", Object.assign({ evidence: null, status: "pending", admin_note: null, decided_at: null, created_at: nowIso() }, o)); later("sched", id, 12); return id; };
   H.sched_fixed_submit = b => {
-    const s = sid(b), days = (b.days || []).map(d => ({ weekday: Number(d.weekday), mode: d.mode === "off" || d.mode === "duty" ? d.mode : "custom", blocks: d.mode === "off" || d.mode === "duty" ? [] : (d.blocks || []), reason: str(d.reason, 300) }));
+    const s = sid(b), days = (b.days || []).map(d => ({ weekday: Number(d.weekday), mode: d.mode === "off" || d.mode === "duty" ? d.mode : "custom", blocks: d.mode === "off" || d.mode === "duty" ? [] : (d.blocks || []), reason: str(d.reason, 300), from: str(d.from, 10) || undefined }));
     if (!days.length) return fail("요일별 스케줄을 입력해 주세요.");
     if (days.some(d => d.mode === "custom" && !d.blocks.length)) return fail("시간을 확인해 주세요.");
     const replaceId = Number(b.replaceId) || 0;
