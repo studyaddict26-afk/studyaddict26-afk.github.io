@@ -2658,7 +2658,7 @@
   .aot-title .en { background: linear-gradient(120deg, #D9BC8A 0%, #7FA2FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .aot-brand-sm .aot-eyebrow { font-size: 0.7rem; }
   .aot-brand-sm .aot-title { font-size: 2.1rem; line-height: 1.2; }
-  #adminDashboard #admNavHome.admin-nav-item.home-item { background: #fff; color: #0D2155; font-weight: 800; width: 84%; margin: 0 auto clamp(0px, 0.8vh, 8px); padding: clamp(7px, 1.2vh, 11px) 8px; gap: 5px; white-space: nowrap; font-size: 0.74rem; box-shadow: none; }
+  #adminDashboard #admNavHome.admin-nav-item.home-item { background: #fff; color: #0D2155; font-weight: 800; width: 84%; margin: clamp(6px, 1.2vh, 12px) auto clamp(0px, 0.8vh, 8px); padding: clamp(7px, 1.2vh, 11px) 8px; gap: 5px; white-space: nowrap; font-size: 0.74rem; box-shadow: none; }
   #adminDashboard #admNavHome.admin-nav-item.home-item:hover { background: #F1F3F9; color: #0D2155; }
   #adminDashboard #admNavHome.admin-nav-item.home-item.active { background: #fff; color: #0D2155; box-shadow: inset 0 0 0 2px #7C9CE8; }
   .hm-head .aot-eyebrow { letter-spacing: 0.32em; font-size: 0.78rem; margin-bottom: 6px; }
@@ -7716,7 +7716,7 @@
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { margin-left: 0; }
   /* 숫자가 없으면 그 자리(18px + 간격 4px)를 위아래 여백으로 나눠 버튼 크기는 그대로, 아이콘·글씨는 세로 가운데 */
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { height: 18px; } #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"]:has(#adkReqBadge[hidden]) { padding-top: 20px !important; padding-bottom: 20px !important; }
-  #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
+  #adminDashboard .admin-nav > .home-item[data-nav="home"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
   #adminDashboard .admin-nav-item.home-item { padding: clamp(6px, 1.2vh, 11px) 12px; }
@@ -13471,11 +13471,11 @@
           <div class="admin-logo aot-brand aot-brand-sm"><div class="aot-eyebrow">학습 관리 시스템</div><div class="aot-title"><span class="accent">홀로</span> <span class="en">HOLO</span></div></div>
         </div>
         <nav class="admin-nav">
-          <button class="admin-nav-item home-item" type="button" data-nav="home" id="admNavHome" onclick="showAdminPanel('home', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span> 홈
-              </button>
           <button class="admin-nav-item home-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생과의 채팅 <span class="adk-badge" id="adkReqBadge" hidden></span>
+              </button>
+          <button class="admin-nav-item home-item" type="button" data-nav="home" id="admNavHome" onclick="showAdminPanel('home', this)">
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span> 홈
               </button>
 
           <div class="admin-nav-group">
