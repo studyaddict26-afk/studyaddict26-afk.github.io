@@ -14788,7 +14788,7 @@
     if (view === "cumulative") { loadDayList(); rvDay = ""; switchCumTab("plan"); }
     // "오늘의 학습 기록" 카드(계획/일기/AI 홀로 현황 + 점수)가 이제 홈 화면에 있어서, 홈에
     // 들어올 때도 recordhub와 똑같이 loadTodayTileStatus()로 채운다.
-    if (view === "home") { homeRecRender(); mexPullAndRefresh(); syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
+    if (view === "home") { homeRecRender(); mexPullAndRefresh(); syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); vocabSync(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
     if (view === "recordhub") { loadRecordHubStatus(); setRhWeekLabels(); loadRhWeekScore(); }
     if (view === "scheduleManage") loadScheduleManage();
     if (view === "schedFixed") sfEnter();
@@ -14797,7 +14797,7 @@
     if (view !== "home") hdkStopPoll();
     vocabCatClose();
     if (view === "vocab") { vocabStage = "home"; initVocab(); }
-    if (view === "vocabpick") engVocabRender();
+    if (view === "vocabpick") { engVocabRender(); vocabSync(); }
     if (view === "examSuneung") initExamSuneung();
     if (view === "examNaeshin") initExamNaeshin();
     // 학습 프로그램 페이지끼리 이동하면 늘 새 페이지의 맨 위부터 보여준다 (이전 페이지의 스크롤 위치가 남아 중간이 나오던 문제)
@@ -15459,7 +15459,60 @@
     if (!start) { start = vocabMidKey(new Date()); try { s.start = start; localStorage.setItem(vocabStateKey(), JSON.stringify(s)); } catch (e) {} } // 처음 연 날이 DAY 1
     return { studied: s.studied || {}, tests: Array.isArray(s.tests) ? s.tests : [], best: s.best || {}, pbest: s.pbest || {}, count: s.count || {}, start: start };
   }
-  function vocabSave(s) { try { localStorage.setItem(vocabStateKey(), JSON.stringify({ studied: s.studied, tests: s.tests.slice(-60), best: s.best, pbest: s.pbest || {}, count: s.count, start: s.start, koV: 2 })); } catch (e) {} }
+  function vocabSave(s) { try { localStorage.setItem(vocabStateKey(), JSON.stringify({ studied: s.studied, tests: s.tests.slice(-60), best: s.best, pbest: s.pbest || {}, count: s.count, start: s.start, koV: 2 })); } catch (e) {} vocabDirty(); }
+  // ── 어휘 기록 서버 동기화: 서버 기록을 받아 이 기기 기록과 합치고(좋은 점수 · 최근 날짜 우선), 달라진 것은 다시 올린다 ──
+  let vocabSyncT = null, vocabSyncBusy = false, vocabMerging = false;
+  const vocabSyncId = () => localStorage.getItem("holoStudentId") || "";
+  const vocabLs = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  function vocabDirty() {
+    const id = vocabSyncId(); if (!id || vocabMerging) return;
+    try { localStorage.setItem("holoVocabDirty:" + id, String(Date.now())); } catch (e) {}
+    clearTimeout(vocabSyncT); vocabSyncT = setTimeout(vocabSync, 700);
+  }
+  function vocabSync() {
+    const id = vocabSyncId(); if (!id) return;
+    if (vocabSyncBusy) { clearTimeout(vocabSyncT); vocabSyncT = setTimeout(vocabSync, 1000); return; }
+    vocabSyncBusy = true;
+    const dk = "holoVocabDirty:" + id, sk = "holoVocabSynced:" + id;
+    planApi({ action: "vocab_state_get" }).then(r => {
+      if (!r || !r.ok || vocabSyncId() !== id) return;
+      const S = r.state || {}, dirty = localStorage.getItem(dk), st = vocabLoad(), rate = x => x.total ? x.score / x.total : 0;
+      const better = (to, from) => Object.keys(from || {}).forEach(k => { const a = to[k], b = from[k]; if (!b) return; to[k] = !a ? b : Object.assign({}, rate(b) > rate(a) ? b : a, { pass: !!(a.pass || b.pass) }); });
+      const later = (to, from) => Object.keys(from || {}).forEach(k => { if (!to[k] || String(from[k]) > String(to[k])) to[k] = from[k]; });
+      const seen = new Set(st.tests.map(t => [t.date, t.scope, t.score, t.total].join("|")));
+      const got = (r.attempts || []).map(a => { const p = Number(a.total) > 0 && a.score / a.total >= VOCAB_PASS_RATE; return { date: a.date, scope: String(a.scope), score: Number(a.score), total: Number(a.total), pass: p, counted: p }; });
+      got.forEach(t => {
+        const k = [t.date, t.scope, t.score, t.total].join("|"); if (!seen.has(k)) { seen.add(k); st.tests.push(t); }
+        if (!/^(g:)?all$|-all$/.test(t.scope)) better(st.best, { [t.scope]: { score: t.score, total: t.total, pass: t.pass } });
+      });
+      st.tests.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      better(st.best, S.best); better(st.pbest, S.pbest); later(st.studied, S.studied);
+      Object.keys(S.count || {}).forEach(k => { st.count[k] = Math.max(Number(st.count[k]) || 0, Number(S.count[k]) || 0); });
+      st.start = [st.start, S.start, got.length ? got[0].date : ""].filter(Boolean).sort()[0];
+      const gr = grammarLoad(); Object.keys(S.grammar || {}).forEach(k => { const a = gr[k], b = S.grammar[k]; if (b) gr[k] = !a ? b : Object.assign({}, String(b.date) > String(a.date) ? b : a, { best: Math.max(a.best || 0, b.best || 0) }); });
+      // 별표: 이미 맞춰 둔 기기는 서버 것을 따르고(지운 별표도 반영), 처음 맞추는 기기는 합친다. 방금 바꾼 것이 있으면 이 기기 것이 최신이다
+      const synced = localStorage.getItem(sk), stars = {};
+      if (vocabSubject !== "nf" && vocabSubject !== "lit") vocabMigrateStars();
+      ["", ":nf", ":lit"].forEach(x => {
+        const mine = vocabLs("holoVocabStar:" + id + x, []), sv = (S.stars || {})[x || "word"];
+        stars[x || "word"] = !Array.isArray(sv) ? mine : !synced ? Array.from(new Set(mine.concat(sv))) : dirty ? mine : sv;
+      });
+      vocabMerging = true;
+      try {
+        vocabSave(st); grammarSave(gr);
+        ["", ":nf", ":lit"].forEach(x => { if (stars[x || "word"].length || localStorage.getItem("holoVocabStar:" + id + x)) localStorage.setItem("holoVocabStar:" + id + x, JSON.stringify(stars[x || "word"])); });
+        localStorage.setItem("holoVocabStar:" + id + ":v30days", "1");
+      } catch (e) {} finally { vocabMerging = false; }
+      engVocabRender();
+      if (currentView === "vocab" && !vocabRun && vocabStage === "hub" && vocabTab !== "book") vocabRenderHub(); // 시험 · 연습 중에는 화면을 건드리지 않는다
+      const cur = vocabLoad(), out = { studied: cur.studied, best: cur.best, pbest: cur.pbest, count: cur.count, start: cur.start, tests: [], grammar: gr, stars: stars };
+      if (!dirty && synced && r.state) return;
+      return planApi({ action: "vocab_state_save", data: out }).then(x => {
+        if (!x || !x.ok) return;
+        localStorage.setItem(sk, "1"); if (localStorage.getItem(dk) === dirty) localStorage.removeItem(dk);
+      });
+    }).catch(() => {}).then(() => { vocabSyncBusy = false; });
+  }
   // 테스트 날짜 규칙: 처음 연 날이 DAY 1, 다음 날이 DAY 2…(자정 기준). DAY n 테스트는 그 날짜 밤 12시 전에 응시해야 "응시 완료"로 기록된다.
   function vocabMidKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function vocabTodayDayNo(start) {
@@ -15801,6 +15854,7 @@
     let a = vocabStarList(); const on = a.indexOf(i) >= 0;
     a = on ? a.filter(x => x !== i) : a.concat(i);
     try { localStorage.setItem(vocabStarKey(), JSON.stringify(a)); } catch (e) {}
+    vocabDirty();
     if (btn) { btn.textContent = on ? "☆" : "★"; btn.classList.toggle("on", !on); }
   }
   function vocabStarBtn(i, cls) { const on = vocabIsStar(i); return '<button type="button" class="vstar-btn ' + (cls || "") + (on ? " on" : "") + '" aria-label="별표" onclick="vocabToggleStar(' + i + ',this,event)">' + (on ? "★" : "☆") + '</button>'; }
@@ -15908,7 +15962,7 @@
   // ── 문법 문제 (영어 자료 PDF 기반, grammar-data.js) ──
   function grammarKey() { return "holoGrammar:" + (localStorage.getItem("holoStudentId") || "anon"); }
   function grammarLoad() { try { return JSON.parse(localStorage.getItem(grammarKey()) || "{}") || {}; } catch (e) { return {}; } }
-  function grammarSave(o) { try { localStorage.setItem(grammarKey(), JSON.stringify(o)); } catch (e) {} }
+  function grammarSave(o) { try { localStorage.setItem(grammarKey(), JSON.stringify(o)); } catch (e) {} vocabDirty(); }
   function grammarHubHtml() {
     const rec = grammarLoad();
     return '<div class="gr-card"><div class="vocab-days gr-days">' + HOLO_GRAMMAR.map(g => {
