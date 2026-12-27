@@ -10745,7 +10745,7 @@
         <div class="apply-status-msg" id="studentLoginMsg"></div>
         <p class="sl-switch-link" style="margin-top:6px;"><a href="#" onclick="requestPasswordReset();return false;">비밀번호를 잊었어요</a></p>
       </form>
-      <p class="sl-switch-link" id="slLoginSwitchLink"><a href="#" onclick="showStudentSignupTypePane();return false;">아직 계정이 없으신가요? 회원가입하기 →</a></p>
+      <p class="sl-switch-link" id="slLoginSwitchLink"><a href="#" onclick="showComingSoonModal();return false;">아직 계정이 없으신가요? 회원가입하기 →</a></p>
     </div>
 
     <div id="slSignupTypePane" style="display:none;">
@@ -11466,7 +11466,7 @@
         <div class="hdk-pair">
         <section class="hdk-card hdk-lfix">
           <div class="hdk-linkcol">
-            <button type="button" class="hdk-link" id="hdkFixedBtn" onclick="go('schedFixed')"><span class="hdk-lcol"><span class="hdk-lt">고정 스케줄 수정하기 <span aria-hidden="true">→</span></span><span class="hdk-ls">정기적인 일정</span></span></button>
+            <button type="button" class="hdk-link" id="hdkFixedBtn" onclick="showToast('준비 중입니다')"><span class="hdk-lcol"><span class="hdk-lt">고정 스케줄 수정하기 <span aria-hidden="true">→</span></span><span class="hdk-ls">정기적인 일정</span></span></button>
           </div>
           <button type="button" class="hdk-first" id="hdkFirst" onclick="go('schedFixed')" hidden><span class="hdk-lt">고정 스케줄 제출하러 가기 <span aria-hidden="true">→</span></span><span class="hdk-ls">정기적인 일정</span></button>
         </section>
