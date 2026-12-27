@@ -2691,6 +2691,8 @@
   .lf-wnone { color: #B0B4BD; font-size: 0.72rem; padding: 9px 0; }
   .lf-row.lf-comp .t small { margin-top: 3px; }
   #lfPopBr { height: 34px; margin: 0 0 12px; } #lfPopBr button { font-size: 0.8rem; }
+  .lf-bh #lfBigBr { position: absolute; left: 0; top: 0; width: 176px; height: 30px; margin: 0; } .lf-bh #lfBigBr button { font-size: 0.74rem; }
+  .lf-bh { min-height: 30px; }
   .lf-bh { position: relative; display: flex; align-items: center; justify-content: center; padding-bottom: 12px; border-bottom: 1px solid #17181A; margin-bottom: 12px; } .lf-bh b { font-size: 1rem; font-weight: 800; color: #0D2155; }
   .lf-bh .add { position: absolute; right: 34px; font-family: inherit; font-size: 0.7rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; } .lf-bh .x { position: absolute; right: 0; border: 0; background: none; font-size: 1rem; color: #6A6F7A; cursor: pointer; }
   .lf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; height: calc(100vh - 170px); min-height: 560px; }
@@ -7711,6 +7713,7 @@
   /* 학생과의 채팅: 좁고 길게(아이콘 · 이름 · 새 요청 수를 세로로). 위(홈)와 아래(생활 관리 Home) 여백을 같게 */
   #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: -moz-fit-content; width: fit-content; min-width: 112px; flex: 0 0 auto !important; margin-top: 8px !important; margin-bottom: 0 !important; padding: 9px 14px !important; }
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { margin-left: 0; }
+  #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { height: 18px; } #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge[hidden] { display: inline-block; visibility: hidden; }  /* 숫자가 없어도 버튼 크기 그대로 */
   #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
@@ -13537,7 +13540,7 @@
             <div class="lf-right" id="lfAdRoot"></div>
           </div>
           <div id="lfHold" hidden><div id="lfSleepSum"></div><div id="lfSleep"></div><div id="lfOutSum"></div><div id="lfOut"></div><div id="lfRentSum"></div><div id="lfRent"></div><div id="lfPenSum"></div><div id="lfPen"></div><div id="lfCompSum"></div><div id="lfComp"></div></div>
-          <div class="lf-pop" id="lfBig" hidden onclick="if(event.target===this)lfBigClose()"><div class="lf-popbox lf-bigbox"><div class="lf-bh"><b id="lfBigTitle"></b><div class="stu-seg" id="lfBigSeg" hidden><button type="button" data-k="sleep" onclick="lfBigOpen('sleep')">취침권</button><button type="button" data-k="outing" onclick="lfBigOpen('outing')">외출권</button></div><button type="button" class="add" id="lfBigAdd">+ 입력</button><button type="button" class="x" onclick="lfBigClose()" aria-label="닫기">✕</button></div><div class="lf-sum" id="lfBigSum"></div><div class="lf-in" id="lfBigIn"></div></div></div>
+          <div class="lf-pop" id="lfBig" hidden onclick="if(event.target===this)lfBigClose()"><div class="lf-popbox lf-bigbox"><div class="lf-bh"><div class="stu-seg" id="lfBigBr"><button type="button" data-br="하이엔드관" onclick="lfBigBranch('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="lfBigBranch('N수관')">N수관</button></div><b id="lfBigTitle"></b><div class="stu-seg" id="lfBigSeg" hidden><button type="button" data-k="sleep" onclick="lfBigOpen('sleep')">취침권</button><button type="button" data-k="outing" onclick="lfBigOpen('outing')">외출권</button></div><button type="button" class="add" id="lfBigAdd">+ 입력</button><button type="button" class="x" onclick="lfBigClose()" aria-label="닫기">✕</button></div><div class="lf-sum" id="lfBigSum"></div><div class="lf-in" id="lfBigIn"></div></div></div>
           <div class="lf-pop" id="lfPop" hidden><div class="lf-popbox"><div class="lf-pt" id="lfPopTitle"></div><div class="stu-seg" id="lfPopBr"><button type="button" data-br="하이엔드관" onclick="lfPopBranch('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="lfPopBranch('N수관')">N수관</button></div><div class="lf-pf" id="lfPopFields"></div><div class="lf-pb"><button type="button" class="g" onclick="lfPopClose()">취소</button><button type="button" onclick="lfPopSave()">완료</button></div></div></div>
         </div>
 
@@ -26391,7 +26394,8 @@
   const LF_BIG = { sleep: ["취침권", "+ 사용 입력", "lfSleep", "lfSleepSum"], outing: ["외출권", "+ 사용 입력", "lfOut", "lfOutSum"], rent: ["대여 물품", "+ 대여 입력", "lfRent", "lfRentSum"], penalty: ["벌점", "+ 벌점 입력", "lfPen", "lfPenSum"], complaint: ["컴플레인", "+ 접수 입력", "lfComp", "lfCompSum"] };
   function lfBigOpen(k) { if (k !== "penalty" && lf.big !== k) { const pair = v => v === "sleep" || v === "outing"; if (!(pair(k) && pair(lf.big))) lf.cm = lf.date.slice(0, 7); lf.mopen = false; lf.clist = null; setTimeout(lfCompLoad, 0); } lf.big = k; const B = LF_BIG[k]; const pass = k === "sleep" || k === "outing", title = document.getElementById("lfBigTitle"); title.textContent = B[0]; title.hidden = pass; document.getElementById("lfBigSeg").hidden = !pass; document.querySelectorAll("#lfBigSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); const a = document.getElementById("lfBigAdd"); a.textContent = B[1]; a.onclick = () => lfAdd(k); lfBigFill(); document.getElementById("lfBig").hidden = false; }
   function lfBigClose() { lf.big = ""; document.getElementById("lfBig").hidden = true; }
-  function lfBigFill() { if (!lf.big) return; document.getElementById("lfBigSum").classList.toggle("lf-mbar", !!lfMonthKind()); if (lfMonthKind()) { lfCompDraw(); return; } const B = LF_BIG[lf.big]; document.getElementById("lfBigSum").innerHTML = document.getElementById(B[3]).innerHTML; document.getElementById("lfBigIn").innerHTML = document.getElementById(B[2]).innerHTML; }
+  function lfBigBranch(b) { if (b === lf.branch) return; lf.clist = null; lf.mopen = false; lfBr(b); lfBigFill(); }
+  function lfBigFill() { if (!lf.big) return; document.querySelectorAll("#lfBigBr button").forEach(x => x.classList.toggle("on", x.dataset.br === lf.branch)); document.getElementById("lfBigSum").classList.toggle("lf-mbar", !!lfMonthKind()); if (lfMonthKind()) { lfCompDraw(); return; } const B = LF_BIG[lf.big]; document.getElementById("lfBigSum").innerHTML = document.getElementById(B[3]).innerHTML; document.getElementById("lfBigIn").innerHTML = document.getElementById(B[2]).innerHTML; }
   const lfMonthKind = () => lf.big && lf.big !== "penalty" ? lf.big : "";
   // ── 컴플레인 · 대여 물품 월별 보기 ── 가운데에서 달을 고르고, 1~4주차(1~7일 · 8~14일 · 15~21일 · 22일~말일)를 가는 선으로 나눠 보여 준다
   function lfCompLoad() {
