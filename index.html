@@ -7452,6 +7452,7 @@
   .admin-nav-item.admin-nav-group-title { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px 30px; margin: 0 0 6px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 900; letter-spacing: 0; color: #fff; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
   .admin-nav-item.admin-nav-group-title svg { position: absolute; left: 13px; width: 16px; height: 16px; }
   .admin-nav-item.admin-nav-group-title em { font-style: normal; font-weight: 900; }
+  #adminDashboard .admin-nav-item.admin-nav-group-title .adk-badge { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); margin: 0; }
   .admin-nav-item.admin-nav-group-title:hover { background: rgba(255,255,255,0.16); }
   .admin-nav-item.admin-nav-group-title.active { background: #fff; color: #0D2155; border-color: #fff; }
   .admin-nav-item.home-item[data-nav="deskReq"] { width: 84%; margin-left: auto; margin-right: auto; padding-top: 15px; padding-bottom: 15px; padding-left: 8px; padding-right: 8px; gap: 5px; white-space: nowrap; font-size: 0.74rem; }
@@ -13478,11 +13479,13 @@
               </button>
 
           <div class="admin-nav-group">
+            <button class="admin-nav-item admin-nav-group-title" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg><span>학생 등록</span> <span class="adk-badge" id="adkStuBadge" hidden></span>
+            </button>
+          </div>
+          <div class="admin-nav-group">
             <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="homeLife" onclick="showAdminPanel('homeLife', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>생활 관리 Home</span><em>→</em></button>
             <div class="admin-nav-group-items">
-              <button class="admin-nav-item" type="button" data-nav="students" onclick="showAdminPanel('students', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6h5M16 10h5M17.5 14H21"/></svg></span> 학생 등록 <span class="adk-badge" id="adkStuBadge" hidden></span>
-              </button>
               <button class="admin-nav-item" type="button" data-nav="schedFix" onclick="showAdminPanel('schedFix', this)">
                 <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span> 고정 스케줄 <span class="adk-badge" id="adkFixBadge" hidden></span>
               </button>
