@@ -2676,6 +2676,21 @@
   .lftt { font-size: 0.95rem; font-weight: 800; color: #0D2155; }
   #adminPanelLifeHome .lf-pf .two { grid-template-columns: 1fr 2fr; }
   .lf-popbox.lf-bigbox { width: 860px; height: 80vh; display: flex; flex-direction: column; } .lf-bigbox .lf-in { flex: 1; }
+  .lf-bh #lfBigSeg { width: 260px; height: 34px; margin: 0; } .lf-bh #lfBigSeg[hidden], .lf-bh b[hidden] { display: none; } .lf-bh #lfBigSeg button { font-size: 0.8rem; }
+  #adminPanelAdhocLog { margin-bottom: -14px; }
+  #adminPanelLifeHome .lf-row.lf-comp { grid-template-columns: 112px 1fr auto; } .lf-row.lf-comp .d { font-weight: 800; color: #0D2155; } .lf-row.lf-comp .t { font-weight: 800; } .lf-row.lf-comp .t i { font-style: normal; font-weight: 500; margin-left: 14px; }
+  .lf-two { display: inline-flex; gap: 3px; background: #ECEAE4; border-radius: 9px; padding: 3px; }
+  .lf-row .a .lf-two button { border: 0; background: none; color: var(--ink-soft); border-radius: 7px; } .lf-row .a .lf-two button.on { background: #fff; color: #0D2155; } .lf-row .a .lf-two button.on.new { color: #B03A2E; }
+  #lfPopBr[hidden] { display: none; }
+  .lf-sum.lf-mbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; } .lf-mbar .lf-counts { display: flex; gap: 6px; justify-content: flex-end; }
+  .lf-month { position: relative; font-size: 0.82rem; } .lf-month button { font-family: inherit; font-weight: 800; font-size: 0.78rem; color: #0D2155; background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+  .lf-month .now { font-size: 0.84rem; padding: 6px 18px; } .lf-month .now em { font-style: normal; font-size: 0.65rem; margin-left: 4px; }
+  .lf-month .lf-mpop { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: 236px; background: #fff; border: 1px solid #D5D9E1; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); padding: 10px; z-index: 5; }
+  .lf-month .lf-yr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .lf-month .lf-mg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; } .lf-month .lf-mg button { padding: 6px 0; } .lf-month .lf-mg button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .lf-week { font-size: 0.72rem; font-weight: 800; color: #0D2155; padding: 14px 0 6px; border-bottom: 1px solid #C9CCD3; } .lf-week:first-child { padding-top: 4px; }
+  .lf-wnone { color: #B0B4BD; font-size: 0.72rem; padding: 9px 0; }
+  .lf-row.lf-comp .t small { margin-top: 3px; }
+  #lfPopBr { height: 34px; margin: 0 0 12px; } #lfPopBr button { font-size: 0.8rem; }
   .lf-bh { position: relative; display: flex; align-items: center; justify-content: center; padding-bottom: 12px; border-bottom: 1px solid #17181A; margin-bottom: 12px; } .lf-bh b { font-size: 1rem; font-weight: 800; color: #0D2155; }
   .lf-bh .add { position: absolute; right: 34px; font-family: inherit; font-size: 0.7rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; } .lf-bh .x { position: absolute; right: 0; border: 0; background: none; font-size: 1rem; color: #6A6F7A; cursor: pointer; }
   .lf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; height: calc(100vh - 170px); min-height: 560px; }
@@ -2764,7 +2779,7 @@
   #adminPanelAdhocLog .dh, #adminPanelLifeHome .dh, #adPopHost .dh, #adminPanelAdhocLog .dr, #adminPanelLifeHome .dr, #adPopHost .dr {display:grid;grid-template-columns:1fr 46px 46px;gap:6px;align-items:center;padding:0 14px;text-align:center}
   #adminPanelAdhocLog .dh, #adminPanelLifeHome .dh, #adPopHost .dh {padding-top:10px;padding-bottom:9px;border-bottom:1px solid #17181A;font-size:11.5px;font-weight:800;color:#555}
   #adminPanelAdhocLog .dr, #adminPanelLifeHome .dr, #adPopHost .dr {padding-top:11px;padding-bottom:11px;border-bottom:1px solid #EEEBE2;font-size:12px}
-  #adminPanelAdhocLog .dr .t, #adminPanelLifeHome .dr .t, #adPopHost .dr .t {text-align:left;font-weight:800}
+  #adminPanelAdhocLog .dr .t, #adminPanelLifeHome .dr .t, #adPopHost .dr .t {text-align:center;font-weight:800}
   #adminPanelAdhocLog .dr .t small, #adminPanelLifeHome .dr .t small, #adPopHost .dr .t small {display:block;font-weight:600;color:#9aa0ab;font-size:10.5px;margin-top:2px}
   #adminPanelAdhocLog .dr.on, #adminPanelLifeHome .dr.on, #adPopHost .dr.on {background:#EEF1F8}
   #adminPanelAdhocLog .dr .n, #adminPanelLifeHome .dr .n, #adPopHost .dr .n {color:#555;font-weight:700}
@@ -7468,7 +7483,7 @@
   .sh-jn b { font-size: 1.6rem; font-weight: 300; color: #1F6BFF; text-shadow: 0 0 12px rgba(31,107,255,.4); line-height: 1.1; }
   .sh-chart svg { flex: 1; min-height: 0; width: 100%; }
   /* 오른쪽 4칸은 크기를 그대로 두고(옛 높이), 늘어난 칸 안에서 위·아래 여백이 같게 가운데로 */
-  .sh-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; min-height: 0; padding: 22px 26px; align-self: center; height: min(100%, calc(100vh - 136px)); }
+  .sh-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; min-height: 0; padding: 31px 26px 0; }
   .sh-rb { display: flex; flex-direction: column; min-height: 0; padding: 16px 16px 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
   .sh-rb:hover { border-color: #C9CFDD; }
   .sh-rb h3 { margin: 0 0 12px; text-align: center; font-size: 0.95rem; font-weight: 900; }
@@ -13513,7 +13528,7 @@
             <div class="lf-left">
               <div class="lf-card lf-note"><div class="lf-h"><b>오늘의 전달 사항</b><button type="button" onclick="lfAdd('note')">+ 입력</button></div><div class="lf-in" id="lfNote"></div></div>
               <div class="lf-btns">
-                <button type="button" class="lf-bt" onclick="lfBigOpen('sleep')"><b>취침권</b><span id="lfBtSleep"></span></button>
+                <button type="button" class="lf-bt" onclick="lfBigOpen('sleep')"><b>취침권 및 외출권</b><span id="lfBtSleep"></span></button>
                 <button type="button" class="lf-bt" onclick="lfBigOpen('rent')"><b>대여 물품</b><span id="lfBtRent"></span></button>
                 <button type="button" class="lf-bt" onclick="lfBigOpen('penalty')"><b>벌점</b><span id="lfBtPen"></span></button>
                 <button type="button" class="lf-bt" onclick="lfBigOpen('complaint')"><b>컴플레인</b><span id="lfBtComp"></span></button>
@@ -13521,9 +13536,9 @@
             </div>
             <div class="lf-right" id="lfAdRoot"></div>
           </div>
-          <div id="lfHold" hidden><div id="lfSleepSum"></div><div id="lfSleep"></div><div id="lfRentSum"></div><div id="lfRent"></div><div id="lfPenSum"></div><div id="lfPen"></div><div id="lfCompSum"></div><div id="lfComp"></div></div>
-          <div class="lf-pop" id="lfBig" hidden onclick="if(event.target===this)lfBigClose()"><div class="lf-popbox lf-bigbox"><div class="lf-bh"><b id="lfBigTitle"></b><button type="button" class="add" id="lfBigAdd">+ 입력</button><button type="button" class="x" onclick="lfBigClose()" aria-label="닫기">✕</button></div><div class="lf-sum" id="lfBigSum"></div><div class="lf-in" id="lfBigIn"></div></div></div>
-          <div class="lf-pop" id="lfPop" hidden><div class="lf-popbox"><div class="lf-pt" id="lfPopTitle"></div><div class="lf-pf" id="lfPopFields"></div><div class="lf-pb"><button type="button" class="g" onclick="lfPopClose()">취소</button><button type="button" onclick="lfPopSave()">완료</button></div></div></div>
+          <div id="lfHold" hidden><div id="lfSleepSum"></div><div id="lfSleep"></div><div id="lfOutSum"></div><div id="lfOut"></div><div id="lfRentSum"></div><div id="lfRent"></div><div id="lfPenSum"></div><div id="lfPen"></div><div id="lfCompSum"></div><div id="lfComp"></div></div>
+          <div class="lf-pop" id="lfBig" hidden onclick="if(event.target===this)lfBigClose()"><div class="lf-popbox lf-bigbox"><div class="lf-bh"><b id="lfBigTitle"></b><div class="stu-seg" id="lfBigSeg" hidden><button type="button" data-k="sleep" onclick="lfBigOpen('sleep')">취침권</button><button type="button" data-k="outing" onclick="lfBigOpen('outing')">외출권</button></div><button type="button" class="add" id="lfBigAdd">+ 입력</button><button type="button" class="x" onclick="lfBigClose()" aria-label="닫기">✕</button></div><div class="lf-sum" id="lfBigSum"></div><div class="lf-in" id="lfBigIn"></div></div></div>
+          <div class="lf-pop" id="lfPop" hidden><div class="lf-popbox"><div class="lf-pt" id="lfPopTitle"></div><div class="stu-seg" id="lfPopBr"><button type="button" data-br="하이엔드관" onclick="lfPopBranch('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="lfPopBranch('N수관')">N수관</button></div><div class="lf-pf" id="lfPopFields"></div><div class="lf-pb"><button type="button" class="g" onclick="lfPopClose()">취소</button><button type="button" onclick="lfPopSave()">완료</button></div></div></div>
         </div>
 
         <div class="admin-panel" id="adminPanelClassHome" style="display:none;">
@@ -24054,12 +24069,7 @@
   function shAddDays(k, n) { const d = new Date(k + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   // ── 수업 관리 Home: 왼쪽은 학습 관리 Home과 같은 학생 명단, 오른쪽은 토·일 수업 일정표, 수업 관리는 숫자 4자리 비밀번호
   let chKind = "inq", chSt = "wait", chQ = "", chBranch = "", chSortKey = "name", chWeekF = "", chTotalF = "", chLoadedAt = 0;
-  function chFit() {
-    const w = document.getElementById("chWrap"); if (!w || !w.offsetParent) return;
-    if (window.innerWidth <= 1100) { w.style.height = ""; return; }
-    const top = w.getBoundingClientRect().top; w.style.height = Math.max(420, window.innerHeight - top - 22) + "px";
-  }
-  window.addEventListener("resize", () => chFit());
+  function chFit() { admFit(); }
   function chInit() {
     chRender(); chTable();
     const nt = document.getElementById("chNote"); if (nt && !nt.value) { try { nt.value = localStorage.getItem("holoChNote") || ""; } catch (e) {} }
@@ -24165,12 +24175,7 @@
   function shSelect(id) { shSid = id; shRender(); }
   const shFmt = v => v === null || v === undefined ? "-" : v.toFixed(1);
   // 화면 아래 끝까지 학생 명단·그래프 칸이 내려오게(아래 여백이 위 여백과 비슷하게) 높이를 잰다
-  function shFit() {
-    const w = document.querySelector(".sh-wrap"); if (!w || !w.offsetParent) return;
-    if (window.innerWidth <= 1100) { w.style.height = ""; return; }
-    const top = w.getBoundingClientRect().top; w.style.height = Math.max(420, window.innerHeight - top - 22) + "px";
-  }
-  window.addEventListener("resize", () => shFit());
+  function shFit() { admFit(); }
   function shRender() {
     const listEl = document.getElementById("shList"); if (!listEl) return;
     shFit();
@@ -24895,6 +24900,35 @@
   function fxBranchBy(b) { fxBranch = b; fxDdClose(); fxRender(); }
   function fxSortBy(k) { fxSortKey = k; fxDdClose(); fxRender(); }
   const fxPendIds = () => new Set(fxData.reqs.filter(r => r.status === "pending").map(r => r.student_id));
+  // ── 관리자 페이지의 큰 박스 아랫선을 왼쪽 메뉴 '로그아웃' 버튼의 윗선에 맞춘다(채팅 화면은 원래 꽉 참). 확대 · 축소돼 있어도 화면 비율을 곱해 계산 ──
+  function admFit() {
+    const out = document.querySelector(".admin-side-logout"), panel = Array.from(document.querySelectorAll("#adminDashboard .admin-main .admin-panel")).find(e => e.offsetParent);
+    if (!panel) return;
+    const wide = window.innerWidth > 1100 && out && out.offsetParent, T = wide ? out.getBoundingClientRect().top : 0;
+    const zoomOf = e => e.getBoundingClientRect().height / e.offsetHeight || 1;
+    panel.querySelectorAll(".stu-wrap > section").forEach(e => {
+      e.style.height = ""; if (!wide || !e.offsetHeight) return;
+      const h = (T - e.getBoundingClientRect().top) / zoomOf(e); if (h >= 420) e.style.height = h + "px";
+    });
+    // 나머지 화면은 바깥 틀의 높이를 바꿔서, 안의 상자 중 가장 아래 선이 T에 오게 한다
+    [[".sh-wrap", "#shChart, .sh-rb, .ch-cards, .ch-right"], [".lf-main", ".lf-left, .lf-right"], ["#adRoot", ".lc, .card.rt"]].forEach(([wrap, boxes]) => {
+      const w = panel.querySelector(wrap); if (!w) return;
+      w.style.height = ""; w.style.minHeight = "";
+      if (!wide || !w.offsetHeight) return;
+      w.style.minHeight = "0";
+      const low = () => Math.max(...Array.from(w.querySelectorAll(boxes), b => b.offsetParent ? b.getBoundingClientRect().bottom : 0));
+      for (let i = 0; i < 2; i++) { const b = low(); if (!b || Math.abs(T - b) < 0.5) break; w.style.height = Math.max(420, w.offsetHeight + (T - b) / zoomOf(w)) + "px"; }
+    });
+  }
+  let admFitWait = 0;
+  const admFitSoon = () => { if (!admFitWait) admFitWait = requestAnimationFrame(() => { admFitWait = 0; admFit(); }); };
+  window.addEventListener("resize", admFitSoon);
+  // 화면을 바꾸거나 내용이 새로 그려질 때마다 다시 맞춘다(높이만 바꾸므로 스스로를 다시 부르지 않는다)
+  document.addEventListener("DOMContentLoaded", () => {
+    const m = document.querySelector("#adminDashboard .admin-main"); if (!m) return;
+    new MutationObserver(admFitSoon).observe(m, { childList: true, subtree: true });
+    m.querySelectorAll(".admin-panel").forEach(p => new MutationObserver(admFitSoon).observe(p, { attributes: true, attributeFilter: ["style"] }));
+  });
   function fxRender() {
     const listEl = document.getElementById("fxList"); if (!listEl) return;
     const nm = x => String(x.name || x.id), kq = fxQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
@@ -26143,22 +26177,22 @@
   function adLoad() {
     const req = ++ad.req;
     adminAuthPost({ action: "admin_desk_adlog_list", from: admShiftKey(ad.date, -60), to: adEnd() > admShiftKey(ad.date, 60) ? adEnd() : admShiftKey(ad.date, 60) }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.manual = r.items; adRender(); } }).catch(() => {});
-    adminAuthPost({ action: "admin_desk_sched_board", date: ad.date }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.board = r; adRender(); } }).catch(() => {});
+    adminAuthPost({ action: "admin_desk_sched_board", date: ad.date, log: true }).then(r => { if (req !== ad.req) return; if (r && r.ok) { ad.board = r; adRender(); } }).catch(() => {});
     if (!ad.fixedAll) adminAuthPost({ action: "admin_desk_fixed_all" }).then(r => { if (r && r.ok) ad.fixedAll = r.fixed || {}; }).catch(() => {});
   }
   function adItems() {
     const st = id => (adminAllStudents || []).find(x => x.id === id) || {};
     const inBr = id => !st(id).branch || st(id).branch === ad.branch;
     const seatOf = id => (adkSeats || {})[id] || "", out = [];
-    ad.manual.filter(x => !x.branch || x.branch === ad.branch).forEach(x => out.push({ mk: "m", id: x.id, date: x.date, kind: x.kind, seat: x.seat, name: x.name, why: x.reason, when: x.timeText, src: x.source, ev: x.evidence === "need" ? "no" : x.evidence === "ok" ? "ok" : "", pc: x.source === "학생" ? (x.parent === "yes" ? "yes" : "no") : "", done: x.done }));
+    ad.manual.filter(x => !x.branch || x.branch === ad.branch).forEach(x => out.push({ mk: "m", id: x.id, date: x.date, kind: x.kind, seat: x.seat, name: x.name, why: x.reason, when: x.timeText, src: adSrcName(x.source), ev: x.evidence === "need" ? "no" : x.evidence === "ok" ? "ok" : "", pc: x.parent === "yes" ? "yes" : "no", done: x.done }));
     const B = ad.board;
     if (B) {
       B.adhoc.filter(a => inBr(a.studentId)).forEach(a => {
         const need = a.evidenceMode === "admin" || a.evidenceMode === "later";
         out.push({ mk: "b", id: a.id, date: a.date, kind: a.type === "지각" || a.type === "기타" ? "단순 돌발" : a.type === "외출" ? "외출권" : (a.type || "단순 돌발"), seat: seatOf(a.studentId), name: adkStudentName(a.studentId), why: a.reason || "", when: a.text || (a.blocks && a.blocks.length ? schedBlocksText(a.blocks) : a.type === "결석" ? "하루 결석" : ""), src: "학생 요청", ev: need ? (a.evChecked ? "ok" : "no") : "", pc: a.parentDone ? "yes" : "no", done: a.boardDone });
       });
-      (B.early || []).filter(x => inBr(x.studentId)).forEach(x => out.push({ mk: "e", id: x.id, date: B.date, kind: "조퇴", seat: seatOf(x.studentId), name: adkStudentName(x.studentId), why: x.text || "", when: "", src: "선생님", ev: "", pc: "", done: x.done }));
-      (B.fixed || []).filter(f => inBr(f.studentId)).forEach(f => out.push({ mk: "f", id: f.id, date: B.date, kind: "고정 스케줄 변경", seat: seatOf(f.studentId), name: adkStudentName(f.studentId), why: (() => { const fr = (f.days || []).map(d => d.from).filter(Boolean).sort(); return fr.length && fr[0] > B.date ? "적용일: " + fr[0] : "바뀐 일정에 금일 일정도 포함됩니다."; })(), when: "", src: f.status === "pending" ? "수동 변경" : "자동 변경", ev: f.evChecked ? "ok" : "no", pc: "", done: f.boardDone, fx: f }));
+      (B.early || []).filter(x => inBr(x.studentId)).forEach(x => out.push({ mk: "e", id: x.id, date: B.date, kind: "조퇴", seat: seatOf(x.studentId), name: adkStudentName(x.studentId), why: x.text || "", when: "", src: adSrcName("선생님"), ev: "", pc: x.parentDone ? "yes" : "no", done: x.done }));
+      (B.fixed || []).filter(f => inBr(f.studentId)).forEach(f => out.push({ mk: "f", id: f.id, date: B.date, kind: "고정 스케줄 변경", seat: seatOf(f.studentId), name: adkStudentName(f.studentId), why: "바뀐 일정에 금일 일정도 포함됩니다.", when: "", src: adSrcName(f.byTeacher ? "선생님" : "학생"), ev: f.evChecked ? "ok" : "no", pc: f.parentDone ? "yes" : "no", done: f.boardDone, fx: f }));
     }
     return out;
   }
@@ -26261,6 +26295,7 @@
   }
   function adPc(mk, id, yes) {
     if (mk === "m") adSave({ action: "admin_desk_adlog_update", id: id, parent: yes ? "yes" : "no" }, adLoad);
+    else if (mk === "e") adSave({ action: "admin_desk_early_done", id: id, parent: yes }, adLoad);
     else adSave({ action: "admin_desk_sched_mark", id: id, field: "parent_done", value: yes }, adLoad);
   }
   function adDel(mk, id) { if (!confirm("이 기록을 지울까요?")) return; adSave({ action: mk === "m" ? "admin_desk_adlog_delete" : "admin_desk_early_delete", id: id }, adLoad); }
@@ -26275,15 +26310,15 @@
     const d = ad.view === "month" && ad.curWeek && document.getElementById("adRoot") && document.getElementById("adRoot").offsetParent ? (ad.pick || ad.curWeek.days[0]) : ad.date;
     document.getElementById("adPop").innerHTML = '<div class="card"><div class="form"><h3 class="th"><span class="back" style="cursor:pointer" onclick="adNew()">‹ 종류 다시 고르기</span>' + escapeHtml(kind) + ' 입력<span class="x" style="cursor:pointer" onclick="adPopClose()">✕</span></h3>' +
       '<div class="four"><div><span class="fl">날짜</span><input type="date" class="in adin" id="adfDate" value="' + d + '"></div><div><span class="fl">학습관</span><div class="in">' + ad.branch + '</div></div><div><span class="fl">좌석번호</span><input type="text" class="in adin" id="adfSeat" maxlength="6" oninput="adSeat()"></div><div><span class="fl">학생 이름</span><input type="text" class="in adin" id="adfName" maxlength="20" oninput="adSeat()"></div></div>' +
-      '<div class="two2"><div><span class="fl">사유</span><input type="text" class="in adin" id="adfReason" maxlength="100"></div><div><span class="fl">출처</span><input type="text" class="in adin" id="adfSrc" maxlength="30" list="adSrcList" oninput="adSrcChange()"><datalist id="adSrcList"><option value="학생"><option value="학부모"><option value="선생님"></datalist></div></div>' +
+      '<div class="two2"><div><span class="fl">사유</span><input type="text" class="in adin" id="adfReason" maxlength="100"></div><div><span class="fl">출처</span><input type="text" class="in adin" id="adfSrc" maxlength="30" list="adSrcList"><datalist id="adSrcList"><option value="학생"><option value="학부모"><option value="선생님"></datalist></div></div>' +
       '<div><span class="fl">시간 · 이후 계획</span><input type="text" class="in adin" id="adfTime" maxlength="100"></div>' +
       '<div class="evq"><div class="evl">증빙 자료 여부를 선택해 주세요.</div><div class="seg3"><span id="adEvNa" class="on" onclick="adSetEv(\'na\')">증빙 불필요</span><span id="adEvNeed" onclick="adSetEv(\'need\')">증빙 필요</span></div></div>' +
-      '<div class="evq" id="adfPcWrap" hidden><div class="evl" style="color:#6A6F7A">학부모 연락 여부</div><div class="seg3"><span id="adPcNo" class="on" onclick="adSetPc(\'no\')">연락 안 함</span><span id="adPcYes" onclick="adSetPc(\'yes\')">연락함</span></div></div>' +
+      '<div class="evq" id="adfPcWrap"><div class="evl" style="color:#6A6F7A">학부모 연락 여부</div><div class="seg3"><span id="adPcNo" class="on" onclick="adSetPc(\'no\')">연락 안 함</span><span id="adPcYes" onclick="adSetPc(\'yes\')">연락함</span></div></div>' +
       '<div class="warn" id="adfWarn">&nbsp;</div><div class="pb" style="grid-template-columns:1fr"><button type="button" id="adfOk" onclick="adSubmit()">완료</button></div></div></div>';
   }
   function adSetEv(v) { ad.ev = v; document.getElementById("adEvNa").classList.toggle("on", v === "na"); document.getElementById("adEvNeed").classList.toggle("on", v === "need"); }
   function adSetPc(v) { ad.pc = v; document.getElementById("adPcNo").classList.toggle("on", v === "no"); document.getElementById("adPcYes").classList.toggle("on", v === "yes"); }
-  function adSrcChange() { document.getElementById("adfPcWrap").hidden = document.getElementById("adfSrc").value.trim() !== "학생"; }
+
   function adSeat() {
     const seat = document.getElementById("adfSeat").value.trim(), nmEl = document.getElementById("adfName"), nm = nmEl.value.trim(), w = document.getElementById("adfWarn"), ok = document.getElementById("adfOk");
     const hit = Object.keys(adkSeats || {}).find(id => String(adkSeats[id]) === seat);
@@ -26293,8 +26328,10 @@
   }
   function adSubmit() {
     const v = id => document.getElementById(id).value.trim(), src = v("adfSrc"), d = v("adfDate") || ad.date;
-    adSave({ action: "admin_desk_adlog_add", date: d, branch: ad.branch, kind: ad.kind, seat: v("adfSeat"), name: v("adfName"), reason: v("adfReason"), timeText: v("adfTime"), source: src, evidence: ad.ev, parent: src === "학생" ? ad.pc : "na" }, () => { adPopClose(); ad.date = d; adLoad(); });
+    adSave({ action: "admin_desk_adlog_add", date: d, branch: ad.branch, kind: ad.kind, seat: v("adfSeat"), name: v("adfName"), reason: v("adfReason"), timeText: v("adfTime"), source: src, evidence: ad.ev, parent: ad.pc }, () => { adPopClose(); ad.date = d; adLoad(); });
   }
+  // 출처 표시: 학생이 보낸 것은 "학생 요청", 선생님이 직접 넣거나 고친 것은 "관리 선생님 직접 변경" (그 밖에 직접 적은 말은 그대로)
+  function adSrcName(v) { return v === "학생" ? "학생 요청" : v === "선생님" ? "관리 선생님 직접 변경" : v; }
   function adSchedOpen(id) {
     const o = adFind("f", id); if (!o || !o.fx) return;
     const f = o.fx, sp = document.getElementById("adSched"), cur = (ad.fixedAll || {})[f.studentId] || {};
@@ -26303,7 +26340,7 @@
     const froms = {}; (f.days || []).forEach(d => { if (d.from) froms[String(d.weekday)] = d.from; });
     const dated = Object.keys(froms).length > 0;
     const order = [1, 4, 2, 5, 3, 6], card = (t, v, ch) => '<div class="dc' + (ch ? " ch" : "") + '"><b>' + t + '</b><span>' + escapeHtml(v) + '</span></div>';
-    sp.innerHTML = '<div class="wc sc big"><div class="scbar"><b>고정 스케줄 ' + (o.src === "자동 변경" ? "자동" : "수동") + ' 변경 확인 · ' + escapeHtml(o.name) + (o.seat ? ' (' + escapeHtml(o.seat) + '번)' : "") + '</b><button type="button" class="x" onclick="document.getElementById(\'adSched\').classList.remove(\'on\')">✕</button></div><div class="scr">' + order.map(w => { const orig = cur[String(w)] ? txt(cur[String(w)].blocks) : "—", nw = req[String(w)], ch = dated ? !!froms[String(w)] : nw !== undefined; return '<div class="dd"><div class="dh2">' + SCHED_WD[w] + '요일' + (new Date().getDay() === w ? '<small>오늘</small>' : "") + '</div><div class="pr">' + card("원래 스케줄", orig, false) + card(sfNewTitle(froms[String(w)]), ch ? nw : orig, ch) + '</div></div>'; }).join("") + '</div></div>';
+    sp.innerHTML = '<div class="wc sc big"><div class="scbar"><b>고정 스케줄 변경 확인 · ' + escapeHtml(o.name) + (o.seat ? ' (' + escapeHtml(o.seat) + '번)' : "") + '</b><button type="button" class="x" onclick="document.getElementById(\'adSched\').classList.remove(\'on\')">✕</button></div><div class="scr">' + order.map(w => { const orig = cur[String(w)] ? txt(cur[String(w)].blocks) : "—", nw = req[String(w)], ch = dated ? !!froms[String(w)] : nw !== undefined; return '<div class="dd"><div class="dh2">' + SCHED_WD[w] + '요일' + (new Date().getDay() === w ? '<small>오늘</small>' : "") + '</div><div class="pr">' + card("원래 스케줄", orig, false) + card(sfNewTitle(froms[String(w)]), ch ? nw : orig, ch) + '</div></div>'; }).join("") + '</div></div>';
     sp.classList.add("on");
   }
 
@@ -26323,8 +26360,8 @@
   function lfWho(x) { return '<span class="s">' + escapeHtml(x.seat || "") + '</span><span class="n">' + escapeHtml(x.name || "") + '</span>'; }
   function lfWriteBtns(x, kind) {
     const del = '<button type="button" class="x" onclick="lfDel(' + x.id + ')" aria-label="지우기">×</button>';
-    if (kind === "rent") return x.state === "out" ? '<button type="button" onclick="lfState(' + x.id + ', \'back\')">반납 처리</button>' + del : '<em>반납 완료</em>' + del;
-    if (kind === "complaint") return (x.state === "done" ? '<em>완료</em>' : x.state === "doing" ? '<button type="button" onclick="lfState(' + x.id + ', \'done\')">완료로</button>' : '<button type="button" onclick="lfState(' + x.id + ', \'doing\')">처리 중으로</button>') + del;
+    if (kind === "rent") return '<span class="lf-two">' + [["out", "미반납", x.state === "out"], ["back", "반납 완료", x.state !== "out"]].map(o => '<button type="button" class="' + (o[2] ? "on " + (o[0] === "out" ? "new" : "") : "") + '" onclick="' + (o[2] ? "" : "lfState(" + x.id + ", '" + o[0] + "')") + '">' + o[1] + '</button>').join("") + '</span>' + del;
+    if (kind === "complaint") return '<span class="lf-two">' + [["new", "미처리", x.state !== "done"], ["done", "처리 완료", x.state === "done"]].map(o => '<button type="button" class="' + (o[2] ? "on " + o[0] : "") + '" onclick="' + (o[2] ? "" : o[0] === "done" ? "lfResolve(" + x.id + ")" : "lfState(" + x.id + ", 'new')") + '">' + o[1] + '</button>').join("") + '</span>' + del;
     return del;
   }
   function lfRender() {
@@ -26334,32 +26371,64 @@
     document.getElementById("lfNote").innerHTML = q(D.notes.map(x => '<div class="lf-row"><span class="t">' + escapeHtml(x.text) + '<small>' + escapeHtml((x.writer ? x.writer + " · " : "") + (x.createdAt ? new Date(x.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) : "")) + '</small></span><span class="a"><button type="button" class="x" onclick="lfDel(' + x.id + ')" aria-label="지우기">×</button></span></div>').join(""), "전달 사항이 없어요.");
     document.getElementById("lfSleepSum").innerHTML = '<span>오늘 사용<b>' + D.sleep.length + '</b></span>';
     document.getElementById("lfSleep").innerHTML = q(D.sleep.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text || "사용") + '<small>이번 달 ' + x.monthUsed + '회 사용</small></span><span class="a">' + lfWriteBtns(x, "sleep") + '</span></div>').join(""), "오늘 사용한 취침권이 없어요.");
-    const out = D.rent.filter(x => x.state === "out").length;
-    document.getElementById("lfRentSum").innerHTML = '<span class="' + (out ? "rd" : "") + '">미반납<b>' + out + '</b></span><span>오늘 대여<b>' + D.rent.filter(x => x.date === lf.date).length + '</b></span>';
-    document.getElementById("lfRent").innerHTML = q(D.rent.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text) + '<small>' + admDayLabel(x.date) + '</small></span><span class="a">' + (x.state === "out" ? '<em class="bad">미반납</em>' : "") + lfWriteBtns(x, "rent") + '</span></div>').join(""), "대여한 물품이 없어요.");
+    const outs = D.outing || [];
+    document.getElementById("lfOutSum").innerHTML = '<span>오늘 사용<b>' + outs.length + '</b></span>';
+    document.getElementById("lfOut").innerHTML = q(outs.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text || "사용") + '<small>이번 달 ' + x.monthUsed + '회 사용</small></span><span class="a">' + lfWriteBtns(x, "outing") + '</span></div>').join(""), "오늘 사용한 외출권이 없어요.");
     document.getElementById("lfPenSum").innerHTML = '<span>오늘 입력<b>' + D.penalty.length + '</b></span><span class="' + (D.penalty.some(x => x.total >= 5) ? "rd" : "") + '">누적 5점 이상<b>' + D.penalty.filter(x => x.total >= 5).length + '</b></span>';
     document.getElementById("lfPen").innerHTML = q(D.penalty.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text) + ' (' + x.points + '점)</span><span class="a"><em class="' + (x.total >= 5 ? "bad" : "") + '">누적 ' + x.total + '점</em>' + lfWriteBtns(x, "penalty") + '</span></div>').join(""), "오늘 입력된 벌점이 없어요.");
-    const un = D.complaint.filter(x => x.state !== "done").length;
-    document.getElementById("lfCompSum").innerHTML = '<span class="' + (un ? "rd" : "") + '">미처리<b>' + D.complaint.filter(x => x.state === "new").length + '</b></span><span>처리 중<b>' + D.complaint.filter(x => x.state === "doing").length + '</b></span>';
-    document.getElementById("lfComp").innerHTML = q(D.complaint.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text) + '<small>' + (x.state === "done" ? "완료" : x.state === "doing" ? "처리 중" : "미처리") + ' · ' + admDayLabel(x.date) + '</small></span><span class="a">' + lfWriteBtns(x, "complaint") + '</span></div>').join(""), "접수된 컴플레인이 없어요.");
+    if (lfMonthKind()) lfCompLoad();
     lfBtnSum(); lfBigFill();
   }
   function lfPick() { const el = document.getElementById("lfDate"); el.value = lf.date; try { el.showPicker(); } catch (e) {} }
   function lfBtnSum() {
     const D = lf.data; if (!D) return;
     const set = (id, t, red) => { const e = document.getElementById(id); e.textContent = t; e.className = red ? "rd" : ""; };
-    set("lfBtSleep", "오늘 사용 " + D.sleep.length + "건");
+    set("lfBtSleep", "오늘 사용 " + (D.sleep.length + (D.outing || []).length) + "건");
     const out = D.rent.filter(x => x.state === "out").length; set("lfBtRent", "미반납 " + out + "건", out > 0);
     const big = D.penalty.filter(x => x.total >= 5).length; set("lfBtPen", "오늘 입력 " + D.penalty.length + "건", big > 0);
     const un = D.complaint.filter(x => x.state !== "done").length; set("lfBtComp", "미처리 " + un + "건", un > 0);
   }
-  const LF_BIG = { sleep: ["취침권", "+ 사용 입력", "lfSleep", "lfSleepSum"], rent: ["대여 물품", "+ 대여 입력", "lfRent", "lfRentSum"], penalty: ["벌점", "+ 벌점 입력", "lfPen", "lfPenSum"], complaint: ["컴플레인", "+ 접수 입력", "lfComp", "lfCompSum"] };
-  function lfBigOpen(k) { lf.big = k; const B = LF_BIG[k]; document.getElementById("lfBigTitle").textContent = B[0]; const a = document.getElementById("lfBigAdd"); a.textContent = B[1]; a.onclick = () => lfAdd(k); lfBigFill(); document.getElementById("lfBig").hidden = false; }
+  const LF_BIG = { sleep: ["취침권", "+ 사용 입력", "lfSleep", "lfSleepSum"], outing: ["외출권", "+ 사용 입력", "lfOut", "lfOutSum"], rent: ["대여 물품", "+ 대여 입력", "lfRent", "lfRentSum"], penalty: ["벌점", "+ 벌점 입력", "lfPen", "lfPenSum"], complaint: ["컴플레인", "+ 접수 입력", "lfComp", "lfCompSum"] };
+  function lfBigOpen(k) { if (k !== "penalty" && lf.big !== k) { const pair = v => v === "sleep" || v === "outing"; if (!(pair(k) && pair(lf.big))) lf.cm = lf.date.slice(0, 7); lf.mopen = false; lf.clist = null; setTimeout(lfCompLoad, 0); } lf.big = k; const B = LF_BIG[k]; const pass = k === "sleep" || k === "outing", title = document.getElementById("lfBigTitle"); title.textContent = B[0]; title.hidden = pass; document.getElementById("lfBigSeg").hidden = !pass; document.querySelectorAll("#lfBigSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); const a = document.getElementById("lfBigAdd"); a.textContent = B[1]; a.onclick = () => lfAdd(k); lfBigFill(); document.getElementById("lfBig").hidden = false; }
   function lfBigClose() { lf.big = ""; document.getElementById("lfBig").hidden = true; }
-  function lfBigFill() { if (!lf.big) return; const B = LF_BIG[lf.big]; document.getElementById("lfBigSum").innerHTML = document.getElementById(B[3]).innerHTML; document.getElementById("lfBigIn").innerHTML = document.getElementById(B[2]).innerHTML; }
+  function lfBigFill() { if (!lf.big) return; document.getElementById("lfBigSum").classList.toggle("lf-mbar", !!lfMonthKind()); if (lfMonthKind()) { lfCompDraw(); return; } const B = LF_BIG[lf.big]; document.getElementById("lfBigSum").innerHTML = document.getElementById(B[3]).innerHTML; document.getElementById("lfBigIn").innerHTML = document.getElementById(B[2]).innerHTML; }
+  const lfMonthKind = () => lf.big && lf.big !== "penalty" ? lf.big : "";
+  // ── 컴플레인 · 대여 물품 월별 보기 ── 가운데에서 달을 고르고, 1~4주차(1~7일 · 8~14일 · 15~21일 · 22일~말일)를 가는 선으로 나눠 보여 준다
+  function lfCompLoad() {
+    const month = lf.cm, branch = lf.branch, kind = lfMonthKind(); if (!kind) return;
+    adminAuthPost({ action: "admin_desk_life_list", month: month, kind: kind, branch: branch }).then(r => {
+      if (month !== lf.cm || branch !== lf.branch || kind !== lfMonthKind()) return;
+      if (!r || !r.ok) { showToast((r && r.error) || "불러오지 못했어요."); return; }
+      lf.clist = r.items; lfCompDraw();
+    }).catch(() => showToast("불러오지 못했어요."));
+  }
+  function lfCompMonth(y, m, keep) { lf.cm = y + "-" + String(m).padStart(2, "0"); lf.mopen = !!keep; lf.clist = null; lfCompDraw(); lfCompLoad(); }
+  function lfMonthToggle() { lf.mopen = !lf.mopen; lfCompDraw(); }
+  const LF_MONTH_TXT = { sleep: ["취침권을 쓴", "이번 달 사용"], outing: ["외출권을 쓴", "이번 달 사용"], rent: ["대여한 물품이", "미반납", "반납 완료"], complaint: ["접수된 컴플레인이", "미처리", "처리 완료"] };
+  function lfCompDraw() {
+    const kind = lfMonthKind(); if (!kind) return;
+    const y = Number(lf.cm.slice(0, 4)), m = Number(lf.cm.slice(5)), list = (lf.clist || []).slice(), T = LF_MONTH_TXT[kind], pass = kind === "sleep" || kind === "outing";
+    const un = list.filter(x => kind === "rent" ? x.state === "out" : x.state !== "done").length;
+    // 날짜 → 관 → 좌석번호 순서
+    list.sort((a, b) => a.date.localeCompare(b.date) || String(a.branch).localeCompare(String(b.branch), "ko") || (a.seat ? 0 : 1) - (b.seat ? 0 : 1) || String(a.seat).localeCompare(String(b.seat), "ko", { numeric: true }) || String(a.name).localeCompare(String(b.name), "ko"));
+    const pick = '<div class="lf-month"><button type="button" class="now" onclick="lfMonthToggle()">' + y + '년 ' + m + '월 <em>▾</em></button>' + (lf.mopen ? '<div class="lf-mpop"><div class="lf-yr"><button type="button" onclick="lfCompMonth(' + (y - 1) + ', ' + m + ', true)" aria-label="이전 해">‹</button><b>' + y + '년</b><button type="button" onclick="lfCompMonth(' + (y + 1) + ', ' + m + ', true)" aria-label="다음 해">›</button></div><div class="lf-mg">' + Array.from({ length: 12 }, (_, i) => '<button type="button" class="' + (i + 1 === m ? "on" : "") + '" onclick="lfCompMonth(' + y + ', ' + (i + 1) + ')">' + (i + 1) + '월</button>').join("") + '</div></div>' : "") + '</div>';
+    const counts = pass ? '<span>' + T[1] + '<b>' + list.length + '</b></span>' : '<span class="' + (un ? "rd" : "") + '">' + T[1] + '<b>' + un + '</b></span><span>' + T[2] + '<b>' + (list.length - un) + '</b></span>';
+    document.getElementById("lfBigSum").innerHTML = '<div></div>' + pick + '<div class="lf-counts">' + counts + '</div>';
+    const row = (x, first) => '<div class="lf-row lf-comp"><span class="d">' + (first ? x.date + " (" + "일월화수목금토".charAt(new Date(x.date + "T12:00:00").getDay()) + ")" : "") + '</span><span class="t">' + escapeHtml([x.branch, x.seat ? x.seat + "번" : "", x.name].filter(Boolean).join(" ")) + '<i>' + escapeHtml(x.text || (pass ? "사용" : "")) + '</i>' + (x.state === "done" && x.resolve ? '<small>처리 내용 · ' + escapeHtml(x.resolve) + '</small>' : "") + '</span><span class="a">' + lfWriteBtns(x, kind) + '</span></div>';
+    document.getElementById("lfBigIn").innerHTML = lf.clist === null ? '<div class="lf-none">불러오는 중…</div>' : [1, 2, 3, 4].map(w => { const items = list.filter(x => Math.min(4, Math.ceil(Number(x.date.slice(8)) / 7)) === w); return '<div class="lf-week">' + m + '월 ' + w + '주차</div>' + (items.length ? items.map((x, i) => row(x, !i || items[i - 1].date !== x.date)).join("") : '<div class="lf-wnone">' + T[0] + (pass ? " 학생이" : "") + ' 없어요.</div>'); }).join("");
+  }
+  function lfResolve(id) {
+    lf.kind = "resolve"; lf.resolveId = id;
+    document.getElementById("lfPopTitle").textContent = "처리 완료";
+    document.getElementById("lfPopBr").hidden = true;
+    document.getElementById("lfPopFields").innerHTML = '<div><label>어떻게 처리했는지</label><textarea id="lfText" maxlength="300"></textarea></div>';
+    document.getElementById("lfPop").hidden = false;
+    document.getElementById("lfText").focus();
+  }
   const LF_FORM = {
     note: { title: "오늘의 전달 사항 입력", f: [["text", "전달 사항", "area"]] },
     sleep: { title: "취침권 사용 입력", f: [["who"], ["text", "메모 (선택)", "line"]] },
+    outing: { title: "외출권 사용 입력", f: [["who"], ["text", "메모 (선택)", "line"]] },
     rent: { title: "대여 물품 입력", f: [["who"], ["text", "빌려 간 물건", "line"]] },
     penalty: { title: "벌점 입력", f: [["who"], ["text", "사유", "line"], ["points", "점수", "num"]] },
     complaint: { title: "컴플레인 접수", f: [["who"], ["text", "내용", "area"]] }
@@ -26368,19 +26437,28 @@
     lf.kind = kind; const F = LF_FORM[kind];
     document.getElementById("lfPopTitle").textContent = F.title;
     document.getElementById("lfPopFields").innerHTML = F.f.map(f => f[0] === "who" ? '<div class="two"><div><label>좌석번호</label><input type="text" id="lfSeat" maxlength="6" inputmode="numeric" oninput="lfSeatName()"></div><div><label>학생 이름</label><input type="text" id="lfName" maxlength="20"></div></div>' : f[0] === "points" ? '<div><label>' + f[1] + '</label><input type="number" id="lfPoints" min="1" max="20" value="1"></div>' : '<div><label>' + f[1] + '</label>' + (f[2] === "area" ? '<textarea id="lfText" maxlength="300"></textarea>' : '<input type="text" id="lfText" maxlength="300">') + '</div>').join("");
+    document.getElementById("lfPopBr").hidden = false;
+    lfPopBranch(lf.branch);
     document.getElementById("lfPop").hidden = false;
     const first = document.querySelector("#lfPopFields input, #lfPopFields textarea"); if (first) first.focus();
   }
+  // 입력 창에서 어느 관 기록인지 고른다(처음에는 지금 보고 있는 관)
+  function lfPopBranch(b) { lf.formBranch = b; document.querySelectorAll("#lfPopBr button").forEach(x => x.classList.toggle("on", x.dataset.br === b)); }
   function lfSeatName() {
     const seat = document.getElementById("lfSeat").value.trim(), nm = document.getElementById("lfName");
-    const hit = Object.keys(adkSeats || {}).find(id => String(adkSeats[id]) === seat);
+    const hit = Object.keys(adkSeats || {}).find(id => String(adkSeats[id]) === seat && ((adminAllStudents || []).find(x => x.id === id) || {}).branch === lf.formBranch);
     if (hit && !nm.value) nm.value = adkStudentName(hit);
   }
   function lfPopClose() { document.getElementById("lfPop").hidden = true; }
   function lfPopSave() {
     const v = id => { const e = document.getElementById(id); return e ? e.value.trim() : ""; };
-    const body = { action: "admin_desk_life_add", kind: lf.kind, date: lf.date, branch: lf.branch, seat: v("lfSeat"), name: v("lfName"), text: v("lfText"), points: v("lfPoints"), writer: "" };
-    adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; } lfPopClose(); lfLoad(); }).catch(() => showToast("저장하지 못했어요."));
+    if (lf.kind === "resolve") {
+      if (!v("lfText")) { showToast("어떻게 처리했는지 적어 주세요."); return; }
+      adminAuthPost({ action: "admin_desk_life_update", id: lf.resolveId, state: "done", resolve: v("lfText") }).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; } lfPopClose(); lfLoad(); }).catch(() => showToast("저장하지 못했어요."));
+      return;
+    }
+    const body = { action: "admin_desk_life_add", kind: lf.kind, date: lf.date, branch: lf.formBranch, seat: v("lfSeat"), name: v("lfName"), text: v("lfText"), points: v("lfPoints"), writer: "" };
+    adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; } lfPopClose(); if (body.kind !== "note" && body.kind !== "penalty") lf.cm = body.date.slice(0, 7); if (lf.formBranch !== lf.branch) lfBr(lf.formBranch); else lfLoad(); }).catch(() => showToast("저장하지 못했어요."));
   }
   function lfState(id, st) { adminAuthPost({ action: "admin_desk_life_update", id: id, state: st }).then(r => { if (r && r.ok) lfLoad(); else showToast("저장하지 못했어요."); }).catch(() => showToast("저장하지 못했어요.")); }
   function lfDel(id) { if (!confirm("이 기록을 지울까요?")) return; adminAuthPost({ action: "admin_desk_life_delete", id: id }).then(r => { if (r && r.ok) lfLoad(); }).catch(() => {}); }
