@@ -7833,6 +7833,7 @@
   .stu-modal-ov { position: fixed; inset: 0; z-index: 10050; background: rgba(23,24,26,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .stu-modal { width: 600px; max-width: 100%; background: #fff; border-radius: 14px; padding: 24px 24px 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
   .stu-modal h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; }
+  .stu-row.stu-teacher span:first-child, .stu-teacher-name { color: #B03A2E; font-weight: 800; }
   .stu-modal.stu-modal-del { width: 400px; }
   .stu-modal-del h4 { text-align: center; margin-bottom: 10px; }
   .stu-modal-del .stu-modal-msg { white-space: normal; word-break: keep-all; }
@@ -23883,6 +23884,10 @@
   // ── 학생 계정 관리 ──
   let unsubscribeStudents = null;
   let adminAllStudents = [], adminWithdrawn = [];
+  // 선생님 확인용 계정: 학생 명단·통계·출석 등에는 넣지 않고 학생 등록의 맨 위에만 보인다
+  let adminTeachers = [];
+  const TEACHER_NAME = "선생님 계정";
+  const isTeacherDoc = x => x.status !== "pending" && x.status !== "withdrawn" && (x.teacher === true || x.name === "로드맵");
   // 학생이 보낸 "비밀번호 찾기" 요청 목록(서버) — 학생 목록에 '재설정 요청' 표시를 붙이는 데 쓴다
   let adminResetReqs = {};
   function loadResetRequests() {
@@ -23936,7 +23941,9 @@
     unsubscribeStudents = db.collection("students").orderBy("createdAt", "desc")
       .onSnapshot(snap => {
         const _all = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        adminAllStudents = _all.filter(x => x.status !== "withdrawn"); // 탈퇴한 학생은 누적 명단에서만 보이고, 다른 화면에는 나오지 않는다
+        _all.filter(x => isTeacherDoc(x) && (x.teacher !== true || x.name !== TEACHER_NAME)).forEach(x => db.collection("students").doc(x.id).update({ teacher: true, name: TEACHER_NAME }).catch(err => console.error(err)));
+        adminTeachers = _all.filter(isTeacherDoc).map(x => ({ ...x, teacher: true, name: TEACHER_NAME }));
+        adminAllStudents = _all.filter(x => x.status !== "withdrawn" && !isTeacherDoc(x)); // 탈퇴한 학생은 누적 명단에서만 보이고, 다른 화면에는 나오지 않는다
         adminWithdrawn = _all.filter(x => x.status === "withdrawn");
         renderStudents();
         if (document.getElementById("tscorePeriod") && document.getElementById("tscorePeriod").options.length) tscoreRender();
@@ -23960,7 +23967,7 @@
     adminAuthPost({ action: "admin_auth_signup_list" }).then(r => {
       const items = (r && r.items) || [];
       return Promise.all(items.map(p => {
-        if ((adminAllStudents || []).some(x => x.id === p.id) || adminWithdrawn.some(x => x.id === p.id)) return adminAuthPost({ action: "admin_auth_signup_done", id: p.id });
+        if ((adminAllStudents || []).some(x => x.id === p.id) || adminTeachers.some(x => x.id === p.id) || adminWithdrawn.some(x => x.id === p.id)) return adminAuthPost({ action: "admin_auth_signup_done", id: p.id });
         return db.collection("students").doc(p.id).set({ school: p.school || "", name: p.name || "", birth: p.birth || "", gender: p.gender || "", grade: p.grade || "", phone: p.phone || "", parentPhone: p.parentPhone || "", status: "pending", academy: "로드맵 입시 관리형 독서실", createdAt: firebase.firestore.FieldValue.serverTimestamp() })
           .then(() => adminAuthPost({ action: "admin_auth_signup_done", id: p.id }));
       }));
@@ -25256,10 +25263,12 @@
     const badge = document.getElementById("adminStudentsPendingCount");
     if (badge) { badge.textContent = pending.length; badge.style.display = pending.length ? "inline-block" : "none"; }
     const q = s => escapeHtml(s.id).replace(/'/g, "&#39;");
-    listEl.innerHTML = reg.length ? reg.map(s =>
+    const teachers = stuTab === "reg" && !stuBranch ? adminTeachers.filter(t => !kq || TEACHER_NAME.indexOf(kq) >= 0 || t.id.toLowerCase().indexOf(kq) >= 0) : [];
+    const teacherRows = teachers.map(t => '<button type="button" class="stu-row stu-teacher' + (t.id === stuSel && stuMode === "detail" ? " on" : "") + '" onclick="stuSelect(\'' + q(t) + '\')"><span>' + TEACHER_NAME + "</span><span></span><span></span><span></span><span></span><span></span></button>").join("");
+    listEl.innerHTML = teacherRows + (reg.length ? reg.map(s =>
       '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
       + "<span>" + escapeHtml(s.name || s.id) + "</span><span class=\"stu-nc\">" + escapeHtml(s.branch || "-") + "</span><span class=\"stu-nc\">" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span class=\"stu-cum-col\">" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
-    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>';
+    ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>');
     document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
     document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
     document.getElementById("stuSegCum").classList.toggle("on", stuTab === "cum");
@@ -25272,6 +25281,8 @@
     // 학생 정보
     const det = document.getElementById("stuPaneDetail");
     const s = pool.find(x => x.id === stuSel && inTab(x));
+    const tc = stuTab === "reg" && adminTeachers.find(x => x.id === stuSel);
+    if (tc) { stuTeacherDetail(det, tc); return; }
     if (stuEdit && s && det.dataset.editSid === s.id) return; // 수정 중에는 입력한 내용이 지워지지 않게 다시 그리지 않는다
     if (!s) det.innerHTML = '<div class="stu-empty">왼쪽 명단에서 학생을 선택하면 정보가 여기에 나와요.</div>';
     else if (s.status === "withdrawn") {
@@ -25318,6 +25329,48 @@
         + (disabled ? '<button type="button" class="admin-status-btn" onclick="stuReasonOpen(\'' + sid + '\')">이용 중지 사유 확인하기</button>' : '<button type="button" class="admin-status-btn" onclick="stuSuspendOpen(\'' + sid + '\')">이용 중지 시키기</button>')
         + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>');
     }
+  }
+  // 선생님 계정: 아이디 · 비밀번호만 보이고, 아래 칸은 학생 페이지를 둘러보다 발견한 것을 적는 곳
+  function stuTeacherDetail(det, t) {
+    const ed = stuEdit, a = document.activeElement;
+    if (det.dataset.editSid === t.id && (ed || (a && a.id === "tc-note"))) return; // 입력 중인 내용이 지워지지 않게
+    const sid = escapeHtml(t.id).replace(/'/g, "&#39;");
+    const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
+    const inp = (id, v) => '<input type="text" class="stu-in" id="tc-' + id + '" value="' + escapeHtml(v || "") + '" autocomplete="off">';
+    det.dataset.editSid = t.id;
+    det.innerHTML = '<h3 class="stu-h"><span class="stu-h-name stu-teacher-name">' + TEACHER_NAME + "</span>"
+      + (ed ? '<span class="stu-edit-btns"><button type="button" class="stu-cancel-btn" onclick="stuEditCancel()">취소</button><button type="button" class="stu-save-btn" onclick="stuTeacherSave(\'' + sid + '\')">저장하기</button></span>'
+        : '<button type="button" class="stu-edit-btn" onclick="stuEditStart()">수정하기</button>') + "</h3>"
+      + '<dl class="stu-dl">' + row("아이디", ed ? inp("id", t.id) : escapeHtml(t.id))
+      + row("비밀번호", ed ? inp("pw", t.pwView) : (t.pwView ? escapeHtml(t.pwView) : '<span style="color:#8A8F99;">수정하기에서 저장하면 보여요</span>')) + "</dl>"
+      + '<div class="stu-note-wrap"><label>학생 페이지 특이사항</label><textarea class="stu-note-in" id="tc-note" placeholder="학생 페이지를 둘러보다가 이상한 점이 있으면 적어 주세요" onchange="stuSaveField(\'' + sid + '\', \'note\', this)">' + escapeHtml(t.note || "") + "</textarea></div>";
+  }
+  function stuTeacherSave(id) {
+    const t = adminTeachers.find(x => x.id === id); if (!t) return;
+    const newId = document.getElementById("tc-id").value.trim(), pw = document.getElementById("tc-pw").value.trim();
+    const note = document.getElementById("tc-note").value.trim(), moved = newId !== id, pwNew = pw !== (t.pwView || "");
+    if (!newId || newId.indexOf("/") >= 0 || newId.length > 80) { showToast("아이디를 확인해 주세요"); return; }
+    if (pwNew && pw.length < 4) { showToast("비밀번호는 4자 이상이어야 해요"); return; }
+    if (moved && !pw) { showToast("아이디를 바꿀 때는 비밀번호도 입력해 주세요"); return; }
+    const done = () => { stuEdit = false; document.getElementById("stuPaneDetail").dataset.editSid = ""; showToast("저장했어요"); renderStudents(); };
+    const auth = p => adminAuthPost(p).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "저장하지 못했어요"); });
+    const ref = db.collection("students").doc(id);
+    let run;
+    if (moved) {
+      const to = db.collection("students").doc(newId);
+      run = to.get().then(d => {
+        if (d.exists) throw new Error("이미 있는 아이디예요");
+        return auth({ action: "admin_auth_set", role: "student", id: newId, pw: pw, status: "approved" });
+      }).then(() => {
+        const data = { ...t, pwView: pw, note: note, createdAt: t.createdAt || firebase.firestore.FieldValue.serverTimestamp() };
+        delete data.id;
+        return to.set(data);
+      }).then(() => auth({ action: "admin_auth_delete", role: "student", id: id })).then(() => ref.delete()).then(() => { stuSel = newId; });
+    } else {
+      const up = { note: note };
+      run = (pwNew ? auth({ action: "admin_auth_set", role: "student", id: id, pw: pw }).then(() => { up.pwView = pw; }) : Promise.resolve()).then(() => ref.update(up));
+    }
+    run.then(done).catch(err => { console.error(err); showToast(err.message || "저장하지 못했어요"); });
   }
   // 승인하려면 학생 연락처 · 학부모 연락처 · 관 · 좌석이 모두 있어야 한다(연락처는 학생이 가입할 때 적고, 관 · 좌석은 선생님이 적는다)
   function approveMissing(id) {
@@ -27048,7 +27101,7 @@
 
   // ══ 관리자: 독서실 관리 (데스크 요청 · 스케줄 승인 · 방학 운영 기간 · 좌석 번호) — 서버 desk.ts ══
   let adkPanel = "", adkSeats = {}, adkReqItems = [], adkSchedItems = [], adkSchedMode = "pending", adkTimer = null, adkSeenIds = null;
-  const adkStudentName = id => { const s = adminAllStudents.find(x => x.id === id); return s && s.name ? s.name : id; };
+  const adkStudentName = id => { const s = adminAllStudents.find(x => x.id === id) || adminTeachers.find(x => x.id === id); return s && s.name ? s.name : id; };
   const adkTime = iso => { const d = new Date(iso); return isNaN(d) ? "" : (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); };
   function adkLoadSeats() {
     adminAuthPost({ action: "admin_desk_seats" }).then(r => { if (r && r.ok) { adkSeats = r.seats || {}; renderStudents(); if (adkPanel === "deskReq") adkRenderReq(); if (adkPanel === "planner") apcRefresh(); if (adkPanel === "records") arcRender(); if (adkPanel === "diary") adrRender(); if (adkPanel === "sboard") sbdRender(); } }).catch(() => {});
