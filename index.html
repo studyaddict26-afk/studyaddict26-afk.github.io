@@ -80,9 +80,10 @@
   function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return window.holoZoom !== 1 ? Math.max(HOLO_W, holoLogicalW()) : window.innerWidth; }
   // 간단 화면(내 스케줄 · 데스크만): 핸드폰 · 태블릿은 세로로 들었을 때, 컴퓨터는 창 세로가 가로의 1.2배를 넘을 때.
   // 핸드폰에서 키보드가 올라와 창이 낮아져도 바뀌지 않게, 모바일은 창 크기가 아니라 기기 방향으로 본다.
-  // 세로 화면에서 '학습 프로그램'을 누르면 컴퓨터 화면(폭 1280)을 그대로 열고, 손가락으로 확대해 본다
-  function holoFull() { try { return holoMobileOS() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
+  // 세로 화면에서 '학습 프로그램'을 누르면 그 페이지의 세로 모양을 연다(노트북 모양은 가로에서만)
+  function holoFull() { try { return holoMobileOS() && !holoIsLandscape() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
   function holoSetFull(on) { try { if (on) sessionStorage.setItem("holoFull", "1"); else sessionStorage.removeItem("holoFull"); } catch (e) {} holoReZoom(); window.scrollTo(0, 0); }
+  function holoOpenAcademy() { holoSetFull(true); switchProduct("academy"); }
   // 손가락으로 확대한 동안에는 따라다니는 버튼을 숨긴다
   if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var de = document.documentElement; de.classList.toggle("holo-zoomed", holoMobileOS() && window.visualViewport.width < de.clientWidth * 0.92); });
   function holoLite() {
@@ -96,7 +97,7 @@
     var mobile = holoMobileOS();
     var lite = holoLite(), de0 = document.documentElement;
     de0.classList.toggle("holo-lite", lite);
-    var short = !HOLO_DEMO && !lite && holoMobileOS() && (Math.min(screen.width, screen.height) < 600 || holoFull()); // 가로로 눕힌 핸드폰: 노트북(1280×800) 화면 그대로 그리고 통째로 스크롤
+    var short = !HOLO_DEMO && !lite && holoMobileOS() && !holoFull() && Math.min(screen.width, screen.height) < 600; // 가로로 눕힌 핸드폰: 노트북(1280×800) 화면 그대로 그리고 통째로 스크롤
     de0.classList.toggle("holo-short", short);
     if (lite && !de0.dataset.lite) de0.dataset.lite = "sched";
     de0.classList.toggle("holo-full", holoFull());
@@ -106,7 +107,7 @@
     var want = demoFixed ? "width=1280" : short ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
-    holoApplyZoom(!lite && !short && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
+    holoApplyZoom(!lite && !short && !holoFull() && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
     if (lite) document.querySelectorAll("#view-home .hd-left, #view-home .hd-right").forEach(function (e) { e.inert = false; });
   }
   function holoTabletPortrait() { return !HOLO_DEMO && holoMobileOS() && Math.min(screen.width, screen.height) >= 600 && !holoIsLandscape(); }
@@ -5563,9 +5564,14 @@
   .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
   #view-home .hdk-input .hdk-more { flex: none; width: 26px; padding: 0; background: none; color: #17181A; border: 0; font-size: 1.15rem; font-weight: 900; line-height: 1; cursor: pointer; }
-  #liteTabs, #liteWeek, #liteStudy, #fullBack { display: none; }
-  @media (orientation: portrait) { html.holo-full #fullBack { display: block; position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 9000; font-family: inherit; font-size: 40px; font-weight: 800; white-space: nowrap; color: #fff; background: #0D2155; border: 0; border-radius: 999px; padding: 24px 56px; box-shadow: 0 6px 24px rgba(0,0,0,.25); } }
-  html.holo-zoomed .ph-floats, html.holo-zoomed #fullBack { display: none !important; }
+  #liteTabs, #liteWeek, #liteStudy { display: none; }
+  html.holo-zoomed .ph-floats { display: none !important; }
+  /* 핸드폰 세로의 학습 프로그램: 카드 대신 아래쪽 작은 버튼 두 개만, 머리글 버튼은 작게 */
+  html.holo-full .ph-floats { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto; flex-direction: row; gap: 8px; }
+  html.holo-full .ph-float { flex: 1; min-width: 0; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
+  html.holo-full .ph-float > :not(.pcar-btn) { display: none; }
+  html.holo-full .ph-float .pcar-btn { width: 100%; margin: 0; padding: 10px 0; font-size: 0.74rem; box-shadow: 0 3px 10px rgba(12,20,40,.18); }
+  html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
   html.holo-lite #view-home .home-brand-inner { position: relative; }
   html.holo-lite #view-home #liteStudy { display: block; position: absolute; right: max(28px, calc(50% - 272px)); top: 50%; transform: translateY(calc(-50% + 9px)); height: 20px; padding: 0 7px; white-space: nowrap; font-family: inherit; font-size: 0.53rem; line-height: 1; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 999px; cursor: pointer; }
   @media (max-width: 379px) { html.holo-lite #view-home #liteStudy { right: 10px; padding: 0 5px; font-size: 0.49rem; height: 19px; } }
@@ -11487,7 +11493,7 @@
           <span class="hba-divider"></span>
           <button type="button" class="consult-header-switch ch-switch-btn" onclick="switchProduct('academy')">학습 프로그램 →</button>
         </div>
-        <button type="button" id="liteStudy" onclick="holoSetFull(true)">학습 프로그램 →</button>
+        <button type="button" id="liteStudy" onclick="holoOpenAcademy()">학습 프로그램 →</button>
         </div>
     </div>
 
@@ -27794,6 +27800,7 @@
   // 곧바로 반대쪽으로 넘어가되, 어느 시스템으로 들어가는지 스플래시 화면을 잠깐 보여준다.
   function switchProduct(product) {
     localStorage.setItem("holoActiveProduct", product);
+    if (product !== "academy" && holoFull()) setTimeout(function () { holoSetFull(false); }, 0); // Road Map으로 돌아가면 세로 홈(내 스케줄)으로
     // 홍보 포스터를 눌렀을 때와 똑같이: 전환 화면(Study Addict) → 학습 상담 사이트(상단 메뉴가 홈 · 선생님 소개 · 수업 프로그램 · 공부법 칼럼인 화면)의 홈
     showProductSplash(product, product === "academy" ? "consult-home" : "home");
   }
@@ -28891,6 +28898,5 @@
     document.body.appendChild(d); draw(); window.addEventListener("resize", function () { setTimeout(draw, 300); });
   });
 </script>
-<button type="button" id="fullBack" onclick="holoSetFull(false)">← 내 스케줄 화면으로</button>
 </body>
 </html>
