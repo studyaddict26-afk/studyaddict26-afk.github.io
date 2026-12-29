@@ -27574,7 +27574,7 @@
     const id = localStorage.getItem("holoStudentId");
     if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || Date.now() >= TRIAL_END || trialSeenFor === id || document.getElementById("trialNotice")) return;
     const ov = document.createElement("div"); ov.id = "trialNotice"; ov.className = "trial-ov";
-    ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>체험 기간 안내</h4><p>1월 6일까지는 체험 기간이에요. 자유롭게 써 보세요.</p><p>이때 입력한 생활 관리 · 학습 관리 기록과 채팅은 <b>1월 7일 오전 7시에 모두 지워지고</b>, 그때부터 새로 시작해요.</p><p>상담 문의와 수업 신청은 지워지지 않아요.</p><button type="button">확인</button></div>';
+    ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>체험 기간 안내</h4><p>1월 6일까지는 체험 기간이에요.<br>자유롭게 써 보세요.</p><p>이때 입력한 생활 관리 · 학습 관리 기록과 채팅은<br><b>1월 7일 오전 7시에 모두 지워지고</b>,<br>그때부터 새로 시작해요.</p><p>상담 문의와 수업 신청은 지워지지 않아요.</p><button type="button">확인</button></div>';
     ov.querySelector("button").onclick = () => { trialSeenFor = id; ov.remove(); };
     document.body.appendChild(ov);
   }
