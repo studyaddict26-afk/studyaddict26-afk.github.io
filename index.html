@@ -5564,14 +5564,28 @@
   .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
   #view-home .hdk-input .hdk-more { flex: none; width: 26px; padding: 0; background: none; color: #17181A; border: 0; font-size: 1.15rem; font-weight: 900; line-height: 1; cursor: pointer; }
-  #liteTabs, #liteWeek, #liteStudy, #fullBack { display: none; }
-  html.holo-zoomed .ph-floats, html.holo-zoomed #fullBack { display: none !important; }
-  html.holo-full #fullBack { display: block; position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 9000; font-family: inherit; font-size: 0.72rem; font-weight: 800; white-space: nowrap; color: #fff; background: #0D2155; border: 0; border-radius: 999px; padding: 9px 18px; box-shadow: 0 3px 12px rgba(12,20,40,.25); cursor: pointer; }
+  #liteTabs, #liteWeek, #liteStudy { display: none; }
+  html.holo-zoomed .ph-floats { display: none !important; }
   /* 핸드폰 세로의 학습 프로그램: 카드 대신 아래쪽 작은 버튼 두 개만, 머리글 버튼은 작게 */
   html.holo-full .ph-floats { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto; flex-direction: row; gap: 8px; }
   html.holo-full .ph-float { flex: 1; min-width: 0; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
   html.holo-full .ph-float > :not(.pcar-btn) { display: none; }
   html.holo-full .ph-float .pcar-btn { width: 100%; margin: 0; padding: 10px 0; font-size: 0.74rem; box-shadow: 0 3px 10px rgba(12,20,40,.18); }
+  html.holo-full .ph-floats .ph-float:nth-of-type(1) .pcar-btn { background: #8FD0F7; color: #14213F; }
+  html.holo-full .ph-floats .ph-float:nth-of-type(2) .pcar-btn { background: #F0A04B; color: #14213F; }
+  html.holo-full .ph-steps { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+  html.holo-full .ph-st, html.holo-full .ph-st:nth-child(2) { grid-column: auto; padding: 18px 20px 16px; }
+  html.holo-full .ph-st h5 { white-space: normal; }
+  html.holo-full .ph-st-gap { display: none; }
+  /* 세로 학습 프로그램은 좌우로 움직이지 않게(손가락으로 확대했을 때만 좌우 이동 허용) */
+  html.holo-full, html.holo-full body, html.holo-full .view.on { overflow-x: hidden; overscroll-behavior-x: none; max-width: 100%; }
+  html.holo-full:not(.holo-zoomed) body { touch-action: pan-y pinch-zoom; }
+  html.holo-full .ph-floats { left: 0; right: 0; justify-content: center; }
+  html.holo-full .ph-float { flex: 0 0 auto; }
+  html.holo-full .ph-float .pcar-btn { width: auto; padding: 9px 12px; white-space: nowrap; }
+  html.holo-full .consult-brand-row { padding-top: 38px !important; }
+  br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
+  html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
   html.holo-lite #view-home .home-brand-inner { position: relative; }
   html.holo-lite #view-home #liteStudy { display: block; position: absolute; right: max(28px, calc(50% - 272px)); top: 50%; transform: translateY(calc(-50% + 9px)); height: 20px; padding: 0 7px; white-space: nowrap; font-family: inherit; font-size: 0.53rem; line-height: 1; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 999px; cursor: pointer; }
@@ -12726,14 +12740,14 @@
         <!-- 선생님 소개: 학습 프로그램 홈의 선생님 카드와 같은 내용 · 모양 (고칠 때 두 곳을 같이) -->
         <div class="cx-block ts-sec" id="teacherPane-profile">
         <div class="ph-eyebrow">TEACHER</div>
-        <h2 class="ph-h2">노베이스부터 최상위권까지 직접 경험한 선생님</h2>
+        <h2 class="ph-h2">노베이스부터 최상위권까지 <br class="m-br">직접 경험한 선생님</h2>
         <div class="ph-pf">
           <div class="ph-pf-txt">
             <div class="ph-nm"><b>송의준 선생님</b></div>
-            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i>·</i>現 로드맵 독서실 학습 컨설턴트</p>
-            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로, 노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
-            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을, 공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
-            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상, 학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
+            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i class="m-no">·</i><br class="m-br">現 로드맵 독서실 학습 컨설턴트</p>
+            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로<span class="m-no">,</span> <br class="m-br">노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
+            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을<span class="m-no">,</span> <br class="m-br">공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
+            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상<span class="m-no">,</span> <br class="m-br">학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
           </div>
           <div class="ph-pf-ph"><svg class="ph-photo" viewBox="0 0 215 277" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#8A8A8A" d="M84.7 8.8Q79.6 8.9 76.3 9.9Q73 10.9 71.5 12Q70.1 13.2 69 13.6Q67.9 13.9 64.5 17.6Q61 21.3 58.8 24.6Q56.6 27.8 55.8 30.4Q55 32.9 54.3 36.8Q53.6 40.7 53.7 44.2Q53.7 47.7 54.4 51.8Q55 56 56 59.3Q57.1 62.6 56.4 66.3Q55.7 69.9 56.3 73.1Q57 76.2 57.5 77.3Q58.1 78.3 58.6 80.7Q59.2 83.1 60.1 84.6Q61 86.2 61.5 86.7Q62 87.3 63.9 88.2Q65.9 89.2 66.3 89.7Q66.8 90.3 68.3 93.7Q69.7 97 71.8 100.3Q73.8 103.6 74 105.9Q74.2 108.2 73.8 108.7Q73.4 109.2 66.6 112Q59.8 114.9 56.5 116.9Q53.2 119 50.2 122.6Q47.2 126.3 45.9 130.3Q44.5 134.3 44.4 137.4Q44.3 140.4 44.4 143.1Q44.6 145.8 45.4 147.8Q46.2 149.7 46.7 152.4Q47.2 155.1 40.9 161Q34.7 167 33.5 167.6Q32.4 168.2 31 170.2Q29.5 172.2 26.6 177.7Q23.6 183.1 21 193.1Q18.3 203.2 17.8 207.2Q17.2 211.2 17.6 217.2Q18 223.2 19.7 230.6Q21.3 238.1 22.4 244.6Q23.5 251.2 25.8 260.9Q28.1 270.7 28.2 273.3Q28.2 276 29.3 276.2Q30.3 276.5 120.2 276.3Q210.1 276.2 210 274.7Q209.9 273.1 208.9 268.6Q207.9 264 207.5 258.5Q207.2 252.9 206.7 251.1Q206.1 249.3 204.8 237.3Q203.4 225.2 202.9 223.4Q202.4 221.7 202.1 216.2Q201.7 210.7 200.7 204.5Q199.8 198.3 199.3 196.7Q198.8 195.2 197.4 187.1Q196 179 194.5 173.4Q193 167.8 192 165.5Q190.9 163.1 188.5 158.8Q186.1 154.5 184.2 152.6Q182.2 150.7 173.8 144.9Q165.4 139.1 165.3 136.8Q165.2 134.6 165.6 130.8Q166 127 165.5 125.5Q165 124.1 162 120.5Q159.1 117 156.6 114.4Q154.1 111.8 153.2 111.3Q152.4 110.8 151.9 109.8Q151.3 108.8 147 105.5Q142.7 102.2 140.4 101.4Q138 100.5 137.2 99.2Q136.5 97.9 134.8 96.2Q133.2 94.6 131.3 94.3Q129.4 94.1 126.9 94.7Q124.4 95.3 123.7 94.7Q122.9 94.2 123 92.6Q123 91.1 123.5 90Q123.9 88.9 126.4 87.9Q128.9 86.9 129.9 85.5Q131 84 131.4 81.5Q131.9 78.9 133.2 73.9Q134.5 68.9 133.6 65.8Q132.7 62.6 133.1 59.1Q133.6 55.6 133.5 47.4Q133.5 39.3 131.6 33.8Q129.6 28.2 126.2 23.8Q122.8 19.5 121 17.5Q119.2 15.6 118.1 14.8Q117.1 13.9 114.8 12.8Q112.4 11.6 109.1 11Q105.7 10.5 100.9 11.5Q96.2 12.4 95.1 11.4Q94 10.4 91.9 9.6Q89.8 8.8 84.7 8.8Z"/></svg></div>
         </div>
@@ -12805,29 +12819,29 @@
             <div><em>02</em><b>한 장의 분석지</b><small>막힌 원인과 다음 주 할 일</small></div><i aria-hidden="true">&rarr;</i>
             <div><em>03</em><b>맞춤형 학습 상담</b><small>수업 전, 선생님과 1:1</small></div>
           </div>
-          <p class="ph-only-desc">수업하기 전, <strong>6일의 학습 기록</strong>을 바탕으로 제작한 <strong>한 장의 분석지</strong>를 선생님이 먼저 읽어 본 후<br><strong>맞춤형 학습 상담</strong>을 진행하여 적합한 수업을 제공합니다.</p>
+          <p class="ph-only-desc">수업하기 전, <strong>6일의 학습 기록</strong>을 바탕으로 제작한 <br class="m-br"><strong>한 장의 분석지</strong>를 선생님이 먼저 읽어 본 후<br><strong>맞춤형 학습 상담</strong>을 진행하여 적합한 수업을 제공합니다.</p>
         </div>
       </div>
       <div class="ph-intro">
-        <h1>집중해서 앉아 있는 것과<br><em>제대로 공부하는 것</em>은 전혀 다른 이야기입니다.</h1>
+        <h1>집중해서 앉아 있는 것과<br><em>제대로 공부하는 것</em>은 <br class="m-br">전혀 다른 이야기입니다.</h1>
         <div class="ph-icard">
           <p class="ph-p2">하루 종일 독서실에서 열심히 공부해도 성적이 나오지 않는 학생을 너무 많이 봤습니다.<br>성실한 학생일수록 학생도, 저희도 더 괴로웠습니다.</p>
           <span class="ph-iline" aria-hidden="true"></span>
-          <p class="ph-p3">그래서 상담과 수업을 독서실 안으로 들여왔습니다.<br><b>메타인지 향상</b>으로, 학생 스스로 올바른 공부를 하도록 돕습니다.</p>
+          <p class="ph-p3">그래서 상담과 수업을 <br class="m-br">독서실 안으로 들여왔습니다.<br><b>메타인지 향상</b>으로, 학생 스스로 올바른 공부를 하도록 돕습니다.</p>
         </div>
         <p class="ph-c"><button type="button" class="ph-link" onclick="go('consult-purpose')">운영 목적 자세히 보기 →</button></p>
       </div>
 
       <div class="ph-sec">
         <div class="ph-eyebrow">TEACHER</div>
-        <h2 class="ph-h2">노베이스부터 최상위권까지 직접 경험한 선생님</h2>
+        <h2 class="ph-h2">노베이스부터 최상위권까지 <br class="m-br">직접 경험한 선생님</h2>
         <div class="ph-pf">
           <div class="ph-pf-txt">
             <div class="ph-nm"><b>송의준 선생님</b></div>
-            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i>·</i>現 로드맵 독서실 학습 컨설턴트</p>
-            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로, 노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
-            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을, 공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
-            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상, 학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
+            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i class="m-no">·</i><br class="m-br">現 로드맵 독서실 학습 컨설턴트</p>
+            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로<span class="m-no">,</span> <br class="m-br">노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
+            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을<span class="m-no">,</span> <br class="m-br">공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
+            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상<span class="m-no">,</span> <br class="m-br">학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
           </div>
           <div class="ph-pf-ph"><svg class="ph-photo" viewBox="0 0 215 277" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#8A8A8A" d="M84.7 8.8Q79.6 8.9 76.3 9.9Q73 10.9 71.5 12Q70.1 13.2 69 13.6Q67.9 13.9 64.5 17.6Q61 21.3 58.8 24.6Q56.6 27.8 55.8 30.4Q55 32.9 54.3 36.8Q53.6 40.7 53.7 44.2Q53.7 47.7 54.4 51.8Q55 56 56 59.3Q57.1 62.6 56.4 66.3Q55.7 69.9 56.3 73.1Q57 76.2 57.5 77.3Q58.1 78.3 58.6 80.7Q59.2 83.1 60.1 84.6Q61 86.2 61.5 86.7Q62 87.3 63.9 88.2Q65.9 89.2 66.3 89.7Q66.8 90.3 68.3 93.7Q69.7 97 71.8 100.3Q73.8 103.6 74 105.9Q74.2 108.2 73.8 108.7Q73.4 109.2 66.6 112Q59.8 114.9 56.5 116.9Q53.2 119 50.2 122.6Q47.2 126.3 45.9 130.3Q44.5 134.3 44.4 137.4Q44.3 140.4 44.4 143.1Q44.6 145.8 45.4 147.8Q46.2 149.7 46.7 152.4Q47.2 155.1 40.9 161Q34.7 167 33.5 167.6Q32.4 168.2 31 170.2Q29.5 172.2 26.6 177.7Q23.6 183.1 21 193.1Q18.3 203.2 17.8 207.2Q17.2 211.2 17.6 217.2Q18 223.2 19.7 230.6Q21.3 238.1 22.4 244.6Q23.5 251.2 25.8 260.9Q28.1 270.7 28.2 273.3Q28.2 276 29.3 276.2Q30.3 276.5 120.2 276.3Q210.1 276.2 210 274.7Q209.9 273.1 208.9 268.6Q207.9 264 207.5 258.5Q207.2 252.9 206.7 251.1Q206.1 249.3 204.8 237.3Q203.4 225.2 202.9 223.4Q202.4 221.7 202.1 216.2Q201.7 210.7 200.7 204.5Q199.8 198.3 199.3 196.7Q198.8 195.2 197.4 187.1Q196 179 194.5 173.4Q193 167.8 192 165.5Q190.9 163.1 188.5 158.8Q186.1 154.5 184.2 152.6Q182.2 150.7 173.8 144.9Q165.4 139.1 165.3 136.8Q165.2 134.6 165.6 130.8Q166 127 165.5 125.5Q165 124.1 162 120.5Q159.1 117 156.6 114.4Q154.1 111.8 153.2 111.3Q152.4 110.8 151.9 109.8Q151.3 108.8 147 105.5Q142.7 102.2 140.4 101.4Q138 100.5 137.2 99.2Q136.5 97.9 134.8 96.2Q133.2 94.6 131.3 94.3Q129.4 94.1 126.9 94.7Q124.4 95.3 123.7 94.7Q122.9 94.2 123 92.6Q123 91.1 123.5 90Q123.9 88.9 126.4 87.9Q128.9 86.9 129.9 85.5Q131 84 131.4 81.5Q131.9 78.9 133.2 73.9Q134.5 68.9 133.6 65.8Q132.7 62.6 133.1 59.1Q133.6 55.6 133.5 47.4Q133.5 39.3 131.6 33.8Q129.6 28.2 126.2 23.8Q122.8 19.5 121 17.5Q119.2 15.6 118.1 14.8Q117.1 13.9 114.8 12.8Q112.4 11.6 109.1 11Q105.7 10.5 100.9 11.5Q96.2 12.4 95.1 11.4Q94 10.4 91.9 9.6Q89.8 8.8 84.7 8.8Z"/></svg></div>
         </div>
@@ -12856,7 +12870,7 @@
 
       <div class="ph-sec">
         <div class="ph-eyebrow">WHY ROADMAP</div>
-        <h2 class="ph-h2">과외와 독서실의 단점은 없애고 장점만 합쳤습니다</h2>
+        <h2 class="ph-h2">과외와 독서실의 <br class="m-br">단점은 없애고 장점만 합쳤습니다</h2>
         <div class="ph-merge">
         <div class="prog-merge">
         <div class="prog-merge-eq"><span><b>고퀄리티 과외</b><small>노베이스 출신<br>수능 상위 0.8% 선생님</small></span><i>+</i><span><b>관리형 독서실</b><small>로드맵의<br>철저한 학습 관리</small></span></div>
@@ -12864,14 +12878,14 @@
       <div class="prog-vs">
         <div class="prog-vs-box cut">
           <h4>없앤 단점</h4>
-          <div class="prog-vs-group"><span>과외</span><ul><li>수업 시간 외에는 관리가 없음</li><li>과외 수업 직전에 숙제를 몰아서 해치움</li><li>수업 끝나면 보상 심리로 놀게 되고 수업 내용을 까먹음</li></ul></div>
+          <div class="prog-vs-group"><span>과외</span><ul><li>수업 시간 외에는 관리가 없음</li><li>과외 수업 직전에 숙제를 몰아서 해치움</li><li>수업 끝나면 보상 심리로 놀게 되고 <br class="m-br">수업 내용을 까먹음</li></ul></div>
           <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>앉아 있게만 할 뿐, 공부 방법은 알려 주지 않음</li><li>학생에게 맞춘 수업이 없음</li></ul></div>
         </div>
         <span class="prog-vs-arrow" aria-hidden="true">&rarr;</span>
         <div class="prog-vs-box keep">
           <h4>합친 장점</h4>
-          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
-          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후 1시간 = '수업 복습 시간'<small>선생님이 직접 복습 내용을 검사합니다</small></li><li>숙제는 하루 단위로 제시되며, 매일 독서실에서 검사합니다.</li></ul></div>
+          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% <br class="m-br">선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
+          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후 1시간 = '수업 복습 시간'<small>선생님이 직접 복습 내용을 검사합니다</small></li><li>숙제는 하루 단위로 제시되며, <br class="m-br">매일 독서실에서 검사합니다.</li></ul></div>
         </div>
       </div>
         </div>
@@ -12959,14 +12973,14 @@
       <div class="prog-vs">
         <div class="prog-vs-box cut">
           <h4>없앤 단점</h4>
-          <div class="prog-vs-group"><span>과외</span><ul><li>수업 시간 외에는 관리가 없음</li><li>과외 수업 직전에 숙제를 몰아서 해치움</li><li>수업 끝나면 보상 심리로 놀게 되고 수업 내용을 까먹음</li></ul></div>
+          <div class="prog-vs-group"><span>과외</span><ul><li>수업 시간 외에는 관리가 없음</li><li>과외 수업 직전에 숙제를 몰아서 해치움</li><li>수업 끝나면 보상 심리로 놀게 되고 <br class="m-br">수업 내용을 까먹음</li></ul></div>
           <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>앉아 있게만 할 뿐, 공부 방법은 알려 주지 않음</li><li>학생에게 맞춘 수업이 없음</li></ul></div>
         </div>
         <span class="prog-vs-arrow" aria-hidden="true">&rarr;</span>
         <div class="prog-vs-box keep">
           <h4>합친 장점</h4>
-          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% 선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
-          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후 1시간 = '수업 복습 시간'<small>선생님이 직접 복습 내용을 검사합니다</small></li><li>숙제는 하루 단위로 제시되며, 매일 독서실에서 검사합니다.</li></ul></div>
+          <div class="prog-vs-group"><span>고퀄리티 과외</span><ul><li>노베이스 출신 수능 상위 0.8% <br class="m-br">선생님의 1:1 대면 수업</li><li><em class="pp-em">학생 수준에 맞게</em> 수업 내용 조절</li><li>수업 시간 이외에도 <em class="pp-em">카카오톡 질의응답</em> 가능</li></ul></div>
+          <div class="prog-vs-group"><span>관리형 독서실</span><ul><li>과외 수업 직후 1시간 = '수업 복습 시간'<small>선생님이 직접 복습 내용을 검사합니다</small></li><li>숙제는 하루 단위로 제시되며, <br class="m-br">매일 독서실에서 검사합니다.</li></ul></div>
         </div>
       </div>
         </div>
@@ -28899,6 +28913,5 @@
     document.body.appendChild(d); draw(); window.addEventListener("resize", function () { setTimeout(draw, 300); });
   });
 </script>
-<button type="button" id="fullBack" onclick="switchProduct('manager')">← 내 스케줄 화면으로</button>
 </body>
 </html>
