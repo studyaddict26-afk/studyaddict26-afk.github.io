@@ -5511,6 +5511,14 @@
   html.holo-short { height: auto; overflow-y: auto; }
   html.holo-short body { height: auto; min-height: 848px; overflow: visible; padding-bottom: 48px; }
   html.holo-short .main { --vh: 8px; flex: none; width: 100%; height: 800px; }
+  html.holo-short #view-home .home-dash { --ln-top-h: 92px; } /* 포스터·공지 상자 낮게 */
+  /* 홈이 아닌 페이지는 안쪽 상자를 따로 스크롤하지 않고 내용만큼 늘려서, 스크롤이 화면 하나만 되게 */
+  html.holo-short .main:has(.view.on:not(#view-home):not(#view-admin):not([id^="view-consult-"])) { height: auto; min-height: 800px; }
+  html.holo-short .view.on:not(#view-home):not(#view-admin):not([id^="view-consult-"]) { flex: 1 0 auto; height: auto; max-height: none; overflow: visible; }
+  /* 학습 프로그램: 바깥 스크롤 없이 제목·목차는 고정, 아래 내용만 스크롤 */
+  html.holo-short:has(.view.on[id^="view-consult-"]), html.holo-short:has(.view.on[id^="view-consult-"]) body { height: 100%; min-height: 0; padding-bottom: 0; overflow: hidden; }
+  html.holo-short .main:has(.view.on[id^="view-consult-"]) { --vh: 1dvh; height: 100dvh; }
+  html.holo-short .view.on[id^="view-consult-"]::after { content: ""; display: block; flex: none; height: 110px; }
   #view-home .hdk-desk .hdk-quick { display: none; }
   #view-home .hdk-desk.asking .hdk-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 14px 14px 16px; background: #fff; border-top: 1px solid var(--line-dark); border-radius: 14px 14px 12px 12px; box-shadow: 0 -8px 24px rgba(23,24,26,0.12); animation: hdkUp 0.18s ease-out; }
   #view-home .hdk-desk .hdk-quick b { grid-column: 1 / -1; text-align: center; font-size: 0.8rem; font-weight: 800; color: #17181A; padding-bottom: 4px; }
@@ -28661,8 +28669,8 @@
     function show() {
       if (shown || document.getElementById("holoUpdBar")) return; shown = true;
       var d = document.createElement("div"); d.id = "holoUpdBar";
-      d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;background:#0D2155;color:#fff;border-radius:16px;padding:16px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);font-family:inherit;";
-      d.innerHTML = '<span style="font-size:0.88rem;font-weight:800;">업데이트 되었습니다.</span><button type="button" style="font-family:inherit;font-weight:800;font-size:0.8rem;color:#0D2155;background:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;">새로 고침하기 →</button>';
+      d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;background:#0D2155;color:#fff;border-radius:14px;padding:12px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.3);font-family:inherit;";
+      d.innerHTML = '<span style="font-size:0.76rem;font-weight:800;">업데이트 되었습니다.</span><button type="button" style="font-family:inherit;font-weight:800;font-size:0.7rem;color:#0D2155;background:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;">새로 고침하기 →</button>';
       d.querySelector("button").onclick = function () { location.reload(); };
       document.body.appendChild(d);
     }
