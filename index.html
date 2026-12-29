@@ -90,15 +90,16 @@
     var mobile = holoMobileOS();
     var lite = holoLite(), de0 = document.documentElement;
     de0.classList.toggle("holo-lite", lite);
-    de0.classList.toggle("holo-short", !lite && holoMobileOS() && Math.min(screen.width, screen.height) < 600); // 가로로 눕힌 핸드폰: 화면이 낮아 홈을 아래로 스크롤
+    var short = !HOLO_DEMO && !lite && holoMobileOS() && Math.min(screen.width, screen.height) < 600; // 가로로 눕힌 핸드폰: 노트북(1280×800) 화면 그대로 그리고 통째로 스크롤
+    de0.classList.toggle("holo-short", short);
     if (lite && !de0.dataset.lite) de0.dataset.lite = "sched";
     var phoneHome = lite || (isPortraitPhone() && (view || "home") === "home");
     // 체험판: 핸드폰 홈이 아닌 화면은 CSS zoom 없이 노트북 폭 1280px 그대로 그리고 브라우저가 통째로 줄여 보여 준다(확대 · 축소해도 노트북과 같은 모양)
     var demoFixed = HOLO_DEMO && mobile && !phoneHome;
-    var want = demoFixed ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
+    var want = demoFixed ? "width=1280" : short ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
-    holoApplyZoom(!lite && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
+    holoApplyZoom(!lite && !short && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
     if (lite) document.querySelectorAll("#view-home .hd-left, #view-home .hd-right").forEach(function (e) { e.inert = false; });
   }
   function holoTabletPortrait() { return !HOLO_DEMO && holoMobileOS() && Math.min(screen.width, screen.height) >= 600 && !holoIsLandscape(); }
@@ -5506,10 +5507,10 @@
 
   /* ── 간단 화면(html.holo-lite): 로고 · D-day 아래에 '내 스케줄' 또는 '데스크' 하나만 크게 ── */
   #ss-phone, #ss-pphone, #sc-id, #sc-pw, #sc-pw2 { text-align: center; } /* 회원 가입 연락처 · 아이디 · 비밀번호(확인): 입력 글자와 예시를 가운데 */
-  /* 가로로 눕힌 핸드폰: 홈 상자를 화면 높이에 눌러 자르지 않고 내용만큼 늘려서 아래로 스크롤한다. 전환 버튼은 화면 아래에 고정 */
-  html.holo-short #view-home { overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  html.holo-short #view-home .hd-viewport { flex: none; min-height: 0; max-height: none; }
-  html.holo-short #view-home .hd-tabs { position: fixed; bottom: 10px; }
+  /* 가로로 눕힌 핸드폰: 모든 페이지를 노트북과 같은 1280×800 모양으로 그리고, 화면 전체를 아래로 스크롤한다(위 여백도 함께 올라가고 아래에는 여백) */
+  html.holo-short { height: auto; overflow-y: auto; }
+  html.holo-short body { height: auto; min-height: 848px; overflow: visible; padding-bottom: 48px; }
+  html.holo-short .main { --vh: 8px; flex: none; width: 100%; height: 800px; }
   #liteTabs, #liteWeek { display: none; }
   html.holo-lite #view-home #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-fixed .hdk-todayinner { display: none; }
@@ -28648,8 +28649,8 @@
     function show() {
       if (shown || document.getElementById("holoUpdBar")) return; shown = true;
       var d = document.createElement("div"); d.id = "holoUpdBar";
-      d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 24px);background:#0D2155;color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);font:700 0.84rem/1.45 inherit;font-family:inherit;";
-      d.innerHTML = '<span>홀로가 업데이트되었습니다.<br><span style="font-weight:600;opacity:.85;">새로고침 버튼을 눌러주세요.</span></span><button type="button" style="flex:none;font-family:inherit;font-weight:800;font-size:0.8rem;color:#0D2155;background:#fff;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;">새로고침</button>';
+      d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;background:#0D2155;color:#fff;border-radius:16px;padding:16px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);font-family:inherit;";
+      d.innerHTML = '<span style="font-size:0.88rem;font-weight:800;">업데이트 되었습니다.</span><button type="button" style="font-family:inherit;font-weight:800;font-size:0.8rem;color:#0D2155;background:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;">새로 고침하기 →</button>';
       d.querySelector("button").onclick = function () { location.reload(); };
       document.body.appendChild(d);
     }
