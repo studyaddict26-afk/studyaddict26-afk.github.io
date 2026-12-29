@@ -14602,7 +14602,7 @@
         signOut() { setUser("", ""); notify(); return Promise.resolve(); },
       };
       const otpWrap = document.getElementById("admin-otp-wrap");
-      if (otpWrap) otpWrap.style.display = auth.hasDevice() ? "none" : "";
+      if (otpWrap) otpWrap.style.display = "none"; // 인증 숫자는 서버에서 꺼 둔 상태라 어느 기기에서도 숨긴다(서버가 요구하면 그때만 연다)
       // authPost · CHAT_API_URL은 아래쪽 스크립트에서 정의되므로, 페이지가 모두 읽힌 뒤에 확인한다
       document.addEventListener("DOMContentLoaded", checkAdmin);
     })();
@@ -23860,9 +23860,9 @@
       msg.textContent = (err && err.message) || "로그인 정보가 올바르지 않아요.";
       msg.className = "apply-status-msg error";
       // 인증 숫자 없이 들어가려다 막히면(비밀번호 오류 · 기기 인증 만료) 인증 숫자 칸을 열어 준다
-      if (err && err.usedDevice) {
+      if (err && /인증 코드/.test(err.message || "")) {
         document.getElementById("admin-otp-wrap").style.display = "";
-        msg.textContent += " 이 기기의 인증이 끝났을 수도 있어요. 인증 앱의 6자리 숫자를 함께 입력해 보세요.";
+        
       }
     });
   }
