@@ -5544,6 +5544,12 @@
   #view-home .hdk-desk.asking .hdk-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 14px 14px 16px; background: #fff; border-top: 1px solid var(--line-dark); border-radius: 14px 14px 12px 12px; box-shadow: 0 -8px 24px rgba(23,24,26,0.12); animation: hdkUp 0.18s ease-out; }
   #view-home .hdk-desk .hdk-quick b { grid-column: 1 / -1; text-align: center; font-size: 0.8rem; font-weight: 800; color: #17181A; padding-bottom: 4px; }
   #view-home .hdk-desk .hdk-quick button { width: 100%; border-radius: 10px; padding: 10px 0; font-size: 0.76rem; }
+  #view-home .hdk-desk.asking .hdk-quick:not(.faq) > b, #view-home .hdk-desk.asking .hdk-quick:not(.faq) > button:not(.m1), #view-home .hdk-desk.asking .hdk-quick.faq > .m1 { display: none; }
+  #view-home .hdk-desk.asking .hdk-quick > button.m1 { padding: 18px 0; font-size: 0.84rem; }
+  img.desk-ph { display: block; width: 160px; max-width: 100%; min-height: 60px; border-radius: 10px; background: #E9E7E0; cursor: zoom-in; }
+  #view-home .hdk-m-b.ph { background: none; padding: 0; }
+  .desk-ph-ov { position: fixed; inset: 0; z-index: 2147482000; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
   #view-home .hdk-input .hdk-more { flex: none; width: 26px; padding: 0; background: none; color: #17181A; border: 0; font-size: 1.15rem; font-weight: 900; line-height: 1; cursor: pointer; }
   #liteTabs, #liteWeek { display: none; }
@@ -11610,6 +11616,8 @@
           </div>
           <div class="hdk-msgs" id="hdkMsgs"></div>
           <div class="hdk-quick">
+            <button type="button" class="m1" onclick="event.stopPropagation();this.parentNode.classList.add('faq')">자주 하는 질문</button>
+            <button type="button" class="m1" onclick="document.getElementById('hdkPhoto').click()">사진 보내기</button>
             <b>자주 하는 질문</b>
             <button type="button" onclick="hdkQuick('pdf')">PDF 프린트</button>
             <button type="button" onclick="hdkQuick('water')">얼음물</button>
@@ -11619,6 +11627,7 @@
             <button type="button" onclick="hdkPost('etc', '충전기를 빌리고 싶어요')">충전기 대여</button>
           </div>
           <div class="hdk-input">
+            <input type="file" id="hdkPhoto" accept="image/*" style="display:none" onchange="hdkPhotoPick(this)">
             <button type="button" class="hdk-more" onclick="hdkQuickToggle(event)" aria-label="자주 하는 질문 열기">⋮</button>
             <span class="hdk-seat" id="hdkSeat"></span>
             <input type="text" id="hdkInput" maxlength="300" placeholder="요청 사항을 적어 주세요" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();hdkSend();}">
@@ -17720,7 +17729,28 @@
   function deskPdfEmailHtml() { // 관 정보가 비어 있어도 헷갈리지 않게 두 관 메일을 늘 함께 보여 준다(2×2 표)
     return '<table class="hdk-mail">' + Object.keys(DESK_PDF_EMAILS).map(k => '<tr><th>' + escapeHtml(k) + '</th><td>' + escapeHtml(DESK_PDF_EMAILS[k]) + '</td></tr>').join("") + '</table>';
   }
-  const DESK_KIND_LABEL = { pdf: "PDF 프린트 요청", water: "얼음물 주세요", cold: "추워요", hot: "더워요", noise: "주변 소음 신고", etc: "" };
+  const DESK_KIND_LABEL = { pdf: "PDF 프린트 요청", water: "얼음물 주세요", cold: "추워요", hot: "더워요", noise: "주변 소음 신고", etc: "", photo: "사진" };
+  // 채팅 사진: 화면에 보일 때 한 장씩 받아와 다시 그려도 그대로 쓴다. 누르면 크게 보인다
+  const deskPhotos = {};
+  const deskPhotoTag = id => '<img class="desk-ph" alt="보낸 사진" data-ph="' + Number(id) + '"' + (deskPhotos[id] ? ' src="' + deskPhotos[id] + '"' : "") + ' onclick="deskPhotoOpen(this)">';
+  function deskPhotoFill(el, admin) {
+    el.querySelectorAll("img.desk-ph:not([src])").forEach(img => {
+      const id = Number(img.dataset.ph); if (deskPhotos[id] === "") return; deskPhotos[id] = "";
+      (admin ? adminAuthPost({ action: "admin_desk_photo", id: id }) : planApi({ action: "desk_photo", id: id })).then(r => {
+        if (!r || !r.photo) throw 0; deskPhotos[id] = r.photo;
+        document.querySelectorAll('img.desk-ph[data-ph="' + id + '"]').forEach(i => { const box = i.closest("#hdkMsgs, #adkChMsgs"), end = box && box.scrollHeight - box.scrollTop - box.clientHeight < 80; i.onload = () => { if (end) box.scrollTop = box.scrollHeight; }; i.src = r.photo; });
+      }).catch(() => { delete deskPhotos[id]; });
+    });
+  }
+  function deskPhotoOpen(img) {
+    if (!img.src) return;
+    const ov = document.createElement("div"); ov.className = "desk-ph-ov"; const big = document.createElement("img"); big.src = img.src; ov.appendChild(big);
+    ov.onclick = () => ov.remove(); document.body.appendChild(ov);
+  }
+  function hdkPhotoPick(input) {
+    const file = input.files && input.files[0]; input.value = ""; if (!file) return;
+    schedCompressImage(file).then(url => hdkPost("photo", "", url)).catch(e => showToast((e && e.message) || "사진을 읽지 못했어요."));
+  }
   const DESK_STATUS_LABEL = { new: "미확인", doing: "확인 완료, 처리 중", done: "처리 완료" }; // 관리자 화면용
   // 운영 시간표(분 단위, 새벽 1시 같은 자정 넘는 시각은 24:00 이후로 센다). 쉬는시간 · 점심 · 저녁시간 = brk
   const SCHED_HOURS = {
@@ -18076,7 +18106,7 @@
     el.innerHTML = hello + hdkTimeline(hdkDeskItems).map(x => {
       const m = x.req, dt = new Date(x.at);
       const hm = isNaN(dt) ? "" : (dt.getHours() + ":" + String(dt.getMinutes()).padStart(2, "0"));
-      const bubble = '<div class="hdk-m-b">' + escapeHtml(x.text) + '</div>';
+      const bubble = x.first && m.kind === "photo" ? '<div class="hdk-m-b ph">' + deskPhotoTag(m.id) + '</div>' : '<div class="hdk-m-b">' + escapeHtml(x.text) + '</div>';
       const dl = chatDay(x.at), sep = dl && dl !== day ? '<div class="hdk-day">' + dl + '</div>' : ""; day = dl || day;
       let h = sep + (x.me
         ? '<div class="hdk-m"><div class="hdk-m-meta">' + (hdkUnreadAt(m, x.at) ? '<b aria-label="선생님이 아직 안 읽음">1</b>' : "") + '<span>' + hm + '</span></div>' + bubble + '</div>'
@@ -18087,12 +18117,13 @@
       if (x.first && m.kind === "noise") h += '<div class="hdk-sys">' + hdkAv() + '<span>신고한 사람은 관리 선생님만 알 수 있어요.</span></div>';
       return h;
     }).join("");
+    deskPhotoFill(el, false);
     if (atBottom || hdkBusy) el.scrollTop = el.scrollHeight;
     const inp = document.getElementById("hdkInput");
     if (inp && !hdkNoise) inp.placeholder = hdkAskTarget() ? "답장을 적어 주세요" : "요청 사항을 적어 주세요";
   }
   // ⋮ 버튼: 대화 상자 아래에서 '자주 하는 질문'이 올라온다. 고르거나 다른 곳을 누르면 닫힌다
-  function hdkQuickToggle(e) { e.stopPropagation(); document.querySelector("#view-home .hdk-desk").classList.toggle("asking"); }
+  function hdkQuickToggle(e) { e.stopPropagation(); document.querySelector("#view-home .hdk-desk .hdk-quick").classList.remove("faq"); document.querySelector("#view-home .hdk-desk").classList.toggle("asking"); }
   document.addEventListener("click", () => { const c = document.querySelector("#view-home .hdk-desk.asking"); if (c) c.classList.remove("asking"); });
   function hdkQuick(kind) {
     if (kind === "noise") {
@@ -18113,10 +18144,10 @@
     if (ask) { hdkReply(ask.id, text); return; } // 선생님 질문이 와 있으면 새 요청이 아니라 답장으로
     hdkPost(hdkNoise ? "noise" : "etc", text);
   }
-  function hdkPost(kind, text) {
+  function hdkPost(kind, text, photo) {
     if (hdkBusy) return;
     hdkBusy = true;
-    planApi({ action: "desk_send", kind: kind, text: text }).then(d => {
+    planApi({ action: "desk_send", kind: kind, text: text, photo: photo }).then(d => {
       if (!d || !d.ok) { showToast((d && d.error) || "보내지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
       document.getElementById("hdkInput").value = "";
       if (hdkNoise) hdkQuick("noise");
@@ -27501,11 +27532,13 @@
     msgsEl.innerHTML = x.ev.map(e => {
       const q = e.req, dl = chatDay(e.at), sep = dl !== day ? '<div class="adkc-day">' + dl + '</div>' : ""; day = dl;
       if (!e.first) return sep + row(e.stu ? "stu" : "me", escapeHtml(e.text), e.at);
+      if (q.kind === "photo") return sep + row("stu", deskPhotoTag(q.id), e.at);
       const lab = DESK_KIND_LABEL[q.kind] || "";
       return sep + row("stu", (lab ? '<span class="adkc-kind k-' + escapeHtml(q.kind) + '">' + escapeHtml(lab) + '</span>' + (q.text ? " · " : "") : "") + escapeHtml(q.text || (lab ? "" : "요청")), e.at) +
         // 학생 화면에서 자동으로 나가는 안내도 선생님이 보낸 것처럼 보여 준다
         (q.kind === "pdf" ? row("me auto", "프린트할 자료를 아래 메일로 보내 주세요." + deskPdfEmailHtml(), e.at) : q.kind === "noise" ? row("me auto", "신고한 사람은 관리 선생님만 알 수 있어요.", e.at) : "");
     }).join("");
+    deskPhotoFill(msgsEl, true);
     if (atBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
     adkMarkRead(x, box);
   }
