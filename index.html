@@ -5556,7 +5556,10 @@
   .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
   #view-home .hdk-input .hdk-more { flex: none; width: 26px; padding: 0; background: none; color: #17181A; border: 0; font-size: 1.15rem; font-weight: 900; line-height: 1; cursor: pointer; }
-  #liteTabs, #liteWeek { display: none; }
+  #liteTabs, #liteWeek, #liteStudy { display: none; }
+  html.holo-lite #view-home .home-brand-inner { position: relative; }
+  html.holo-lite #view-home #liteStudy { display: block; position: absolute; right: max(28px, calc(50% - 272px)); top: 50%; transform: translateY(calc(-50% + 9px)); height: 20px; padding: 0 7px; white-space: nowrap; font-family: inherit; font-size: 0.53rem; line-height: 1; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 999px; cursor: pointer; }
+  @media (max-width: 379px) { html.holo-lite #view-home #liteStudy { right: 10px; padding: 0 5px; font-size: 0.49rem; height: 19px; } }
   html.holo-lite #view-home #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-fixed .hdk-todayinner { display: none; }
   #liteWeek .lw-days { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 8px; }
@@ -11475,7 +11478,8 @@
           <span class="hba-divider"></span>
           <button type="button" class="consult-header-switch ch-switch-btn" onclick="switchProduct('academy')">학습 프로그램 →</button>
         </div>
-      </div>
+        <button type="button" id="liteStudy" onclick="liteStudyTip()">학습 프로그램 →</button>
+        </div>
     </div>
 
     <div class="hd-viewport" id="hdViewport" data-page="0">
@@ -27740,6 +27744,17 @@
     document.body.appendChild(ov);
   }
   // 체험 안내를 확인하면 이어서(핸드폰 · 태블릿만): 세로와 가로 화면이 다르다는 안내
+  // 세로 화면의 '학습 프로그램' 버튼: 가로에서만 열리므로 돌려 달라고 안내하고, 돌리면 저절로 닫는다
+  function liteStudyTip() {
+    if (document.getElementById("landTip")) return;
+    const ov = document.createElement("div"); ov.id = "landTip"; ov.className = "trial-ov";
+    ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>가로 화면으로 돌려 주세요</h4><p>학습 프로그램은<br>가로 화면에서만 열려요.</p><p>세로 화면 고정을 풀고<br>핸드폰을 가로로 돌려 주세요.</p><button type="button">확인</button></div>';
+    const turned = () => { if (window.innerWidth > window.innerHeight || !document.documentElement.classList.contains("holo-lite")) close(); };
+    const close = () => { window.removeEventListener("resize", turned); ov.remove(); };
+    ov.querySelector("button").onclick = close;
+    window.addEventListener("resize", turned);
+    document.body.appendChild(ov);
+  }
   function showRotateTip() {
     if (document.getElementById("rotateTip")) return;
     const ov = document.createElement("div"); ov.id = "rotateTip"; ov.className = "trial-ov";
