@@ -78,16 +78,27 @@
   // 화면 위치(getBoundingClientRect) → CSS px로 바꾸는 비율(엔진마다 zoom 처리 방식이 달라서 직접 잰다)
   function holoRectScale() { var b = document.body; if (!b || !b.offsetWidth) return 1; var r = b.getBoundingClientRect().width / b.offsetWidth; return r > 0 ? r : 1; }
   function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return window.holoZoom !== 1 ? Math.max(HOLO_W, holoLogicalW()) : window.innerWidth; }
+  // 간단 화면(내 스케줄 · 데스크만): 핸드폰 · 태블릿은 세로로 들었을 때, 컴퓨터는 창 세로가 가로의 1.2배를 넘을 때.
+  // 핸드폰에서 키보드가 올라와 창이 낮아져도 바뀌지 않게, 모바일은 창 크기가 아니라 기기 방향으로 본다.
+  function holoLite() {
+    if (HOLO_DEMO || location.hash.indexOf("admin") >= 0) return false;
+    if (holoMobileOS()) return !holoIsLandscape() || (holoTabletSplit() && window.innerWidth < 600);
+    return window.innerHeight > window.innerWidth * 1.2;
+  }
   function setViewportFor(view) {
     var m = document.getElementById("vpMeta"); if (!m) return;
     var mobile = holoMobileOS();
-    var phoneHome = isPortraitPhone() && (view || "home") === "home";
+    var lite = holoLite(), de0 = document.documentElement;
+    de0.classList.toggle("holo-lite", lite);
+    if (lite && !de0.dataset.lite) de0.dataset.lite = "sched";
+    var phoneHome = lite || (isPortraitPhone() && (view || "home") === "home");
     // 체험판: 핸드폰 홈이 아닌 화면은 CSS zoom 없이 노트북 폭 1280px 그대로 그리고 브라우저가 통째로 줄여 보여 준다(확대 · 축소해도 노트북과 같은 모양)
     var demoFixed = HOLO_DEMO && mobile && !phoneHome;
     var want = demoFixed ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
-    holoApplyZoom((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO));
+    holoApplyZoom(!lite && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
+    if (lite) document.querySelectorAll("#view-home .hd-left, #view-home .hd-right").forEach(function (e) { e.inert = false; });
   }
   function holoTabletPortrait() { return !HOLO_DEMO && holoMobileOS() && Math.min(screen.width, screen.height) >= 600 && !holoIsLandscape(); }
   // 태블릿이 화면 분할(Split View) · 슬라이드 오버로 좁아졌는지: 가로로 든 기기에서 창 폭이 기기 화면 폭보다 훨씬 작으면 분할이다
@@ -104,10 +115,14 @@
     var t = document.getElementById("holoRotateT"), d = document.getElementById("holoRotateD");
     if (t) t.textContent = tiny ? "창을 더 크게 해 주세요" : split ? "전체 화면으로 열어 주세요" : "화면을 가로로 돌려 주세요";
     if (d) d.textContent = tiny ? "창이 너무 작아서 화면이 깨져요. 브라우저 창을 넓혀 주세요" : split ? "화면 분할(Split View · 슬라이드 오버)에서는 사용할 수 없어요. 홀로를 전체 화면으로 열어 주세요" : "홀로는 가로 화면에서만 사용할 수 있어요";
-    el.style.display = (port || split || tiny) ? "flex" : "none";
+    el.style.display = (port || split || tiny) && !holoLite() ? "flex" : "none";
   }
   setViewportFor("home");
-  var holoReZoom = function () { holoRotateGate(); setViewportFor(typeof currentView !== "undefined" ? currentView : "home"); };
+  var holoReZoom = function () {
+    holoRotateGate(); setViewportFor(typeof currentView !== "undefined" ? currentView : "home");
+    if (holoLite() && typeof currentView !== "undefined" && currentView !== "home") go("home");
+  };
+  function liteTab(k) { document.documentElement.dataset.lite = k; window.scrollTo(0, 0); if (k === "desk") { var m = document.getElementById("hdkMsgs"); if (m) m.scrollTop = m.scrollHeight; } }
   document.addEventListener("DOMContentLoaded", holoRotateGate); window.addEventListener("load", holoRotateGate);
   window.addEventListener("orientationchange", function () { setTimeout(holoReZoom, 120); setTimeout(holoReZoom, 500); });
   window.addEventListener("resize", function () { clearTimeout(holoReZoom._t); holoReZoom._t = setTimeout(holoReZoom, 80); });
@@ -5486,6 +5501,43 @@
   html.phone-home .hdk-pair .hdk-ls { font-size: 0.6rem; }
   html.phone-home .hdk-fixed .hdk-todayinner:has(.sched-sidebar-events:empty) { min-height: 60px; }
   html.phone-home .hd-tabs { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ── 간단 화면(html.holo-lite): 로고 · D-day 아래에 '내 스케줄' 또는 '데스크' 하나만 크게 ── */
+  #liteTabs, #liteWeek { display: none; }
+  html.holo-lite #view-home #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
+  html.holo-lite #view-home .hdk-fixed .hdk-todayinner { display: none; }
+  #liteWeek .lw-days { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 8px; }
+  #liteWeek .lw-days button { font-family: inherit; font-size: 0.76rem; font-weight: 800; line-height: 1.2; color: var(--ink-soft); background: #F6F5F0; border: 0; border-radius: 6px; padding: 4px 0; cursor: pointer; }
+  #liteWeek .lw-days button.on { background: #0D2155; color: #fff; }
+  #liteWeek .sf-day { flex: 1; min-height: 0; overflow-y: auto; justify-content: safe center; padding: 14px 14px 16px; } /* 흰 상자 아래까지 채우고, 내용은 위아래 가운데 */
+  #liteWeek .sf-day-h { font-size: 0.86rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+  #liteWeek .sf-day .sfc.sfc-week { flex: none; overflow: visible; }
+  #liteWeek .sf-day .sfc-week ul { gap: 8px; }
+  #liteWeek .sf-day .sfc-week li { padding: 3px 4px; border-radius: 10px; }
+  #liteWeek .sf-day .sfc-week li.sfc-box { padding: 10px 4px; }
+  #liteWeek .sf-day .sfc-week li > div { column-gap: 10px; line-height: 1.75; }
+  #liteWeek .sf-day .sfc-week li span { font-size: 0.84rem; }
+  #liteWeek .sf-day .sfc-week li b { font-size: 1rem; }
+  #liteWeek .sf-day .sfc-week li p { font-size: 0.74rem; line-height: 1.5; margin: 0 4px 3px; }
+  #liteWeek .sf-day .sfc-week .sfc-note { font-size: 0.74rem; margin: 10px 4px 0; }
+  #liteWeek .sf-day .sfc-week .sfc-msg { padding: 18px 0; }
+  #liteWeek .sf-day .sfc-week .sfc-msg b { font-size: 0.9rem; }
+  #liteWeek .sf-day .sfc-week .sfc-msg p { font-size: 0.74rem; }
+  html.holo-lite #view-home .home-brand-actions, html.holo-lite #view-home .home-dday-group, html.holo-lite #view-home .hd-left, html.holo-lite #view-home .hd-tabs,
+  html.holo-lite #view-home .hd-right-top, html.holo-lite #view-home .hdk-pair { display: none !important; }
+  html.holo-lite #view-home .home-brand-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  html.holo-lite #view-home .hd-viewport { display: block; min-height: 0; overflow: visible; height: auto !important; }
+  html.holo-lite #view-home .hd-viewport .home-dash { display: block; width: auto; height: auto; margin: 0 auto; max-width: 600px; padding: 0 14px 56px; transform: none; transition: none; }
+  html.holo-lite #view-home .hd-viewport .hd-right { display: block; width: auto; opacity: 1; visibility: visible; }
+  html.holo-lite #view-home .hd-viewport .hd-ai { display: block; opacity: 1; transform: none; transition: none; }
+  html.holo-lite #view-home .hdk { display: block; height: auto; }
+  html.holo-lite #view-home .hdk-fixed, html.holo-lite #view-home .hdk-desk { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; margin: 0; height: calc(100vh - 160px); height: calc(100dvh - 160px); min-height: 360px; }
+  html.holo-lite[data-lite="sched"] #view-home .hdk-desk, html.holo-lite[data-lite="desk"] #view-home .hdk-fixed { display: none; }
+  html.holo-lite #view-home .hdk-msgs { flex: 1; min-height: 0; overflow-y: auto; }
+  html.holo-lite #view-home .hdk-quick { flex-wrap: wrap; }
+  html.holo-lite #liteTabs { display: flex; gap: 6px; position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 572px; margin: 0 auto; z-index: 20; padding: 3px; background: #fff; border: 1px solid var(--line-dark); border-radius: 11px; }
+  #liteTabs button { flex: 1; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: var(--ink-soft); background: none; border: 0; border-radius: 8px; padding: 5px 0; cursor: pointer; }
+  html[data-lite="sched"] #liteTabs [data-k="sched"], html[data-lite="desk"] #liteTabs [data-k="desk"] { background: #0D2155; color: #fff; }
 
   /* 태블릿 · 모바일(1100px 이하): 홈이 답답하지 않게 제목 · 요일 · 날짜 글자를 한 단계 줄인다 */
   @media (max-width: 1100px) {
@@ -11489,6 +11541,7 @@
           <div class="home-notice-rot" id="homeNoticeRot"><!-- 공지는 아래 스크립트의 HOME_NOTICES 목록에서 만든다(renderHomeNotices) --></div>
         </div>
         <section class="hdk-card hdk-fixed">
+          <div id="liteWeek"></div>
           <div class="hdk-todayinner">
             <div class="sched-sidebar-date" id="hdkMergedDate"></div>
             <ul class="sched-sidebar-events" id="hdkMergedToday"></ul>
@@ -11569,6 +11622,10 @@
         </div>
       </div>
     </div>
+      <div id="liteTabs">
+        <button type="button" data-k="sched" onclick="liteTab('sched')">내 스케줄</button>
+        <button type="button" data-k="desk" onclick="liteTab('desk')">데스크</button>
+      </div>
       <!-- 홈 두 페이지 전환 버튼 (손가락으로 옆으로 밀어도 넘어간다) -->
       <div class="hd-tabs" role="tablist" aria-label="홈 화면 전환">
         <button type="button" role="tab" id="hdTab0" onclick="hdPage(0)">학습 관리</button>
@@ -14786,6 +14843,7 @@
   window.addEventListener("resize", () => requestAnimationFrame(chHomePlace));
   document.addEventListener("click", () => requestAnimationFrame(chHomePlace)); // 페이지 안 탭 전환(수업 안내 · 칼럼 글 등)
   function go(view) {
+    if (holoLite()) view = "home"; // 간단 화면에서는 홈(내 스케줄 · 데스크)만
     if (view === "schedAdhoc") { showToast("준비 중입니다"); return; } // 돌발 스케줄은 잠시 막아 둔다 (화면·데이터는 그대로 두었다 — 이 줄만 지우면 다시 열린다)
     if (view === "examhub") view = exsimLastTab;
     if (view === "examSuneung" || view === "examNaeshin") exsimLastTab = view;
@@ -17784,8 +17842,8 @@
     }
     [["hdTab0", "0"], ["hdTab1", "1"], ["hdTabAll", "all"]].forEach(([id, m]) => { const b = document.getElementById(id); if (b) b.setAttribute("aria-selected", String(m === mode)); });
     const left = vp.querySelector(".hd-left"), right = vp.querySelector(".hd-right");
-    if (left) left.inert = mode === "1";      // 보이지 않는 쪽은 Tab으로 들어가지 않게
-    if (right) right.inert = mode === "0";
+    if (left) left.inert = mode === "1" && !holoLite();      // 보이지 않는 쪽은 Tab으로 들어가지 않게
+    if (right) right.inert = mode === "0" && !holoLite();
     try { localStorage.setItem("holoHomeView", mode); } catch (e) {}
     hdSyncHeight();
   }
@@ -17848,6 +17906,7 @@
   }
   function hdkRender() {
     const d = schedData; if (!d) return;
+    liteWeekRender();
     const st = document.getElementById("hdkFixedState"), btn = document.getElementById("hdkFixedBtn");
     const pend = schedPendingFixed(), last = schedLatestReq("fixed");
     const hasFixed = Object.keys(d.fixed || {}).length > 0;
@@ -17887,6 +17946,30 @@
     const aEl = document.getElementById("hdkAdhocAll");
     if (aEl) aEl.innerHTML = allRows.length ? allRows.join("") : '<div class="hdk-empty">이번 달 돌발 스케줄이 없어요.</div>';
     hdSyncHeight();
+  }
+
+  // 간단 화면의 '내 스케줄': 월~토를 누르면 고정 스케줄 페이지의 요일 상자(누런 상자 · 사유 묶음)를 그대로 크게 보여 준다
+  let liteWd = 0;
+  function liteWeekRender(wd) {
+    const box = document.getElementById("liteWeek"); if (!box) return;
+    const now = new Date(), today = now.getDay();
+    liteWd = wd || liteWd || (today || 1);
+    const d = schedData;
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (today ? liteWd - today : liteWd)); // 이번 주(일요일이면 다음 주)의 그 요일
+    const head = date.getFullYear() + "년 " + (date.getMonth() + 1) + "월 " + date.getDate() + "일 (" + WEEKDAY_LABELS[liteWd] + ")";
+    const msg = t => '<div class="sfc-msg"><b>' + t + '</b></div>';
+    let body;
+    if (!d) body = msg("불러오는 중…");
+    else if (!Object.keys(d.fixed || {}).length) body = msg("아직 승인된 고정 스케줄이 없어요");
+    else {
+      const day = sfApprovedDay(liteWd), why = sfApprovedWhy(liteWd), pend = schedPendingFixed();
+      body = (day.mode === "duty" && !why ? msg("의무 시간표대로 학습") : sfDayBody(day, why)) + sfNextHtml(sfNext(liteWd)) +
+        (pend && !sfSame(sfPendDay(pend, liteWd), day) ? '<div class="sfc-note">수정 요청 승인 대기 중</div>' : "");
+    }
+    const ad = d && liteWd === today ? (d.adhoc || []).filter(a => a.date === getCalendarDateKey()) : [];
+    box.innerHTML = '<div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
+      '<div class="sf-day"><div class="sf-day-h">' + head + '</div><div class="sfc sfc-week">' + body +
+      ad.map(a => '<div class="sfc-note">오늘 돌발 스케줄 · ' + escapeHtml(schedAdhocDesc(a)) + '</div>').join("") + '</div></div>';
   }
 
   // ── 홈: 데스크 요청 채팅 ──
