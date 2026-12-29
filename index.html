@@ -7833,6 +7833,10 @@
   .stu-modal-ov { position: fixed; inset: 0; z-index: 10050; background: rgba(23,24,26,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .stu-modal { width: 600px; max-width: 100%; background: #fff; border-radius: 14px; padding: 24px 24px 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
   .stu-modal h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; }
+  .stu-modal.stu-modal-del { width: 400px; }
+  .stu-modal-del h4 { text-align: center; margin-bottom: 10px; }
+  .stu-modal-del .stu-modal-msg { white-space: normal; word-break: keep-all; }
+  .stu-modal.stu-modal-del .stu-modal-btns { justify-content: center; }
   .stu-modal-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; white-space: nowrap; }
   @media (max-width: 640px) { .stu-modal-sub { white-space: normal; } }
   .stu-modal textarea, .stu-modal-reason { width: 100%; box-sizing: border-box; min-height: 110px; font-family: inherit; font-size: 0.9rem; line-height: 1.55; padding: 11px 13px; border: 1px solid #D5D9E1; border-radius: 10px; color: var(--ink); resize: vertical; }
@@ -25398,10 +25402,11 @@
   }
   function stuConfirm(msg, okLabel, onOk, danger) {
     const ov = stuModal('<h4>' + (danger ? "삭제 확인" : "확인") + '</h4><div class="stu-modal-msg">' + escapeHtml(msg) + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn' + (danger ? " danger" : "") + '" id="stuCfGo">' + okLabel + '</button></div>');
+    if (danger) ov.querySelector(".stu-modal").classList.add("stu-modal-del");
     ov.querySelector("#stuCfGo").onclick = () => { stuModalClose(); onOk(); };
   }
   function deleteStudent(id, keep) {
-    stuConfirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.\n학생 정보(이름 · 학교 · 연락처 등)는 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.", keep ? "등록 삭제하기" : "삭제하기", () => deleteStudentDo(id, keep), true);
+    stuConfirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다. 학생 정보(이름 · 학교 · 연락처 등)는 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.", keep ? "등록 삭제하기" : "삭제하기", () => deleteStudentDo(id, keep), true);
   }
   function deleteStudentDo(id, keep) {
     if (stuSel === id) stuSel = "";
