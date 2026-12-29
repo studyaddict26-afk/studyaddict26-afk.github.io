@@ -25241,7 +25241,7 @@
     document.querySelector("#fxDdSort .stu-dd-btn span").textContent = fxSortKey === "name" ? "정렬 기준" : sortLabel[fxSortKey];
     document.querySelector("#fxDdSort .stu-dd-btn").classList.toggle("on", fxSortKey !== "name");
     [["fxSegOk", "ok"], ["fxSegPend", "pend"], ["fxSegLog", "log"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", fxTabNow === x[1]));
-    const bd = document.getElementById("fxPendCount"); if (bd) { bd.textContent = pend.size; bd.style.display = pend.size ? "inline-block" : "none"; }
+    const bd = document.getElementById("fxPendCount"); if (bd) { const n = [...pend].filter(id => !admIsTch(id)).length; bd.textContent = n; bd.style.display = n ? "inline-block" : "none"; }
     listEl.innerHTML = reg.length ? reg.map(x =>
       '<button type="button" class="stu-row' + (x.id === fxSid ? " on" : "") + '" onclick="fxSelect(\'' + escapeHtml(x.id).replace(/\'/g, "&#39;") + '\')">'
       + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
