@@ -90,6 +90,7 @@
     var mobile = holoMobileOS();
     var lite = holoLite(), de0 = document.documentElement;
     de0.classList.toggle("holo-lite", lite);
+    de0.classList.toggle("holo-short", !lite && holoMobileOS() && Math.min(screen.width, screen.height) < 600); // 가로로 눕힌 핸드폰: 화면이 낮아 홈을 아래로 스크롤
     if (lite && !de0.dataset.lite) de0.dataset.lite = "sched";
     var phoneHome = lite || (isPortraitPhone() && (view || "home") === "home");
     // 체험판: 핸드폰 홈이 아닌 화면은 CSS zoom 없이 노트북 폭 1280px 그대로 그리고 브라우저가 통째로 줄여 보여 준다(확대 · 축소해도 노트북과 같은 모양)
@@ -4582,6 +4583,7 @@
   .hdk-desk { position: relative; overflow: hidden; }
   .hdk-desk .hdk-quick { justify-content: center; } /* 빠른 버튼: 입력칸 바로 위, 가운데 */
   .hdk-desk .hdk-msgs { padding-top: 6px; }
+  .hdk-msgs .hdk-day { border-left: 0; margin-top: 18px; } /* 대화의 날짜 줄: 세로선 없이, 위 대화와 간격 */
   .hdk-quick button { font-family: inherit; font-size: 0.64rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; padding: 3px 9px; cursor: pointer; }
   .hdk-quick button:hover { background: var(--cream); }
   .hdk-quick button.on { border-color: #0D2155; color: #0D2155; font-weight: 800; }
@@ -5504,6 +5506,10 @@
 
   /* ── 간단 화면(html.holo-lite): 로고 · D-day 아래에 '내 스케줄' 또는 '데스크' 하나만 크게 ── */
   #ss-phone, #ss-pphone, #sc-id, #sc-pw, #sc-pw2 { text-align: center; } /* 회원 가입 연락처 · 아이디 · 비밀번호(확인): 입력 글자와 예시를 가운데 */
+  /* 가로로 눕힌 핸드폰: 홈 상자를 화면 높이에 눌러 자르지 않고 내용만큼 늘려서 아래로 스크롤한다. 전환 버튼은 화면 아래에 고정 */
+  html.holo-short #view-home { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  html.holo-short #view-home .hd-viewport { flex: none; min-height: 0; max-height: none; }
+  html.holo-short #view-home .hd-tabs { position: fixed; bottom: 10px; }
   #liteTabs, #liteWeek { display: none; }
   html.holo-lite #view-home #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-fixed .hdk-todayinner { display: none; }
@@ -5528,16 +5534,16 @@
   html.holo-lite #view-home .hd-right-top, html.holo-lite #view-home .hdk-pair { display: none !important; }
   html.holo-lite #view-home .home-brand-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   html.holo-lite #view-home .hd-viewport { display: block; min-height: 0; overflow: visible; height: auto !important; }
-  html.holo-lite #view-home .hd-viewport .home-dash { display: block; width: auto; height: auto; margin: 0 auto; max-width: 600px; padding: 0 14px 56px; transform: none; transition: none; }
+  html.holo-lite #view-home .hd-viewport .home-dash { display: block; width: auto; height: auto; margin: 0 auto; max-width: 600px; padding: 0 28px 76px; transform: none; transition: none; }
   html.holo-lite #view-home .hd-viewport .hd-right { display: block; width: auto; opacity: 1; visibility: visible; }
   html.holo-lite #view-home .hd-viewport .hd-ai { display: block; opacity: 1; transform: none; transition: none; }
   html.holo-lite #view-home .hdk { display: block; height: auto; }
-  html.holo-lite #view-home .hdk-fixed, html.holo-lite #view-home .hdk-desk { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; margin: 0; height: calc(100vh - 160px); height: calc(100dvh - 160px); min-height: 360px; }
+  html.holo-lite #view-home .hdk-fixed, html.holo-lite #view-home .hdk-desk { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; margin: 0; height: calc(100vh - 202px); height: calc(100dvh - 202px); min-height: 360px; }
   html.holo-lite[data-lite="sched"] #view-home .hdk-desk, html.holo-lite[data-lite="desk"] #view-home .hdk-fixed { display: none; }
   html.holo-lite #view-home .hdk-msgs { flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-quick { flex-wrap: wrap; }
-  html.holo-lite #liteTabs { display: flex; gap: 6px; position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 572px; margin: 0 auto; z-index: 20; padding: 3px; background: #fff; border: 1px solid var(--line-dark); border-radius: 11px; }
-  #liteTabs button { flex: 1; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: var(--ink-soft); background: none; border: 0; border-radius: 8px; padding: 5px 0; cursor: pointer; }
+  html.holo-lite #liteTabs { display: flex; gap: 2px; position: fixed; left: 0; right: 0; width: 180px; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; z-index: 20; padding: 2px; background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; }
+  #liteTabs button { flex: 1; font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1.2; color: var(--ink-soft); background: none; border: 0; border-radius: 999px; padding: 4px 0; cursor: pointer; }
   html[data-lite="sched"] #liteTabs [data-k="sched"], html[data-lite="desk"] #liteTabs [data-k="desk"] { background: #0D2155; color: #fff; }
 
   /* 태블릿 · 모바일(1100px 이하): 홈이 답답하지 않게 제목 · 요일 · 날짜 글자를 한 단계 줄인다 */
