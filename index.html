@@ -2704,7 +2704,9 @@
   .lf-month .now { font-size: 0.84rem; padding: 6px 18px; } .lf-month .now em { font-style: normal; font-size: 0.65rem; margin-left: 4px; }
   .lf-month .lf-mpop { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: 236px; background: #fff; border: 1px solid #D5D9E1; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); padding: 10px; z-index: 5; }
   .lf-month .lf-yr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .lf-month .lf-mg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; } .lf-month .lf-mg button { padding: 6px 0; } .lf-month .lf-mg button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
-  .lf-week { font-size: 0.72rem; font-weight: 800; color: #0D2155; padding: 14px 0 6px; border-bottom: 1px solid #C9CCD3; } .lf-week:first-child { padding-top: 4px; }
+  .lf-week { width: fit-content; flex: none; font-size: 0.74rem; font-weight: 800; color: #fff; background: #0D2155; border-radius: 8px; padding: 6px 14px; margin: 16px 0 4px; } .lf-week:first-child { margin-top: 4px; }
+  .lf-use { background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; text-align: center; color: #9AA0AA; max-height: 120px; overflow-y: auto; } .lf-use b { display: block; color: #0D2155; } .lf-use span { display: block; color: #3A3F4A; margin-top: 3px; }
+  .adkc-item.tch { background: #E4F2EA; } .adkc-item.tch:hover { background: #D8ECE0; } .adkc-item.tch.on { background: #C5E1D0; }
   .lf-wnone { color: #B0B4BD; font-size: 0.72rem; padding: 9px 0; }
   .lf-row.lf-comp .t small { margin-top: 3px; }
   #lfPopBr { height: 34px; margin: 0 0 12px; } #lfPopBr button { font-size: 0.8rem; }
@@ -25191,7 +25193,7 @@
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#fxDdBranch, #fxDdSort")) fxDdClose(); });
   function fxBranchBy(b) { fxBranch = b; fxDdClose(); fxRender(); }
   function fxSortBy(k) { fxSortKey = k; fxDdClose(); fxRender(); }
-  const fxPendIds = () => new Set(fxData.reqs.filter(r => r.status === "pending").map(r => r.student_id));
+  const fxPendIds = () => new Set(fxData.reqs.filter(r => r.status === "pending" && admOnList(r.student_id)).map(r => r.student_id));
   // ── 관리자 페이지의 큰 박스 아랫선을 왼쪽 메뉴 '로그아웃' 버튼의 윗선에 맞춘다(채팅 화면은 원래 꽉 참). 확대 · 축소돼 있어도 화면 비율을 곱해 계산 ──
   function admFit() {
     const out = document.querySelector(".admin-side-logout"), panel = Array.from(document.querySelectorAll("#adminDashboard .admin-main .admin-panel")).find(e => e.offsetParent);
@@ -26816,8 +26818,8 @@
   }
   const LF_FORM = {
     note: { title: "오늘의 전달 사항 입력", f: [["text", "전달 사항", "area"]] },
-    sleep: { title: "취침권 사용 입력", f: [["who"], ["text", "메모 (선택)", "line"]] },
-    outing: { title: "외출권 사용 입력", f: [["who"], ["text", "메모 (선택)", "line"]] },
+    sleep: { title: "취침권 사용 입력", f: [["who"], ["use", "취침권 사용 현황"], ["text", "메모", "line"]] },
+    outing: { title: "외출권 사용 입력", f: [["who"], ["use", "외출권 사용 현황"], ["text", "메모", "line"]] },
     rent: { title: "대여 물품 입력", f: [["who"], ["text", "빌려 간 물건", "line"]] },
     penalty: { title: "벌점 입력", f: [["who"], ["text", "사유", "line"], ["points", "점수", "num"]] },
     complaint: { title: "컴플레인 접수", f: [["who"], ["text", "내용", "area"]] }
@@ -26825,18 +26827,34 @@
   function lfAdd(kind) {
     lf.kind = kind; const F = LF_FORM[kind];
     document.getElementById("lfPopTitle").textContent = F.title;
-    document.getElementById("lfPopFields").innerHTML = F.f.map(f => f[0] === "who" ? '<div class="two"><div><label>좌석번호</label><input type="text" id="lfSeat" maxlength="6" inputmode="numeric" oninput="lfSeatName()"></div><div><label>학생 이름</label><input type="text" id="lfName" maxlength="20"></div></div>' : f[0] === "points" ? '<div><label>' + f[1] + '</label><input type="number" id="lfPoints" min="1" max="20" value="1"></div>' : '<div><label>' + f[1] + '</label>' + (f[2] === "area" ? '<textarea id="lfText" maxlength="300"></textarea>' : '<input type="text" id="lfText" maxlength="300">') + '</div>').join("");
+    document.getElementById("lfPopFields").innerHTML = F.f.map(f => f[0] === "who" ? '<div class="two"><div><label>좌석번호</label><input type="text" id="lfSeat" maxlength="6" inputmode="numeric" oninput="lfSeatName()"></div><div><label>학생 이름</label><input type="text" id="lfName" maxlength="20" oninput="lfUseDraw()"></div></div>' : f[0] === "use" ? '<div><label>' + f[1] + '</label><div class="lf-use" id="lfUse"></div></div>' : f[0] === "points" ? '<div><label>' + f[1] + '</label><input type="number" id="lfPoints" min="1" max="20" value="1"></div>' : '<div><label>' + f[1] + '</label>' + (f[2] === "area" ? '<textarea id="lfText" maxlength="300"></textarea>' : '<input type="text" id="lfText" maxlength="300">') + '</div>').join("");
     document.getElementById("lfPopBr").hidden = false;
     lfPopBranch(lf.branch);
     document.getElementById("lfPop").hidden = false;
     const first = document.querySelector("#lfPopFields input, #lfPopFields textarea"); if (first) first.focus();
   }
   // 입력 창에서 어느 관 기록인지 고른다(처음에는 지금 보고 있는 관)
-  function lfPopBranch(b) { lf.formBranch = b; document.querySelectorAll("#lfPopBr button").forEach(x => x.classList.toggle("on", x.dataset.br === b)); }
+  function lfPopBranch(b) { lf.formBranch = b; document.querySelectorAll("#lfPopBr button").forEach(x => x.classList.toggle("on", x.dataset.br === b)); lfUseLoad(); }
+  // 이번 달에 그 학생이 몇 번, 언제 썼는지
+  function lfUseLoad() {
+    if (!document.getElementById("lfUse")) return;
+    const branch = lf.formBranch, kind = lf.kind; lf.use = null; lfUseDraw();
+    const done = items => { if (branch !== lf.formBranch || kind !== lf.kind) return; lf.use = items; lfUseDraw(); };
+    adminAuthPost({ action: "admin_desk_life_list", month: lf.date.slice(0, 7), kind: kind, branch: branch }).then(r => done(r && r.ok ? r.items : false)).catch(() => done(false));
+  }
+  function lfUseDraw() {
+    const el = document.getElementById("lfUse"); if (!el) return;
+    const name = document.getElementById("lfName").value.trim();
+    if (!name) { el.textContent = "좌석번호와 이름을 입력하면 나와요."; return; }
+    if (!lf.use) { el.textContent = lf.use === false ? "불러오지 못했어요." : "불러오는 중…"; return; }
+    const hit = lf.use.filter(x => x.name === name).sort((a, b) => a.date.localeCompare(b.date));
+    el.innerHTML = '<b>' + Number(lf.date.slice(5, 7)) + '월 총 ' + hit.length + '회</b>' + hit.map(x => '<span>' + Number(x.date.slice(5, 7)) + "/" + Number(x.date.slice(8)) + " (" + "일월화수목금토".charAt(new Date(x.date + "T12:00:00").getDay()) + ")" + (x.text ? " · " + escapeHtml(x.text) : "") + '</span>').join("");
+  }
   function lfSeatName() {
     const seat = document.getElementById("lfSeat").value.trim(), nm = document.getElementById("lfName");
     const hit = Object.keys(adkSeats || {}).find(id => String(adkSeats[id]) === seat && ((adminAllStudents || []).find(x => x.id === id) || {}).branch === lf.formBranch);
     if (hit && !nm.value) nm.value = adkStudentName(hit);
+    lfUseDraw();
   }
   function lfPopClose() { document.getElementById("lfPop").hidden = true; }
   function lfPopSave() {
@@ -26846,6 +26864,7 @@
       adminAuthPost({ action: "admin_desk_life_update", id: lf.resolveId, state: "done", resolve: v("lfText") }).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; } lfPopClose(); lfLoad(); }).catch(() => showToast("저장하지 못했어요."));
       return;
     }
+    if ((lf.kind === "sleep" || lf.kind === "outing") && !v("lfText")) { showToast("메모를 적어 주세요."); return; }
     const body = { action: "admin_desk_life_add", kind: lf.kind, date: lf.date, branch: lf.formBranch, seat: v("lfSeat"), name: v("lfName"), text: v("lfText"), points: v("lfPoints"), writer: "" };
     adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; } lfPopClose(); if (body.kind !== "note" && body.kind !== "penalty") lf.cm = body.date.slice(0, 7); if (lf.formBranch !== lf.branch) lfBr(lf.formBranch); else lfLoad(); }).catch(() => showToast("저장하지 못했어요."));
   }
@@ -27379,6 +27398,8 @@
     } catch (e) {}
   }
   // 선생님 계정이 보낸 것은 목록에는 뜨지만 숫자에는 세지 않는다
+  // 명단에 없는 학생(탈퇴·삭제)의 남은 요청은 숫자에 넣지 않는다
+  function admOnList(id) { const l = adminAllStudents || []; return !l.length || l.some(s => s.id === id); }
   function admIsTch(id) { return (adminAllStudents || []).some(s => s.id === id && s.teacher); }
   function adkBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n > 99 ? "99+" : String(n); }
   // 관리자 화면이 열려 있는 동안 20초마다: 데스크 요청 · 승인 대기 수를 새로 읽고, 새 요청이면 소리
@@ -27501,7 +27522,7 @@
     const wrap = document.getElementById("adkc"); if (wrap) wrap.classList.toggle("sel", !!adkSelId);
     el.innerHTML = items.length ? items.map(x => {
       const g = x.last, nm = adkStudentName(x.student_id), un = x.unread;
-      return '<div class="adkc-item' + (x.student_id === adkSelId ? " on" : "") + '" data-sid="' + escapeHtml(x.student_id) + '" onclick="adkSelect(this.dataset.sid)">' +
+      return '<div class="adkc-item' + (admIsTch(x.student_id) ? " tch" : "") + (x.student_id === adkSelId ? " on" : "") + '" data-sid="' + escapeHtml(x.student_id) + '" onclick="adkSelect(this.dataset.sid)">' +
         '<div class="adkc-av">' + adkAvatar(adkStuGender(x.student_id), adkStuPhoto(x.student_id)) + '</div>' +
         '<div class="adkc-mid"><div class="adkc-name">' + escapeHtml(nm) + '<span class="adkc-seat">' + ((adkStuBranch(x.student_id) ? escapeHtml(adkStuBranch(x.student_id)) + " " : "") + (adkSeatOf(x) ? escapeHtml(adkSeatOf(x)) + "번" : "좌석 미등록")) + '</span></div>' +
         '<div class="adkc-prev">' + (g.stu ? "" : "나: ") + escapeHtml(g.first ? adkReqLabel(g.req) : g.text) + '</div></div>' +
@@ -27575,7 +27596,7 @@
     }).catch(() => { inp.disabled = false; alert("보내지 못했어요."); });
   }
   function adkSchedBadges(pending) {
-    pending = pending.filter(x => !admIsTch(x.student_id));
+    pending = pending.filter(x => !admIsTch(x.student_id) && admOnList(x.student_id));
     adkBadge("adkFixBadge", new Set(pending.filter(x => x.kind === "fixed").map(x => x.student_id)).size); // 고정은 건수가 아니라 신청한 학생 수
     adkBadge("adkSchedBadge", pending.filter(x => x.kind === "adhoc").length);
   }
