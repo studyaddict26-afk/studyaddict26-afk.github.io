@@ -2983,6 +2983,12 @@
   #adminPanelAdhocLog .adx, #adminPanelLifeHome .adx, #adPopHost .adx { border: 0; background: none; color: #8A8F99; cursor: pointer; margin-left: 4px; font-size: 13px; }
   #adminPanelAdhocLog .adnone, #adminPanelLifeHome .adnone, #adPopHost .adnone { text-align: center; color: #8A8F99; font-size: 12px; padding: 40px 0; }
   #adminPanelAdhocLog .adin, #adminPanelLifeHome .adin, #adPopHost .adin { width: 100%; font-family: inherit; outline: 0; }
+  /* 돌발 스케줄 종류 고르기: 2×2, 취소하기는 제목 오른쪽 끝에 글자만 */
+  #adminPanelAdhocLog .pop .card.adn, #adminPanelLifeHome .pop .card.adn, #adPopHost .pop .card.adn { width: 380px; max-width: 100%; }
+  #adminPanelAdhocLog .pop .card.adn h3, #adminPanelLifeHome .pop .card.adn h3, #adPopHost .pop .card.adn h3 { position: relative; }
+  #adminPanelAdhocLog .pop .card.adn .adn-x, #adminPanelLifeHome .pop .card.adn .adn-x, #adPopHost .pop .card.adn .adn-x { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; padding: 0; background: none; border: 0; font-family: inherit; font-size: 0.72rem; font-weight: 700; line-height: 1; color: #6A6F7A; cursor: pointer; }
+  #adminPanelAdhocLog .pop .card.adn .sel, #adminPanelLifeHome .pop .card.adn .sel, #adPopHost .pop .card.adn .sel { grid-template-columns: 1fr 1fr; }
+  #adminPanelAdhocLog .pop .card.adn .sel button, #adminPanelLifeHome .pop .card.adn .sel button, #adPopHost .pop .card.adn .sel button { grid-column: auto; min-height: 68px; }
   #adminPanelAdhocLog .ck, #adminPanelLifeHome .ck, #adPopHost .ck { cursor: pointer; } #adminPanelAdhocLog .seg b, #adminPanelAdhocLog .ftl2 .f, #adminPanelAdhocLog .seg3 span, #adminPanelAdhocLog .sel button { cursor: pointer; }
   .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 1400px; margin: 0 auto; gap: 28px; padding: 32px 48px 0; box-sizing: border-box; align-items: start; }
   .hm-box { border: 1px solid #E4E1D8; border-radius: 14px; padding: 22px 24px; min-height: 520px; background: #fff; }
@@ -7833,6 +7839,16 @@
   .stu-modal-ov { position: fixed; inset: 0; z-index: 10050; background: rgba(23,24,26,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .stu-modal { width: 600px; max-width: 100%; background: #fff; border-radius: 14px; padding: 24px 24px 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
   .stu-modal h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; }
+  #stuPaneDetail .stu-teacher-note { margin-top: 24px; gap: 0; }
+  #stuPaneDetail .stu-teacher-note label { align-self: center; position: relative; z-index: 1; margin-bottom: -15px; padding: 6px 18px; background: #fff; border: 1px solid #D5D9E1; border-radius: 6px; color: var(--ink); font-weight: 800; line-height: 1.3; }
+  #stuPaneDetail .stu-teacher-note textarea { padding-top: 24px; }
+  #adminDashboard .stu-row.stu-teacher, #adminDashboard .stu-row:has(.holo-tn) { background: #D9EDE0; }
+  #adminDashboard .stu-row.stu-teacher.on, #adminDashboard .stu-row.on:has(.holo-tn) { background: #C5E2D0; box-shadow: inset 3px 0 0 #14603A; }
+  .trial-ov { position: fixed; inset: 0; z-index: 10060; background: rgba(23,24,26,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .trial-box { width: 420px; max-width: 100%; background: #fff; border-radius: 14px; padding: 26px 24px 20px; text-align: center; word-break: keep-all; }
+  .trial-box h4 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; color: #0D2155; }
+  .trial-box p { margin: 0 0 8px; font-size: 0.86rem; line-height: 1.65; color: var(--ink); }
+  .trial-box button { margin-top: 10px; min-width: 120px; padding: 9px 22px; border: 0; border-radius: 999px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; }
   .stu-row.stu-teacher span:first-child, .stu-teacher-name { color: #14603A; font-weight: 800; }
   .holo-tn, .holo-tn * { color: #14603A !important; font-weight: 800; }
   .stu-modal.stu-modal-del { width: 400px; }
@@ -23947,6 +23963,8 @@
         adminAllStudents = adminTeachers.concat(_all.filter(x => x.status !== "withdrawn" && !isTeacherDoc(x))); // 탈퇴한 학생은 누적 명단에서만 보이고, 다른 화면에는 나오지 않는다
         adminWithdrawn = _all.filter(x => x.status === "withdrawn");
         renderStudents();
+        adkBadge("adkReqBadge", adkRooms().reduce((a, x) => a + x.unread, 0));
+        if (adkPanel === "deskReq") adkRenderReq();
         if (document.getElementById("tscorePeriod") && document.getElementById("tscorePeriod").options.length) tscoreRender();
         if (adkPanel === "plannerScore") apcRefresh();
         if (adkPanel === "records") arcRender();
@@ -25344,7 +25362,7 @@
         : '<button type="button" class="stu-edit-btn" onclick="stuEditStart()">수정하기</button>') + "</h3>"
       + '<dl class="stu-dl">' + row("아이디", ed ? inp("id", t.id) : escapeHtml(t.id))
       + row("비밀번호", ed ? inp("pw", t.pwView) : (t.pwView ? escapeHtml(t.pwView) : '<span style="color:#8A8F99;">수정하기에서 저장하면 보여요</span>')) + "</dl>"
-      + '<div class="stu-note-wrap"><label>학생 페이지 특이사항</label><textarea class="stu-note-in" id="tc-note" placeholder="학생 페이지를 둘러보다가 이상한 점이 있으면 적어 주세요" onchange="stuSaveField(\'' + sid + '\', \'note\', this)">' + escapeHtml(t.note || "") + "</textarea></div>";
+      + '<div class="stu-note-wrap stu-teacher-note"><label>학생 페이지 특이사항</label><textarea class="stu-note-in" id="tc-note" placeholder="학생 페이지를 둘러보다가 이상한 점이 있으면 적어 주세요" onchange="stuSaveField(\'' + sid + '\', \'note\', this)">' + escapeHtml(t.note || "") + "</textarea></div>";
   }
   function stuTeacherSave(id) {
     const t = adminTeachers.find(x => x.id === id); if (!t) return;
@@ -25352,25 +25370,14 @@
     const note = document.getElementById("tc-note").value.trim(), moved = newId !== id, pwNew = pw !== (t.pwView || "");
     if (!newId || newId.indexOf("/") >= 0 || newId.length > 80) { showToast("아이디를 확인해 주세요"); return; }
     if (pwNew && pw.length < 4) { showToast("비밀번호는 4자 이상이어야 해요"); return; }
-    if (moved && !pw) { showToast("아이디를 바꿀 때는 비밀번호도 입력해 주세요"); return; }
     const done = () => { stuEdit = false; document.getElementById("stuPaneDetail").dataset.editSid = ""; showToast("저장했어요"); renderStudents(); };
     const auth = p => adminAuthPost(p).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "저장하지 못했어요"); });
-    const ref = db.collection("students").doc(id);
-    let run;
-    if (moved) {
-      const to = db.collection("students").doc(newId);
-      run = to.get().then(d => {
-        if (d.exists) throw new Error("이미 있는 아이디예요");
-        return auth({ action: "admin_auth_set", role: "student", id: newId, pw: pw, status: "approved" });
-      }).then(() => {
-        const data = { ...t, pwView: pw, note: note, createdAt: t.createdAt || firebase.firestore.FieldValue.serverTimestamp() };
-        delete data.id;
-        return to.set(data);
-      }).then(() => auth({ action: "admin_auth_delete", role: "student", id: id })).then(() => ref.delete()).then(() => { stuSel = newId; });
-    } else {
+    const run = (moved ? auth({ action: "rename_student", studentId: id, newId: newId }) : Promise.resolve()).then(() => {
+      if (moved) { id = newId; stuSel = newId; }
       const up = { note: note };
-      run = (pwNew ? auth({ action: "admin_auth_set", role: "student", id: id, pw: pw }).then(() => { up.pwView = pw; }) : Promise.resolve()).then(() => ref.update(up));
-    }
+      return (pwNew && pw ? auth({ action: "admin_auth_set", role: "student", id: id, pw: pw }).then(() => { up.pwView = pw; }) : Promise.resolve())
+        .then(() => db.collection("students").doc(id).update(up)).then(() => { if (moved) adkLoadSeats(); });
+    });
     run.then(done).catch(err => { console.error(err); showToast(err.message || "저장하지 못했어요"); });
   }
   // 관리자 화면 어디에 나오든 "선생님 계정" 이름은 진한 초록으로
@@ -25486,15 +25493,15 @@
     ov.querySelector("#stuCfGo").onclick = () => { stuModalClose(); onOk(); };
   }
   function deleteStudent(id, keep) {
-    stuConfirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다. 학생 정보(이름 · 학교 · 연락처 등)는 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.", keep ? "등록 삭제하기" : "삭제하기", () => deleteStudentDo(id, keep), true);
+    stuConfirm(keep ? "이 학생의 등록을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 돼요. 학생 정보와 기록은 '누적 명단'에 탈퇴로 남아요." : "이 학생 계정을 삭제할까요? 삭제하면 그 학생은 즉시 로그인할 수 없게 되고, 나눴던 대화 기록도 함께 삭제됩니다.", keep ? "등록 삭제하기" : "삭제하기", () => deleteStudentDo(id, keep), true);
   }
   function deleteStudentDo(id, keep) {
     if (stuSel === id) stuSel = "";
     adminAuthPost({ action: "admin_auth_delete", role: "student", id: id }).catch(err => console.error(err));
     if (keep) db.collection("students").doc(id).update({ status: "withdrawn", withdrawnAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(err => console.error(err));
     else db.collection("students").doc(id).delete().catch(err => console.error(err));
-    // 기록 삭제는 관리자 확인 정보(idToken)가 있어야 서버가 받아 준다
-    adminAuthPost({ action: "delete_history", studentId: id }).then(r => { if (!r || !r.ok) showToast("계정은 삭제했지만 학생 기록을 지우지 못했어요. 잠시 후 다시 시도해 주세요."); }).catch(err => console.error(err));
+    // 등록 삭제(탈퇴)는 다시 등록할 때를 위해 기록을 남긴다. 대기 신청 거절만 지운다(기록 삭제는 관리자 확인 정보가 있어야 서버가 받아 준다)
+    if (!keep) adminAuthPost({ action: "delete_history", studentId: id }).then(r => { if (!r || !r.ok) showToast("계정은 삭제했지만 학생 기록을 지우지 못했어요. 잠시 후 다시 시도해 주세요."); }).catch(err => console.error(err));
   }
 
   // ── 홈 화면 — 전달 사항 ──
@@ -26466,7 +26473,7 @@
   function adPopClose() { document.getElementById("adPop").style.display = "none"; }
   function adNew() {
     const pop = document.getElementById("adPop");
-    pop.innerHTML = '<div class="card"><div class="form"><h3>돌발 스케줄 입력</h3><div class="fl" style="text-align:center;margin:0">어떤 건인가요? 먼저 골라 주세요.</div><div class="sel"><button type="button" onclick="adStep2(\'단순 돌발\')"><b>단순 돌발 스케줄</b></button><button type="button" onclick="adStep2(\'조퇴\')"><b>조퇴</b></button><button type="button" onclick="adStep2(\'결석\')"><b>결석 (미등원)</b></button><button type="button" class="w" onclick="adStep2(\'외출권\')"><b>외출권</b></button><button type="button" class="w" onclick="adStep2(\'고정 스케줄 변경\')"><b>고정 스케줄 변경</b><span>기본적으로 자동 반영됩니다</span></button></div><div class="pb" style="grid-template-columns:1fr"><button type="button" class="g" onclick="adPopClose()">취소</button></div></div></div>';
+    pop.innerHTML = '<div class="card adn"><div class="form"><h3>돌발 스케줄 입력<button type="button" class="adn-x" onclick="adPopClose()">취소하기 →</button></h3><div class="sel"><button type="button" onclick="adStep2(\'단순 돌발\')"><b>단순 돌발 스케줄</b></button><button type="button" onclick="adStep2(\'외출권\')"><b>외출권</b></button><button type="button" onclick="adStep2(\'조퇴\')"><b>조퇴</b></button><button type="button" onclick="adStep2(\'결석\')"><b>결석</b></button></div></div></div>';
     pop.style.display = "flex";
   }
   function adStep2(kind) {
@@ -27213,10 +27220,12 @@
   const adkReqLabel = x => { const l = DESK_KIND_LABEL[x.kind] || ""; return l && x.text ? l + " · " + x.text : (x.text || l || "요청"); };
   // 채팅방: 한 학생이 보낸 요청과 주고받은 글을 모두 시각 순서로 한 방에 쌓는다 (adkOld = 방을 열 때 받아 온 지난 대화)
   let adkOld = {};
+  // 등록 학생 현황에 있는 학생만(탈퇴 · 이용 중지 · 대기는 숨김). 명단을 아직 못 받았으면 그대로 보여 준다
+  const adkListed = sid => !adminAllStudents.length || adminAllStudents.some(s => s.id === sid && s.status !== "pending" && s.status !== "disabled");
   function adkRooms() {
     const by = {};
     adkReqItems.forEach(x => { (by[x.student_id] = by[x.student_id] || new Map()).set(Number(x.id), x); });
-    return Object.keys(by).map(sid => {
+    return Object.keys(by).filter(adkListed).map(sid => {
       (adkOld[sid] || []).forEach(x => { if (!by[sid].has(Number(x.id))) by[sid].set(Number(x.id), x); });
       const reqs = Array.from(by[sid].values()).sort((a, b) => Number(a.id) - Number(b.id)), ev = [];
       reqs.forEach(q => {
@@ -27414,7 +27423,26 @@
   function showStudentGate() {
     document.documentElement.setAttribute("data-boot", "login");
   }
+  // ── 체험 기간(2027년 1월 7일 오전 7시 전): 로그인할 때마다 안내. 그 뒤에는 이 기기에 남은 체험 기록도 한 번 지운다 ──
+  const TRIAL_END = Date.parse("2027-01-07T07:00:00+09:00");
+  let trialSeenFor = "";
+  function trialClearDevice() {
+    if (Date.now() < TRIAL_END || localStorage.getItem("holoTrialCleared")) return;
+    Object.keys(localStorage).filter(k => /^(holoChatConv|holoEngVocab|exsimHistory_|holoGrammar|holoLearnMbti|holoMexAn|mexNaeshinDday|mexQueue|mexExams|holoPlanGuide|holoPpgThreads|holoVocab|holoChNote)/.test(k)).forEach(k => localStorage.removeItem(k));
+    localStorage.setItem("holoTrialCleared", "1");
+  }
+  trialClearDevice();
+  if (Date.now() < TRIAL_END && TRIAL_END - Date.now() < 2147000000) setTimeout(() => location.reload(), TRIAL_END - Date.now() + 5000); // 열어 둔 화면도 7시에 새로 시작
+  function showTrialNotice() {
+    const id = localStorage.getItem("holoStudentId");
+    if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || Date.now() >= TRIAL_END || trialSeenFor === id || document.getElementById("trialNotice")) return;
+    const ov = document.createElement("div"); ov.id = "trialNotice"; ov.className = "trial-ov";
+    ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>체험 기간 안내</h4><p>1월 6일까지는 체험 기간이에요. 자유롭게 써 보세요.</p><p>이때 입력한 생활 관리 · 학습 관리 기록과 채팅은 <b>1월 7일 오전 7시에 모두 지워지고</b>, 그때부터 새로 시작해요.</p><p>상담 문의와 수업 신청은 지워지지 않아요.</p><button type="button">확인</button></div>';
+    ov.querySelector("button").onclick = () => { trialSeenFor = id; ov.remove(); };
+    document.body.appendChild(ov);
+  }
   function hideStudentGate() {
+    setTimeout(showTrialNotice, 0);
     const boot = document.documentElement.getAttribute("data-boot");
     if (boot === "login" || boot === "teacher") {
       document.documentElement.removeAttribute("data-boot");
@@ -28452,7 +28480,7 @@
     return loginDate !== getCalendarDateKey();
   }
   const STUDENT_LOCAL_KEYS = ["holoStudentId", "holoStudentPw", "holoStudentToken", "holoStudentJoinYm", "holoStudentJoinDate", "holoStudentStartDate", "holoStudentName", "holoStudentSchool", "holoStudentGender", "holoStudentBranch", "holoStudentGrade", "holoStudentBirth", "holoStudentGoalUniv", "holoStudentGoalMajor", "holoStudentPhoto", "holoStudentDdayList", "holoStudentNickname", "holoStudentNicknameChangeCount", "holoStudentLoginDate", "holoActiveProduct"];
-  function clearStudentLocal() { STUDENT_LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); }
+  function clearStudentLocal() { STUDENT_LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); trialSeenFor = ""; }
   function checkStudentSession() {
     const id = localStorage.getItem("holoStudentId");
     const token = localStorage.getItem("holoStudentToken");
