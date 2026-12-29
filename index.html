@@ -2827,6 +2827,25 @@
   #adminPanelAdhocLog .dbtn, #adminPanelLifeHome .dbtn, #adPopHost .dbtn {display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:700;color:#17181A;background:#fff;border:1px solid #D5D9E1;border-radius:8px;padding:7px 12px;white-space:nowrap}
   #adminPanelAdhocLog .dbtn svg, #adminPanelLifeHome .dbtn svg, #adPopHost .dbtn svg {color:#6A6F7A}
   #adminPanelAdhocLog .dbtn i, #adminPanelLifeHome .dbtn i, #adPopHost .dbtn i {font-style:normal;font-size:10px;color:#6A6F7A}
+  #adminPanelAdhocLog .dpick, #adminPanelLifeHome .dpick, #adPopHost .dpick {position:relative;display:inline-flex;justify-content:center}
+  #adminPanelAdhocLog .dbtn, #adPopHost .dbtn {cursor:pointer}
+  #adminPanelAdhocLog .dbtn:hover, #adPopHost .dbtn:hover {background:#F2F4F9;border-color:#0D2155}
+  #adminPanelAdhocLog .dpop, #adPopHost .dpop {position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:250px;background:#fff;border:1px solid #D5D9E1;border-radius:12px;box-shadow:0 10px 28px rgba(13,33,85,.18);padding:10px;z-index:20}
+  #adminPanelAdhocLog .dpop .ph, #adPopHost .dpop .ph {display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+  #adminPanelAdhocLog .dpop .ph s, #adPopHost .dpop .ph s {text-decoration:none;cursor:pointer;padding:2px 10px;font-size:16px;color:#0D2155}
+  #adminPanelAdhocLog .dpop .g4, #adPopHost .dpop .g4 {display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  #adminPanelAdhocLog .dpop .g2, #adPopHost .dpop .g2 {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  #adminPanelAdhocLog .dpop .g2.hf, #adPopHost .dpop .g2.hf {margin-top:8px;padding-top:8px;border-top:1px solid #EEEBE2}
+  #adminPanelAdhocLog .dpop .g7, #adPopHost .dpop .g7 {display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  #adminPanelAdhocLog .dpop .g7 em, #adPopHost .dpop .g7 em {font-style:normal;font-size:10.5px;color:#8A8F99;padding:2px 0}
+  #adminPanelAdhocLog .dpop .g7 i, #adPopHost .dpop .g7 i {display:block}
+  #adminPanelAdhocLog .dpop u, #adPopHost .dpop u {text-decoration:none;text-align:center;cursor:pointer;font-size:12px;font-weight:700;border-radius:7px;padding:7px 0}
+  #adminPanelAdhocLog .dpop u:hover, #adPopHost .dpop u:hover {background:#EEF1F8}
+  #adminPanelAdhocLog .dpop u.td, #adPopHost .dpop u.td {box-shadow:inset 0 0 0 1px #0D2155}
+  #adminPanelAdhocLog .dpop u.on, #adPopHost .dpop u.on {background:#0D2155;color:#fff}
+  #adminPanelAdhocLog .lc > .dpick {display:flex;flex:none}
+  #adminPanelAdhocLog .lc > .dpick .dbtn {width:100%;justify-content:center;background:#0D2155;color:#fff;border-color:#0D2155}
+  #adminPanelAdhocLog .lc > .dpick .dbtn svg, #adminPanelAdhocLog .lc > .dpick .dbtn i {color:#fff}
   #adminPanelAdhocLog .rhead, #adminPanelLifeHome .rhead, #adPopHost .rhead {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 16px 4px}
   #adminPanelAdhocLog .rhead .cn, #adminPanelLifeHome .rhead .cn, #adPopHost .rhead .cn {justify-self:end;font-size:11px;color:#8A8F99;font-weight:700}
   #adminPanelAdhocLog .ftl, #adminPanelLifeHome .ftl, #adPopHost .ftl {display:flex;gap:6px;justify-content:center;padding:12px 16px 10px}
@@ -7798,6 +7817,7 @@
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { margin-left: 0; }
   /* 숫자가 없으면 그 자리(18px + 간격 4px)를 위아래 여백으로 나눠 버튼 크기는 그대로, 아이콘·글씨는 세로 가운데 */
   #adminDashboard .admin-nav-item[data-nav="deskReq"] #adkReqBadge { height: 18px; } #adminDashboard .admin-nav-item.home-item[data-nav="deskReq"]:has(#adkReqBadge[hidden]) { padding-top: 20px !important; padding-bottom: 20px !important; }
+  #adminDashboard .admin-nav > .admin-nav-group, #adminDashboard .admin-nav > [data-nav="students"] { margin-top: clamp(16px, 3vh, 30px) !important; }
   #adminDashboard .admin-nav > .home-item[data-nav="deskReq"] + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav-group-items { gap: 1px; }
   #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
@@ -26477,10 +26497,39 @@
     if (!document.getElementById("adPopHost")) { const h = document.createElement("div"); h.id = "adPopHost"; h.innerHTML = '<div class="pop" id="adPop" style="display:none"></div><div class="wpop" id="adWarn"><div class="wc"><p>증빙 자료가 확인되지 않았습니다.</p><button type="button" onclick="document.getElementById(\'adWarn\').classList.remove(\'on\')">확인</button></div></div><div class="wpop" id="adSched"></div>'; document.body.appendChild(h); }
     if (document.getElementById("adRoot")) return;
     const p = document.getElementById("adminPanelAdhocLog");
-    p.insertAdjacentHTML("beforeend", '<div class="wrap" id="adRoot"></div><input type="date" id="adDateIn" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" onchange="adSetDate(this.value)">');
+    p.insertAdjacentHTML("beforeend", '<div class="wrap" id="adRoot"></div>');
   }
   function adBr(b) { ad.branch = b; adRender(); }
-  function adView(v) { ad.view = v; ad.dd = false; ad.pick = ""; ad.wk = null; ad.scr = true; adRender(); }
+  function adView(v) { ad.view = v; ad.pop = ""; ad.dd = false; ad.pick = ""; ad.wk = null; ad.scr = true; adRender(); }
+  // 날짜 고르기: 왼쪽 명단은 일별 = 월 + 1·2주차/3·4주차, 월별 = 두 달 묶음. 오른쪽은 버튼 가운데 아래에 뜨는 달력
+  const adP2 = n => String(n).padStart(2, "0");
+  const adHalfOf = k => { const d = new Date(k + "T12:00:00"), first = (new Date(k.slice(0, 7) + "-01T12:00:00").getDay() + 6) % 7; return Math.floor((d.getDate() - 1 + first) / 7) < 2 ? 1 : 2; };
+  const adYm = () => ad.ym || ad.date.slice(0, 7);
+  const adHalf = () => ad.half || adHalfOf(ad.date);
+  const adPair = () => { const k = ad.pair || ad.date.slice(0, 7), y = +k.slice(0, 4), m = +k.slice(5), m0 = m - ((m - 1) % 2); return { y: y, m: m0, months: [y + "-" + adP2(m0), y + "-" + adP2(m0 + 1)] }; };
+  function adPop(which) { ad.pop = ad.pop === which ? "" : which; ad.py = +((which === "right" ? ad.date : which === "pair" ? adPair().months[0] : adYm()).slice(0, 4)); ad.pm = ad.date.slice(0, 7); ad.dd = false; adRender(); }
+  function adYear(n) { ad.py += n; adRender(); }
+  function adCalMove(n) { const d = new Date(ad.pm + "-01T12:00:00"); d.setMonth(d.getMonth() + n); ad.pm = d.getFullYear() + "-" + adP2(d.getMonth() + 1); adRender(); }
+  function adPickDay(k) { ad.pop = ""; ad.ym = ""; ad.half = 0; ad.scr = true; adSetDate(k); }
+  function adPickYm(m) { ad.ym = ad.py + "-" + adP2(m); ad.half = adHalf(); adRender(); }
+  function adPickHalf(h) {
+    const ym = adYm(), today = getCalendarDateKey(); let pick = "";
+    for (let i = 1; i <= 31; i++) { const k = ym + "-" + adP2(i); if (new Date(k + "T12:00:00").getMonth() + 1 !== +ym.slice(5)) break; if (new Date(k + "T12:00:00").getDay() !== 0 && adHalfOf(k) === h && (!pick || k === today)) pick = k; }
+    ad.pop = ""; ad.ym = ym; ad.half = h; ad.scr = true; adSetDate(pick || ym + "-01");
+  }
+  function adPickPair(m) { ad.pair = ad.py + "-" + adP2(m); ad.pop = ""; ad.wk = null; ad.pick = ""; adRender(); }
+  function adBtn(which, label, cal) { return '<button type="button" class="dbtn" onclick="adPop(\'' + which + '\')">' + cal + " " + label + " <i>▾</i></button>"; }
+  function adPopHtml() {
+    if (ad.pop === "right") {
+      const y = +ad.pm.slice(0, 4), m = +ad.pm.slice(5), lead = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate(), today = getCalendarDateKey(); let g = SCHED_WD.map(w => "<em>" + w + "</em>").join("") + "<i></i>".repeat(lead);
+      for (let i = 1; i <= days; i++) { const k = ad.pm + "-" + adP2(i); g += '<u class="' + (k === ad.date ? "on" : k === today ? "td" : "") + '" onclick="adPickDay(\'' + k + '\')">' + i + "</u>"; }
+      return '<div class="dpop cal"><div class="ph"><s onclick="adCalMove(-1)">‹</s><b>' + y + "년 " + m + '월</b><s onclick="adCalMove(1)">›</s></div><div class="g7">' + g + "</div></div>";
+    }
+    const head = '<div class="ph"><s onclick="adYear(-1)">‹</s><b>' + ad.py + '년</b><s onclick="adYear(1)">›</s></div>';
+    if (ad.pop === "pair") { const c = adPair(); return '<div class="dpop">' + head + '<div class="g2">' + [1, 3, 5, 7, 9, 11].map(m => '<u class="' + (c.y === ad.py && c.m === m ? "on" : "") + '" onclick="adPickPair(' + m + ')">' + m + "~" + (m + 1) + "월</u>").join("") + "</div></div>"; }
+    const ym = adYm();
+    return '<div class="dpop">' + head + '<div class="g4">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(m => '<u class="' + (ym === ad.py + "-" + adP2(m) ? "on" : "") + '" onclick="adPickYm(' + m + ')">' + m + "월</u>").join("") + '</div><div class="g2 hf">' + [1, 2].map(h => '<u class="' + (adHalf() === h ? "on" : "") + '" onclick="adPickHalf(' + h + ')">' + (h === 1 ? "1·2주차" : "3·4주차") + "</u>").join("") + "</div></div>";
+  }
   function adSetDate(v) { if (!v) return; ad.date = v; ad.pick = ""; ad.wk = null; adLoad(); }
   function adLoad() {
     const req = ++ad.req;
@@ -26517,9 +26566,9 @@
     order.sort((a, b) => String(m[a].seat).localeCompare(String(m[b].seat), "ko", { numeric: true }));
     return order.map(k => '<div class="gb"><div class="gr"><span class="sr">' + escapeHtml(m[k].seat) + '</span><span class="nm">' + escapeHtml(m[k].name) + '</span><div class="its">' + m[k].items.map(o => adItem(o, box)).join("") + '</div></div></div>').join("");
   }
-  function adWeeks(all) {
+  function adWeeks(all, extra) {
     // 월~일을 한 주로 묶되 달이 바뀌면 달마다 나눈다
-    const dates = all.map(o => o.date).concat([ad.date, adEnd(), admShiftKey(getCalendarDateKey(), -14)]).sort(), first = dates[0], last = dates[dates.length - 1];
+    const dates = all.map(o => o.date).concat([ad.date, adEnd(), admShiftKey(getCalendarDateKey(), -14)], extra || []).sort(), first = dates[0], last = dates[dates.length - 1];
     const segs = {}; let k = first;
     for (let i = 0; i < 400 && k <= last; i++, k = admShiftKey(k, 1)) {
       const d = new Date(k + "T12:00:00"), dow = (d.getDay() + 6) % 7, mon = admShiftKey(k, -dow), id = k.slice(0, 7) + "|" + mon;
@@ -26545,13 +26594,13 @@
     if (view === "day") {
       const byDate = {}; all.forEach(o => { (byDate[o.date] = byDate[o.date] || []).push(o); });
       byDate[ad.date] = byDate[ad.date] || [];
-      { const endK = adEnd(); let k = admShiftKey(getCalendarDateKey(), -14); for (let i = 0; i < 200 && k <= endK; i++, k = admShiftKey(k, 1)) if (new Date(k + "T12:00:00").getDay() !== 0) byDate[k] = byDate[k] || []; }
+      { const ym = adYm(), h = adHalf(); for (let i = 1; i <= 31; i++) { const k = ym + "-" + adP2(i), dt = new Date(k + "T12:00:00"); if (dt.getMonth() + 1 === +ym.slice(5) && dt.getDay() !== 0 && adHalfOf(k) === h) byDate[k] = byDate[k] || []; } }
       const dr = d => { const it = byDate[d], n = it.length, u = it.filter(o => !o.done).length; return '<div class="dr' + (d === ad.date ? " on" : "") + (d === today ? " today" : "") + '" onclick="adSetDate(\'' + d + '\')" style="cursor:pointer"><span class="t">' + adFull(d) + '</span><span class="n">' + n + '</span><span class="u' + (u ? "" : " z") + '">' + (u || "-") + '</span></div>'; };
-      left = '<div class="dh"><span>날짜</span><span>건수</span><span>미완료</span></div><div class="dl">' + Object.keys(byDate).sort().reverse().map(dr).join("") + '</div>';
+      left = '<div class="dh"><span>날짜</span><span>건수</span><span>미완료</span></div><div class="dl">' + Object.keys(byDate).filter(k => k.slice(0, 7) === adYm() && adHalfOf(k) === adHalf()).sort().reverse().map(dr).join("") + '</div>';
       scope = byDate[ad.date]; headLabel = adFull(ad.date);
       hd = '<div class="hd2"><span>좌석</span><span>이름</span><div class="h3"><span>완료</span><span>내용 (사유 · 시간)</span><span>출처</span><span>증빙</span><span></span></div></div>';
     } else {
-      const wks = adWeeks(all);
+      const pr = adPair(), wks = adWeeks(all, [pr.months[0] + "-01", pr.months[1] + "-28"]).filter(x => pr.months.indexOf(x.month) >= 0);
       let cur = wks.find(s => ad.wk ? s.id === ad.wk : (ad.date >= s.from && ad.date <= s.to)) || wks[0];
       ad.wk = cur ? cur.id : null;
       let mh = "";
@@ -26576,9 +26625,9 @@
       const cw = ad.curWeek;
       dd = '<div class="ddm"><div class="' + (ad.pick ? "" : "on") + '" onclick="adPick(\'\')">전체 <small>' + Number(cw.from.slice(8)) + '일 ~ ' + Number((cw.days[cw.days.length - 1] || cw.to).slice(8)) + '일 · ' + cw.items.length + '건</small></div>' + cw.days.map(d => '<div class="' + (ad.pick === d ? "on" : "") + '" onclick="adPick(\'' + d + '\')">' + Number(d.slice(8)) + '일 (' + SCHED_WD[new Date(d + "T12:00:00").getDay()] + ') <small>' + cw.items.filter(o => o.date === d).length + '건</small></div>').join("") + '</div>';
     }
-    const dbtnClick = embed ? "" : view === "day" ? "try{document.getElementById('adDateIn').value='" + ad.date + "';document.getElementById('adDateIn').showPicker()}catch(e){}" : "ad.dd=!ad.dd;adRender()";
-    const rightHtml = '<div class="card rt" style="position:relative"><div class="rhead"><span><span class="qbtn">승인 대기' + (pend ? " " + pend + "건" : "") + '</span></span>' + (embed ? '<b class="lftt">오늘의 돌발 스케줄</b>' : '<button type="button" class="dbtn" onclick="' + dbtnClick + '">' + cal + ' ' + headLabel + ' <i>▾</i></button>') + '<button type="button" class="addb" onclick="adNew()">' + addLabel + '</button></div>' + dd + filt + hd + bodyHtml + '</div>';
-    root.innerHTML = embed ? rightHtml : '<div class="lc">' + br + vs + '<div class="card" style="flex:1">' + left + '</div></div>' + rightHtml;
+    const dbtnClick = "ad.dd=!ad.dd;adRender()";
+    const rightHtml = '<div class="card rt" style="position:relative"><div class="rhead"><span><span class="qbtn">승인 대기' + (pend ? " " + pend + "건" : "") + '</span></span>' + (embed ? '<b class="lftt">오늘의 돌발 스케줄</b>' : view === "day" ? '<span class="dpick">' + adBtn("right", headLabel, cal) + (ad.pop === "right" ? adPopHtml() : "") + '</span>' : '<button type="button" class="dbtn" onclick="' + dbtnClick + '">' + cal + ' ' + headLabel + ' <i>▾</i></button>') + '<button type="button" class="addb" onclick="adNew()">' + addLabel + '</button></div>' + dd + filt + hd + bodyHtml + '</div>';
+    root.innerHTML = embed ? rightHtml : '<div class="lc">' + br + vs + '<span class="dpick">' + (view === "day" ? adBtn("left", +adYm().slice(0, 4) + "년 " + +adYm().slice(5) + "월 · " + (adHalf() === 1 ? "1·2주차" : "3·4주차"), cal) + (ad.pop === "left" ? adPopHtml() : "") : adBtn("pair", adPair().y + "년 " + adPair().m + "~" + (adPair().m + 1) + "월", cal) + (ad.pop === "pair" ? adPopHtml() : "")) + '</span>' + '<div class="card" style="flex:1">' + left + '</div></div>' + rightHtml;
     if (ad.scr) { adScrollSel(); clearTimeout(ad.scrT); ad.scrT = setTimeout(() => { ad.scr = false; }, 2500); } else { const nd = root.querySelector(".dl"); if (nd) nd.scrollTop = keepTop; }
   }
   function adScrollSel() { const on = document.querySelector("#adRoot .dl .dr.on"), dl = document.querySelector("#adRoot .dl"); if (on && dl) dl.scrollTop = on.offsetTop - dl.clientHeight / 2 + on.offsetHeight / 2; }
@@ -27579,7 +27628,15 @@
     if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || Date.now() >= TRIAL_END || trialSeenFor === id || document.getElementById("trialNotice")) return;
     const ov = document.createElement("div"); ov.id = "trialNotice"; ov.className = "trial-ov";
     ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>체험 기간 안내</h4><p>1월 6일까지는 체험 기간이에요.<br>자유롭게 써 보세요.</p><p>이때 입력한 생활 관리 · 학습 관리 기록과 채팅은<br><b>1월 7일 오전 7시에 모두 지워지고</b>,<br>그때부터 새로 시작해요.</p><p>상담 문의와 수업 신청은 지워지지 않아요.</p><button type="button">확인</button></div>';
-    ov.querySelector("button").onclick = () => { trialSeenFor = id; ov.remove(); };
+    ov.querySelector("button").onclick = () => { trialSeenFor = id; ov.remove(); if (holoMobileOS()) showRotateTip(); };
+    document.body.appendChild(ov);
+  }
+  // 체험 안내를 확인하면 이어서(핸드폰 · 태블릿만): 세로와 가로 화면이 다르다는 안내
+  function showRotateTip() {
+    if (document.getElementById("rotateTip")) return;
+    const ov = document.createElement("div"); ov.id = "rotateTip"; ov.className = "trial-ov";
+    ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>화면을 돌려 보세요</h4><p>핸드폰과 태블릿에서는<br>세로 화면과 가로 화면의 디자인이 달라요.</p><p>한번 돌려 보세요.</p><button type="button">확인</button></div>';
+    ov.querySelector("button").onclick = () => ov.remove();
     document.body.appendChild(ov);
   }
   function hideStudentGate() {
