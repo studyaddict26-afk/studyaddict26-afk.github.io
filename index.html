@@ -5511,6 +5511,12 @@
   html.holo-short { height: auto; overflow-y: auto; }
   html.holo-short body { height: auto; min-height: 848px; overflow: visible; padding-bottom: 48px; }
   html.holo-short .main { --vh: 8px; flex: none; width: 100%; height: 800px; }
+  #view-home .hdk-desk .hdk-quick { display: none; }
+  #view-home .hdk-desk.asking .hdk-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 14px 14px 16px; background: #fff; border-top: 1px solid var(--line-dark); border-radius: 14px 14px 12px 12px; box-shadow: 0 -8px 24px rgba(23,24,26,0.12); animation: hdkUp 0.18s ease-out; }
+  #view-home .hdk-desk .hdk-quick b { grid-column: 1 / -1; text-align: center; font-size: 0.8rem; font-weight: 800; color: #17181A; padding-bottom: 4px; }
+  #view-home .hdk-desk .hdk-quick button { width: 100%; border-radius: 10px; padding: 10px 0; font-size: 0.76rem; }
+  @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
+  #view-home .hdk-input .hdk-more { flex: none; width: 26px; padding: 0; background: none; color: #17181A; border: 0; font-size: 1.15rem; font-weight: 900; line-height: 1; cursor: pointer; }
   #liteTabs, #liteWeek { display: none; }
   html.holo-lite #view-home #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-fixed .hdk-todayinner { display: none; }
@@ -11574,13 +11580,16 @@
           </div>
           <div class="hdk-msgs" id="hdkMsgs"></div>
           <div class="hdk-quick">
+            <b>자주 하는 질문</b>
             <button type="button" onclick="hdkQuick('pdf')">PDF 프린트</button>
             <button type="button" onclick="hdkQuick('water')">얼음물</button>
             <button type="button" onclick="hdkQuick('cold')">추워요</button>
             <button type="button" onclick="hdkQuick('hot')">더워요</button>
             <button type="button" onclick="hdkQuick('noise')">주변 소음</button>
+            <button type="button" onclick="hdkPost('etc', '충전기를 빌리고 싶어요')">충전기 대여</button>
           </div>
           <div class="hdk-input">
+            <button type="button" class="hdk-more" onclick="hdkQuickToggle(event)" aria-label="자주 하는 질문 열기">⋮</button>
             <span class="hdk-seat" id="hdkSeat"></span>
             <input type="text" id="hdkInput" maxlength="300" placeholder="요청 사항을 적어 주세요" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();hdkSend();}">
             <button type="button" onclick="hdkSend()">보내기</button>
@@ -18052,6 +18061,9 @@
     const inp = document.getElementById("hdkInput");
     if (inp && !hdkNoise) inp.placeholder = hdkAskTarget() ? "답장을 적어 주세요" : "요청 사항을 적어 주세요";
   }
+  // ⋮ 버튼: 대화 상자 아래에서 '자주 하는 질문'이 올라온다. 고르거나 다른 곳을 누르면 닫힌다
+  function hdkQuickToggle(e) { e.stopPropagation(); document.querySelector("#view-home .hdk-desk").classList.toggle("asking"); }
+  document.addEventListener("click", () => { const c = document.querySelector("#view-home .hdk-desk.asking"); if (c) c.classList.remove("asking"); });
   function hdkQuick(kind) {
     if (kind === "noise") {
       hdkNoise = !hdkNoise;
