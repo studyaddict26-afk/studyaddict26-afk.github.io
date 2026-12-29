@@ -5503,6 +5503,7 @@
   html.phone-home .hd-tabs { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 
   /* ── 간단 화면(html.holo-lite): 로고 · D-day 아래에 '내 스케줄' 또는 '데스크' 하나만 크게 ── */
+  #ss-phone, #ss-pphone, #sc-id, #sc-pw, #sc-pw2 { text-align: center; } /* 회원 가입 연락처 · 아이디 · 비밀번호(확인): 입력 글자와 예시를 가운데 */
   #liteTabs, #liteWeek { display: none; }
   html.holo-lite #view-home #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-fixed .hdk-todayinner { display: none; }
@@ -27967,7 +27968,7 @@
     ov.innerHTML = '<div role="dialog" aria-modal="true" style="background:#fff;border-radius:18px;width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,0.25);font-family:inherit;">'
       + '<div style="padding:22px 24px 8px;text-align:center;"><div style="font-size:1.1rem;font-weight:800;color:#17181A;">입력하신 내용이 맞나요?</div><div style="font-size:0.8rem;color:#6A7384;margin-top:6px;">신청한 뒤에는 고칠 수 없으니 꼭 확인해 주세요.</div></div>'
       + '<div style="padding:4px 24px 10px;overflow-y:auto;font-size:0.9rem;line-height:1.5;">'
-      + row("아이디", pendingSignupId) + row("비밀번호", "●".repeat(Math.min(pendingSignupPw.length, 14))) + row("이름", i.name) + row("학교", i.school) + row("학년", i.grade) + row("생년월일", i.birth) + row("성별", i.gender === "male" ? "남" : "여") + row("학생 연락처", pendingSignupContact.phone) + row("학부모 연락처", pendingSignupContact.parentPhone)
+      + row("아이디", pendingSignupId) + row("비밀번호", pendingSignupPw) + row("이름", i.name) + row("학교", i.school) + row("학년", i.grade) + row("생년월일", i.birth) + row("성별", i.gender === "male" ? "남" : "여") + row("학생 연락처", pendingSignupContact.phone) + row("학부모 연락처", pendingSignupContact.parentPhone)
       + '</div><div style="display:flex;gap:10px;padding:14px 24px 20px;">'
       + '<button type="button" id="ssConfirmNo" style="flex:1;font-family:inherit;font-size:0.92rem;font-weight:700;color:#17181A;background:#fff;border:1.5px solid #D5D9E1;border-radius:11px;padding:12px 0;cursor:pointer;">다시 확인</button>'
       + '<button type="button" id="ssConfirmYes" style="flex:1;font-family:inherit;font-size:0.92rem;font-weight:800;color:#fff;background:#0D2155;border:0;border-radius:11px;padding:12px 0;cursor:pointer;">맞습니다</button></div></div>';
