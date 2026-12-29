@@ -5521,6 +5521,7 @@
   html.holo-short .main:has(.view.on[id^="view-consult-"]) { --vh: 1dvh; height: 100dvh; }
   html.holo-short .view.on[id^="view-consult-"]::after { content: ""; display: block; flex: none; height: 110px; }
   #view-home .hdk-desk .hdk-quick { display: none; }
+  #view-home .hdk-desk .hdk-msgs::after { content: ""; flex: none; display: block; height: 10px; } /* 마지막 대화와 입력창 사이 여백 */
   #view-home .hdk-desk.asking .hdk-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 14px 14px 16px; background: #fff; border-top: 1px solid var(--line-dark); border-radius: 14px 14px 12px 12px; box-shadow: 0 -8px 24px rgba(23,24,26,0.12); animation: hdkUp 0.18s ease-out; }
   #view-home .hdk-desk .hdk-quick b { grid-column: 1 / -1; text-align: center; font-size: 0.8rem; font-weight: 800; color: #17181A; padding-bottom: 4px; }
   #view-home .hdk-desk .hdk-quick button { width: 100%; border-radius: 10px; padding: 10px 0; font-size: 0.76rem; }
