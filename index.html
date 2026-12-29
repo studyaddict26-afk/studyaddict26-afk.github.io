@@ -135,7 +135,6 @@
 <meta name="apple-mobile-web-app-title" content="HOLO">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="vocab-data.js?v=30days"></script>
-<script src="vocab-hard.js?v=1"></script>
 <script src="vocab-ko.js?v=1"></script>
 <script src="vocab-ko-terms.js?v=1"></script>
 <script src="grammar-data.js"></script>
@@ -15491,12 +15490,11 @@
     if (vocabIsKo()) return vocabKoSets();
     if (vocabSetsCache) return vocabSetsCache;
     const words = [], idioms = [];
-    const hard = []; // 상급 전용(vocab-hard.js). 초급 · 중급은 예전의 중급 · 상급 범위를 그대로 쓴다(가장 쉬웠던 범위는 뺐다)
-    (typeof HOLO_VOCAB !== "undefined" ? HOLO_VOCAB : []).forEach((e, i) => (e[4] ? hard : e[1] === "idm" ? idioms : words).push(i));
+    (typeof HOLO_VOCAB !== "undefined" ? HOLO_VOCAB : []).forEach((e, i) => (e[1] === "idm" ? idioms : words).push(i));
     const out = [];
     VOCAB_LEVELS.forEach((lv, n) => {
-      let w = n === 2 ? hard : words.slice(Math.round(words.length * (n + 1) / 3), Math.round(words.length * (n + 2) / 3));
-      const d = n === 2 ? [] : idioms.slice(Math.round(idioms.length * (n + 1) / 3), Math.round(idioms.length * (n + 2) / 3));
+      let w = words.slice(Math.round(words.length * n / 3), Math.round(words.length * (n + 1) / 3));
+      const d = idioms.slice(Math.round(idioms.length * n / 3), Math.round(idioms.length * (n + 1) / 3));
       const over = w.length + d.length - VOCAB_DAYS_PER_LEVEL * VOCAB_DAY_SIZE; // 레벨마다 DAY 수를 30으로 맞추기 위해 빼야 하는 개수
       if (over > 0) w = w.slice(over); // 단어 목록은 쉬운 순서라서 앞쪽(가장 쉬운 것)부터 뺀다
       const mixed = w.map((x, i) => ({ x: x, k: (i + 0.5) / w.length })).concat(d.map((x, i) => ({ x: x, k: (i + 0.5) / d.length }))).sort((a, b) => a.k - b.k).map(o => o.x);
