@@ -5859,6 +5859,18 @@
   html.holo-full #view-plannerPage #ppHeadTitle { font-size: 0.72rem !important; }
   html.holo-full #view-plannerPage #ppHeadBadge { font-size: 0.56rem !important; padding: 2px 7px !important; }
   html.holo-full .ts-intro p { font-size: 0.76rem !important; word-break: keep-all; } /* 핸드폰 세로: 소개 글은 한 줄에 들어가게 */
+  /* 신청 팝업: 두 칸씩 나란히, 입력칸은 낮게 · 글씨 작게, 안내 문구는 한 줄 */
+  #applyModalOverlay .apply-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #applyModalOverlay .apply-field { min-width: 0; }
+  #applyModalOverlay .apply-field input { width: 100%; box-sizing: border-box; height: 30px !important; min-height: 0 !important; padding: 0 8px !important; font-size: 0.72rem !important; }
+  #applyModalOverlay .apply-field label { font-size: 0.7rem; }
+  #applyModalOverlay .apply-agree-top span:not(.apply-check-box) { white-space: nowrap; }
+  @media (max-width: 640px) { #applyModalOverlay .apply-agree-top, #applyModalOverlay .apply-agree-top span { font-size: 0.6rem !important; letter-spacing: -0.03em; } }
+  html.holo-full #applyModalOverlay .apply-agree-top, html.holo-full #applyModalOverlay .apply-agree-top span { font-size: 0.6rem !important; letter-spacing: -0.03em; }
+  /* 상담 문의 페이지 제목은 가로 가운데 */
+  #view-consult-inquiry .cd-page-head { justify-content: center; text-align: center; }
+  #view-consult-inquiry .cd-page-head > div { width: 100%; text-align: center; }
+  #view-consult-inquiry .cd-page-head h2 { text-align: center; margin-left: auto; margin-right: auto; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -11676,11 +11688,11 @@
       <div class="apply-step"><span>1</span>기본 정보</div>
       <div class="apply-row">
         <div class="apply-field"><label for="apply-name">학생 이름 <span class="apply-req">*</span></label><input type="text" id="apply-name" required autocomplete="name"></div>
-        <div class="apply-field"><label for="apply-school">학교 <span class="apply-req">*</span></label><input type="text" id="apply-school" required placeholder="예: OO고등학교"></div>
+        <div class="apply-field"><label for="apply-birth">생년월일 <span class="apply-req">*</span></label><input type="text" id="apply-birth" required placeholder="예: 2009-03-15" inputmode="numeric"></div>
       </div>
       <div class="apply-row">
+        <div class="apply-field"><label for="apply-school">학교 <span class="apply-req">*</span></label><input type="text" id="apply-school" required placeholder="예: OO고등학교"></div>
         <div class="apply-field"><label for="apply-grade">학년 <span class="apply-req">*</span></label><input type="text" id="apply-grade" required placeholder="예: 2학년"></div>
-        <div class="apply-field"><label for="apply-birth">생년월일 <span class="apply-req">*</span></label><input type="text" id="apply-birth" required placeholder="예: 2009-03-15" inputmode="numeric"></div>
       </div>
       <div class="apply-row">
         <div class="apply-field"><label for="apply-student-phone">학생 연락처 <span class="apply-req">*</span></label><input type="tel" id="apply-student-phone" required autocomplete="tel" placeholder="010-0000-0000"></div>
