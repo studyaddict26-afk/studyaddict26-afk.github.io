@@ -5714,6 +5714,11 @@
   html.holo-full #view-plannerPage .pgx .pgx-gcard, html.holo-full #view-plannerPage .pgx .pgx-field { flex-direction: column !important; align-items: stretch !important; gap: 3px !important; }
   html.holo-full #view-plannerPage .pgx .pgx-glabel, html.holo-full #view-plannerPage .pgx .pgx-flabel { width: 100% !important; justify-content: center !important; text-align: center; }
   html.holo-full #view-plannerPage .pgx .ppg-input { width: 100% !important; flex: none !important; height: 38px !important; min-height: 38px !important; }
+  /* 내 스케줄: 제목 · 설명을 위에 두고, 누런 상자는 조금 짧게 */
+  #liteWeek .lw-head { flex: none; text-align: center; margin: 2px 0 10px; }
+  #liteWeek .lw-head b { display: block; font-size: 0.95rem; font-weight: 800; color: #17294F; }
+  #liteWeek .lw-head p { margin: 2px 0 0; font-size: 0.62rem; font-weight: 600; color: #8A8D95; }
+  html.holo-lite #view-home #liteWeek .sf-day { margin-bottom: 36px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -18215,10 +18220,8 @@
       body = (day.mode === "duty" && !why ? msg("의무 시간표대로 학습") : sfDayBody(day, why)) + sfNextHtml(sfNext(liteWd)) +
         (pend && !sfSame(sfPendDay(pend, liteWd), day) ? '<div class="sfc-note">수정 요청 승인 대기 중</div>' : "");
     }
-    const ad = d && liteWd === today ? (d.adhoc || []).filter(a => a.date === getCalendarDateKey()) : [];
-    box.innerHTML = '<div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
-      '<div class="sf-day"><div class="sf-day-h">' + head + '</div><div class="sfc sfc-week">' + body +
-      ad.map(a => '<div class="sfc-note">오늘 돌발 스케줄 · ' + escapeHtml(schedAdhocDesc(a)) + '</div>').join("") + '</div></div>';
+    box.innerHTML = '<div class="lw-head"><b>고정 스케줄</b><p>돌발 스케줄은 반영되지 않습니다</p></div><div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
+      '<div class="sf-day"><div class="sf-day-h">' + head + '</div><div class="sfc sfc-week">' + body + '</div></div>';
   }
 
   // ── 홈: 데스크 요청 채팅 ──
