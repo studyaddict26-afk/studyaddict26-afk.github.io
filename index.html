@@ -5735,6 +5735,9 @@
   html.holo-pre #view-schedFixed .sf-days, html.holo-pre #liteWeek .sf-day { position: relative; }
   html.holo-pre #view-schedFixed .sf-days::after, html.holo-pre #liteWeek .sf-day::after { content: "1월 7일부터\A본인의 스케줄이 적용될 예정입니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 1.05rem; pointer-events: none; }
   html.holo-pre #liteWeek .sf-day::after { font-size: 0.88rem; }
+  /* 핸드폰 세로: 수강후기는 더 빠르게 흐르고, 미리보기 영상은 작게 왼쪽부터 */
+  html.holo-full .review-track { animation-duration: 24s; }
+  html.holo-full .view #teacherPane-preview .cx-photos, html.holo-full #teacherPane-preview .cx-photos { display: grid; grid-template-columns: repeat(3, 92px); gap: 8px; justify-content: start; max-width: none; margin-left: 0; margin-right: 0; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
