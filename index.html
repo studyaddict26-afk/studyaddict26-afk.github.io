@@ -5584,6 +5584,22 @@
   html.holo-full .ph-float { flex: 0 0 auto; }
   html.holo-full .ph-float .pcar-btn { width: auto; padding: 9px 12px; white-space: nowrap; }
   html.holo-full .consult-brand-row { padding-top: 38px !important; }
+  /* 버튼: 글자에 딱 맞는 폭, 바닥에서 조금 띄움 */
+  html.holo-full .ph-floats { bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
+  html.holo-full .ph-float { width: auto; }
+  html.holo-full .ph-float .pcar-btn { align-self: center; }
+  /* 선생님 페이지: 화면 안에 다 들어오게 작게 */
+  html.holo-full .teacher-layout { display: block; width: 100%; min-width: 0; }
+  html.holo-full .teacher-content { width: 100% !important; min-width: 0 !important; max-width: 100% !important; zoom: 0.8; }
+  html.holo-full .teacher-content * { min-width: 0; max-width: 100%; word-break: keep-all; }
+  html.holo-full .teacher-content video, html.holo-full .teacher-content iframe, html.holo-full .teacher-content img { max-width: 100%; }
+  /* 수업 버튼 줄: 글자를 줄이고 가운데 */
+  html.holo-full .fee-tab { font-size: 0.6rem; padding: 6px 2px; letter-spacing: -0.04em; text-align: center; flex: 1 1 auto; }
+  /* 비교 상자: 위아래로 */
+  html.holo-full .fee-cmp { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px; }
+  html.holo-full .fee-cmp > * { width: 100% !important; max-width: 100% !important; flex: none !important; box-sizing: border-box; }
+  html.holo-full .fee-cmp > :nth-child(2) { text-align: center; }
+  html.holo-full .fw-title { font-size: 1rem; word-break: keep-all; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
