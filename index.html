@@ -5781,7 +5781,7 @@
   /* 핸드폰 세로: 특이사항 메모 높이를 절반으로 */
   html.holo-full #view-plannerPage .pp-layout .pp-note-box { flex: none !important; }
   html.holo-full #view-plannerPage .pp-layout .pp-note-box .planner-special-note-input { flex: none !important; height: 46px !important; min-height: 0 !important; }
-  html.holo-full #view-plannerPage .pp-layout .pp-plan-blocks { flex: 1 1 auto !important; }
+  html.holo-full #view-plannerPage .pp-layout .pp-plan-blocks { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto !important; } /* 내용이 많으면 상자 안에서 스크롤 */
   /* ── 핸드폰 세로 전용: 단어 · 문법 화면 ── */
   html.holo-full #view-vocab .chat-head { display: flex; flex-direction: column; align-items: flex-start; }
   html.holo-full #view-vocab .vtitle-row { display: contents; }
@@ -5871,6 +5871,10 @@
   #view-consult-inquiry .cd-page-head { justify-content: center; text-align: center; }
   #view-consult-inquiry .cd-page-head > div { width: 100%; text-align: center; }
   #view-consult-inquiry .cd-page-head h2 { text-align: center; margin-left: auto; margin-right: auto; }
+  /* 1월 7일 전: 홈의 내 스케줄 칸에도 투명막 (노트북 · 핸드폰 가로) */
+  html.holo-pre #hdk .hdk-fixed .hdk-todayinner { position: relative; }
+  html.holo-pre #hdk .hdk-fixed .hdk-todayinner::after { content: "1월 7일부터\A본인의 스케줄이 적용될 예정입니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 0.82rem; }
+  body:has(#pgxEx) #topbarBackLink { visibility: hidden !important; } /* 예시 팝업이 열리면 이전으로 버튼은 숨겨 X와 겹치지 않게 */
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
