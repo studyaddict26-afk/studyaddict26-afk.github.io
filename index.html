@@ -5596,10 +5596,38 @@
   /* 수업 버튼 줄: 글자를 줄이고 가운데 */
   html.holo-full .fee-tab { font-size: 0.6rem; padding: 6px 2px; letter-spacing: -0.04em; text-align: center; flex: 1 1 auto; }
   /* 비교 상자: 위아래로 */
-  html.holo-full .fee-cmp { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px; }
-  html.holo-full .fee-cmp > * { width: 100% !important; max-width: 100% !important; flex: none !important; box-sizing: border-box; }
-  html.holo-full .fee-cmp > :nth-child(2) { text-align: center; }
-  html.holo-full .fw-title { font-size: 1rem; word-break: keep-all; }
+  /* 컨설팅 비교: 좌우 + 오른쪽 화살표, 줄바꿈 없음 */
+  html.holo-full .fee-cmp:not(.lab2) { display: grid !important; grid-template-columns: auto auto 1fr !important; gap: 4px; align-items: stretch; }
+  html.holo-full .fee-cmp:not(.lab2) > * { width: auto; min-width: 0; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-arw { align-self: center; font-size: 0 !important; transform: none !important; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-arw::after { content: "→"; font-size: 0.75rem; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-box { padding: 8px 6px; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-box * { white-space: nowrap; letter-spacing: -0.05em; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-h { font-size: 0.6rem; }
+  html.holo-full .fee-cmp:not(.lab2) li { gap: 3px; font-size: 0.6rem; }
+  html.holo-full .fee-cmp:not(.lab2) li i { width: 8px; }
+  html.holo-full .fee-cmp:not(.lab2) li span { width: 18px; font-size: 0.52rem; }
+  html.holo-full .fee-cmp:not(.lab2) li small { font-size: 0.46rem; padding: 1px 3px; margin-left: 1px; }
+  /* 수학 · 국어 비교: 위아래 */
+  html.holo-full .fee-cmp.lab2 { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px; }
+  html.holo-full .fee-cmp.lab2 > * { width: 100%; max-width: 100%; flex: none; box-sizing: border-box; }
+  html.holo-full .fee-cmp.lab2 .fee-cmp-arw { text-align: center; font-size: 0 !important; transform: none !important; }
+  html.holo-full .fee-cmp.lab2 .fee-cmp-arw::after { content: "↓"; font-size: 1rem; }
+  /* 가격 3개 가로 */
+  html.holo-full .fee-plans { display: flex !important; flex-direction: row !important; align-items: stretch; }
+  html.holo-full .fee-plan { flex: 1 1 0; min-width: 0; padding: 8px 2px !important; text-align: center; border-top: 0 !important; border-bottom: 0 !important; }
+  html.holo-full .fee-plan + .fee-plan { border-left: 1px solid #E1E6F0 !important; }
+  html.holo-full .fee-plan .fp-l { font-size: 0.52rem; letter-spacing: -0.05em; white-space: nowrap; }
+  html.holo-full .fee-plan .fp-p { font-size: 1rem; white-space: nowrap; }
+  /* 가격 설명: 한 줄 제목, 동그라미 3개 가로 */
+  html.holo-full .fw-title { font-size: 0.95rem; white-space: nowrap; }
+  html.holo-full .fw-sub { font-size: 0.68rem; white-space: nowrap; letter-spacing: -0.04em; }
+  html.holo-full .fee-why { padding-left: 8px; padding-right: 8px; }
+  html.holo-full .fw-eq { display: flex !important; flex-direction: row !important; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 3px; }
+  html.holo-full .fw-eq > i { flex: none; font-size: 0 !important; transform: none !important; margin: 0; }
+  html.holo-full .fw-eq > i::after { content: "→"; font-size: 0.7rem; }
+  html.holo-full .fw-eq > span { flex: 1 1 0; min-width: 0; width: auto !important; height: auto !important; aspect-ratio: 1; padding: 2px; box-sizing: border-box; font-size: 0.5rem; letter-spacing: -0.06em; line-height: 1.45; white-space: nowrap; }
+  html.holo-full .fw-eq > span b { font-size: 0.52rem; padding: 2px 4px; margin-bottom: 3px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
