@@ -5758,6 +5758,8 @@
   html.holo-full #view-consult-programs .cd-flow > :not(.cd-flow-step) { font-size: 0.56rem !important; margin: 0 !important; }
   html.holo-full #view-consult-programs .cd-points-row { display: flex !important; flex-direction: column !important; gap: 6px; align-items: stretch; }
   html.holo-full #view-consult-programs .cd-points-row .cd-point { white-space: normal; }
+  /* 핸드폰 세로: 타 업체 상자는 넓게, 로드맵 상자는 좁게 */
+  html.holo-full .fee-cmp:not(.lab2) { grid-template-columns: minmax(0,1.15fr) auto minmax(0,1fr) !important; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -7558,7 +7560,7 @@
     border-radius: 9px;
     overflow: hidden;
     display: block;
-    cursor: zoom-in;
+    cursor: default;
   }
   .review-item img { display: block; width: auto; height: auto; max-width: 228px; max-height: 210px; }
   @media (max-width: 860px) {
@@ -19492,6 +19494,7 @@
     track.appendChild(buildSet()); // 무한 루프를 위해 동일 세트를 한 번 더 붙임
   })();
   function openReviewLightbox(src) {
+    return; // 후기 확대 기능은 끔
     document.getElementById("rvLightboxImg").src = src;
     document.getElementById("rvLightbox").classList.add("on");
   }
