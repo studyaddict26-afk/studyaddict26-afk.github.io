@@ -5946,6 +5946,22 @@
   html.holo-full #view-mypage .mpx-legal { font-size: 0.6rem; }
   #stuList .stu-row > span[data-no] { position: relative; }
   #stuList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 2px; top: 50%; transform: translateY(-50%); font-size: 0.66rem; font-weight: 700; color: #8A8D95; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
+  .vq-ov-btn { margin-right: auto; }
+  .ov-card.adm { max-width: 720px; } .ov-card.adm .ov-wday { height: 170px; }
+  .ov-sub { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .ov-cnt { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 0.7rem; font-weight: 700; color: var(--ink-soft); }
+  .ov-cnt span { display: flex; justify-content: space-between; align-items: baseline; }
+  .ov-cnt b { font-size: 0.9rem; font-weight: 800; color: #17294F; } .ov-cnt .r b { color: #B3362C; }
+  .ov-sum h4 { margin: 10px 0 4px; font-size: 0.66rem; font-weight: 800; color: var(--ink); }
+  .ov-sum ul { list-style: none; margin: 0; padding: 0; max-height: 210px; overflow-y: auto; }
+  .ov-sum li { font-size: 0.66rem; font-weight: 700; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .ov-sum li em { font-style: normal; color: var(--ink-soft); font-weight: 500; }
+  .ov-acal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .ov-ac { height: 40px; border: 1px solid var(--line); border-radius: 7px; padding: 3px 6px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .ov-ac b { font-size: 0.62rem; font-weight: 800; color: var(--ink); }
+  .ov-ac span { font-size: 0.56rem; font-weight: 700; text-align: center; color: #5A6785; }
+  .ov-ac.miss { background: #FCF1EF; border-color: #EBC7C2; } .ov-ac.miss span { color: #B3362C; }
+  .ov-ac.today { box-shadow: 0 0 0 2px #17294F; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -14247,6 +14263,7 @@
                 <button type="button" class="recv-arrow" id="vqPrev" onclick="vqStep(-1)" aria-label="이전 날">‹</button>
                 <div class="recv-card">
                   <div class="recv-head vq-head">
+                    <button type="button" class="pp-ov-btn vq-ov-btn" onclick="ovAdmin('vocab', vqDay)">한눈에 보기</button>
                                         <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'vq')" aria-label="날짜 선택">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                       <span id="vqDate">-</span>
@@ -14282,7 +14299,7 @@
                 <button type="button" class="recv-arrow" id="dvPrev" onclick="dvStep(-1)" aria-label="이전 날">‹</button>
                 <div class="recv-card">
                   <div class="recv-head">
-                    <button type="button" class="pp-ov-btn" onclick="ovOpen(dvDay, 'diary')">한눈에 보기</button>
+                    <button type="button" class="pp-ov-btn" onclick="ovAdmin('diary', dvDay)">한눈에 보기</button>
                     <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'pv')" aria-label="날짜 선택">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                       <span id="dvDate">-</span>
@@ -14362,7 +14379,7 @@
                 <button type="button" class="recv-arrow" id="pvPrev" onclick="pvStep(-1)" aria-label="이전 날">‹</button>
                 <div class="recv-card">
                   <div class="recv-head">
-                    <button type="button" class="pp-ov-btn" onclick="ovOpen(pvDay, 'plan')">한눈에 보기</button>
+                    <button type="button" class="pp-ov-btn" onclick="ovAdmin('plan', pvDay)">한눈에 보기</button>
                     <button type="button" class="pp-date-btn" onclick="ppToggleCalPop(true, 'pv')" aria-label="날짜 선택">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                       <span id="pnDate">-</span>
@@ -14425,7 +14442,7 @@
           <div class="admin-page-head">
             <span class="admin-page-ico">💬</span>
             <div>
-              <h2>학생과의 채팅</h2>
+              <h2>학생 연락</h2>
               <div class="split"></div>
               <p class="admin-page-sub">학생이 홈 화면 '데스크에 요청하기'로 보낸 요청이에요. 대화를 열면 학생 화면의 숫자 '1'이 사라지고, 답장은 학생 채팅에 바로 떠요. '확인 완료, 처리 중' · '처리 완료'는 선생님들끼리 보는 표시라 학생에게는 보이지 않아요. 소음 신고는 신고한 학생 이름이 이 화면에만 보여요. 이 화면을 켜 두면 20초마다 새로 확인하고, 새 요청이 오면 소리가 나요.</p>
             </div>
@@ -20281,12 +20298,89 @@
   // kind: "diary"면 공부일기를, 그 밖에는 플래너를 보여 준다(학습 기록의 '누적 공부일기' 탭이 "diary"로 연다)
   let ovKind = "plan", ovDiaryDays = {};
   function ovOpen(date, kind) {
+    ovSetAdm("");
     ovKind = kind === "diary" ? "diary" : "plan";
     ovCache = {}; ovDiaryDays = {};
     ovAnchor = ovParse(date || ppSelectedDate || getLocalDateKey());
     ovSel = ovFmt(ovAnchor);
     document.getElementById("ovPop").classList.add("on");
     ovLoad();
+  }
+  // ── 관리자 한눈에 보기: 월 대신 "제출 현황"(제출 · 미제출 횟수와 날짜). 플래너 · 공부일기 · 어휘력 test 가 같이 쓴다 ──
+  let ovAdm = "";
+  const OV_OPEN_DAY = "2027-01-07"; // 문 열기 전 날짜는 미제출로 세지 않는다
+  function ovSetAdm(kind) {
+    ovAdm = kind;
+    const card = document.querySelector("#ovPop .ov-card"), b = document.getElementById("ovModeMonth");
+    if (card) card.classList.toggle("adm", !!kind);
+    if (b) b.textContent = kind ? "제출 현황" : "월";
+  }
+  function ovAdmSid() { return ovAdm === "plan" ? window.pvSid : ovAdm === "diary" ? window.dvSid : window.vqSid; }
+  function ovAdmin(kind, date) {
+    ovSetAdm(kind);
+    if (!ovAdmSid()) { alert("명단에서 학생을 먼저 선택해 주세요."); ovSetAdm(""); return; }
+    ovKind = kind === "diary" ? "diary" : "plan";
+    ovMode = "month"; ovCache = {}; ovDiaryDays = {};
+    ovAnchor = ovParse(date || getLocalDateKey()); ovSel = ovFmt(ovAnchor);
+    document.getElementById("ovPop").classList.add("on");
+    ovLoad();
+  }
+  const ovAdmCall = p => adminAuthPost(p).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || p.action); return r; });
+  const ovVocabRequired = a => !/^(g:|nf-|lit-)/.test(String(a.scope));
+  // 기간 안에서 날짜마다 무엇을 냈는지 모은다
+  function ovAdmFetch(s, e) {
+    const sid = ovAdmSid(), today = getLocalDateKey(), by = {};
+    if (ovAdm === "plan") return ovAdmCall({ action: "admin_desk_plan_view", studentId: sid, start: ovFmt(s), end: ovFmt(e) }).then(r => {
+      (r.items || []).filter(i => Number(i.active) === 1).forEach(i => { by[i.plan_date] = true; }); return by;
+    });
+    if (ovAdm === "diary") return ovAdmCall({ action: "admin_desk_diary_view", studentId: sid, start: ovFmt(s), end: ovFmt(e) }).then(r => {
+      Object.keys(r.days || {}).forEach(k => { const d = (r.days[k] || {}).diary || {}; if (["q1", "q2", "q3", "q4", "free"].some(q => String(d[q] || "").trim())) by[k] = true; }); return by;
+    });
+    const calls = [], from = ovFmt(s);
+    for (let d = ovAdd(s, 6); ; d = ovAdd(d, 7)) {
+      const last = d >= e, k = ovFmt(last ? e : d);
+      if (from <= today) calls.push(ovAdmCall({ action: "admin_desk_vocab_view", studentId: sid, date: k }));
+      if (last) break;
+    }
+    return Promise.all(calls).then(list => {
+      const seen = {};
+      list.forEach(r => (r.week || []).forEach(a => { if (seen[a.id] || !ovVocabRequired(a)) return; seen[a.id] = 1; (by[a.attempt_date] || (by[a.attempt_date] = [])).push(a); }));
+      return by;
+    });
+  }
+  function ovAdmLoad(my) {
+    const month = ovMode === "month";
+    const s = month ? new Date(ovAnchor.getFullYear(), ovAnchor.getMonth(), 1) : ovMonday(ovAnchor);
+    const e = month ? new Date(ovAnchor.getFullYear(), ovAnchor.getMonth() + 1, 0) : ovAdd(s, 6);
+    const body = document.getElementById("ovBody");
+    document.getElementById("ovDetail").innerHTML = "";
+    body.innerHTML = '<div class="ov-empty">불러오는 중...</div>';
+    ovAdmFetch(s, e).then(by => { if (my === ovToken) body.innerHTML = month ? ovAdmMonthHtml(by, s, e) : ovAdmVocabWeekHtml(by, s); })
+      .catch(err => { console.error(err); if (my === ovToken) body.innerHTML = '<div class="ov-empty">불러오지 못했어요.</div>'; });
+  }
+  function ovAdmMonthHtml(by, s, e) {
+    const today = getLocalDateKey(), miss = [];
+    let sent = 0, cells = OV_DOW.map(n => '<div class="ov-dow">' + n + "</div>").join("");
+    for (let i = (s.getDay() + 6) % 7; i > 0; i--) cells += "<div></div>";
+    for (let d = new Date(s); d <= e; d = ovAdd(d, 1)) {
+      const k = ovFmt(d);
+      // 일요일 · 아직 오지 않은 날 · 문 열기 전은 세지 않고, 오늘은 냈을 때만 센다
+      const st = by[k] ? "ok" : (d.getDay() === 0 || k >= today || k < OV_OPEN_DAY) ? "" : "miss";
+      if (st === "ok") sent++; else if (st) miss.push(d);
+      cells += '<div class="ov-ac ' + st + (k === today ? " today" : "") + '"><b>' + d.getDate() + "</b>" + (st ? "<span>" + (st === "ok" ? "제출" : "미제출") + "</span>" : "") + "</div>";
+    }
+    const list = miss.slice().reverse().map(d => "<li>" + (d.getMonth() + 1) + "월 " + d.getDate() + "일 <em>(" + WEEKDAY_LABELS[d.getDay()] + ")</em></li>").join("");
+    return '<div class="ov-sub"><div class="ov-sum"><div class="ov-cnt"><span>제출 <b>' + sent + '회</b></span><span class="r">미제출 <b>' + miss.length + "회</b></span></div>"
+      + "<h4>미제출한 날짜</h4>" + (list ? "<ul>" + list + "</ul>" : '<div class="ov-empty">없어요</div>') + '</div><div class="ov-acal">' + cells + "</div></div>";
+  }
+  function ovAdmVocabWeekHtml(by, s) {
+    let h = '<div class="ov-week">';
+    for (let i = 0; i < 7; i++) {
+      const d = ovAdd(s, i), k = ovFmt(d), l = by[k] || [];
+      h += '<div class="ov-wday' + (k === getLocalDateKey() ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>"
+        + (l.length ? l.map(a => '<div class="ov-line">' + escapeHtml(a.label || a.scope) + " <b>" + Math.round(a.score / a.total * 100) + "%</b></div>").join("") : '<div class="ov-empty">-</div>') + "</div>";
+    }
+    return h + "</div>";
   }
   function ovClose() { document.getElementById("ovPop").classList.remove("on"); }
   document.addEventListener("keydown", e => { if (e.key === "Escape") ovClose(); });
@@ -20304,6 +20398,7 @@
     document.getElementById("ovTitle").textContent = ovMode === "week"
       ? (s.getMonth() + 1) + "월 " + s.getDate() + "일 ~ " + (e.getMonth() + 1) + "월 " + e.getDate() + "일"
       : ovAnchor.getFullYear() + "년 " + (ovAnchor.getMonth() + 1) + "월";
+    if (ovAdm && (ovMode === "month" || ovAdm === "vocab")) { ovAdmLoad(my); return; }
     if (ovKind === "diary") { ovLoadDiary(s, e, my); return; }
     if (ovCache[key]) { ovRender(ovCache[key]); return; }
     document.getElementById("ovBody").innerHTML = '<div class="ov-empty">불러오는 중...</div>';
