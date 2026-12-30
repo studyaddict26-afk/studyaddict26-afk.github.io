@@ -24569,7 +24569,7 @@
   let stuSel = "", stuMode = "detail", stuQ = "", stuSortKey = "name", stuTab = "reg", stuBranch = "", stuStatusF = "", stuEdit = false; // stuMode: detail | add, stuTab: reg | pending
   function stuSortBy(k) { stuSortKey = k; stuDdClose(); renderStudents(); }
   function stuStatusBy(k) { stuStatusF = k; stuDdClose(); renderStudents(); }
-  function stuBranchBy(b) { stuBranch = b; stuDdClose(); renderStudents(); }
+  function stuBranchBy(b) { stuBranch = b; window.stuBranchPicked = true; stuDdClose(); renderStudents(); } // 전체관을 고른 것도 버튼에 보여 준다
   function stuDdClose() { document.querySelectorAll(".stu-dd-menu").forEach(m => { m.hidden = true; }); }
   function stuDdToggle(which) {
     const box = document.getElementById(which === "branch" ? "stuDdBranch" : which === "status" ? "stuDdStatus" : "stuDdSort"), m = box.querySelector(".stu-dd-menu"), open = m.hidden;
@@ -25839,9 +25839,9 @@
       return c || nm(a).localeCompare(nm(b), "ko");
     });
     const sortLabel = { name: "이름", school: "학교", grade: "학년", seat: "좌석번호" };
-    document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? stuBranch : "학습관";
+    document.querySelector("#stuDdBranch .stu-dd-btn span").textContent = stuBranch ? stuBranch : (window.stuBranchPicked ? "전체관" : "학습관");
     document.querySelector("#stuDdSort .stu-dd-btn span").textContent = stuSortKey === "name" ? "정렬 기준" : sortLabel[stuSortKey];
-    document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch);
+    document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch || !!window.stuBranchPicked);
     document.querySelector("#stuDdSort .stu-dd-btn").classList.toggle("on", stuSortKey !== "name");
     document.getElementById("stuDdStatus").hidden = stuTab !== "cum";
     { const bb = document.getElementById("stuBulkBtn"); if (bb) bb.hidden = stuTab !== "pending"; }
