@@ -5730,7 +5730,7 @@
   html.holo-full #view-plannerPage, html.holo-full #view-todayrecord, html.holo-full #view-vocabpick { }
   html.holo-full #view-plannerPage .consult-page, html.holo-full #view-todayrecord .consult-page, html.holo-full #view-vocabpick .consult-page, html.holo-full #view-plannerPage .chat-head, html.holo-full #view-todayrecord .chat-head, html.holo-full #view-vocabpick .chat-head { padding-top: 0 !important; margin-top: 0 !important; }
   /* 단어 · 문법 화면: 위에 바짝 붙지 않게 */
-  html.holo-full #view-vocab { padding-top: 80px; }
+  html.holo-full #view-vocab { padding-top: 40px; }
   /* 1월 7일 전: 지금 보이는 고정 스케줄은 예시라서 반투명 막을 덮는다 */
   html.holo-pre #view-schedFixed .sf-days, html.holo-pre #liteWeek .sf-day { position: relative; }
   html.holo-pre #view-schedFixed .sf-days::after, html.holo-pre #liteWeek .sf-day::after { content: "1월 7일부터\A본인의 스케줄이 적용될 예정입니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 1.05rem; pointer-events: none; }
@@ -5762,6 +5762,26 @@
   html.holo-full .fee-cmp:not(.lab2) { grid-template-columns: minmax(0,1.15fr) auto minmax(0,1fr) !important; }
   /* 핸드폰 세로: 상담 문의의 "홈으로"는 오른쪽 끝 */
   html.holo-full #view-consult-inquiry .consult-home-link { left: auto !important; right: 24px; }
+  /* 루틴 카드: 제목은 위에 고정, 그 아래 내용은 남는 자리의 한가운데 */
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-schedule-box > .home-schedule-inner, html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot .hd-today-col .rh-tile > .rh-tile-status-wrap { flex: 1 1 auto !important; display: flex !important; flex-direction: column; justify-content: center !important; align-items: center; margin-top: 0 !important; margin-bottom: 0 !important; width: 100%; }
+  /* 특이사항 메모는 예전 높이의 절반, 남는 자리는 오전 · 오후 · 저녁이 똑같이 나눠 갖는다 */
+  #view-plannerPage .pp-layout .pp-plan-blocks { flex: 5 1 0; }
+  #adminPanelPlanView .recv-body > .recv-scroll { flex: 5 1 0; }
+  .recv-note { min-height: 24px; }
+  /* 핸드폰 세로 목표 설정: 플래너 쪽과 같은 높이, 늘어난 만큼 "메인" 칸이 길어진다. 습관 · 계획은 누런 상자로 구분 */
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx { min-height: 534px !important; justify-content: flex-start !important; gap: 8px !important; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx section.pgx-card { background: var(--cream) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; padding: 7px 8px 8px !important; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx section.pgx-card .ppg-input { background: #fff !important; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx section.pgx-card:last-of-type { flex: 1 1 auto !important; display: flex; flex-direction: column; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx section.pgx-card:last-of-type .pgx-cols2 { flex: 1 1 auto !important; display: flex !important; flex-direction: column; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx section.pgx-card:last-of-type .pgx-cols2 > label.pgx-field { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx section.pgx-card:last-of-type .pgx-cols2 > label.pgx-field .ppg-input { flex: 1 1 auto !important; }
+  /* 핸드폰 세로 "플래너 확인하기" 팝업: 계획 페이지만큼 작게 */
+  html.holo-full #planViewOverlay .pv-card { zoom: 0.76; }
+  /* 핸드폰 세로: 특이사항 메모 높이를 절반으로 */
+  html.holo-full #view-plannerPage .pp-layout .pp-note-box { flex: none !important; }
+  html.holo-full #view-plannerPage .pp-layout .pp-note-box .planner-special-note-input { flex: none !important; height: 46px !important; min-height: 0 !important; }
+  html.holo-full #view-plannerPage .pp-layout .pp-plan-blocks { flex: 1 1 auto !important; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -29078,13 +29098,13 @@ if (!(typeof HOLO_DEMO !== "undefined" && HOLO_DEMO) && Date.now() < Date.parse(
   function center() {
     var l = document.getElementById("topbarBackLink"), ids = ["plannerPage", "todayrecord", "vocabpick"];
     ids.forEach(function (n) { var e = document.getElementById("view-" + n); if (e && (!holoFull() || currentView !== n)) e.style.paddingTop = ""; });
-    if (!holoFull() || ids.indexOf(currentView) < 0) { if (l) l.style.top = holoFull() && currentView === "vocab" ? "92px" : ""; return; }
+    if (!holoFull() || ids.indexOf(currentView) < 0) { if (l) l.style.top = holoFull() && currentView === "vocab" ? "52px" : ""; return; }
     var v = document.getElementById("view-" + currentView); v.style.paddingTop = "0px";
     var a = 1e9, b = -1e9;
     [].forEach.call(v.children, function (e) { var c = getComputedStyle(e), r = e.getBoundingClientRect(); if (!r.height || c.position === "fixed" || c.position === "absolute") return; a = Math.min(a, r.top + window.scrollY); b = Math.max(b, r.bottom + window.scrollY); });
     if (b < a) return;
     var h = 610; // 세 페이지의 위 여백을 똑같이(계획 · 성찰 상자 높이 기준)
-    var pad = Math.max(0, Math.round((window.innerHeight - h) / 2 - a));
+    var pad = Math.max(0, Math.round((window.innerHeight - h) / 2 - a - 34));
     v.style.paddingTop = pad + "px"; if (l) l.style.top = Math.max(8, Math.round(a + pad)) + "px";
   }
   function later() { if (busy) return; busy = true; setTimeout(function () { busy = false; try { center(); } catch (e) {} }, 60); }
