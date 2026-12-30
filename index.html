@@ -5563,7 +5563,7 @@
   .desk-ph-ov { position: fixed; inset: 0; z-index: 2147482000; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
   .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
-  #view-home .hdk-input .hdk-more { flex: none; width: 26px; padding: 0; background: none; color: #17181A; border: 0; font-size: 1.15rem; font-weight: 900; line-height: 1; cursor: pointer; }
+  #view-home .hdk-input .hdk-more { flex: none; align-self: center; width: 24px; height: 24px; min-height: 0; padding: 0 0 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: none; color: #17181A; border: 1.5px solid #17181A; border-radius: 50%; font-size: 1rem; font-weight: 700; line-height: 1; cursor: pointer; }
   #liteTabs, #liteWeek, #liteStudy { display: none; }
   html.holo-zoomed .ph-floats { display: none !important; }
   /* 핸드폰 세로의 학습 프로그램: 카드 대신 아래쪽 작은 버튼 두 개만, 머리글 버튼은 작게 */
@@ -11801,7 +11801,7 @@
           </div>
           <div class="hdk-input">
             <input type="file" id="hdkPhoto" accept="image/*" style="display:none" onchange="hdkPhotoPick(this)">
-            <button type="button" class="hdk-more" onclick="hdkQuickToggle(event)" aria-label="자주 하는 질문 열기">⋮</button>
+            <button type="button" class="hdk-more" onclick="hdkQuickToggle(event)" aria-label="자주 하는 질문 열기">+</button>
             <span class="hdk-seat" id="hdkSeat"></span>
             <input type="text" id="hdkInput" maxlength="300" placeholder="요청 사항을 적어 주세요" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();hdkSend();}">
             <button type="button" onclick="hdkSend()">보내기</button>
