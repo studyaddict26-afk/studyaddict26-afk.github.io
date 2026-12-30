@@ -5962,6 +5962,9 @@
   .ov-ac span { font-size: 0.56rem; font-weight: 700; text-align: center; color: #5A6785; }
   .ov-ac.miss { background: #FCF1EF; border-color: #EBC7C2; } .ov-ac.miss span { color: #B3362C; }
   .ov-ac.today { box-shadow: 0 0 0 2px #17294F; }
+  /* 세로 홈은 가로에서 보던 학습 관리 · 생활 관리 선택과 상관없이 항상 내용을 보여 준다 */
+  html.holo-lite #view-home .hd-viewport .home-dash { transform: none !important; }
+  html.holo-lite #view-home .hd-viewport .home-top-row, html.holo-lite #view-home .hd-viewport .home-nav-grid, html.holo-lite #view-home .hd-viewport .home-promo-slot, html.holo-lite #view-home .hd-viewport .hd-right-top, html.holo-lite #view-home .hd-viewport .hd-ai { opacity: 1 !important; transform: none !important; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
