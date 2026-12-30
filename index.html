@@ -5703,6 +5703,11 @@
   html.holo-full #view-todayrecord .rf-see-btn { font-size: 0.5rem !important; padding: 2px 5px; white-space: nowrap; }
   html.holo-full #view-todayrecord .record-submit-status { font-size: 0.5rem !important; padding: 2px 5px; white-space: nowrap; margin-left: auto !important; }
   html.holo-full #view-todayrecord .rf-see-btn svg { width: 9px; height: 9px; }
+  /* 목표 설정 상자는 플래너 상자와 같은 높이로, 칸을 위아래에 고르게 */
+  html.holo-full #view-plannerPage .pgx { min-height: 478px; display: flex !important; flex-direction: column; justify-content: space-between; padding: 14px 10px !important; }
+  html.holo-full #view-plannerPage .pgx .ppg-input { height: 40px !important; min-height: 40px !important; white-space: pre-wrap !important; overflow-y: auto !important; padding: 4px 8px !important; line-height: 16px !important; }
+  html.holo-full #view-plannerPage .pgx section.pgx-card { padding-top: 9px !important; gap: 6px !important; }
+  html.holo-full #view-plannerPage .pgx .pgx-goals, html.holo-full #view-plannerPage .pgx .pgx-cols2, html.holo-full #view-plannerPage .pgx .pgx-stack { gap: 6px !important; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
