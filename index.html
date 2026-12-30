@@ -131,12 +131,32 @@
   }
   setViewportFor("home");
   var holoReZoom = function () {
-    holoRotateGate(); setViewportFor(typeof currentView !== "undefined" ? currentView : "home");
+    var v = typeof currentView !== "undefined" ? currentView : "home";
+    holoRotateGate(); setViewportFor(v);
     if (holoLite() && typeof currentView !== "undefined" && currentView !== "home") go("home");
   };
   function liteTab(k) { document.documentElement.dataset.lite = k; window.scrollTo(0, 0); if (k === "desk") { var m = document.getElementById("hdkMsgs"); if (m) m.scrollTop = m.scrollHeight; } }
   document.addEventListener("DOMContentLoaded", holoRotateGate); window.addEventListener("load", holoRotateGate);
-  window.addEventListener("orientationchange", function () { setTimeout(holoReZoom, 120); setTimeout(holoReZoom, 500); });
+  window.addEventListener("orientationchange", function () {
+    // 돌리는 동안에는 화면을 살짝 가렸다가, 새 배치가 자리를 잡으면 부드럽게 보여 준다
+    var v = typeof currentView !== "undefined" ? currentView : "home";
+    // 돌릴 때: 홈에서는 세로 전체 화면 표시를 지우고(남아 있으면 세로 홈이 깨진다), 세로 모양이 있는 페이지는 그 페이지를 그대로 이어서 보여 준다
+    try {
+      if (holoMobileOS()) {
+        if (v === "home") sessionStorage.removeItem("holoFull");
+        else if (!holoIsLandscape() && /^(mypage|plannerPage|todayrecord|vocabpick|vocab|consult[-a-zA-Z]*)$/.test(v)) sessionStorage.setItem("holoFull", "1");
+      }
+    } catch (e) {}
+    var de = document.documentElement; de.classList.add("holo-turning");
+    clearTimeout(holoReZoom._turn); holoReZoom._turn = setTimeout(function () { de.classList.remove("holo-turning"); }, 1100);
+    setTimeout(holoReZoom, 120); setTimeout(holoReZoom, 500);
+    // 아이폰은 방향이 바뀐 직후 예전 크기를 들고 있을 때가 있어, 잠시 뒤 화면 설정을 다시 적용한다
+    setTimeout(function () {
+      var m = document.getElementById("vpMeta"); if (!m) return;
+      var w = m.getAttribute("content"); m.setAttribute("content", "width=device-width");
+      requestAnimationFrame(function () { m.setAttribute("content", w); holoReZoom(); window.dispatchEvent(new Event("resize")); });
+    }, 800);
+  });
   window.addEventListener("resize", function () { clearTimeout(holoReZoom._t); holoReZoom._t = setTimeout(holoReZoom, 80); });
 </script>
 <title>홀로 HOLO | 로드맵 독서실 학습 관리 시스템</title>
@@ -5905,6 +5925,27 @@
   html.holo-full #view-todayrecord .record-note-box > .today-title-row { padding: 11px 12px !important; border-radius: 0 !important; }
   html.holo-full #view-todayrecord .record-note-box > :not(.today-title-row) { margin-left: 8px !important; margin-right: 8px !important; }
   html.holo-full #view-todayrecord .record-note-box > .diary-gate-warning { margin-top: 9px !important; }
+  body { transition: opacity 0.28s ease; } html.holo-turning body { opacity: 0; transition: none; } /* 가로 · 세로 전환 */
+  /* 핸드폰 세로: 머리글 왼쪽 마이페이지 버튼 · 작게 줄인 마이페이지 */
+  #liteMy { display: none; }
+  html.holo-lite #view-home #liteMy { display: block; position: absolute; left: max(28px, calc(50% - 272px)); top: 50%; transform: translateY(calc(-50% + 9px)); height: 20px; padding: 0; white-space: nowrap; font-family: inherit; font-size: 0.56rem; line-height: 1; font-weight: 800; color: #17181A; background: none; border: 0; cursor: pointer; }
+  @media (max-width: 379px) { html.holo-lite #view-home #liteMy { left: 10px; font-size: 0.5rem; } }
+  html.holo-full #view-mypage h2 { font-size: 1.15rem; margin-bottom: 6px; }
+  html.holo-full #view-mypage .mpx { display: flex !important; flex-direction: column; gap: 8px; }
+  html.holo-full #view-mypage .mpx-side, html.holo-full #view-mypage .mpx-main { width: 100% !important; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  html.holo-full #view-mypage .mpx-card { padding: 12px !important; border-radius: 12px; }
+  html.holo-full #view-mypage .mypage-avatar, html.holo-full #view-mypage .mypage-avatar-wrap { width: 62px !important; height: 62px !important; }
+  html.holo-full #view-mypage .mypage-avatar * { max-width: 100%; max-height: 100%; }
+  html.holo-full #view-mypage .mypage-avatar-edit-btn { width: 22px !important; height: 22px !important; min-height: 0; padding: 0 !important; }
+  html.holo-full #view-mypage .mypage-avatar-edit-btn svg { width: 11px; height: 11px; }
+  html.holo-full #view-mypage .mpx-name { font-size: 0.9rem !important; }
+  html.holo-full #view-mypage .mpx-sub, html.holo-full #view-mypage .mpx-dl, html.holo-full #view-mypage .mpx-dl * { font-size: 0.66rem !important; }
+  html.holo-full #view-mypage .mpx-h { font-size: 0.76rem !important; margin-bottom: 8px; }
+  html.holo-full #view-mypage button:not(.mypage-avatar-edit-btn) { font-size: 0.64rem !important; min-height: 0 !important; padding: 5px 9px !important; }
+  html.holo-full #view-mypage input, html.holo-full #view-mypage select { font-size: 0.68rem !important; height: 30px !important; min-height: 0 !important; padding: 0 8px !important; box-sizing: border-box; }
+  html.holo-full #view-mypage .mpx-legal { font-size: 0.6rem; }
+  #stuList .stu-row > span[data-no] { position: relative; }
+  #stuList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 2px; top: 50%; transform: translateY(-50%); font-size: 0.66rem; font-weight: 700; color: #8A8D95; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -11826,6 +11867,7 @@
           <button type="button" class="consult-header-switch ch-switch-btn" onclick="switchProduct('academy')">학습 프로그램 →</button>
         </div>
         <button type="button" id="liteStudy" onclick="holoOpenAcademy()">학습 프로그램 →</button>
+        <button type="button" id="liteMy" onclick="holoSetFull(true);go('mypage')">마이페이지</button>
         </div>
     </div>
 
@@ -25811,9 +25853,9 @@
     const q = s => escapeHtml(s.id).replace(/'/g, "&#39;");
     const teachers = stuTab === "reg" && !stuBranch ? adminTeachers.filter(t => !kq || TEACHER_NAME.indexOf(kq) >= 0 || t.id.toLowerCase().indexOf(kq) >= 0) : [];
     const teacherRows = teachers.map(t => '<button type="button" class="stu-row stu-teacher' + (t.id === stuSel && stuMode === "detail" ? " on" : "") + '" onclick="stuSelect(\'' + q(t) + '\')"><span>' + TEACHER_NAME + "</span><span></span><span></span><span></span><span></span><span></span></button>").join("");
-    listEl.innerHTML = teacherRows + (reg.length ? reg.map(s =>
+    listEl.innerHTML = teacherRows + (reg.length ? reg.map((s, i) =>
       '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
-      + "<span>" + escapeHtml(s.name || s.id) + "</span><span class=\"stu-nc\">" + escapeHtml(s.branch || "-") + "</span><span class=\"stu-nc\">" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span class=\"stu-cum-col\">" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
+      + "<span data-no=\"" + (i + 1) + "\">" + escapeHtml(s.name || s.id) + "</span><span class=\"stu-nc\">" + escapeHtml(s.branch || "-") + "</span><span class=\"stu-nc\">" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span>" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span class=\"stu-cum-col\">" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>');
     document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
     document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
@@ -28116,7 +28158,7 @@
   // 곧바로 반대쪽으로 넘어가되, 어느 시스템으로 들어가는지 스플래시 화면을 잠깐 보여준다.
   function switchProduct(product) {
     localStorage.setItem("holoActiveProduct", product);
-    if (product !== "academy" && holoFull()) setTimeout(function () { holoSetFull(false); }, 0); // Road Map으로 돌아가면 세로 홈(내 스케줄)으로
+    if (product !== "academy") setTimeout(function () { holoSetFull(false); }, 0); // Road Map으로 돌아가면 세로 홈(내 스케줄)으로
     // 홍보 포스터를 눌렀을 때와 똑같이: 전환 화면(Study Addict) → 학습 상담 사이트(상단 메뉴가 홈 · 선생님 소개 · 수업 프로그램 · 공부법 칼럼인 화면)의 홈
     showProductSplash(product, product === "academy" ? "consult-home" : "home");
   }
