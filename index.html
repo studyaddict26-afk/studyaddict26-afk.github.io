@@ -104,7 +104,9 @@
     var phoneHome = lite || (!holoFull() && isPortraitPhone() && (view || "home") === "home");
     // 체험판: 핸드폰 홈이 아닌 화면은 CSS zoom 없이 노트북 폭 1280px 그대로 그리고 브라우저가 통째로 줄여 보여 준다(확대 · 축소해도 노트북과 같은 모양)
     var demoFixed = HOLO_DEMO && mobile && !phoneHome;
-    var want = demoFixed ? "width=1280" : short ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
+    // 핸드폰 세로의 단어 · 문법 화면: 넓은 화면 모양 그대로 그리고 브라우저가 통째로 줄여 보여 준다
+    var vocabWide = !HOLO_DEMO && !lite && holoFull() && view === "vocab";
+    var want = vocabWide ? "width=860" : demoFixed ? "width=1280" : short ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
     holoApplyZoom(!lite && !short && !holoFull() && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
@@ -5563,7 +5565,7 @@
   .desk-ph-ov { position: fixed; inset: 0; z-index: 2147482000; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
   .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
-  #view-home .hdk-input .hdk-more { flex: none; align-self: center; width: 24px; height: 24px; min-height: 0; padding: 0 0 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: none; color: #17181A; border: 1.5px solid #17181A; border-radius: 50%; font-size: 1rem; font-weight: 700; line-height: 1; cursor: pointer; }
+  #view-home .hdk-input .hdk-more { flex: none; align-self: center; width: 19px; height: 19px; min-height: 0; padding: 0 0 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: none; color: #17181A; border: 1.5px solid #17181A; border-radius: 50%; font-size: 1rem; font-weight: 700; line-height: 1; cursor: pointer; }
   #liteTabs, #liteWeek, #liteStudy { display: none; }
   html.holo-zoomed .ph-floats { display: none !important; }
   /* 핸드폰 세로의 학습 프로그램: 카드 대신 아래쪽 작은 버튼 두 개만, 머리글 버튼은 작게 */
@@ -5719,6 +5721,16 @@
   #liteWeek .lw-head b { display: block; font-size: 0.95rem; font-weight: 800; color: #17294F; }
   #liteWeek .lw-head p { margin: 2px 0 0; font-size: 0.62rem; font-weight: 600; color: #8A8D95; }
   html.holo-lite #view-home #liteWeek .sf-day { margin-bottom: 0; }
+  /* 필수 루틴 카드: 세 장 모두 같은 높이 · 같은 위치에서 시작 */
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-schedule-box:nth-child(1), html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-eng-test, html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot .hd-today-col .rh-tile { justify-content: flex-start !important; padding-top: 14px !important; }
+  /* 세 루틴 페이지의 제목 모양 · 크기를 똑같이 */
+  html.holo-full #view-plannerPage .eyebrow, html.holo-full #view-todayrecord .eyebrow, html.holo-full #view-vocabpick .eyebrow { font-size: 0.5rem !important; padding: 2px 8px !important; margin: 0 0 6px !important; }
+  html.holo-full #view-plannerPage .consult-page > h2, html.holo-full #view-todayrecord .consult-page > h2, html.holo-full #view-vocabpick .consult-page > h2, html.holo-full #view-plannerPage .chat-head h2, html.holo-full #view-todayrecord .chat-head h2, html.holo-full #view-vocabpick .chat-head h2 { font-size: 1.15rem !important; line-height: 1.4; margin: 0 0 6px !important; }
+  html.holo-full #view-plannerPage .split, html.holo-full #view-todayrecord .split, html.holo-full #view-vocabpick .split { margin: 0 0 8px !important; }
+  html.holo-full #view-plannerPage, html.holo-full #view-todayrecord, html.holo-full #view-vocabpick { }
+  html.holo-full #view-plannerPage .consult-page, html.holo-full #view-todayrecord .consult-page, html.holo-full #view-vocabpick .consult-page, html.holo-full #view-plannerPage .chat-head, html.holo-full #view-todayrecord .chat-head, html.holo-full #view-vocabpick .chat-head { padding-top: 0 !important; margin-top: 0 !important; }
+  /* 단어 · 문법 화면: 위에 바짝 붙지 않게 */
+  html.holo-full #view-vocab { padding-top: 80px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -29049,6 +29061,27 @@
     };
     document.body.appendChild(d); draw(); window.addEventListener("resize", function () { setTimeout(draw, 300); });
   });
+</script>
+<script>
+// 핸드폰 세로에서 연 루틴 페이지: 위아래 여백이 같게, "이전으로"는 제목 줄에
+(function () {
+  var busy = false;
+  function center() {
+    var l = document.getElementById("topbarBackLink"), ids = ["plannerPage", "todayrecord", "vocabpick"];
+    ids.forEach(function (n) { var e = document.getElementById("view-" + n); if (e && (!holoFull() || currentView !== n)) e.style.paddingTop = ""; });
+    if (!holoFull() || ids.indexOf(currentView) < 0) { if (l) l.style.top = holoFull() && currentView === "vocab" ? "92px" : ""; return; }
+    var v = document.getElementById("view-" + currentView); v.style.paddingTop = "0px";
+    var a = 1e9, b = -1e9;
+    [].forEach.call(v.children, function (e) { var c = getComputedStyle(e), r = e.getBoundingClientRect(); if (!r.height || c.position === "fixed" || c.position === "absolute") return; a = Math.min(a, r.top + window.scrollY); b = Math.max(b, r.bottom + window.scrollY); });
+    if (b < a) return;
+    var h = 610; // 세 페이지의 위 여백을 똑같이(계획 · 성찰 상자 높이 기준)
+    var pad = Math.max(0, Math.round((window.innerHeight - h) / 2 - a));
+    v.style.paddingTop = pad + "px"; if (l) l.style.top = Math.max(8, Math.round(a + pad)) + "px";
+  }
+  function later() { if (busy) return; busy = true; setTimeout(function () { busy = false; try { center(); } catch (e) {} }, 60); }
+  var _go = window.go; window.go = function () { var r = _go.apply(this, arguments); later(); setTimeout(later, 700); return r; };
+  window.addEventListener("resize", later); document.addEventListener("click", function () { later(); setTimeout(later, 600); });
+})();
 </script>
 </body>
 </html>
