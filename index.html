@@ -5663,6 +5663,46 @@
   html.holo-full #view-todayrecord.on { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
   html.holo-full #view-todayrecord .record-split, html.holo-full #view-todayrecord .record-left-col, html.holo-full #view-todayrecord .record-plan-diary-card, html.holo-full #view-todayrecord .record-plan-diary-row, html.holo-full #view-todayrecord .record-diary-col { display: flex; flex-direction: column; flex: none !important; width: 100%; box-sizing: border-box; height: auto !important; max-height: none !important; min-height: 0; overflow: visible !important; }
   html.holo-full #view-todayrecord textarea { min-height: 110px; }
+  /* 세로 계획 페이지: 낮은 탭, 목표 칸은 이름 옆에 입력칸 한 줄 */
+  html.holo-full #view-plannerPage .pp-tabs { padding: 2px !important; margin-bottom: 8px !important; }
+  html.holo-full #view-plannerPage .pp-tab { padding: 3px 0 !important; min-height: 0 !important; height: 26px; font-size: 0.66rem !important; }
+  html.holo-full #view-plannerPage .consult-page > h2 { font-size: 1.15rem; margin-bottom: 6px; }
+  html.holo-full #view-plannerPage .consult-page > .split { margin-bottom: 8px; }
+  html.holo-full #view-plannerPage .consult-page > .eyebrow { font-size: 0.5rem; padding: 2px 8px; }
+  html.holo-full #view-plannerPage .pgx { gap: 5px !important; padding: 0 !important; }
+  html.holo-full #view-plannerPage .pgx .pgx-head { display: none; }
+  html.holo-full #view-plannerPage .pgx-goals { gap: 4px !important; }
+  html.holo-full #view-plannerPage .pgx .pgx-gcard, html.holo-full #view-plannerPage .pgx .pgx-field { flex-direction: row !important; align-items: center; gap: 6px; min-height: 0 !important; padding: 0 !important; background: none; border: 0 !important; box-shadow: none; margin: 0 !important; }
+  html.holo-full #view-plannerPage .pgx .pgx-glabel, html.holo-full #view-plannerPage .pgx .pgx-flabel { flex: none; width: 74px; justify-content: flex-start; font-size: 0.6rem; gap: 3px; margin: 0; }
+  html.holo-full #view-plannerPage .pgx .pgx-flabel b { font-size: 0.6rem; }
+  html.holo-full #view-plannerPage .pgx .pgx-flabel em, html.holo-full #view-plannerPage .pgx i { display: none; }
+  html.holo-full #view-plannerPage .pgx .ppg-input { flex: 1 1 auto !important; width: auto !important; min-width: 0; height: 27px !important; min-height: 27px !important; padding: 5px 8px !important; font-size: 0.58rem !important; line-height: 16px !important; border-radius: 8px; box-sizing: border-box; overflow: hidden; white-space: nowrap; background: #F4F4F4; }
+  html.holo-full #view-plannerPage .pgx section.pgx-card { padding: 5px 0 0 !important; gap: 4px !important; margin: 0 !important; background: none; border: 0; border-top: 1px solid #17213F; border-radius: 0; box-shadow: none; }
+  html.holo-full #view-plannerPage .pgx .pgx-card-head { font-size: 0.68rem; margin: 0; }
+  html.holo-full #view-plannerPage .pgx .pgx-cols2, html.holo-full #view-plannerPage .pgx .pgx-stack { gap: 4px !important; }
+  html.holo-full #view-plannerPage .pgx button { font-size: 0.56rem; padding: 1px 7px; }
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .sched-sidebar-inner, html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .sched-sidebar, html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .sched-left-col > * { padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0 !important; }
+  /* 세로 성찰 페이지: 글자를 줄여 질문이 한 줄에 */
+  html.holo-full #view-todayrecord .consult-page h2 { font-size: 1.15rem; margin-bottom: 6px; }
+  html.holo-full #view-todayrecord .record-split { margin-top: 0; }
+  html.holo-full #view-todayrecord .record-plan-diary-card { padding: 0 !important; }
+  html.holo-full #view-todayrecord .today-title-row, html.holo-full #view-todayrecord .record-pane-title { font-size: 0.7rem !important; padding: 6px 4px; gap: 5px; flex-wrap: nowrap; }
+  html.holo-full #view-todayrecord .record-pane-title * { font-size: 0.66rem; white-space: nowrap; }
+  html.holo-full #view-todayrecord .rf-see-btn { font-size: 0.56rem !important; padding: 3px 7px; }
+  html.holo-full #view-todayrecord .diary-gate-warning { font-size: 0.52rem !important; white-space: nowrap; letter-spacing: -0.06em; margin: 4px 0; }
+  html.holo-full #view-todayrecord .diary-gate-warning * { font-size: inherit; }
+  html.holo-full #view-todayrecord .diary-q-field label { font-size: 0.57rem !important; white-space: nowrap; letter-spacing: -0.06em; margin-bottom: 3px; }
+  html.holo-full #view-todayrecord .diary-q-field textarea { min-height: 62px !important; height: 62px; font-size: 0.66rem; }
+  html.holo-full #view-todayrecord .diary-q-field { margin-bottom: 6px !important; }
+  html.holo-full #view-todayrecord .record-diary-col { padding-left: 6px !important; padding-right: 6px !important; }
+  html.holo-full #view-plannerPage .pgx { padding: 8px 10px !important; box-sizing: border-box; }
+  html.holo-full #view-todayrecord .today-title-row { margin: 0 !important; width: 100% !important; max-width: 100%; box-sizing: border-box; padding: 6px 8px !important; gap: 4px; justify-content: flex-start; }
+  html.holo-full #view-todayrecord .today-title-row > * { flex: 0 1 auto; min-width: 0; margin: 0 !important; }
+  html.holo-full #view-todayrecord .today-title-row b, html.holo-full #view-todayrecord .today-title-row h3, html.holo-full #view-todayrecord .today-title-row .record-pane-title { font-size: 0.6rem !important; white-space: nowrap; letter-spacing: -0.05em; }
+  html.holo-full #view-todayrecord .diary-required-badge { font-size: 0.5rem; padding: 2px 6px; }
+  html.holo-full #view-todayrecord .rf-see-btn { font-size: 0.5rem !important; padding: 2px 5px; white-space: nowrap; }
+  html.holo-full #view-todayrecord .record-submit-status { font-size: 0.5rem !important; padding: 2px 5px; white-space: nowrap; margin-left: auto !important; }
+  html.holo-full #view-todayrecord .rf-see-btn svg { width: 9px; height: 9px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
