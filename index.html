@@ -5875,6 +5875,26 @@
   html.holo-pre #hdk .hdk-fixed .hdk-todayinner { position: relative; }
   html.holo-pre #hdk .hdk-fixed .hdk-todayinner::after { content: "1월 7일부터\A본인의 스케줄이 적용될 예정입니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 0.82rem; }
   body:has(#pgxEx) #topbarBackLink { visibility: hidden !important; } /* 예시 팝업이 열리면 이전으로 버튼은 숨겨 X와 겹치지 않게 */
+  /* 내 스케줄 칸: 모든 화면에서 핸드폰처럼 제목 + 월~토 + 그 요일 고정 스케줄 */
+  html:not(.holo-lite) #hdk .hdk-fixed { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  html:not(.holo-lite) #hdk .hdk-fixed .hdk-todayinner { display: none; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .lw-head { margin: 0 0 5px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .lw-head b { font-size: 0.8rem; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .lw-head p { font-size: 0.55rem; margin: 0; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .lw-days { gap: 3px; margin-bottom: 5px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .lw-days button { font-size: 0.64rem; padding: 2px 0; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; padding: 7px 8px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day-h { font-size: 0.66rem; margin-bottom: 6px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week ul { gap: 4px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week li { padding: 1px 2px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week li.sfc-box { padding: 5px 2px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week li span { font-size: 0.66rem; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week li b { font-size: 0.74rem; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week li p, html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week .sfc-note { font-size: 0.6rem; margin-top: 2px; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week .sfc-msg { padding: 6px 0; }
+  html:not(.holo-lite) #hdk .hdk-fixed #liteWeek .sf-day .sfc-week .sfc-msg b { font-size: 0.7rem; }
+  html.holo-pre:not(.holo-lite) #hdk #liteWeek .sf-day::after { font-size: 0.68rem; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
