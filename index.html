@@ -5642,6 +5642,27 @@
   html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot .hd-today-col .rh-tile { grid-row: 4; }
   html.holo-lite[data-lite="routine"] #view-home .home-dash .vring, html.holo-lite[data-lite="routine"] #view-home .home-dash .hp-circle { width: 58px; height: 58px; }
   html.holo-lite[data-lite="routine"] #view-home .home-dash .hp-status { flex-direction: column; gap: 5px; }
+  /* 세로 목표 설정: 칸 높이를 내용만큼 두어 겹치지 않게 */
+  html.holo-full .pgx, html.holo-full .pgx section.pgx-card, html.holo-full .pgx section.pgx-card:first-of-type, html.holo-full .pgx section.pgx-card:last-of-type { flex: none !important; height: auto !important; max-height: none !important; min-height: 0; overflow: visible; }
+  html.holo-full .pgx .pgx-goals, html.holo-full .pgx .pgx-cols2 { flex: none !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; height: auto !important; }
+  html.holo-full .pgx .pgx-stack, html.holo-full .pgx .pgx-field { flex: none !important; height: auto !important; min-height: 0; }
+  html.holo-full .pgx .pgx-field .ppg-input { flex: none !important; min-height: 44px; }
+  /* 세로에서 연 루틴 페이지: "이전으로"는 오른쪽 위, 제목은 그 줄부터 시작 */
+  html.holo-full:not(:has(.view.dark-consult.on)) .topbar { background: transparent !important; border: 0 !important; box-shadow: none !important; justify-content: flex-end; pointer-events: none; }
+  html.holo-full:not(:has(.view.dark-consult.on)) #topbarBackLink { position: fixed; top: 10px; right: 18px; left: auto; pointer-events: auto; z-index: 100001; background: #fff; border: 1px solid #E1E6F0; border-radius: 999px; padding: 3px 10px; }
+  html.holo-full #view-plannerPage.on, html.holo-full #view-vocabpick.on, html.holo-full #view-vocab.on, html.holo-full #view-todayrecord.on { margin-top: -26px; }
+  /* 세로 어휘력 Test: 안내 글은 작게, 과목 상자는 2×2 */
+  html.holo-full #view-vocabpick .vocab-callout { padding: 9px 10px; gap: 7px; margin: 8px 0 12px; }
+  html.holo-full #view-vocabpick .vocab-callout li { font-size: 0.6rem !important; line-height: 1.7; white-space: nowrap; letter-spacing: -0.04em; }
+  html.holo-full #view-vocabpick .vhome4 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 8px; height: auto !important; }
+  html.holo-full #view-vocabpick .vhome4 > button { min-width: 0; min-height: 0 !important; height: 128px !important; padding: 26px 6px 8px !important; grid-column: auto !important; grid-row: auto !important; }
+  html.holo-full #view-vocabpick .vhome4 > button b { font-size: 0.78rem !important; white-space: nowrap; letter-spacing: -0.04em; }
+  html.holo-full #view-vocabpick .vhome4 > button small, html.holo-full #view-vocabpick .vhome4 > button span { font-size: 0.56rem !important; line-height: 1.4; }
+  html.holo-full #view-vocabpick .vhome4 > button svg { max-width: 30px; max-height: 30px; }
+  /* 세로 성찰 페이지: 높이 고정을 풀고 위에서부터 차례로 */
+  html.holo-full #view-todayrecord.on { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+  html.holo-full #view-todayrecord .record-split, html.holo-full #view-todayrecord .record-left-col, html.holo-full #view-todayrecord .record-plan-diary-card, html.holo-full #view-todayrecord .record-plan-diary-row, html.holo-full #view-todayrecord .record-diary-col { display: flex; flex-direction: column; flex: none !important; width: 100%; box-sizing: border-box; height: auto !important; max-height: none !important; min-height: 0; overflow: visible !important; }
+  html.holo-full #view-todayrecord textarea { min-height: 110px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
