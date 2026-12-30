@@ -5628,6 +5628,20 @@
   html.holo-full .fw-eq > i::after { content: "→"; font-size: 0.7rem; }
   html.holo-full .fw-eq > span { flex: 1 1 0; min-width: 0; width: auto !important; height: auto !important; aspect-ratio: 1; padding: 2px; box-sizing: border-box; font-size: 0.5rem; letter-spacing: -0.06em; line-height: 1.45; white-space: nowrap; }
   html.holo-full .fw-eq > span b { font-size: 0.52rem; padding: 2px 4px; margin-bottom: 3px; }
+  html[data-lite="routine"] #liteTabs [data-k="routine"] { background: #0D2155; color: #fff; }
+  /* 핸드폰 세로 "필수 루틴": 흰 상자 안 노란 바탕에 공부 전 · 중 · 후를 위에서 아래로 */
+  html.holo-lite[data-lite="routine"] #view-home .hd-viewport .hd-right { display: none; }
+  html.holo-lite[data-lite="routine"] #view-home .hd-viewport .hd-left { display: flex !important; flex-direction: column; width: 100%; height: calc(100vh - 202px); height: calc(100dvh - 202px); min-height: 420px; box-sizing: border-box; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line-dark); border-radius: 16px; overflow: hidden; opacity: 1; visibility: visible; transform: none; }
+  html.holo-lite[data-lite="routine"] #view-home .hd-left > :not(.home-promo-slot) { display: none !important; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot { flex: 1; min-height: 0; width: 100%; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 38px repeat(3, minmax(0, 1fr)) 2px; row-gap: 8px; column-gap: 0; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot .home-daily-frame { grid-column: 1; grid-row: 1 / 6; margin: 0; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-schedule-box:nth-child(2), html.holo-lite[data-lite="routine"] #view-home .home-dash .home-tools-box, html.holo-lite[data-lite="routine"] #view-home .home-dash .home-exam-links { display: none !important; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-schedule-box:nth-child(1), html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-eng-test, html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot .hd-today-col .rh-tile { grid-column: 1; justify-self: center; align-self: stretch; width: min(248px, 100% - 24px); margin: 0; min-height: 0; overflow: hidden; padding: 8px 10px; box-sizing: border-box; flex-direction: column; justify-content: center; gap: 6px; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-schedule-box:nth-child(1) { grid-row: 2; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hd-stack .home-eng-test { grid-row: 3; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .home-promo-slot .hd-today-col .rh-tile { grid-row: 4; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .vring, html.holo-lite[data-lite="routine"] #view-home .home-dash .hp-circle { width: 58px; height: 58px; }
+  html.holo-lite[data-lite="routine"] #view-home .home-dash .hp-status { flex-direction: column; gap: 5px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -5665,7 +5679,7 @@
   html.holo-lite[data-lite="sched"] #view-home .hdk-desk, html.holo-lite[data-lite="desk"] #view-home .hdk-fixed { display: none; }
   html.holo-lite #view-home .hdk-msgs { flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-quick { flex-wrap: wrap; }
-  html.holo-lite #liteTabs { display: flex; gap: 2px; position: fixed; left: 0; right: 0; width: 180px; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; z-index: 20; padding: 2px; background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; }
+  html.holo-lite #liteTabs { display: flex; gap: 2px; position: fixed; left: 0; right: 0; width: 264px; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; z-index: 20; padding: 2px; background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; }
   #liteTabs button { flex: 1; font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1.2; color: var(--ink-soft); background: none; border: 0; border-radius: 999px; padding: 4px 0; cursor: pointer; }
   html[data-lite="sched"] #liteTabs [data-k="sched"], html[data-lite="desk"] #liteTabs [data-k="desk"] { background: #0D2155; color: #fff; }
 
@@ -11761,6 +11775,7 @@
       </div>
     </div>
       <div id="liteTabs">
+        <button type="button" data-k="routine" onclick="liteTab('routine')">필수 루틴</button>
         <button type="button" data-k="sched" onclick="liteTab('sched')">내 스케줄</button>
         <button type="button" data-k="desk" onclick="liteTab('desk')">데스크</button>
       </div>
@@ -14981,6 +14996,9 @@
   window.addEventListener("resize", () => requestAnimationFrame(chHomePlace));
   document.addEventListener("click", () => requestAnimationFrame(chHomePlace)); // 페이지 안 탭 전환(수업 안내 · 칼럼 글 등)
   function go(view) {
+    // 핸드폰 세로 "필수 루틴" 카드는 해당 페이지를 그대로 연다. 홈으로 돌아오면 다시 간단 화면
+    if (holoLite() && (view === "plannerPage" || view === "vocabpick" || view === "todayrecord")) holoSetFull(true);
+    else if (view === "home" && holoFull()) holoSetFull(false);
     if (holoLite()) view = "home"; // 간단 화면에서는 홈(내 스케줄 · 데스크)만
     if (view === "schedAdhoc") { showToast("준비 중입니다"); return; } // 돌발 스케줄은 잠시 막아 둔다 (화면·데이터는 그대로 두었다 — 이 줄만 지우면 다시 열린다)
     if (view === "examhub") view = exsimLastTab;
