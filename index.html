@@ -6182,13 +6182,19 @@
   html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg line { stroke: #D3CFC0 !important; stroke-width: 0.6px !important; }
   html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg circle[r="2.5"] { r: 1.8px; fill: #C9C5B5 !important; stroke: none; }
   .cum-toolframe { display: none !important; }
-  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-left { grid-template-rows: 34px 54px calc((100vh - 292px) / 3) minmax(0, calc((100vh - 292px) * .28)) 2px 32px minmax(0, 54px) 2px; grid-template-rows: 34px 54px calc((100dvh - 292px) / 3) minmax(0, calc((100dvh - 292px) * .28)) 2px 32px minmax(0, 54px) 2px; row-gap: 6px; align-content: space-between; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-left { grid-template-rows: 34px 54px calc((100vh - 292px) * .28) minmax(0, calc((100vh - 292px) / 3)) 2px 32px minmax(0, 54px) 2px; grid-template-rows: 34px 54px calc((100dvh - 292px) * .28) minmax(0, calc((100dvh - 292px) / 3)) 2px 32px minmax(0, 54px) 2px; row-gap: 6px; align-content: space-between; }
   html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame { grid-row: 1 / 6; }
   html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame.cum-toolframe { display: block !important; grid-column: 1 / -1; grid-row: 6 / 9; margin: 0; }
   html.holo-lite[data-lite="cum"] #view-home .cum-toolframe h3 { display: flex; justify-content: center; align-items: center; gap: 6px; }
   html.holo-lite[data-lite="cum"] #view-home .cum-toolframe h3 svg { width: 15px; height: 15px; }
   html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box { grid-row: 7; width: min(224px, 100% - 40px); }
   html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box .hxl-tool { justify-content: center; padding: 2px 4px; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-exam-links .hxl-rec { grid-row: 3; } /* 위: 학습 기록, 아래: 6일 분석지 */
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .hrp-box { grid-row: 4; }
+  /* 휴대폰 세로: "선생님께 연락하기" 제목은 공지사항처럼 박스 윗선 가운데의 둥근 이름표 */
+  html.holo-lite #view-home #hdk .hdk-desk { position: relative; overflow: visible; margin-top: 10px; height: calc(100vh - 212px); height: calc(100dvh - 212px); padding-top: 18px; }
+  html.holo-lite #view-home #hdk .hdk-desk .hdk-desk-head { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 3; margin: 0; padding: 0; min-height: 0; border: 0; background: none; width: max-content; }
+  html.holo-lite #view-home #hdk .hdk-desk .hdk-desk-head .hdk-title { margin: 0; white-space: nowrap; font-size: 0.78rem; font-weight: 800; line-height: 1.5; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 0 14px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
