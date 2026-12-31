@@ -83,7 +83,8 @@
   // 세로 화면에서 '학습 프로그램'을 누르면 그 페이지의 세로 모양을 연다(노트북 모양은 가로에서만)
   function holoFull() { try { return holoMobileOS() && !holoIsLandscape() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
   function holoSetFull(on) { try { if (on) sessionStorage.setItem("holoFull", "1"); else sessionStorage.removeItem("holoFull"); } catch (e) {} holoReZoom(); window.scrollTo(0, 0); }
-  function holoOpenAcademy() { holoSetFull(true); switchProduct("academy"); }
+  // 전환 화면을 먼저 바로(서서히 말고) 덮은 뒤에 화면을 바꾼다. 서서히 덮으면 그 사이로 바뀌는 중인 옛 배치가 비친다.
+  function holoOpenAcademy() { var c = document.getElementById("consultSplash"); if (c) { c.style.transition = "none"; c.classList.add("on"); void c.offsetWidth; c.style.transition = ""; } holoSetFull(true); switchProduct("academy"); }
   // 세로 전체 화면(필수 루틴에서 연 페이지): 더 볼 것이 없으면 손가락으로 밀어도 화면이 흔들리지 않게 붙잡는다.
   // 단어 목록처럼 안에서 더 내려갈 수 있는 곳과, 정말로 화면보다 긴 페이지는 그대로 스크롤된다.
   (function () {
