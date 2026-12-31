@@ -91,7 +91,7 @@
   function holoFull() { if (holoParent()) return holoAway() && ((typeof currentView !== "undefined" && currentView === "mypage") || (holoMobileOS() && !holoIsLandscape())); try { return holoMobileOS() && !holoIsLandscape() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
   function holoSetFull(on) { try { if (on) sessionStorage.setItem("holoFull", "1"); else sessionStorage.removeItem("holoFull"); } catch (e) {} holoReZoom(); window.scrollTo(0, 0); }
   // 전환 화면을 먼저 바로(서서히 말고) 덮은 뒤에 화면을 바꾼다. 서서히 덮으면 그 사이로 바뀌는 중인 옛 배치가 비친다.
-  function holoOpenAcademy() { var c = document.getElementById("consultSplash"); if (c) { c.style.transition = "none"; c.classList.add("on"); void c.offsetWidth; c.style.transition = ""; } holoSetFull(true); switchProduct("academy"); }
+  function holoOpenAcademy() { var c = document.getElementById("consultSplash"); if (c && !holoParent()) { c.style.transition = "none"; c.classList.add("on"); void c.offsetWidth; c.style.transition = ""; } holoSetFull(true); switchProduct("academy"); }
   // 세로 전체 화면(필수 루틴에서 연 페이지): 더 볼 것이 없으면 손가락으로 밀어도 화면이 흔들리지 않게 붙잡는다.
   // 단어 목록처럼 안에서 더 내려갈 수 있는 곳과, 정말로 화면보다 긴 페이지는 그대로 스크롤된다.
   (function () {
@@ -15660,6 +15660,7 @@
     ic.classList.toggle("hex", hex);
   }
   function showProductSplash(product, targetView) {
+    if (holoParent()) { go(targetView); return; } // 학부모 페이지: 전환 화면 없이 바로 넘어간다
     const el = document.getElementById("consultSplash");
     const content = SPLASH_CONTENT[product];
     setSplashIcon(product);
@@ -19097,7 +19098,7 @@
     const el = document.getElementById("hdkMsgs"); if (!el) return;
     const atBottom = !el.children.length || el.scrollHeight - el.scrollTop - el.clientHeight < 40;
     let day = "";
-    const hello = '<div class="hdk-desk-hello">' + hdkAv() + '<span>' + (holoParent() ? "안녕하세요 학부모님" : "최대한 구체적으로 요청 사항을 보내주세요.") + '</span></div>';
+    const hello = '<div class="hdk-desk-hello">' + hdkAv() + '<span>' + (holoParent() ? "안녕하세요 학부모님,<br>원하시는 내용을 말씀해 주세요." : "최대한 구체적으로 요청 사항을 보내주세요.") + '</span></div>';
     el.innerHTML = hello + hdkTimeline(hdkDeskItems).map(x => {
       const m = x.req, dt = new Date(x.at);
       const hm = isNaN(dt) ? "" : (dt.getHours() + ":" + String(dt.getMinutes()).padStart(2, "0"));
