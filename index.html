@@ -6030,6 +6030,9 @@
   html.holo-full #view-vocab .vbc.ko .vbc-tools { grid-template-columns: minmax(0,1fr) auto auto !important; }
   html.holo-full #view-vocab .vbc.ko .vbc-tools > .vcat-btn { order: 9; grid-column: 1 / -1; justify-self: center; width: 172px !important; }
   html.holo-full #view-vocab .vbc.ko .vbc-tools > .vcat-btn em { font-size: 0.52rem !important; padding: 2px 7px !important; line-height: 1.5; }
+  /* 세로 영어 문법: 공부하기 하나뿐이라 버튼을 없애고, 미통과 칸 테두리는 영어 단어처럼 빨갛게 */
+  html.holo-full body #view-vocab.gr-on .chat-head .vhead-tabs { display: none !important; }
+  html.holo-full #view-vocab .gr-card .vocab-days.gr-days .vocab-day.fail { border-color: #D9534F; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
