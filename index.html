@@ -6388,9 +6388,9 @@
   html.holo-par-ac.holo-full .ph-floats { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   html.holo-par-ac .view.dark-consult .consult-page { padding-bottom: 136px !important; }
   html.holo-parent #liteTabs [data-k="sched"] { flex: 1.35; } html.holo-parent #liteTabs [data-k="study"] { flex: 1.2; color: var(--ink); }
-  html.holo-parent #view-home .hdk-desk.asking .hdk-quick { grid-template-columns: minmax(0, 1fr); }
-  html.holo-parent #view-home .hdk-desk .hdk-quick.hdk-quick button.m1, html.holo-parent #view-home .hdk-desk .hdk-quick.hdk-quick button { padding: 11px 12px; font-size: 0.76rem; line-height: 1.4; }
-  html.holo-parent #view-home .hdk-desk.asking .hdk-quick.hdk-quick > * { display: block; }
+  /* + 버튼: 학생과 같이 두 버튼 중에 고르고, 자주 하는 질문을 고르면 문장 3개가 세로로 */
+  html.holo-parent #view-home .hdk-desk.asking .hdk-quick.faq { grid-template-columns: minmax(0, 1fr); }
+  html.holo-parent #view-home .hdk-desk .hdk-quick.faq button { padding: 11px 12px; line-height: 1.4; }
   @media (orientation: landscape) { html.holo-parent.holo-lite #view-home { max-width: 480px; margin-left: auto; margin-right: auto; } @media (max-height: 560px) { html.holo-parent.holo-lite #view-home { padding-bottom: 84px !important; } } }
   html.holo-parent #view-mypage .consult-page { max-width: 520px; margin-left: auto; margin-right: auto; }
   .pmy-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
@@ -29030,7 +29030,7 @@
     localStorage.setItem("holoActiveProduct", "manager");
     document.querySelectorAll('#liteTabs [data-k="routine"], #liteTabs [data-k="cum"]').forEach(b => b.remove());
     document.querySelector('#liteTabs [data-k="sched"]').textContent = "우리 아이 스케줄";
-    document.querySelector("#view-home .hdk-desk .hdk-quick").innerHTML = '<button type="button" onclick="document.getElementById(\'hdkPhoto\').click()">사진 보내기</button><b>자주 하는 질문</b>' + PAR_ASKS.map((t, i) => '<button type="button" onclick="hdkPost(\'etc\', PAR_ASKS[' + i + '])">' + t + '</button>').join("");
+    document.querySelector("#view-home .hdk-desk .hdk-quick").innerHTML = '<button type="button" class="m1" onclick="event.stopPropagation();this.parentNode.classList.add(\'faq\')">자주 하는 질문</button><button type="button" class="m1" onclick="document.getElementById(\'hdkPhoto\').click()">사진 보내기</button><b>자주 하는 질문</b>' + PAR_ASKS.map((t, i) => '<button type="button" onclick="hdkPost(\'etc\', PAR_ASKS[' + i + '])">' + t + '</button>').join("");
     const pw = document.getElementById("mpPw"); document.getElementById("parMy").after(pw); // 비밀번호 창은 학생 것을 같이 쓴다
     document.documentElement.dataset.lite = "sched";
     hideStudentGate(); holoSetFull(false); go("home");
