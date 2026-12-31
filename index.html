@@ -16552,7 +16552,7 @@
     const r = vocabRun; if (!r) return;
     if (r.i >= r.qs.length) return vocabFinishTest();
     vocabWrap().innerHTML =
-      '<div class="vocab-top"><button type="button" class="vocab-back" onclick="if(confirm(\'테스트를 그만둘까요? 지금까지 푼 건 저장되지 않아요.\'))initVocab()">← 그만두기</button><span class="vocab-step">' + escapeHtml(r.label) + (r.practice ? ' 테스트 연습' : ' 테스트') + '</span><span class="vocab-count">' + (r.i + 1) + ' / ' + r.qs.length + '</span></div>' +
+      '<div class="vocab-top"><button type="button" class="vocab-back" onclick="if(confirm(\'테스트를 그만둘까요? 지금까지 푼 건 저장되지 않아요.\')){initVocab();go(\'vocabpick\')}">← 그만두기</button><span class="vocab-step">' + escapeHtml(r.label) + (r.practice ? ' 테스트 연습' : ' 테스트') + '</span><span class="vocab-count">' + (r.i + 1) + ' / ' + r.qs.length + '</span></div>' +
       '<div class="vocab-bar"><i style="width:' + Math.round((r.i / r.qs.length) * 100) + '%"></i></div>' + vocabQuestionHtml(r.qs[r.i], false);
   }
   function vocabTestAnswer(k) {
