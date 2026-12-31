@@ -27402,7 +27402,7 @@
     const big = D.penalty.filter(x => x.total >= 5).length; set("lfBtPen", "오늘 입력 " + D.penalty.length + "건", big > 0);
     const un = D.complaint.filter(x => x.state !== "done").length; set("lfBtComp", "미처리 " + un + "건", un > 0);
   }
-  const LF_BIG = { sleep: ["취침권", "+ 사용 입력", "lfSleep", "lfSleepSum"], outing: ["외출권", "+ 사용 입력", "lfOut", "lfOutSum"], rent: ["대여 물품", "+ 대여 입력", "lfRent", "lfRentSum"], penalty: ["벌점", "+ 벌점 입력", "lfPen", "lfPenSum"], complaint: ["컴플레인", "+ 접수 입력", "lfComp", "lfCompSum"] };
+  const LF_BIG = { sleep: ["취침권", "사용 횟수 확인하기", "lfSleep", "lfSleepSum"], outing: ["외출권", "사용 횟수 확인하기", "lfOut", "lfOutSum"], rent: ["대여 물품", "+ 대여 입력", "lfRent", "lfRentSum"], penalty: ["벌점", "+ 벌점 입력", "lfPen", "lfPenSum"], complaint: ["컴플레인", "+ 접수 입력", "lfComp", "lfCompSum"] };
   function lfBigOpen(k) { if (k !== "penalty" && lf.big !== k) { const pair = v => v === "sleep" || v === "outing"; if (!(pair(k) && pair(lf.big))) lf.cm = lf.date.slice(0, 7); lf.mopen = false; lf.clist = null; setTimeout(lfCompLoad, 0); } lf.big = k; const B = LF_BIG[k]; const pass = k === "sleep" || k === "outing", title = document.getElementById("lfBigTitle"); title.textContent = B[0]; title.hidden = pass; document.getElementById("lfBigSeg").hidden = !pass; document.querySelectorAll("#lfBigSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); const a = document.getElementById("lfBigAdd"); a.textContent = B[1]; a.onclick = () => lfAdd(k); lfBigFill(); document.getElementById("lfBig").hidden = false; }
   function lfBigClose() { lf.big = ""; document.getElementById("lfBig").hidden = true; }
   function lfBigBranch(b) { if (b === lf.branch) return; lf.clist = null; lf.mopen = false; lfBr(b); lfBigFill(); }
@@ -27452,7 +27452,7 @@
   function lfAdd(kind) {
     lf.kind = kind; lf.step = 1; const F = LF_FORM[kind];
     document.getElementById("lfPopTitle").textContent = F.title;
-    document.getElementById("lfPopFields").innerHTML = F.f.map(f => f[0] === "who" ? '<div class="two"><div><label>좌석번호</label><input type="text" id="lfSeat" maxlength="6" inputmode="numeric" oninput="lfSeatName()"></div><div><label>학생 이름</label><input type="text" id="lfName" maxlength="20"></div></div>' : f[0] === "points" ? '<div><label>' + f[1] + '</label><input type="number" id="lfPoints" min="1" max="20" value="1"></div>' : '<div><label>' + f[1] + '</label>' + (f[2] === "area" ? '<textarea id="lfText" maxlength="300"></textarea>' : '<input type="text" id="lfText" maxlength="300">') + '</div>').join("");
+    document.getElementById("lfPopFields").innerHTML = F.f.map(f => f[0] === "who" ? '<div class="two"><div><label>좌석번호</label><input type="text" id="lfSeat" maxlength="6" inputmode="numeric" oninput="lfPair(\'lfSeat\')" onchange="lfPair(\'lfSeat\', true)"></div><div><label>학생 이름</label><input type="text" id="lfName" maxlength="20" oninput="lfPair(\'lfName\')" onchange="lfPair(\'lfName\', true)"></div></div>' : f[0] === "points" ? '<div><label>' + f[1] + '</label><input type="number" id="lfPoints" min="1" max="20" value="1"></div>' : '<div><label>' + f[1] + '</label>' + (f[2] === "area" ? '<textarea id="lfText" maxlength="300"></textarea>' : '<input type="text" id="lfText" maxlength="300">') + '</div>').join("");
     document.getElementById("lfPopBr").hidden = false;
     lfPopBranch(lf.branch);
     lfBtns();
@@ -27460,7 +27460,9 @@
     const first = document.querySelector("#lfPopFields input, #lfPopFields textarea"); if (first) first.focus();
   }
   // 입력 창에서 어느 관 기록인지 고른다(처음에는 지금 보고 있는 관)
-  function lfPopBranch(b) { lf.formBranch = b; document.querySelectorAll("#lfPopBr button").forEach(x => x.classList.toggle("on", x.dataset.br === b)); }
+  function lfPopBranch(b) {
+    if (lf.formBranch && lf.formBranch !== b) ["lfSeat", "lfName"].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ""; delete el.dataset.auto; } }); // 관을 바꾸면 좌석 · 이름은 비운다
+    lf.formBranch = b; document.querySelectorAll("#lfPopBr button").forEach(x => x.classList.toggle("on", x.dataset.br === b)); }
   // 취침권·외출권 입력은 3단계: ① 학생 고르기 → ② 월별 사용 횟수 확인 → ③ 교시·사유 적고 완료
   const lfIsPass = () => lf.kind === "sleep" || lf.kind === "outing";
   const lfPassWord = () => lf.kind === "sleep" ? "취침권" : "외출권";
@@ -27520,10 +27522,24 @@
     else { showToast(lf.count + "개까지 고를 수 있어요."); return; }
     lfPerDraw();
   }
-  function lfSeatName() {
-    const seat = document.getElementById("lfSeat").value.trim(), nm = document.getElementById("lfName");
-    const hit = Object.keys(adkSeats || {}).find(id => String(adkSeats[id]) === seat && ((adminAllStudents || []).find(x => x.id === id) || {}).branch === lf.formBranch);
-    if (hit && !nm.value) nm.value = adkStudentName(hit);
+  // 좌석번호 ↔ 학생 이름: 한쪽을 고치면 다른 쪽은 비워 두었다가, 다 적으면(잠깐 멈추면) 등록된 학생으로 채운다.
+  // 등록에 없는 사람을 손으로 적은 값은 지우지 않는다
+  let lfPairTimer = 0;
+  function lfPair(from, now) {
+    const src = document.getElementById(from), dst = document.getElementById(from === "lfSeat" ? "lfName" : "lfSeat"); if (!src || !dst) return;
+    const list = (adminAllStudents || []).filter(x => x.branch === lf.formBranch);
+    const seatOf = x => String((adkSeats || {})[x.id] || ""), nameOf = x => adkStudentName(x.id);
+    const known = dst.value && list.some(x => (dst.id === "lfName" ? nameOf(x) : seatOf(x)) === dst.value.trim());
+    if (!now && (dst.dataset.auto || known)) { dst.value = ""; delete dst.dataset.auto; }
+    delete src.dataset.auto;
+    clearTimeout(lfPairTimer);
+    const fill = () => {
+      const v = src.value.trim(); if (!v || dst.value) return;
+      const hits = list.filter(x => (from === "lfSeat" ? seatOf(x) : nameOf(x)) === v);
+      const got = hits.length === 1 ? (from === "lfSeat" ? nameOf(hits[0]) : seatOf(hits[0])) : "";
+      if (got) { dst.value = got; dst.dataset.auto = "1"; }
+    };
+    if (now) fill(); else lfPairTimer = setTimeout(fill, 500);
   }
   function lfPopClose() { document.getElementById("lfPop").hidden = true; }
   function lfPopSave() {
