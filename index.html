@@ -5649,6 +5649,12 @@
   html.holo-tab.holo-lite #view-home .home-brand-row { border-bottom: 0; padding-bottom: 11px; position: relative; }
   html.holo-tab.holo-lite #view-home .home-brand-row::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: var(--line); pointer-events: none; }
   html.holo-tab body { overflow-x: hidden; }
+  /* 선생님 톡 대화창: 스크롤은 되고 막대만 숨긴다 */
+  #hdk #hdkMsgs, #hdk #hdkMsgs * { scrollbar-width: none !important; }
+  #hdk #hdkMsgs::-webkit-scrollbar, #hdk #hdkMsgs *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+  /* 세로 학습 프로그램: 스크롤은 되고 오른쪽 막대만 숨긴다 */
+  html.holo-full:has(.view.dark-consult.on), html.holo-full:has(.view.dark-consult.on) body, html.holo-full .view.dark-consult.on, html.holo-full .view.dark-consult.on * { scrollbar-width: none !important; }
+  html.holo-full:has(.view.dark-consult.on)::-webkit-scrollbar, html.holo-full:has(.view.dark-consult.on) body::-webkit-scrollbar, html.holo-full .view.dark-consult.on::-webkit-scrollbar, html.holo-full .view.dark-consult.on *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
   html.holo-full .ph-floats { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto; flex-direction: row; gap: 8px; }
   html.holo-full .ph-float { flex: 1; min-width: 0; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
   html.holo-full .ph-float > :not(.pcar-btn) { display: none; }
