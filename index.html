@@ -84,6 +84,27 @@
   function holoFull() { try { return holoMobileOS() && !holoIsLandscape() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
   function holoSetFull(on) { try { if (on) sessionStorage.setItem("holoFull", "1"); else sessionStorage.removeItem("holoFull"); } catch (e) {} holoReZoom(); window.scrollTo(0, 0); }
   function holoOpenAcademy() { holoSetFull(true); switchProduct("academy"); }
+  // 세로 전체 화면(필수 루틴에서 연 페이지): 더 볼 것이 없으면 손가락으로 밀어도 화면이 흔들리지 않게 붙잡는다.
+  // 단어 목록처럼 안에서 더 내려갈 수 있는 곳과, 정말로 화면보다 긴 페이지는 그대로 스크롤된다.
+  (function () {
+    var x0 = 0, y0 = 0;
+    document.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      var de = document.documentElement;
+      if (!e.cancelable || e.touches.length !== 1 || !de.classList.contains("holo-full") || de.classList.contains("holo-zoomed")) return;
+      var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+      if (Math.abs(dx) > Math.abs(dy)) return;
+      var t = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+      if (!t || t.closest("input[type=range], textarea, canvas")) return;
+      var room = function (el, min) { var more = el.scrollHeight - el.clientHeight; return more > min && (dy > 0 ? el.scrollTop > 0 : el.scrollTop < more - 1); };
+      for (var el = t; el && el !== document.body && el !== de; el = el.parentElement) {
+        var o = getComputedStyle(el).overflowY;
+        if ((o === "auto" || o === "scroll") && room(el, el.classList.contains("view") ? 24 : 1)) return;
+      }
+      if (room(document.scrollingElement || de, 24)) return;
+      e.preventDefault();
+    }, { passive: false });
+  })();
   // 손가락으로 확대한 동안에는 따라다니는 버튼을 숨긴다
   if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var de = document.documentElement; de.classList.toggle("holo-zoomed", holoMobileOS() && window.visualViewport.width < de.clientWidth * 0.92); });
   function holoLite() {
@@ -6033,6 +6054,7 @@
   /* 세로 영어 문법: 공부하기 하나뿐이라 버튼을 없애고, 미통과 칸 테두리는 영어 단어처럼 빨갛게 */
   html.holo-full body #view-vocab.gr-on .chat-head .vhead-tabs { display: none !important; }
   html.holo-full #view-vocab .gr-card .vocab-days.gr-days .vocab-day.fail { border-color: #D9534F; }
+  html.holo-full, html.holo-full body { overscroll-behavior: none; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
