@@ -6325,6 +6325,16 @@
     .ov-card.adm .ov-acal { height: auto; gap: 4px; grid-auto-rows: auto; }
     .ov-card.adm .ov-ac { height: 46px; padding: 4px; } .ov-card.adm .ov-ac b { font-size: 0.7rem; } .ov-card.adm .ov-ac span { font-size: 0.58rem; white-space: nowrap; }
   }
+  /* 한눈에 보기(학생 · 세로): 제출 · 미제출 횟수는 한 줄로, 주간 현황에는 공부한 시간도 */
+  .ov-min, .ov-tot { display: none; }
+  @media (max-width: 720px) {
+    .ov-card.adm.self .ov-sum { height: auto; max-height: 190px; }
+    .ov-card.adm.self .ov-cnt { flex-direction: row; gap: 0; }
+    .ov-card.adm.self .ov-cnt span { flex: 1 1 0; justify-content: center; gap: 8px; } .ov-card.adm.self .ov-cnt span + span { border-left: 1px solid #D9D4C2; }
+    .ov-card.self .ov-tot { display: block; text-align: center; font-size: 0.64rem; color: var(--ink-soft); padding-bottom: 3px; } .ov-card.self .ov-tot b { color: #17294F; font-weight: 800; }
+    .ov-card.self .ov-line:has(.ov-min) { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-decoration: none; } .ov-card.self .ov-line.done:has(.ov-min) > span:first-child { text-decoration: line-through; }
+    .ov-card.self .ov-min { display: inline; flex: none; font-weight: 800; color: #17294F; white-space: nowrap; }
+  }
   /* 목표 · 계획 상자는 어느 화면에서나 폭을 다 쓴다 */
   #view-plannerPage .pp-layout[data-tab="goal"] .pgx { flex: 1 1 0 !important; width: 100%; box-sizing: border-box; }
   /* 학습 기록(노트북): 시간대 칸을 좁게, 세 칸이 남는 높이를 똑같이 나눈다 */
@@ -20831,7 +20841,7 @@
   let ovKind = "plan", ovDiaryDays = {};
   function ovOpen(date, kind) {
     ovKind = kind === "diary" ? "diary" : "plan";
-    ovSetAdm(ovKind); ovSelf = true; ovMode = "month"; // 관리자와 같은 모양, 자료는 내 것
+    ovSetAdm(ovKind); ovSelf = true; document.querySelector("#ovPop .ov-card").classList.add("self"); ovMinBy = {}; ovMode = "month"; // 관리자와 같은 모양, 자료는 내 것
     ovCache = {}; ovDiaryDays = {};
     ovAnchor = ovParse(date || ppSelectedDate || getLocalDateKey());
     ovSel = ovFmt(ovAnchor);
@@ -20841,10 +20851,12 @@
   // ── 관리자 한눈에 보기: 월 대신 "제출 현황"(제출 · 미제출 횟수와 날짜). 플래너 · 공부일기 · 어휘력 test 가 같이 쓴다 ──
   let ovAdm = "", ovSelf = false; // ovSelf: 학생이 자기 것을 볼 때
   const OV_OPEN_DAY = "2027-01-07"; // 문 열기 전 날짜는 미제출로 세지 않는다
+  let ovMinBy = {}; // 날짜별 공부한 시간(분) — 주간 현황(공부일기)에서 쓴다
+  const ovTot = n => '<div class="ov-tot">공부한 시간 <b>' + ptFmt(n) + "</b></div>";
   function ovSetAdm(kind) {
     ovAdm = kind; ovSelf = false;
     const card = document.querySelector("#ovPop .ov-card"), b = document.getElementById("ovModeMonth");
-    if (card) card.classList.toggle("adm", !!kind);
+    if (card) { card.classList.toggle("adm", !!kind); card.classList.remove("self"); }
     if (b) b.textContent = kind ? "제출 현황" : "월";
     const w = document.getElementById("ovModeWeek"); if (w) w.textContent = kind ? "주간 현황" : "주";
   }
@@ -20966,7 +20978,8 @@
     document.getElementById("ovDetail").innerHTML = "";
     if (need.length) body.innerHTML = '<div class="ov-empty">불러오는 중...</div>';
     const get = (action, date) => planApi({ action: action, date: date }).then(r => { if (!r || r.error) throw new Error((r && r.error) || action); return r; });
-    Promise.all(need.map(k => Promise.all([get("diary_get", k), week ? get("self_score_get", k) : undefined]).then(res => { ovDiaryDays[k] = { diary: res[0], self: res[1] }; })))
+    Promise.all(need.map(k => Promise.all([get("diary_get", k), week ? get("self_score_get", k) : undefined]).then(res => { ovDiaryDays[k] = { diary: res[0], self: res[1] }; }))
+      .concat(week && ovSelf ? [planApi({ action: "plan_range", start: ovFmt(s), end: ovFmt(e) }).then(r => { for (let d = new Date(s); d <= e; d = ovAdd(d, 1)) ovMinBy[ovFmt(d)] = 0; (r.items || []).forEach(x => { ovMinBy[x.plan_date] = (ovMinBy[x.plan_date] || 0) + (Number(x.minutes) || 0); }); })] : []))
       .then(() => { if (my === ovToken) ovRenderDiary(); })
       .catch(err => { console.error(err); if (my === ovToken) body.innerHTML = '<div class="ov-empty">불러오지 못했어요.</div>'; });
   }
@@ -20986,7 +20999,7 @@
         }
         const full = ovDiaryCount(day) === 4;
         if (ovDiaryCount(day)) written++;
-        h += '<div class="ov-wday' + (full ? " alldone" : "") + (k === today ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>" + (parts.length ? parts.join("") : '<div class="ov-empty">-</div>') + "</div>";
+        h += '<div class="ov-wday' + (full ? " alldone" : "") + (k === today ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>" + (ovSelf && (parts.length || ovMinBy[k]) ? ovTot(ovMinBy[k] || 0) : "") + (parts.length ? parts.join("") : '<div class="ov-empty">-</div>') + "</div>";
       }
       const avg = scores.length ? Math.round(scores.reduce((a, n) => a + n, 0) / scores.length) + "점" : "-";
       h += '<div class="ov-wday"><b>이번 주 요약</b><div class="ov-blk">일기를 쓴 날</div><div class="ov-line">' + written + '일</div><div class="ov-blk">자기평가 평균</div><div class="ov-line">' + avg + "</div></div>";
@@ -21010,7 +21023,7 @@
   function ovLabel(it) { return it.subject ? String(it.subject) : String(it.text || "").slice(0, 4); }
   const ovAllDone = items => items.length > 0 && items.every(i => Number(i.done)); // 계획을 모두 완료한 날만 연두색
   function ovLine(i) {
-    return '<div class="ov-line' + (Number(i.done) ? " done" : "") + '">' + (i.subject ? "[" + escapeHtml(i.subject) + "] " : "") + escapeHtml(i.text) + "</div>";
+    return '<div class="ov-line' + (Number(i.done) ? " done" : "") + '">' + "<span>" + (i.subject ? "[" + escapeHtml(i.subject) + "] " : "") + escapeHtml(i.text) + "</span>" + (ovSelf && Number(i.minutes) ? '<span class="ov-min">' + ptFmt(i.minutes) + "</span>" : "") + "</div>";
   }
   function ovBlockHtml(b, rows) {
     return '<div class="ov-blk">' + b + "</div>" + (rows.length ? rows.map(ovLine).join("") : '<div class="ov-empty">-</div>');
@@ -21024,7 +21037,7 @@
       let h = '<div class="ov-week">';
       for (let i = 0; i < 7; i++) {
         const d = ovAdd(s, i), k = ovFmt(d), items = by[k] || [];
-        h += '<div class="ov-wday' + (ovAllDone(items) ? " alldone" : "") + (k === today ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>" + (items.length ? ovLines(items) : '<div class="ov-empty">-</div>') + "</div>";
+        h += '<div class="ov-wday' + (ovAllDone(items) ? " alldone" : "") + (k === today ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>" + (items.length ? (ovSelf ? ovTot(items.reduce((a, x) => a + (Number(x.minutes) || 0), 0)) : "") + ovLines(items) : '<div class="ov-empty">-</div>') + "</div>";
       }
       const lines = [];
       for (let i = 0; i < 7; i++) { const d = ovAdd(s, i), k = ovFmt(d); if (notes[k]) lines.push('<div class="ov-nline"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b> " + escapeHtml(notes[k]).replace(/\n/g, "<br>") + "</div>"); }
