@@ -26828,7 +26828,7 @@
     if (ids.length) parAutoGo(ids);
   }
   const parDay = t => t ? getLocalDateKey(new Date(t)) : "-";
-  const parNewPw = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
+  const parNewPw = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, "0"); // 무작위 숫자 4자리
   function parDo(body, ok) { return adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요"); return false; } showToast(ok); return parLoad().then(() => true); }).catch(() => { showToast("저장하지 못했어요"); return false; }); }
   const parSaveBody = (p, ch) => Object.assign({ action: "admin_parent_save", id: p.id, children: p.children || [], name: p.name || "", gender: p.gender || "", phone: p.phone || "", note: p.note || "" }, ch);
   const parGuide = (id, pw) => "[로드맵 독서실] 학부모 페이지 안내\n\n" + parName(id) + ", 안녕하세요.\n자녀의 고정 스케줄을 확인하고 선생님께 바로 연락하실 수 있는 학부모 페이지를 안내드립니다.\n\n1. 핸드폰에서 studyholo.com 에 접속해 주세요.\n2. 로그인 화면에서 '학부모'를 눌러 주세요.\n3. 아래 아이디와 비밀번호로 로그인해 주세요.\n\n아이디: " + id + "\n비밀번호: " + (pw || "독서실에서 따로 알려 드린 비밀번호");
