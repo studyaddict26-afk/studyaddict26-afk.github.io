@@ -2791,7 +2791,10 @@
   .lf-row .a button { font-family: inherit; font-size: 0.68rem; font-weight: 800; border: 1px solid #D5D9E1; border-radius: 8px; background: #fff; color: #0D2155; padding: 3px 8px; cursor: pointer; } .lf-row .a button.x { color: #8A8F99; border: 0; padding: 3px 4px; }
   .lf-card:not(.lf-wide):not(.lf-note) .lf-row { grid-template-columns: 26px 46px 1fr; row-gap: 4px; }
   .lf-card:not(.lf-wide):not(.lf-note) .lf-row .a { grid-column: 3; flex-wrap: wrap; }
-  .lf-note .lf-row { grid-template-columns: 1fr auto; } .lf-none { text-align: center; color: #8A8F99; font-size: 0.78rem; padding: 22px 0; }
+  .lf-note .lf-row { grid-template-columns: 1fr auto; } .lf-note .lf-row.lf-msg { grid-template-columns: 16px 1fr auto; }
+  .lf-msg input { width: 15px; height: 15px; margin: 0; accent-color: #0D2155; cursor: pointer; } .lf-msg.on .t { color: #9A9EA8; }
+  .lf-askbox { text-align: center; } .lf-askbox p { margin: 4px 0 16px; font-size: 0.95rem; font-weight: 800; color: #0D2155; } .lf-askbox div { display: flex; gap: 8px; justify-content: center; }
+  .lf-askbox button { font-family: inherit; font-size: 0.8rem; font-weight: 800; border: 1px solid #D5D9E1; border-radius: 8px; background: #fff; color: #0D2155; padding: 7px 22px; cursor: pointer; } .lf-askbox button.del { background: #B03A2E; border-color: #B03A2E; color: #fff; } .lf-none { text-align: center; color: #8A8F99; font-size: 0.78rem; padding: 22px 0; }
   #lfPop { z-index: 9200 !important; }
   .lf-pop { position: fixed; inset: 0; background: rgba(12,14,18,.5); z-index: 9050; display: flex; align-items: center; justify-content: center; } .lf-pop[hidden] { display: none; }
   .lf-popbox { width: 420px; max-width: calc(100vw - 32px); background: #F2F1ED; border-radius: 16px; padding: 20px 22px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
@@ -14231,6 +14234,7 @@
           </div>
           <div id="lfHold" hidden><div id="lfSleepSum"></div><div id="lfSleep"></div><div id="lfOutSum"></div><div id="lfOut"></div><div id="lfRentSum"></div><div id="lfRent"></div><div id="lfPenSum"></div><div id="lfPen"></div><div id="lfCompSum"></div><div id="lfComp"></div></div>
           <div class="lf-pop" id="lfBig" hidden onclick="if(event.target===this)lfBigClose()"><div class="lf-popbox lf-bigbox"><div class="lf-bh"><div class="stu-seg" id="lfBigBr"><button type="button" data-br="하이엔드관" onclick="lfBigBranch('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="lfBigBranch('N수관')">N수관</button></div><b id="lfBigTitle"></b><div class="stu-seg" id="lfBigSeg" hidden><button type="button" data-k="sleep" onclick="lfBigOpen('sleep')">취침권</button><button type="button" data-k="outing" onclick="lfBigOpen('outing')">외출권</button></div><button type="button" class="add" id="lfBigAdd">+ 입력</button><button type="button" class="x" onclick="lfBigClose()" aria-label="닫기">✕</button></div><div class="lf-sum" id="lfBigSum"></div><div class="lf-in" id="lfBigIn"></div></div></div>
+          <div class="lf-pop" id="lfAsk" hidden><div class="lf-popbox lf-askbox"><p>정말 삭제하시겠습니까?</p><div><button type="button" onclick="lfAskClose(false)">취소</button><button type="button" class="del" onclick="lfAskClose(true)">삭제</button></div></div></div>
           <div class="lf-pop" id="lfPop" hidden><div class="lf-popbox"><div class="lf-pt" id="lfPopTitle"></div><div class="stu-seg" id="lfPopBr"><button type="button" data-br="하이엔드관" onclick="lfPopBranch('하이엔드관')">하이엔드관</button><button type="button" data-br="N수관" onclick="lfPopBranch('N수관')">N수관</button></div><div class="lf-pf" id="lfPopFields"></div><div class="lf-pb"><button type="button" class="g" onclick="lfPopClose()">취소</button><button type="button" id="lfPopOk" onclick="lfPopSave()">완료</button></div></div></div>
         </div>
 
@@ -27381,8 +27385,8 @@
     const D = lf.data; if (!D) return;
     const none = t => '<div class="lf-none">' + t + '</div>';
     const q = (v, t) => (v || "").length ? v : none(t);
-    document.getElementById("lfMemo").innerHTML = q((D.memos || []).map(x => '<div class="lf-row"><span class="t">' + escapeHtml(x.text) + '<small>' + escapeHtml((x.writer ? x.writer + " · " : "") + Number(x.date.slice(5, 7)) + "월 " + Number(x.date.slice(8)) + "일부터") + '</small></span><span class="a"><button type="button" class="x" onclick="lfDel(' + x.id + ')" aria-label="지우기">×</button></span></div>').join(""), "전달 사항이 없어요.");
-    document.getElementById("lfNote").innerHTML = q(D.notes.map(x => '<div class="lf-row"><span class="t">' + escapeHtml(x.text) + '<small>' + escapeHtml((x.writer ? x.writer + " · " : "") + (x.createdAt ? new Date(x.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) : "")) + '</small></span><span class="a"><button type="button" class="x" onclick="lfDel(' + x.id + ')" aria-label="지우기">×</button></span></div>').join(""), "전달 사항이 없어요.");
+    document.getElementById("lfMemo").innerHTML = q((D.memos || []).map(lfMsgRow).join(""), "전달 사항이 없어요.");
+    document.getElementById("lfNote").innerHTML = q(D.notes.map(lfMsgRow).join(""), "전달 사항이 없어요.");
     document.getElementById("lfSleepSum").innerHTML = '<span>오늘 사용<b>' + lfPassSum(D.sleep) + '</b></span>';
     document.getElementById("lfSleep").innerHTML = q(D.sleep.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text || "사용") + '<small>이번 달 ' + x.monthUsed + '회 사용</small></span><span class="a">' + lfWriteBtns(x, "sleep") + '</span></div>').join(""), "오늘 사용한 취침권이 없어요.");
     const outs = D.outing || [];
@@ -27562,6 +27566,17 @@
     adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; } lfPopClose(); if (body.kind !== "note" && body.kind !== "penalty") lf.cm = body.date.slice(0, 7); if (lf.formBranch !== lf.branch) lfBr(lf.formBranch); else lfLoad(); }).catch(() => showToast("저장하지 못했어요."));
   }
   function lfState(id, st) { adminAuthPost({ action: "admin_desk_life_update", id: id, state: st }).then(r => { if (r && r.ok) lfLoad(); else showToast("저장하지 못했어요."); }).catch(() => showToast("저장하지 못했어요.")); }
+  // 전달 사항 한 줄: 체크(확인함) · 내용 · 지우기. 체크는 서버 state 'back', 풀면 'new'
+  function lfMsgRow(x) {
+    const on = x.state === "back";
+    return '<div class="lf-row lf-msg' + (on ? " on" : "") + '"><input type="checkbox" aria-label="확인"' + (on ? " checked" : "") + ' onchange="lfState(' + x.id + ', this.checked ? \'back\' : \'new\')"><span class="t">' + escapeHtml(x.text) + '</span><span class="a"><button type="button" class="x" onclick="lfDelAsk(' + x.id + ')" aria-label="지우기">×</button></span></div>';
+  }
+  let lfDelId = 0;
+  function lfDelAsk(id) { lfDelId = id; document.getElementById("lfAsk").hidden = false; }
+  function lfAskClose(yes) {
+    document.getElementById("lfAsk").hidden = true;
+    if (yes) adminAuthPost({ action: "admin_desk_life_delete", id: lfDelId }).then(r => { if (r && r.ok) lfLoad(); else showToast("지우지 못했어요."); }).catch(() => showToast("지우지 못했어요."));
+  }
   function lfDel(id) { if (!confirm("이 기록을 지울까요?")) return; adminAuthPost({ action: "admin_desk_life_delete", id: id }).then(r => { if (r && r.ok) lfLoad(); }).catch(() => {}); }
 
   // ── 관리자: 스케줄 현황 ── 노션처럼 "제목 · 안내 한 줄 · 체크 목록", 아래에는 날짜별 접기 목록
