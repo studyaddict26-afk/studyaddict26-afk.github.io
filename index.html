@@ -16584,7 +16584,7 @@
     const nm = vocabSubject === "grammar" ? "영어 문법" : vocabSubjectName();
     return pass
       ? '<div class="vverdict pass"><b>🎉 테스트에 통과했습니다!</b><span>' + (free ? nm + "은 필수 테스트가 아니에요. 자유롭게 공부해 보세요." : "축하해요. 정말 잘했어요.") + '</span></div>'
-      : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + (free ? nm + "은 필수 테스트가 아닙니다. 통과하고 싶다면 자유롭게 재응시하시면 됩니다." : pct + "% 이상 맞혀야 통과해요.<br>틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.") + '</span></div>';
+      : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + (free ? nm + ((nm.charCodeAt(nm.length - 1) - 0xAC00) % 28 ? "은" : "는") + " 필수 테스트가 아닙니다. 통과하고 싶다면 자유롭게 재응시하시면 됩니다." : pct + "% 이상 맞혀야 통과해요.<br>틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.") + '</span></div>';
   }
   // 응시 1회를 서버에도 남겨 선생님이 응시 과정을 볼 수 있게 한다(실패하면 조용히 넘어간다)
   function vocabAttemptUpload(scope, label, score, total, wrong) {
