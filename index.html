@@ -15878,7 +15878,7 @@
     if (view === "cumulative") { loadDayList(); rvDay = ""; switchCumTab("plan"); }
     // "오늘의 학습 기록" 카드(계획/일기/AI 홀로 현황 + 점수)가 이제 홈 화면에 있어서, 홈에
     // 들어올 때도 recordhub와 똑같이 loadTodayTileStatus()로 채운다.
-    if (view === "home") { homeRecRender(); mexPullAndRefresh(); syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); vocabSync(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
+    if (view === "home") { homeRecRender(); mexPullAndRefresh(); lsSync(); syncHomeCardHeights(); loadTodayTileStatus(); engVocabRender(); vocabSync(); loadHomeScheduleToday(); loadHomePlannerToday(); loadHomeWeeklyOverview(); }
     if (view === "recordhub") { loadRecordHubStatus(); setRhWeekLabels(); loadRhWeekScore(); }
     if (view === "scheduleManage") loadScheduleManage();
     if (view === "schedFixed") sfEnter();
@@ -16163,7 +16163,7 @@
   const MBTI_EN = { P: "Plan", F: "Focus", S: "Solo", T: "Team", U: "Understand", R: "Repeat", C: "Consistent", B: "Burst" };
   function mbtiResult(fresh) {
     const res = mbtiCompute(), s = mbtiSummaryText(res);
-    if (fresh) { try { localStorage.setItem(mbtiKey(), JSON.stringify({ code: s.code, nick: s.nick, picks: mbtiAns, at: Date.now() })); } catch (e) {} }
+    if (fresh) { try { localStorage.setItem(mbtiKey(), JSON.stringify({ code: s.code, nick: s.nick, picks: mbtiAns, at: Date.now() })); } catch (e) {} lsSync(); }
     const top = res.slice().sort((x, y) => y.strength - x.strength).slice(0, 2);
     const bars = res.map(r => {
       const pa = Math.round(r.a / 3 * 100), pb = 100 - pa;
@@ -22921,6 +22921,36 @@
   }
 
   // ── 홈 화면: 모의고사 기록(v1은 기기 저장) ──
+  // 이 기기에만 있던 기록(시험장 시뮬레이션 · 디데이 · 공부 성향 · 분석 과목)을 서버와 맞춘다: 기기를 바꿔도 이어지고 백업에도 들어간다
+  let lsBusy = false, lsAgain = false;
+  function lsSync() {
+    const id = localStorage.getItem("holoStudentId") || "";
+    if (!id || !localStorage.getItem("holoStudentToken") || holoParent() || window.dvSid || window.pvSid) return;
+    if (lsBusy) { lsAgain = true; return; }
+    lsBusy = true;
+    const keys = { exsim: "exsimHistory_" + id, nae: "mexNaeshinDday_" + id, mock: "mexMockDday_" + id, mbti: "holoLearnMbti:" + id, an: "holoMexAnSubjects:" + id }, sk = "holoLsSync:" + id;
+    planApi({ action: "local_get" }).then(r => {
+      if (!r || !r.ok || localStorage.getItem("holoStudentId") !== id) return;
+      const sv = r.data || {}, last = vocabLs(sk, {}), out = {}; let push = false, pulled = false;
+      Object.keys(keys).forEach(k => {
+        const mine = localStorage.getItem(keys[k]), srv = typeof sv[k] === "string" ? sv[k] : null; let v = srv;
+        if (mine !== null && mine !== last[k]) { // 이 기기에서 새로 바뀐 것
+          v = mine;
+          if (k === "exsim" && srv) try { // 기록은 두 기기 것을 합친다
+            const a = JSON.parse(mine), seen = new Set(a.map(x => JSON.stringify(x)));
+            v = JSON.stringify(a.concat(JSON.parse(srv).filter(x => !seen.has(JSON.stringify(x)))).sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 100));
+          } catch (e) { v = mine; }
+        } else if (srv === null) v = mine;
+        if (v === null) return;
+        if (v !== mine) { localStorage.setItem(keys[k], v); pulled = true; }
+        if (v !== srv) push = true;
+        out[k] = v;
+      });
+      if (pulled) { if (currentView === "consult-mock" || document.getElementById("mexDdayRow")) try { mexRenderDday(); renderConsultDday(); } catch (e) {} }
+      if (!push) { localStorage.setItem(sk, JSON.stringify(out)); return; }
+      return planApi({ action: "local_save", data: out }).then(x => { if (x && x.ok) localStorage.setItem(sk, JSON.stringify(out)); });
+    }).catch(() => {}).then(() => { lsBusy = false; if (lsAgain) { lsAgain = false; lsSync(); } });
+  }
   function exsimHistoryKey() {
     return "exsimHistory_" + (localStorage.getItem("holoStudentId") || "guest");
   }
@@ -23677,6 +23707,7 @@
       passageTimes: exsimPassageTimesWithGroupLabels(state),
     });
     localStorage.setItem(exsimHistoryKey(), JSON.stringify(list.slice(0, 100)));
+    lsSync();
   }
   // 수능·내신 시뮬레이션을 "기록하기"로 저장하면, "모의고사·내신 관리하기" 목록에도 자동으로
   // 시험 기록 하나가 생기도록 한다 — 랩타임 오른쪽 패널에 기록된 지문/문항별 시간을 그대로
@@ -24157,6 +24188,7 @@
     if (mock) localStorage.setItem("mexMockDday_" + (localStorage.getItem("holoStudentId") || "guest"), day);
     else localStorage.setItem(mexNaeshinDdayKey(), JSON.stringify({ start: day, end: day }));
     mexCloseDdaySetup();
+    lsSync();
     mexRenderDday();
     renderConsultDday();
     showToast((mock ? "모의고사" : "내신") + " 디데이를 저장했어요");
@@ -24386,7 +24418,7 @@
   let mexAnAddOpen = false;
   function mexAnKey() { return "holoMexAnSubjects:" + (localStorage.getItem("holoStudentId") || "anon"); }
   function mexAnShown() { try { const a = JSON.parse(localStorage.getItem(mexAnKey())); if (Array.isArray(a)) return a.filter(n => MEX_ANALYSIS_SUBJECTS.some(s => s.name === n)); } catch (e) {} return MEX_ANALYSIS_DEFAULT.slice(); }
-  function mexAnSave(a) { try { localStorage.setItem(mexAnKey(), JSON.stringify(a)); } catch (e) {} }
+  function mexAnSave(a) { try { localStorage.setItem(mexAnKey(), JSON.stringify(a)); } catch (e) {} lsSync(); }
   function mexAnRemove(name) { mexAnSave(mexAnShown().filter(n => n !== name)); mexRenderAnalysis(); }
   function mexAnAdd(name) { const a = mexAnShown(); if (a.indexOf(name) < 0) a.push(name); mexAnSave(a); mexAnAddOpen = false; mexRenderAnalysis(); }
   function mexAnToggleAdd() { mexAnAddOpen = !mexAnAddOpen; mexRenderAnalysis(); }
@@ -29074,7 +29106,7 @@
   let trialSeenFor = "";
   function trialClearDevice() {
     if (Date.now() < TRIAL_END || localStorage.getItem("holoTrialCleared")) return;
-    Object.keys(localStorage).filter(k => /^(holoChatConv|holoEngVocab|exsimHistory_|holoGrammar|holoLearnMbti|holoMexAn|mexNaeshinDday|mexMockDday|mexQueue|mexExams|holoPlanGuide|holoPpgThreads|holoVocab|holoChNote)/.test(k)).forEach(k => localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k => /^(holoLsSync|holoChatConv|holoEngVocab|exsimHistory_|holoGrammar|holoLearnMbti|holoMexAn|mexNaeshinDday|mexMockDday|mexQueue|mexExams|holoPlanGuide|holoPpgThreads|holoVocab|holoChNote)/.test(k)).forEach(k => localStorage.removeItem(k));
     localStorage.setItem("holoTrialCleared", "1");
   }
   trialClearDevice();
