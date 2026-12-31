@@ -6055,6 +6055,20 @@
   html.holo-full body #view-vocab.gr-on .chat-head .vhead-tabs { display: none !important; }
   html.holo-full #view-vocab .gr-card .vocab-days.gr-days .vocab-day.fail { border-color: #D9534F; }
   html.holo-full, html.holo-full body { overscroll-behavior: none; }
+  /* 고정 · 돌발 스케줄 수정 버튼은 없앤다(학생이 선생님께 직접 말하고, 선생님이 관리자 페이지에서 입력한다) */
+  .hdk-pair { display: none !important; }
+  /* 노트북: 왼쪽은 포스터 · 공지 · 스케줄, 오른쪽 데스크 상자는 포스터 윗선부터 맨 아래까지 */
+  @media (min-width: 901px) {
+    html:not(.holo-lite):not(.phone-home) #hdk { grid-template-rows: var(--hdk-r1, calc(((100% - 2 * var(--ln-gap, 12px)) / 3 + 30px) * 2 / 3)) var(--hdk-r1, calc(((100% - 2 * var(--ln-gap, 12px)) / 3 + 30px) * 2 / 3)) minmax(0, 1fr); }
+    html:not(.holo-lite):not(.phone-home) #hdk .home-poster-rot { grid-column: 1 / 9; grid-row: 1; }
+    html:not(.holo-lite):not(.phone-home) #hdk .home-notice-rot { grid-column: 1 / 9; grid-row: 2; margin: 0 0 14px 0; } /* 포스터와 같은 크기 */
+    html:not(.holo-lite):not(.phone-home) #hdk .hdk-fixed { grid-column: 1 / 9; grid-row: 3; }
+    html:not(.holo-lite):not(.phone-home) #hdk .hdk-desk { grid-column: 9 / 23; grid-row: 1 / 4; }
+  }
+  /* 1월 7일 이후: 고정 스케줄이 아직 입력 안 된 학생에게는 같은 모양의 막에 문구만 바꿔 띄운다 */
+  html:not(.holo-pre) #liteWeek.no-fixed .sf-day { position: relative; }
+  html:not(.holo-pre) #liteWeek.no-fixed .sf-day::after { content: "고정 스케줄이 아직\A입력되지 않았습니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 0.88rem; pointer-events: none; }
+  html:not(.holo-pre):not(.holo-lite) #hdk #liteWeek.no-fixed .sf-day::after { font-size: 0.68rem; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -12108,7 +12122,6 @@
           <div class="hdk-linkcol">
             <button type="button" class="hdk-link" id="hdkFixedBtn" onclick="showToast('준비 중입니다')"><span class="hdk-lcol"><span class="hdk-lt">고정 스케줄 수정하기 <span aria-hidden="true">→</span></span><span class="hdk-ls">정기적인 일정</span></span></button>
           </div>
-          <button type="button" class="hdk-first" id="hdkFirst" onclick="go('schedFixed')" hidden><span class="hdk-lt">고정 스케줄 제출하러 가기 <span aria-hidden="true">→</span></span><span class="hdk-ls">정기적인 일정</span></button>
         </section>
         <section class="hdk-card hdk-lad">
           <div class="hdk-linkcol">
@@ -18543,6 +18556,8 @@
   let liteWd = 0;
   function liteWeekRender(wd) {
     const box = document.getElementById("liteWeek"); if (!box) return;
+    // 관리자 페이지에 아직 입력이 없으면 "입력되지 않았습니다" 막을 씌운다(입력 기록이 있으면 모든 요일이 의무 시간표여도 안 씌운다)
+    box.classList.toggle("no-fixed", !!schedData && !schedData.firstDone && !Object.keys(schedData.fixed || {}).length && !schedPendingFixed());
     const now = new Date(), today = now.getDay();
     liteWd = wd || liteWd || (today || 1);
     const d = schedData;
