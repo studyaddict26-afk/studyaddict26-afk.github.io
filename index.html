@@ -6401,7 +6401,7 @@
   .pmy-h { font-size: 0.7rem; font-weight: 800; color: #0D2155; }
   .pmy-dl { margin: 0; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 5px 6px; font-size: 0.68rem; } .pmy-dl + .pmy-dl { border-top: 1px solid var(--line); padding-top: 9px; }
   .pmy-dl dt { color: #6B7280; } .pmy-dl dd { margin: 0; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
-  .pmy-acc { display: grid; grid-template-columns: 1fr 1fr; margin-top: 13px; border: 1px solid var(--line); border-radius: 10px; }
+  .pmy-acc { margin-top: 13px; border: 1px solid var(--line); border-radius: 10px; }
   .pmy-acc div { padding: 8px 6px; text-align: center; min-width: 0; } .pmy-acc div + div { border-left: 1px solid var(--line); }
   .pmy-acc span { display: block; font-size: 0.62rem; color: #6B7280; margin-bottom: 2px; } .pmy-acc b { font-size: 0.78rem; color: var(--ink); overflow-wrap: anywhere; }
   .pmy-btns { display: flex; gap: 8px; margin-top: 10px; } .pmy-btns .mpx-btn { flex: 1 1 0; }
@@ -6413,13 +6413,15 @@
   #adminDashboard .admin-nav > .adk-two + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   /* 학생 명단: 성별 대신 맨 오른쪽에 학부모(누적 명단은 성별 그대로) */
   #adminPanelStudents .stu-lbox:not(.cum) :is(.stu-list-head, .stu-row) { grid-template-columns: 1.1fr 1.05fr 0.75fr 1.4fr 0.75fr 0.8fr; } #adminPanelStudents .stu-lbox:not(.cum) .stu-gc { display: none; }
+  .par-telin { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 6px; }
+  .par-bar { display: flex; align-items: center; justify-content: space-between; padding: 7px 18px; background: #F7F8FC; border-bottom: 1px solid var(--line); font-size: 0.74rem; color: var(--ink); } .par-bar[hidden] { display: none; }
   .par-ok, .par-no { font-size: 0.7rem; font-weight: 700; } .par-ok { color: #14603A; } .par-no { color: #B03A2E; }
   /* 학생 정보 안의 학부모 정보 */
   .par-sh { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 6px; font-size: 0.78rem; color: var(--ink); } .par-add, .par-btn { font-family: inherit; font-size: 0.68rem; font-weight: 700; color: #0D2155; cursor: pointer; white-space: nowrap; } .par-add { background: none; border: 0; padding: 0; text-decoration: underline; }
   .par-btn { background: #EEF1F9; border: 1px solid #C9D2E6; border-radius: 6px; padding: 2px 10px; } .par-btn:hover { background: #E2E8F5; }
   #stuPaneDetail .stu-kv.wide dd { grid-column: 2 / -1; } .stu-note-row { flex: 1; min-height: 70px; display: flex; gap: 12px; margin-top: 4px; } .stu-note-row .stu-note-wrap { flex: 1 1 0; min-width: 0; } .stu-note-row .stu-note-wrap label { text-align: center; }
   .par-new { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; text-align: left; margin-bottom: 14px; } .par-new label { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); min-width: 0; } .par-new .stu-modal-in { width: 100%; box-sizing: border-box; margin: 4px 0 0; } .par-new input[readonly] { background: #F5F2EA; }
-  .par-new .w2 { grid-column: auto; } #stuPaneDetail .par-dl { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 0.55fr) max-content minmax(0, 1.35fr); } .par-dl dd.w3 { grid-column: span 3; } .par-dl dd.w5 { grid-column: span 5; }
+  .par-new .w2 { grid-column: auto; }
   .par-mg { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; } .par-mg button { width: 100%; padding: 10px 0; }
   .par-msg { white-space: pre-wrap; text-align: left; background: #F7F5EF; border: 1px solid #E4E1D8; border-radius: 10px; padding: 16px 18px; font-size: 0.82rem; line-height: 1.75; color: var(--ink); overflow-wrap: anywhere; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
@@ -15249,6 +15251,7 @@
               <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdStatus" hidden><button type="button" class="stu-dd-btn" onclick="stuDdToggle('status')"><span>상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
+              <div class="par-bar" id="parAutoBar" hidden></div>
               <div class="stu-list-head"><span>이름</span><span class="stu-nc">학습관</span><span class="stu-nc">좌석번호</span><span class="stu-gc">성별</span><span>학교</span><span>학년</span><span class="stu-nc">학부모</span><span class="stu-cum-col">상태</span></div>
               <div class="stu-list" id="stuList"></div>
               </div>
@@ -25372,19 +25375,20 @@
     const g = k => { const e = document.getElementById("se-" + k); return e ? (e.value || "").trim() : ""; };
     const name = g("name"), school = g("school"), grade = g("grade");
     if (!name) { showToast("이름은 비울 수 없어요"); return; }
-    const cur = (adminAllStudents || []).find(x => x.id === id) || {};
+    const cur = (adminAllStudents || []).find(x => x.id === id) || {}, oldTel = cur.parentPhone || "";
     // HOLO 등록일은 화면에 없지만 제출 · 점수 계산에 쓰이므로 저장된 값을 건드리지 않는다(대기 중 학생만 저장하는 날로 채운다)
     const start = cur.status === "pending" && !/^\d{4}-\d{2}-\d{2}$/.test(cur.startDate || "") ? new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10) : "";
     const D = firebase.firestore.FieldValue.delete(), opt = v => v ? v : D;
-    const up = { name: name, school: school, grade: grade, birth: g("birth"), gender: g("gender"), branch: g("branch"), phone: opt(g("phone")), parentPhone: opt(g("pphone")), parentName: opt(g("pname")), parentGender: opt(g("pgender")), note: opt(g("note")), grades: opt(g("grades")) };
+    const up = { name: name, school: school, grade: grade, birth: g("birth"), gender: g("gender"), branch: g("branch"), phone: opt(g("phone")), parentPhone: opt(g("pphone")), parentGender: opt(g("pgender")), note: opt(g("note")), grades: opt(g("grades")) };
     if (start) up.startDate = start;
     const seat = g("seat");
     db.collection("students").doc(id).update(up).then(() => {
       if (seat === (adkSeats[id] || "")) return;
       return adminAuthPost({ action: "admin_desk_seat_set", studentId: id, seat: seat }).then(r => { if (r && r.ok) adkSeats[id] = seat; else showToast((r && r.error) || "좌석을 저장하지 못했어요"); });
-    }).then(() => { // 학부모 계정이 있으면 이름 · 연락처를 같이 고친다
-      const p = parOfKid(id); if (!p || ((p.name || "") === g("pname") && (p.gender || "") === g("pgender") && (p.phone || "") === g("pphone"))) return;
-      return adminAuthPost(parSaveBody(p, { name: g("pname"), gender: g("pgender"), phone: g("pphone") })).then(r => { if (r && r.ok) { p.name = g("pname"); p.gender = g("pgender"); p.phone = g("pphone"); } else showToast((r && r.error) || "학부모 정보를 저장하지 못했어요"); });
+    }).then(() => { // 학부모 계정이 있으면 연락처와 부 · 모 표시를 같이 고치고, 없으면 연락처를 새로 적었을 때 계정을 만든다
+      const p = parOfKid(id); if (!p) { if (cur.status !== "pending" && g("pphone") !== oldTel) parAutoFor(id); return; }
+      if ((p.phone || "") === g("pphone") && (p.gender || "") === g("pgender")) return;
+      return adminAuthPost(parSaveBody(p, { phone: g("pphone"), gender: g("pgender") })).then(r => { if (r && r.ok) { p.phone = g("pphone"); p.gender = g("pgender"); } else showToast((r && r.error) || "학부모 정보를 저장하지 못했어요"); });
     }).then(() => { stuEdit = false; document.getElementById("stuPaneDetail").dataset.editSid = ""; showToast("저장했어요"); renderStudents(); })
       .catch(() => showToast("저장하지 못했어요"));
   }
@@ -26572,6 +26576,7 @@
     document.querySelector("#stuDdBranch .stu-dd-btn").classList.toggle("on", !!stuBranch || !!window.stuBranchPicked);
     document.querySelector("#stuDdSort .stu-dd-btn").classList.toggle("on", stuSortKey !== "name");
     document.getElementById("stuDdStatus").hidden = stuTab !== "cum";
+    parAutoBar();
     { const bb = document.getElementById("stuBulkBtn"); if (bb) bb.hidden = stuTab !== "pending"; }
     document.querySelector("#stuDdStatus .stu-dd-btn span").textContent = stuStatusF ? stuStatusLabel[stuStatusF] : "상태";
     document.querySelector("#stuDdStatus .stu-dd-btn").classList.toggle("on", !!stuStatusF);
@@ -26638,7 +26643,7 @@
         + '<div class="stu-note-row"><div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
         + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="예: 9월 모의고사 국어 2 · 수학 3">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div></div>"
         + (pend ? '<p class="stu-note" style="margin-top:16px;">필요한 정보는 수정하기로 직접 적어 주세요. 승인해야 로그인할 수 있고, 거절하면 계정이 삭제돼요.</p><div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="approveStudent(\'' + sid + '\')">승인하기</button><button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\')">거절하기</button></div>' : '<div class="stu-actions stu-bottom">'
-        + '<button type="button" class="admin-status-btn" onclick="resetStudentPassword(\'' + sid + '\')">비밀번호 재설정</button>'
+        + '<button type="button" class="admin-status-btn" onclick="resetStudentPassword(\'' + sid + '\')">학생 비밀번호 재설정</button>'
         + (disabled ? '<button type="button" class="admin-status-btn" onclick="stuReasonOpen(\'' + sid + '\')">이용 중지 사유 확인하기</button>' : '<button type="button" class="admin-status-btn" onclick="stuSuspendOpen(\'' + sid + '\')">이용 중지 시키기</button>')
         + '<button type="button" class="admin-delete-btn" onclick="deleteStudent(\'' + sid + '\', true)">등록 삭제하기</button></div>');
     }
@@ -26656,8 +26661,8 @@
   const parStu = id => adminAllStudents.concat(adminWithdrawn).find(s => s.id === id) || { id: id, name: "" };
   const parOf = id => (adminParents || []).find(p => p.id === id) || {};
   const parQ = v => escapeHtml(v).replace(/'/g, "&#39;");
-  function parKidsOf(pid) { const k = parOf(pid).children || []; return (k.length ? k : [pid]).map(parStu); }
-  const parName = pid => parKidsOf(pid).map(k => k.name || k.id).join(", ") + " 학생 학부모님"; // 형제면 "송의준, 강유송 학생 학부모님"
+  function parKidsOf(pid) { const k = parOf(pid).children || []; return k.map(parStu); }
+  const parName = pid => parKidsOf(pid).map(k => k.name || k.id).join(", ") ? parKidsOf(pid).map(k => k.name || k.id).join(", ") + " 학생 학부모님" : "학부모 " + pid; // 형제면 "송의준, 강유송 학생 학부모님"
   const parOfKid = sid => (adminParents || []).find(p => p.status !== "withdrawn" && (p.children || []).includes(sid)) || null;
   function parFree() { // 학부모 계정이 아직 없는 등록 학생
     const used = new Set(); (adminParents || []).forEach(p => { if (p.status !== "withdrawn") (p.children || []).forEach(k => used.add(k)); });
@@ -26678,14 +26683,34 @@
   // 학생 정보 안의 "학부모 정보" 표
   function parSection(s, ed, inp, sel) {
     const p = parOfKid(s.id), sid = parQ(s.id), dim = t => '<span style="color:#8A8F99;">' + t + '</span>', btn = (f, t) => '<button type="button" class="par-btn" onclick="' + f + '">' + t + '</button>', cell = (k, v, c) => '<dt>' + k + '</dt><dd' + (c ? ' class="' + c + '"' : "") + '>' + v + '</dd>';
-    const name = (p && p.name) || s.parentName || "", gen = (p && p.gender) || s.parentGender || "", phone = (p && p.phone) || s.parentPhone || "", same = !p && s.status !== "pending" && s.status !== "disabled" && parSameTel(s.id);
-    // 비밀번호: 처음 준 그대로 쓰는 중이면 보여 주고, 학부모가 바꿨으면 그 자리에 재설정 버튼
-    const pw = !adminParents ? dim("불러오는 중…") : p ? (p.firstPw ? escapeHtml(p.firstPw) : btn("parPw('" + parQ(p.id) + "')", "학부모 비밀번호 재설정")) : s.status === "pending" ? dim("승인 후 만들 수 있어요") : s.status === "disabled" ? "-"
-      : same ? btn("parLink('" + parQ(same.id) + "','" + sid + "')", "형제 · 자매 계정에 연결하기") : btn("parNew('" + sid + "')", "학부모 계정 만들기");
-    return '<div class="par-sh"><b>학부모 정보</b>' + (p && !ed ? '<button type="button" class="par-add" onclick="parManage(\'' + parQ(p.id) + "','" + sid + '\')">계정 관리</button>' : "") + '</div><dl class="stu-dl par-dl"><div class="stu-kv">'
-      + cell("이름", ed ? inp("pname", name) : escapeHtml(name) || "-") + cell("성별", ed ? sel("pgender", [["", "-"], ["male", "남"], ["female", "여"]], gen) : stuGender(gen)) + cell("연락처", ed ? inp("pphone", phone, "010-0000-0000", "tel") : escapeHtml(phone) || "-")
-      + cell("아이디", p ? escapeHtml(p.id) + (p.status === "disabled" ? '&nbsp;<span class="admin-status-pill status-취소">이용 중지</span>' : "") : adminParents ? dim("없음") : "-") + cell("비밀번호", pw, "w3")
-      + cell("형제 · 자매", (same ? escapeHtml(parName(same.id)) + "과 연락처가 같아요" : escapeHtml(parSibLine(s.id))) || "-", "w5") + '</div></dl>';
+    const phone = (p && p.phone) || s.parentPhone || "", gen = (p && p.gender) || s.parentGender || "", who = gen === "male" ? "(부) " : gen === "female" ? "(모) " : "", same = !p && s.status !== "pending" && s.status !== "disabled" && parSameTel(s.id);
+    // 비밀번호: 학부모는 바꿀 수 없어서 처음 준 것이 늘 보인다(남아 있지 않은 계정만 재설정 버튼)
+    const pw = !adminParents ? dim("불러오는 중…") : p ? (p.firstPw ? escapeHtml(p.firstPw) : btn("parPw('" + parQ(p.id) + "')", "학부모 비밀번호 재설정")) : s.status === "pending" ? dim("승인하면 자동으로 만들어져요") : s.status === "disabled" ? "-"
+      : same ? btn("parLink('" + parQ(same.id) + "','" + sid + "')", "형제 · 자매 계정에 연결하기") : parTel(s.parentPhone) ? btn("parMake('" + sid + "')", "학부모 계정 만들기") : dim("학부모 연락처를 적으면 만들어져요");
+    return '<div class="par-sh"><b>학부모 정보</b>' + (p && !ed ? (p.firstPw ? '<button type="button" class="par-add" style="margin:0 14px 0 auto" onclick="parCopy(parGuide(\'' + parQ(p.id) + "','" + parQ(p.firstPw) + '\'))">안내 글 복사하기</button>' : "") + '<button type="button" class="par-add" onclick="parManage(\'' + parQ(p.id) + "','" + sid + '\')">계정 관리</button>' : "") + '</div><dl class="stu-dl"><div class="stu-kv">'
+      + cell("아이디", p ? escapeHtml(p.id) + (p.status === "disabled" ? '&nbsp;<span class="admin-status-pill status-취소">이용 중지</span>' : "") : adminParents ? dim("없음") : "-") + cell("비밀번호", pw)
+      + cell("연락처", ed ? '<div class="par-telin">' + sel("pgender", [["", "부 · 모"], ["male", "부"], ["female", "모"]], gen) + inp("pphone", phone, "010-0000-0000", "tel") + "</div>" : phone ? who + escapeHtml(phone) : "-") + cell("형제 · 자매", (same ? escapeHtml(parName(same.id)) + "과 연락처가 같아요" : escapeHtml(parSibLine(s.id))) || "-") + '</div></dl>';
+  }
+  // 학부모 계정 자동 만들기: 학생을 승인하거나 등록하면 부른다. 잇달아 승인해도 한 번에 모아서 차례로 처리한다
+  let parAutoIds = new Set(), parAutoTimer = null, parAutoBusy = false;
+  function parAutoFor(id) { parAutoIds.add(id); clearTimeout(parAutoTimer); parAutoTimer = setTimeout(parAutoRun, 800); }
+  function parAutoRun() {
+    if (parAutoBusy) { parAutoTimer = setTimeout(parAutoRun, 1000); return; }
+    const ids = [...parAutoIds]; parAutoIds.clear(); if (ids.length) parAutoGo(ids);
+  }
+  function parAutoGo(ids) { // ids가 없으면 계정이 없는 등록 학생 모두
+    parAutoBusy = true; let n = 0, bad = 0;
+    const step = () => adminAuthPost(Object.assign({ action: "admin_parent_auto" }, ids ? { ids: ids } : {})).then(r => {
+      if (!r || !r.ok) throw new Error((r && r.error) || "");
+      const k = (r.made || []).length + (r.linked || []).length; n += k; bad = (r.failed || []).length;
+      if (r.left && k) { showToast("학부모 계정을 만드는 중이에요 (남은 학생 " + r.left + "명)"); return step(); }
+    });
+    return step().then(() => { if (n) showToast("학부모 계정을 만들었어요"); if (bad) showToast("계정을 만들지 못한 학생이 " + bad + "명 있어요. 학생 정보에서 만들어 주세요"); }).catch(() => showToast("학부모 계정을 만들지 못했어요. 명단에서 다시 만들어 주세요")).then(() => { parAutoBusy = false; return parLoad(); });
+  }
+  function parAutoAll() { stuConfirm("학부모 계정이 없는 등록 학생에게 학부모 계정을 만들까요? 아이디는 학부모 전화번호 뒷 4자리(겹치면 뒷 8자리), 비밀번호는 무작위 6자리예요. 학부모 연락처가 없는 학생은 빠져요. 학부모 연락처가 같은 형제 · 자매는 계정 하나로 묶여요.", "모두 만들기", () => { if (!parAutoBusy) { showToast("학부모 계정을 만드는 중이에요"); parAutoGo(null); } }); }
+  function parAutoBar() {
+    const el = document.getElementById("parAutoBar"), f = adminParents && stuTab === "reg" ? parFree() : [], n = f.filter(s => parTel(s.parentPhone)).length, m = f.length - n; el.hidden = !f.length;
+    if (f.length) el.innerHTML = '<span>학부모 계정이 없는 학생 <b>' + f.length + '명</b>' + (m ? " (학부모 연락처 없음 " + m + "명)" : "") + '</span>' + (n ? '<button type="button" class="par-btn" onclick="parAutoAll()">한꺼번에 만들기</button>' : "");
   }
   const parDay = t => t ? getLocalDateKey(new Date(t)) : "-";
   const parNewPw = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
@@ -26693,16 +26718,11 @@
   const parSaveBody = (p, ch) => Object.assign({ action: "admin_parent_save", id: p.id, children: p.children || [], name: p.name || "", gender: p.gender || "", phone: p.phone || "", note: p.note || "" }, ch);
   function parLink(pid, sid) { const p = parOf(pid); if (p.id) parDo(parSaveBody(p, { children: (p.children || []).concat(sid) }), "형제 · 자매로 연결했어요"); }
   function parUnlink(pid, sid) { const p = parOf(pid); stuConfirm("'" + (parStu(sid).name || sid) + "' 학생을 이 학부모 계정에서 뺄까요? 학부모 페이지에서 이 학생이 보이지 않게 돼요.", "연결 해제하기", () => parDo(parSaveBody(p, { children: (p.children || []).filter(k => k !== sid) }), "연결을 해제했어요")); }
-  function parNew(sid) {
-    const kids = parWithSibs(sid), id = kids[0], s = parStu(sid), nm = kids.map(k => parStu(k).name || k).join(", ") + " 학생 학부모님";
-    const ov = stuModal('<h4>학부모 계정 만들기</h4><p class="stu-modal-sub">' + escapeHtml(nm) + (kids.length > 1 ? "<br>연락처가 같은 형제 · 자매는 계정 하나로 묶여요." : "") + '</p><div class="par-new"><label>학부모 이름<input type="text" class="stu-modal-in" id="pnName" maxlength="30" autocomplete="off" value="' + escapeHtml(kids.map(k => parStu(k).parentName).find(Boolean) || "") + '"></label><label>학부모 성별<select class="stu-modal-in" id="pnGen"><option value="">선택</option><option value="female">여</option><option value="male">남</option></select></label><label>학부모 연락처<input type="tel" class="stu-modal-in" id="pnPhone" autocomplete="off" placeholder="010-0000-0000" value="' + escapeHtml(s.parentPhone || "") + '"></label><label class="w2">학부모 아이디 (큰아이의 학생 아이디)<input type="text" class="stu-modal-in" value="' + escapeHtml(id) + '" readonly></label><label class="w2">비밀번호<input type="text" class="stu-modal-in" id="pnPw" autocomplete="off" value="' + parNewPw() + '"></label></div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="pnGo">만들기</button></div>');
-    ov.querySelector("#pnGo").onclick = e => {
-      const g = k => ov.querySelector("#pn" + k).value.trim(), pw = g("Pw"), b = e.currentTarget; if (pw.length < 4) { showToast("비밀번호는 4자 이상이어야 해요"); return; }
-      b.disabled = true;
-      parDo({ action: "admin_parent_save", create: true, id: id, pw: pw, children: kids, name: g("Name"), gender: g("Gen"), phone: g("Phone"), note: "" }, "학부모 계정을 만들었어요").then(ok => { b.disabled = false; if (ok) parSent(id, pw, "학부모 계정을 만들었어요"); });
-    };
+  function parMake(sid) { // 한 명만 바로 만들고 안내 글을 보여 준다
+    if (parAutoBusy) { showToast("학부모 계정을 만드는 중이에요"); return; }
+    parAutoGo([sid]).then(() => { const p = parOfKid(sid); if (p) parSent(p.id, p.firstPw || "", "학부모 계정을 만들었어요"); });
   }
-  const parGuide = (id, pw) => "[로드맵 독서실] 학부모 페이지 안내\n\n" + parName(id) + ", 안녕하세요.\n자녀의 고정 스케줄을 확인하고 선생님께 바로 연락하실 수 있는 학부모 페이지를 안내드립니다.\n\n1. 핸드폰에서 studyholo.com 에 접속해 주세요.\n2. 로그인 화면에서 '학부모'를 눌러 주세요.\n3. 아래 아이디와 비밀번호로 로그인해 주세요.\n\n아이디: " + id + "\n비밀번호: " + (pw || "독서실에서 따로 알려 드린 비밀번호") + "\n\n비밀번호는 로그인 후 마이페이지에서 바꾸실 수 있습니다.";
+  const parGuide = (id, pw) => "[로드맵 독서실] 학부모 페이지 안내\n\n" + parName(id) + ", 안녕하세요.\n자녀의 고정 스케줄을 확인하고 선생님께 바로 연락하실 수 있는 학부모 페이지를 안내드립니다.\n\n1. 핸드폰에서 studyholo.com 에 접속해 주세요.\n2. 로그인 화면에서 '학부모'를 눌러 주세요.\n3. 아래 아이디와 비밀번호로 로그인해 주세요.\n\n아이디: " + id + "\n비밀번호: " + (pw || "독서실에서 따로 알려 드린 비밀번호");
   function parCopy(t) { navigator.clipboard.writeText(t).then(() => showToast("복사했어요")).catch(() => showToast("복사하지 못했어요. 글을 직접 선택해 복사해 주세요.")); }
   function parSent(id, pw, title) {
     const t = parGuide(id, pw), ov = stuModal('<h4>' + title + '</h4><p class="stu-modal-sub">아래 글을 복사해 학부모님께 보내 주세요.' + "" + '</p><div class="par-msg" style="max-height:46vh;overflow:auto">' + escapeHtml(t) + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="parCp">안내 글 복사하기</button></div>');
@@ -26711,7 +26731,7 @@
   function parManage(pid, sid) {
     const p = parOf(pid), q = parQ(pid), b = (f, t, c) => '<button type="button" class="' + (c || "stu-cancel-btn") + '" onclick="' + f + '">' + t + '</button>';
     stuModal('<h4>학부모 계정 관리</h4><p class="stu-modal-sub">' + escapeHtml(parName(pid)) + '<br>등록일 ' + parDay(p.createdAt) + '</p><div class="par-mg">' + b("parSent('" + q + "','" + parQ(p.firstPw || "") + "','로그인 안내 글')", "로그인 안내 글 보기") + b("parPw('" + q + "')", "학부모 비밀번호 재설정")
-      + ((p.children || []).length > 1 && sid !== pid ? b("stuModalClose();parUnlink('" + q + "','" + parQ(sid) + "')", "이 학생만 연결 해제하기") : "")
+      + ((p.children || []).length > 1 ? b("stuModalClose();parUnlink('" + q + "','" + parQ(sid) + "')", "이 학생만 연결 해제하기") : "")
       + (p.status === "disabled" ? b("parReason('" + q + "')", "이용 중지 사유 확인하기") : b("parSuspend('" + q + "')", "이용 중지 시키기")) + b("stuModalClose();parDelete('" + q + "')", "계정 삭제하기", "stu-save-btn danger") + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button></div>');
   }
   function parPw(id) {
@@ -26812,7 +26832,7 @@
     adminAuthPost({ action: "admin_auth_set", role: "student", id: id, status: "approved" }).catch(err => console.error(err)); // 아직 서버로 옮기지 않은 예전 계정이면 서버가 알아서 무시한다
     const up = { status: firebase.firestore.FieldValue.delete() };
     if (!/^\d{4}-\d{2}-\d{2}$/.test(st.startDate || "")) up.startDate = today;
-    db.collection("students").doc(id).update(up).catch(err => console.error(err));
+    db.collection("students").doc(id).update(up).then(() => parAutoFor(id)).catch(err => console.error(err)); // 승인하면 학부모 계정도 자동으로
   }
   function submitStudentAdd(e) {
     e.preventDefault();
@@ -26856,7 +26876,7 @@
       }).then(() => {
         document.getElementById("studentAddForm").reset();
         msg.textContent = "";
-        showToast("계정을 추가했어요");
+        showToast("계정을 추가했어요"); parAutoFor(id);
         stuSel = id; stuMode = "detail"; renderStudents();
       });
     }).catch(err => {
@@ -29022,8 +29042,8 @@
     const kv = (k, v) => v ? '<dt>' + k + '</dt><dd>' + escapeHtml(v) + '</dd>' : "";
     box.innerHTML = '<div class="pmy-card"><div class="pmy-top"><div class="pmy-me"><div class="mypage-avatar-wrap"><div class="mypage-avatar" id="parAv"></div><label class="mypage-avatar-edit-btn" for="parPhoto" title="사진 변경" aria-label="사진 변경">' + document.querySelector("#view-mypage .mpx .mypage-avatar-edit-btn").innerHTML + '</label><input type="file" id="parPhoto" accept="image/*" style="display:none" onchange="parPhotoPick(this)"></div><b>' + escapeHtml(nm) + '</b></div>'
       + '<div class="pmy-kids"><div class="pmy-h">자녀분 정보</div>' + (ks.length ? ks.map(k => '<dl class="pmy-dl">' + kv("이름", k.name) + kv("학년", k.grade) + kv("학교", k.school) + kv("생년월일", k.birth) + kv("소속", k.branch) + '</dl>').join("") : '<div style="font-size:.68rem">연결된 자녀 정보가 없어요. 독서실에 문의해 주세요.</div>') + '</div></div>'
-      + '<div class="pmy-acc"><div><span>학부모 아이디</span><b>' + escapeHtml(parHome.id) + '</b></div><div><span>비밀번호</span><b>••••••</b></div></div>'
-      + '<div class="pmy-btns"><button type="button" class="mpx-btn" onclick="mpTogglePw()">비밀번호 변경하기</button><button type="button" class="mpx-btn" onclick="studentLogout()">로그아웃</button></div></div>'
+      + '<div class="pmy-acc"><div><span>학부모 아이디</span><b>' + escapeHtml(parHome.id) + '</b></div></div>'
+      + '<div class="pmy-btns"><button type="button" class="mpx-btn" onclick="studentLogout()">로그아웃</button></div></div>'
       + '<div class="pmy-legal"><a href="#" onclick="go(\'privacy\');return false;">개인정보 처리방침</a><span>·</span><a href="#" onclick="go(\'terms\');return false;">이용약관</a></div>';
     renderAvatarInto(document.getElementById("parAv"), nm, parHome.photo);
   }
