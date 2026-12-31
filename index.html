@@ -6019,6 +6019,10 @@
   html.holo-full #view-vocab .vocab-callout .vc-ico { width: 13px; height: 13px; font-size: 0.5rem !important; }
   /* 세로 단어 문제 화면: "그만두기"가 있으므로 오른쪽 위 "이전으로"는 숨긴다(자리는 그대로) */
   html.holo-full body:has(#vocabLive.on .vocab-back) #topbarBackLink { visibility: hidden !important; }
+  /* 세로 시험 결과의 통과 · 미통과 상자는 글자를 작게 */
+  html.holo-full .vverdict { padding: 10px 8px; gap: 3px; margin: 10px 0; }
+  html.holo-full .vverdict b { font-size: 0.72rem !important; }
+  html.holo-full .vverdict span { font-size: 0.56rem !important; line-height: 1.6; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -15129,6 +15133,8 @@
   let navStack = [], navGoingBack = false;
   function goBack() {
     // 영어 단어: 공부하기/TEST 목록에서 "이전으로"를 누르면 홈이 아니라 바로 전 화면(공부하기 · TEST 큰 버튼 화면)으로 간다.
+    // 시험 · 연습 결과 화면에서 "이전으로"를 누르면 DAY 고르는 화면으로
+    if (currentView === "vocab" && document.querySelector("#vocabLive.on .vocab-result")) { initVocab(); return; }
     while (navStack.length && navStack[navStack.length - 1] === currentView) navStack.pop();
     const prev = navStack.pop();
     if (prev && document.getElementById("view-" + prev)) {
@@ -16568,7 +16574,7 @@
     const nm = vocabSubject === "grammar" ? "영어 문법" : vocabSubjectName();
     return pass
       ? '<div class="vverdict pass"><b>🎉 테스트에 통과했습니다!</b><span>' + (free ? nm + "은 필수 테스트가 아니에요. 자유롭게 공부해 보세요." : "축하해요. 정말 잘했어요.") + '</span></div>'
-      : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + (free ? nm + "은 필수 테스트가 아닙니다. 통과하고 싶다면 자유롭게 재응시하시면 됩니다." : pct + "% 이상 맞혀야 통과해요. 틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.") + '</span></div>';
+      : '<div class="vverdict fail"><b>⚠ 테스트에 미통과했습니다</b><span>' + (free ? nm + "은 필수 테스트가 아닙니다. 통과하고 싶다면 자유롭게 재응시하시면 됩니다." : pct + "% 이상 맞혀야 통과해요.<br>틀린 문제를 확인하고 통과할 때까지 다시 응시하세요.") + '</span></div>';
   }
   // 응시 1회를 서버에도 남겨 선생님이 응시 과정을 볼 수 있게 한다(실패하면 조용히 넘어간다)
   function vocabAttemptUpload(scope, label, score, total, wrong) {
@@ -16593,10 +16599,19 @@
     const wrong = r.qs.map((q, i) => ({ q: q, a: r.answers[i] })).filter(x => x.a !== x.q.answer);
     vocabWrap().innerHTML =
       '<div class="vocab-result ' + (pass ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + (r.practice ? ' 테스트 연습 결과' : ' 테스트 결과') + '</div><div class="vr-score">' + score + ' <span>/ ' + total + '</span></div><div class="vr-verdict">' + (pass ? "통과" : "미통과") + ' · ' + Math.round(score / total * 100) + '%</div></div>' +
-      vocabVerdictHtml(pass) + (r.practice && vocabSubject !== "word" ? "" : '<p class="vocab-hint" style="text-align:center">') + (r.practice ? (vocabSubject !== "word" ? "" : "연습이라 Test 응시 기록에는 남지 않아요.") : pass ? "오늘 통과 완료로 기록됐어요." : "통과해야 오늘 통과 완료로 기록돼요. 다시 응시해 보세요.") + '</p>' +
+      vocabVerdictHtml(pass) + (r.practice && vocabSubject !== "word" ? "" : '<p class="vocab-hint" style="text-align:center">') + (r.practice ? (vocabSubject !== "word" ? "" : "연습이라 Test 응시 기록에는 남지 않아요.") : pass ? "오늘 통과 완료로 기록됐어요." : "") + '</p>' +
       (wrong.length ? '<div class="vocab-group-title">틀린 문제 ' + wrong.length + '개</div><ul class="vocab-wrong">' + wrong.map(x => { const e = vocabE(x.q.idx); return '<li><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></li>'; }).join("") + '</ul>' : '<p class="vocab-hint">모두 맞혔어요!</p>') +
       '<div class="vocab-actions"><button type="button" class="vocab-btn ghost" onclick="initVocab()">목록으로</button><button type="button" class="vocab-btn" onclick="' + (r.practice ? 'vocabRetryPractice()' : 'vocabStartTest(\'' + r.scope + '\')') + '">다시 테스트</button></div>';
+    vrFitWrong();
     vocabRun = null;
+  }
+  // 세로 핸드폰: 틀린 문제 목록은 높이를 정한 상자 안에서 스크롤하고, 상자 아래에는 플래너 화면처럼 여백을 남긴다
+  function vrFitWrong() {
+    const ul = document.querySelector("#vocabLive.on .vocab-wrong");
+    if (!ul || !document.documentElement.classList.contains("holo-full")) return;
+    const sc = document.getElementById("vocabLiveBody"); if (sc) sc.scrollTop = 0;
+    ul.style.height = Math.max(170, Math.round(window.innerHeight - ul.getBoundingClientRect().top - 150)) + "px";
+    ul.style.overflowY = "auto"; ul.style.overscrollBehavior = "contain";
   }
   // ── 문법 문제 (영어 자료 PDF 기반, grammar-data.js) ──
   function grammarKey() { return "holoGrammar:" + (localStorage.getItem("holoStudentId") || "anon"); }
@@ -16651,7 +16666,7 @@
     }
     if (!r.test && r.scope !== "all") { const rec = grammarLoad(); rec[r.scope] = { best: Math.max(r.score, (rec[r.scope] || {}).best || 0), last: r.score, date: getLocalDateKey() }; grammarSave(rec); engVocabRender(); }
     vocabWrap().innerHTML =
-      '<div class="vocab-result ' + (r.score / r.qs.length >= VOCAB_PASS_RATE ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + ' 결과</div><div class="vr-score">' + r.score + ' <span>/ ' + r.qs.length + '</span></div><div class="vr-verdict">' + Math.round(r.score / r.qs.length * 100) + '%</div></div>' + (r.test ? vocabVerdictHtml(r.score / r.qs.length >= VOCAB_PASS_RATE) + '<p class="vocab-hint" style="text-align:center">' + (r.score / r.qs.length >= VOCAB_PASS_RATE ? "오늘 통과 완료로 기록됐어요." : "통과해야 오늘 통과 완료로 기록돼요. 다시 응시해 보세요.") + '</p>' : "") +
+      '<div class="vocab-result ' + (r.score / r.qs.length >= VOCAB_PASS_RATE ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + ' 결과</div><div class="vr-score">' + r.score + ' <span>/ ' + r.qs.length + '</span></div><div class="vr-verdict">' + Math.round(r.score / r.qs.length * 100) + '%</div></div>' + (r.test ? vocabVerdictHtml(r.score / r.qs.length >= VOCAB_PASS_RATE) + '<p class="vocab-hint" style="text-align:center">' + (r.score / r.qs.length >= VOCAB_PASS_RATE ? "오늘 통과 완료로 기록됐어요." : "") + '</p>' : "") +
       (r.wrong.length ? '<div class="vocab-group-title">틀린 문제 ' + r.wrong.length + '개</div><ul class="vocab-wrong">' + r.wrong.map(q => '<li style="display:block"><b>' + escapeHtml(q.stem) + '</b><span style="display:block;margin-top:4px">' + escapeHtml(q.opts[q.answer].t) + ' — ' + escapeHtml(q.ex) + '</span></li>').join("") + '</ul>' : '<p class="vocab-hint">모두 맞혔어요!</p>') +
       '<div class="vocab-actions"><button type="button" class="vocab-btn ghost" onclick="initVocab()">목록으로</button><button type="button" class="vocab-btn" onclick="grammarStart(\'' + r.scope + '\'' + (r.test ? ', true' : '') + ')">다시 풀기</button></div>';
     vocabRun = null;
