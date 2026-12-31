@@ -6166,6 +6166,21 @@
   html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-text { flex: none; min-width: 0; }
   html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-text b { font-size: 0.64rem; white-space: nowrap; }
   html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-arrow { display: none; }
+  html.holo-full .consult-brand-inner { position: relative; display: flex !important; justify-content: center; align-items: center; width: 100%; max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+  html.holo-full .consult-brand-inner > span[aria-hidden] { display: none; }
+  html.holo-full .consult-brand-inner .home-brand-actions { position: static; display: contents; }
+  html.holo-full .consult-brand-inner .consult-brand { margin: 0; }
+  html.holo-full .consult-brand-inner .hb-logo-mark { width: 38px !important; height: 38px !important; }
+  html.holo-full .consult-brand-inner .hb-logo-top { font-size: 11.2px !important; }
+  html.holo-full .consult-brand-inner .hb-logo-main { font-size: 20.8px !important; }
+  html.holo-full .consult-brand-inner .home-brand-actions .consult-header-switch.ch-switch-btn { position: absolute; right: max(28px, calc(50% - 272px)); top: 50%; transform: translateY(calc(-50% + 9px)); translate: none; margin: 0; height: 20px; min-width: 70px; padding: 0 7px; font-size: 0.53rem; line-height: 1; font-weight: 800; border-radius: 999px; }
+  @media (max-width: 379px) { html.holo-full .consult-brand-inner .home-brand-actions .consult-header-switch.ch-switch-btn { right: 10px; padding: 0 5px; font-size: 0.49rem; height: 19px; } }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-body .hwo-stat-pair { display: grid !important; grid-template-columns: max-content max-content; column-gap: 5px; row-gap: 3px; align-items: baseline; width: max-content; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-body .hwo-stat-pair .hwo-stat-row { display: contents !important; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-body .hwo-stat-pair .hwo-stat-val { justify-self: end; text-align: right; margin: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-day-labels .hwo-day-label, html.holo-lite[data-lite="cum"] #view-home .hwo-day-labels .hwo-day-label .n { font-size: 0.45rem; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg line { stroke: #D3CFC0 !important; stroke-width: 0.6px !important; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg circle[r="2.5"] { r: 1.8px; fill: #C9C5B5 !important; stroke: none; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -16038,6 +16053,14 @@
   // ── 홈 공지사항: 공지가 없으면 안내 한 칸만 보이고, 여러 개가 생기면 옆으로 넘겨 볼 수 있다(아래 점 표시는 포스터와 같은 모양) ──
   // 공지를 올리려면 이 목록에 { title: "제목", text: "내용(선택)" }을 넣으면 된다.
   const HOME_NOTICES = window.HOLO_DEMO_NOTICES || []; // 체험판은 예시 공지를 보여준다
+  let homeNoticeUserAt = 0;
+  function homeNoticeRotate() {
+    const t = document.getElementById("hnTrack"), box = document.getElementById("homeNoticeRot");
+    if (!t || !t.clientWidth || Date.now() - homeNoticeUserAt < 5000 || (box && box.matches(":hover") && matchMedia("(hover: hover)").matches)) return;
+    const n = t.children.length; if (n < 2) return;
+    const next = (Math.round(t.scrollLeft / t.clientWidth) + 1) % n;
+    t.scrollTo({ left: next * t.clientWidth, behavior: next ? homePosterBehavior() : "auto" });
+  }
   function renderHomeNotices() {
     const box = document.getElementById("homeNoticeRot");
     if (!box) return;
@@ -16049,6 +16072,7 @@
     const track = document.getElementById("hnTrack"), dots = Array.from(document.querySelectorAll("#hnDots .hp-dot"));
     const sync = () => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
     track.addEventListener("scroll", sync, { passive: true });
+    ["touchstart", "wheel", "mousedown"].forEach(ev => box.addEventListener(ev, () => { homeNoticeUserAt = Date.now(); }, { passive: true }));
     dots.forEach((d, k) => d.addEventListener("click", () => track.scrollTo({ left: k * track.clientWidth, behavior: homePosterBehavior() })));
   }
   (function () {
@@ -16059,7 +16083,7 @@
     }
     renderHomeNotices();
     renderHomePosters();
-    setInterval(homePosterRotate, 6000); // 포스터 5장, 한 장당 6초(한 바퀴 30초)
+    setInterval(() => { homePosterRotate(); homeNoticeRotate(); }, 8000); // 포스터 · 공지 모두 8초마다 같은 때 다음 장으로
   })();
 
   // ── 홈 화면 "이번 주 한눈에 보기" — 오늘이 속한 주의 월~토(6일) 점수를 막대로 보여준다.
