@@ -26754,7 +26754,7 @@
   function parForm(pane) {
     pane.innerHTML = '<form onsubmit="parCreate(event)"><h3 class="stu-h"><span class="stu-h-name" id="parFormName"></span></h3><dl class="stu-dl"><div id="parKidBox" style="display:contents"></div>'
       + parRow("학부모 아이디", '<select class="stu-in" id="pf-id"></select>') + parRow("비밀번호", '<input type="text" class="stu-in" id="pf-pw" value="' + parNewPw() + '" autocomplete="off" required>') + parRow("학부모 연락처", '<input type="tel" class="stu-in" id="pf-phone" placeholder="010-0000-0000">', true)
-      + '</dl><div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" id="pf-note" placeholder="특이사항을 적어 두세요"></textarea></div><p class="stu-note" style="margin-top:12px">아이디는 자녀의 학생 아이디와 같아요. 자녀가 여러 명이면 큰아이 아이디를 골라 주세요. 비밀번호는 무작위로 채워 뒀고 바꿔도 돼요.</p>'
+      + '</dl><div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" id="pf-note" placeholder="특이사항을 적어 두세요"></textarea></div>'
       + '<div class="stu-actions stu-bottom stu-bottom1"><button type="submit" id="pfGo">+ 계정 추가</button></div></form>';
     parKidDraw();
   }
