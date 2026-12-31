@@ -6181,6 +6181,14 @@
   html.holo-lite[data-lite="cum"] #view-home .hwo-day-labels .hwo-day-label, html.holo-lite[data-lite="cum"] #view-home .hwo-day-labels .hwo-day-label .n { font-size: 0.45rem; }
   html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg line { stroke: #D3CFC0 !important; stroke-width: 0.6px !important; }
   html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg circle[r="2.5"] { r: 1.8px; fill: #C9C5B5 !important; stroke: none; }
+  .cum-toolframe { display: none !important; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-left { grid-template-rows: 34px 54px calc((100vh - 292px) / 3) minmax(0, calc((100vh - 292px) * .28)) 2px 32px minmax(0, 54px) 2px; grid-template-rows: 34px 54px calc((100dvh - 292px) / 3) minmax(0, calc((100dvh - 292px) * .28)) 2px 32px minmax(0, 54px) 2px; row-gap: 6px; align-content: space-between; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame { grid-row: 1 / 6; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame.cum-toolframe { display: block !important; grid-column: 1 / -1; grid-row: 6 / 9; margin: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .cum-toolframe h3 { display: flex; justify-content: center; align-items: center; gap: 6px; }
+  html.holo-lite[data-lite="cum"] #view-home .cum-toolframe h3 svg { width: 15px; height: 15px; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box { grid-row: 7; width: min(224px, 100% - 40px); }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box .hxl-tool { justify-content: center; padding: 2px 4px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -12138,6 +12146,7 @@
     <div class="home-promo-slot">
       <!-- 매일 꼭 해야 하는 3가지(공부 전: 공부 계획 · 공부 중: 어휘력 Test · 공부 후: 성찰)를 감싸는 바탕. 세 카드보다 앞에 두어야 카드 뒤에 깔린다 -->
       <div class="home-daily-frame"><h3><span class="hdf-routine">매일 필수 루틴 3가지</span><span class="hdf-week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 9h16M9 4v16"/></svg>이번 주 학습 현황</span></h3></div>
+      <div class="home-daily-frame cum-toolframe"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14V9.5M9.5 2.5h5M12 2.5V6"/></svg>학습 도구</h3></div>
       <ol class="home-daily-steps" aria-label="하루 순서"><li>공부 전</li><li>공부 중</li><li>공부 후</li></ol>
       <div class="hd-today-col">
       <div class="rh-tile">
