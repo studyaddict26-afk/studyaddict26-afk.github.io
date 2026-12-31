@@ -6017,6 +6017,8 @@
   html.holo-full #view-vocab .vocab-callout ul { padding-left: 11px; }
   html.holo-full #view-vocab .vocab-callout li { font-size: 0.52rem !important; white-space: nowrap; letter-spacing: -0.05em; background: none !important; width: auto !important; }
   html.holo-full #view-vocab .vocab-callout .vc-ico { width: 13px; height: 13px; font-size: 0.5rem !important; }
+  /* 세로 단어 문제 화면: "그만두기"가 있으므로 오른쪽 위 "이전으로"는 숨긴다(자리는 그대로) */
+  html.holo-full body:has(#vocabLive.on .vocab-back) #topbarBackLink { visibility: hidden !important; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
