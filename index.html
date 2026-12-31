@@ -81,7 +81,11 @@
   // 간단 화면(내 스케줄 · 데스크만): 핸드폰 · 태블릿은 세로로 들었을 때, 컴퓨터는 창 세로가 가로의 1.2배를 넘을 때.
   // 핸드폰에서 키보드가 올라와 창이 낮아져도 바뀌지 않게, 모바일은 창 크기가 아니라 기기 방향으로 본다.
   // 세로 화면에서 '학습 프로그램'을 누르면 그 페이지의 세로 모양을 연다(노트북 모양은 가로에서만)
-  function holoFull() { try { return holoMobileOS() && !holoIsLandscape() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
+  // 학부모 로그인: 늘 세로 화면 하나만 쓴다(가로로 돌려도, 컴퓨터에서 열어도). 학습 프로그램 · 마이페이지로 나가 있는 동안만 표시(holoFull)를 세운다
+  try { if (localStorage.getItem("holoRole") === "parent" && location.hash.indexOf("admin") < 0) document.documentElement.classList.add("holo-parent"); } catch (e) {}
+  function holoParent() { return document.documentElement.classList.contains("holo-parent"); }
+  function holoAway() { try { return sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
+  function holoFull() { if (holoParent()) return holoAway() && ((typeof currentView !== "undefined" && currentView === "mypage") || (holoMobileOS() && !holoIsLandscape())); try { return holoMobileOS() && !holoIsLandscape() && sessionStorage.getItem("holoFull") === "1"; } catch (e) { return false; } }
   function holoSetFull(on) { try { if (on) sessionStorage.setItem("holoFull", "1"); else sessionStorage.removeItem("holoFull"); } catch (e) {} holoReZoom(); window.scrollTo(0, 0); }
   // 전환 화면을 먼저 바로(서서히 말고) 덮은 뒤에 화면을 바꾼다. 서서히 덮으면 그 사이로 바뀌는 중인 옛 배치가 비친다.
   function holoOpenAcademy() { var c = document.getElementById("consultSplash"); if (c) { c.style.transition = "none"; c.classList.add("on"); void c.offsetWidth; c.style.transition = ""; } holoSetFull(true); switchProduct("academy"); }
@@ -110,6 +114,7 @@
   if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var de = document.documentElement; de.classList.toggle("holo-zoomed", holoMobileOS() && window.visualViewport.width < de.clientWidth * 0.92); });
   function holoLite() {
     if (HOLO_DEMO || location.hash.indexOf("admin") >= 0) return false;
+    if (holoParent()) return !holoAway();
     if (holoFull()) return false;
     if (holoMobileOS()) return !holoIsLandscape() || (holoTabletSplit() && window.innerWidth < 600);
     return window.innerHeight > window.innerWidth * 1.2;
@@ -6343,6 +6348,33 @@
   html.holo-full #view-mypage .mpx-side .mpx-legal { position: static; order: 3; }
   /* 내신 시험 일정 창: 아이폰의 날짜 칸이 창 밖으로 나가지 않게 */
   #mexNaeshinDdayOverlay .mex-field { min-width: 0; } #mexNaeshinDdayOverlay input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: 42px; margin: 0; padding: 0 12px; } #mexNaeshinDdayOverlay input[type="date"]::-webkit-date-and-time-value { text-align: center; margin: 0; }
+  /* ══ 학부모 화면: 학생 세로 화면을 그대로 쓰고, 다른 것만 바꾼다 ══ */
+  html:not(.holo-parent) .par-only { display: none !important; }
+  html.holo-parent #view-home #liteStudy, html.holo-parent #view-mypage .mpx { display: none !important; }
+  html.holo-parent #view-home #liteWeek .pw-kids { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+  html.holo-parent #view-home #liteWeek .pw-kids button { font-family: inherit; font-size: 0.68rem; font-weight: 800; color: var(--ink-soft); background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+  html.holo-parent #view-home #liteWeek .pw-kids button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  html.holo-parent.holo-pre #liteWeek .sf-day::after { content: "1월 7일부터\A자녀의 스케줄이 적용될 예정입니다" !important; }
+  html.holo-parent.holo-lite #liteTabs { width: min(318px, calc(100% - 32px)); }
+  html.holo-parent #liteTabs [data-k="sched"] { flex: 1.35; } html.holo-parent #liteTabs [data-k="study"] { flex: 1.2; color: var(--ink); }
+  html.holo-parent #view-home .hdk-desk.asking .hdk-quick { grid-template-columns: minmax(0, 1fr); }
+  html.holo-parent #view-home .hdk-desk .hdk-quick.hdk-quick button.m1, html.holo-parent #view-home .hdk-desk .hdk-quick.hdk-quick button { padding: 11px 12px; font-size: 0.76rem; line-height: 1.4; }
+  html.holo-parent #view-home .hdk-desk.asking .hdk-quick.hdk-quick > * { display: block; }
+  @media (orientation: landscape) { html.holo-parent.holo-lite #view-home { max-width: 480px; margin-left: auto; margin-right: auto; } @media (max-height: 560px) { html.holo-parent.holo-lite #view-home { padding-bottom: 84px !important; } } }
+  html.holo-parent #view-mypage .consult-page { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .pmy-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .pmy-top { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .pmy-me { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .pmy-me b { font-size: 0.8rem; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.4; word-break: keep-all; }
+  .pmy-kids { border-left: 1px solid var(--line); padding-left: 14px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .pmy-h { font-size: 0.7rem; font-weight: 800; color: #0D2155; }
+  .pmy-dl { margin: 0; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 5px 6px; font-size: 0.68rem; } .pmy-dl + .pmy-dl { border-top: 1px solid var(--line); padding-top: 9px; }
+  .pmy-dl dt { color: #6B7280; } .pmy-dl dd { margin: 0; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+  .pmy-acc { display: grid; grid-template-columns: 1fr 1fr; margin-top: 13px; border: 1px solid var(--line); border-radius: 10px; }
+  .pmy-acc div { padding: 8px 6px; text-align: center; min-width: 0; } .pmy-acc div + div { border-left: 1px solid var(--line); }
+  .pmy-acc span { display: block; font-size: 0.62rem; color: #6B7280; margin-bottom: 2px; } .pmy-acc b { font-size: 0.78rem; color: var(--ink); overflow-wrap: anywhere; }
+  .pmy-btns { display: flex; gap: 8px; margin-top: 10px; } .pmy-btns .mpx-btn { flex: 1 1 0; }
+  .pmy-legal { display: flex; justify-content: center; gap: 10px; padding: 12px 0 0; font-size: 0.6rem; color: #6B7280; } .pmy-legal a { color: inherit; text-decoration: none; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -12494,6 +12526,7 @@
       </div>
     </div>
       <div id="liteTabs">
+        <button type="button" class="par-only" data-k="study" onclick="holoOpenAcademy()">학습 프로그램 →</button>
         <button type="button" data-k="routine" onclick="liteTab('routine')">필수 루틴</button>
         <button type="button" data-k="cum" onclick="liteTab('cum')">누적 기록</button>
         <button type="button" data-k="sched" onclick="liteTab('sched')">내 스케줄</button>
@@ -13249,6 +13282,7 @@
           </section>
         </div>
       </div>
+      <div class="par-only" id="parMy"></div>
       <div class="mypage-photo-status" id="mypagePhotoStatus"></div>
     </div>
   </section>
@@ -15710,7 +15744,7 @@
   function go(view) {
     // 핸드폰 세로 "필수 루틴" 카드는 해당 페이지를 그대로 연다. 홈으로 돌아오면 다시 간단 화면
     if (holoLite() && (view === "plannerPage" || view === "vocabpick" || view === "todayrecord" || view === "cumulative" || view === "recordhub")) holoSetFull(true);
-    else if (view === "home" && holoFull()) holoSetFull(false);
+    else if (view === "home" && (holoFull() || (holoParent() && holoAway()))) holoSetFull(false);
     if (holoLite()) view = "home"; // 간단 화면에서는 홈(내 스케줄 · 데스크)만
     if (view === "schedAdhoc") { showToast("준비 중입니다"); return; } // 돌발 스케줄은 잠시 막아 둔다 (화면·데이터는 그대로 두었다 — 이 줄만 지우면 다시 열린다)
     if (view === "examhub") view = exsimLastTab;
@@ -15729,6 +15763,7 @@
     if (currentView === "consult-home" && view !== "consult-home") chomeStopAuto();
     currentView = view;
     ppToggleCalPop(false); ovClose(); // 화면을 옮기면 열려 있던 달력 · 한눈에 보기 팝업은 닫는다
+    if (holoParent()) currentView = view; // 학부모 마이페이지는 어느 기기에서나 세로 모양이라 먼저 알려 준다
     if (typeof setViewportFor === "function") setViewportFor(view); // 세로 핸드폰은 홈에서만 핸드폰 폭
     document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
     document.getElementById("view-" + view).classList.add("on");
@@ -18274,6 +18309,7 @@
   }
 
   function planApi(payload) {
+    if (holoParent() && !window.dvSid && !window.pvSid) return parentApi(payload);
     if (window.dvSid && (payload.action === "diary_get" || payload.action === "self_score_get")) {
       return adminAuthPost({ action: "admin_desk_diary_view", studentId: window.dvSid, start: payload.date, end: payload.date }).then(r => {
         if (!r || !r.ok) throw new Error((r && r.error) || payload.action);
@@ -18894,7 +18930,7 @@
       body = (day.mode === "duty" && !why ? msg("의무 시간표대로 학습") : sfDayBody(day, why)) + sfNextHtml(sfNext(liteWd)) +
         (pend && !sfSame(sfPendDay(pend, liteWd), day) ? '<div class="sfc-note">수정 요청 승인 대기 중</div>' : "");
     }
-    box.innerHTML = '<div class="lw-head"><b>나의 고정 스케줄</b><p>돌발 스케줄은 반영되지 않습니다</p></div><div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
+    box.innerHTML = (holoParent() ? parKidsHtml() : "") + '<div class="lw-head"><b>' + (holoParent() ? parKidTitle() : "나의 고정 스케줄") + '</b><p>돌발 스케줄은 반영되지 않습니다</p></div><div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
       '<div class="sf-day"><div class="sf-day-h">' + head + '</div><div class="sfc sfc-week">' + body + '</div></div>';
   }
 
@@ -20351,7 +20387,7 @@
     ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(20,22,28,0.45);display:flex;align-items:center;justify-content:center;padding:20px;";
     ov.innerHTML = '<div role="dialog" aria-modal="true" style="background:#fff;border-radius:18px;padding:26px 28px 22px;width:100%;max-width:380px;box-shadow:0 18px 50px rgba(0,0,0,0.22);text-align:center;font-family:inherit;">'
       + '<div style="font-size:1.02rem;font-weight:800;color:#17181A;margin-bottom:10px;">비밀번호를 잊으셨나요?</div>'
-      + '<div style="font-size:0.88rem;line-height:1.6;color:#555B66;">데스크로 오시면<br>선생님이 새 비밀번호를 정해 드려요.</div>'
+      + '<div style="font-size:0.88rem;line-height:1.6;color:#555B66;">' + (document.querySelector('.sl-role button.on[data-role="parent"]') ? "독서실로 연락해 주시면<br>새 비밀번호를 정해 드려요." : "데스크로 오시면<br>선생님이 새 비밀번호를 정해 드려요.") + '</div>'
       + '<button type="button" id="pwHelpOk" style="margin-top:20px;width:100%;font-family:inherit;font-size:0.9rem;font-weight:800;color:#fff;background:#0D2155;border:0;border-radius:10px;padding:11px 0;cursor:pointer;">확인</button></div>';
     const close = () => ov.remove();
     ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
@@ -28767,6 +28803,7 @@
   if (Date.now() < TRIAL_END && TRIAL_END - Date.now() < 2147000000) setTimeout(() => location.reload(), TRIAL_END - Date.now() + 5000); // 열어 둔 화면도 7시에 새로 시작
   function showTrialNotice() {
     const id = localStorage.getItem("holoStudentId");
+    if (holoParent()) return; // 체험 안내는 학생에게만
     if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || Date.now() >= TRIAL_END || trialSeenFor === id || document.getElementById("trialNotice")) return;
     const ov = document.createElement("div"); ov.id = "trialNotice"; ov.className = "trial-ov";
     ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>체험 기간 안내</h4><p>1월 6일까지는 체험 기간이에요.<br>자유롭게 써 보세요.</p><p>이때 입력한 생활 관리 · 학습 관리 기록과 채팅은<br><b>1월 7일 오전 7시에 모두 지워지고</b>,<br>그때부터 새로 시작해요.</p><p>상담 문의와 수업 신청은 지워지지 않아요.</p><button type="button">확인</button></div>';
@@ -28780,6 +28817,61 @@
     ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>화면을 돌려 보세요</h4><p>핸드폰과 태블릿에서는<br>세로 화면과 가로 화면의 디자인이 달라요.</p><p>한번 돌려 보세요.</p><button type="button">확인</button></div>';
     ov.querySelector("button").onclick = () => ov.remove();
     document.body.appendChild(ov);
+  }
+  // ══ 학부모 화면 ══ (서버 parent.ts — 학부모 토큰으로는 parent_* 요청만 된다)
+  let parHome = null, parKid = 0;
+  const parApi = body => authPost(Object.assign({}, body, { token: localStorage.getItem("holoStudentToken") || "" }));
+  // 학생 화면이 쓰는 요청을 학부모용으로 바꿔 보낸다. 학부모에게 없는 기능은 아무 일도 하지 않는다
+  function parentApi(q) {
+    if (/^desk_(list|send|reply|photo|ping)$/.test(q.action)) return parApi(Object.assign({}, q, { action: "parent_" + q.action }));
+    if (q.action === "sched_overview") return parApi({ action: "parent_home" }).then(r => { if (!r || !r.ok) return r; parSet(r); return parSched(); });
+    return new Promise(() => {});
+  }
+  function parSched() { const k = parHome.children[parKid]; return Object.assign({ ok: true }, k ? k.sched : { fixed: {}, requests: [], vacations: [], adhoc: [], firstDone: false }); }
+  function parSet(r) {
+    parHome = r; if (parKid >= r.children.length) parKid = 0;
+    const k = r.children[parKid] || {};
+    localStorage.setItem("holoStudentName", (r.children[0] || {}).name || "");
+    localStorage.setItem("holoStudentBranch", k.branch || "");
+    if (currentView === "mypage") parMyRender();
+  }
+  function parPick(i) { parKid = i; parSet(parHome); schedData = parSched(); liteWeekRender(); }
+  const parKidTitle = () => { const k = parHome && parHome.children[parKid]; return k ? escapeHtml(k.name) + " 학생 고정 스케줄" : "우리 아이 고정 스케줄"; };
+  const parKidsHtml = () => parHome && parHome.children.length > 1 ? '<div class="pw-kids">' + parHome.children.map((k, i) => '<button type="button" class="' + (i === parKid ? "on" : "") + '" onclick="parPick(' + i + ')">' + escapeHtml(k.name) + '</button>').join("") + '</div>' : "";
+  const PAR_ASKS = ["아이가 저에게 전화할 수 있도록 부탁드립니다.", "아이의 오늘 등원 · 귀가 시간을 알고 싶습니다.", "아이의 학습 상담을 받고 싶습니다."];
+  function parEnter() {
+    document.documentElement.classList.add("holo-parent");
+    localStorage.setItem("holoActiveProduct", "manager");
+    document.querySelectorAll('#liteTabs [data-k="routine"], #liteTabs [data-k="cum"]').forEach(b => b.remove());
+    document.querySelector('#liteTabs [data-k="sched"]').textContent = "우리 아이 스케줄";
+    document.querySelector("#view-home .hdk-desk .hdk-quick").innerHTML = '<button type="button" onclick="document.getElementById(\'hdkPhoto\').click()">사진 보내기</button><b>자주 하는 질문</b>' + PAR_ASKS.map((t, i) => '<button type="button" onclick="hdkPost(\'etc\', PAR_ASKS[' + i + '])">' + t + '</button>').join("");
+    const pw = document.getElementById("mpPw"); document.getElementById("parMy").after(pw); // 비밀번호 창은 학생 것을 같이 쓴다
+    document.documentElement.dataset.lite = "sched";
+    hideStudentGate(); holoSetFull(false); go("home");
+  }
+  function parMyRender() {
+    const box = document.getElementById("parMy"); if (!box) return;
+    if (!parHome) { box.innerHTML = '<div class="pmy-card">불러오는 중…</div>'; parApi({ action: "parent_home" }).then(r => { if (r && r.ok) parSet(r); }).catch(() => { box.innerHTML = '<div class="pmy-card">불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>'; }); return; }
+    const ks = parHome.children, nm = parHome.teacher ? "선생님 계정" : (ks[0] ? ks[0].name + " 학부모님" : "학부모님");
+    const kv = (k, v) => v ? '<dt>' + k + '</dt><dd>' + escapeHtml(v) + '</dd>' : "";
+    box.innerHTML = '<div class="pmy-card"><div class="pmy-top"><div class="pmy-me"><div class="mypage-avatar-wrap"><div class="mypage-avatar" id="parAv"></div><label class="mypage-avatar-edit-btn" for="parPhoto" title="사진 변경" aria-label="사진 변경">' + document.querySelector("#view-mypage .mpx .mypage-avatar-edit-btn").innerHTML + '</label><input type="file" id="parPhoto" accept="image/*" style="display:none" onchange="parPhotoPick(this)"></div><b>' + escapeHtml(nm) + '</b></div>'
+      + '<div class="pmy-kids"><div class="pmy-h">자녀분 정보</div>' + (ks.length ? ks.map(k => '<dl class="pmy-dl">' + kv("이름", k.name) + kv("학년", k.grade) + kv("학교", k.school) + kv("생년월일", k.birth) + kv("소속", k.branch) + '</dl>').join("") : '<div style="font-size:.68rem">연결된 자녀 정보가 없어요. 독서실에 문의해 주세요.</div>') + '</div></div>'
+      + '<div class="pmy-acc"><div><span>학부모 아이디</span><b>' + escapeHtml(parHome.id) + '</b></div><div><span>비밀번호</span><b>••••••</b></div></div>'
+      + '<div class="pmy-btns"><button type="button" class="mpx-btn" onclick="mpTogglePw()">비밀번호 변경하기</button><button type="button" class="mpx-btn" onclick="studentLogout()">로그아웃</button></div></div>'
+      + '<div class="pmy-legal"><a href="#" onclick="go(\'privacy\');return false;">개인정보 처리방침</a><span>·</span><a href="#" onclick="go(\'terms\');return false;">이용약관</a></div>';
+    renderAvatarInto(document.getElementById("parAv"), nm, parHome.photo);
+  }
+  function parPhotoPick(input) {
+    const f = input.files && input.files[0]; input.value = ""; if (!f || !f.type.startsWith("image/")) return;
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onerror = () => { URL.revokeObjectURL(u); showToast("이미지를 읽지 못했어요."); };
+    img.onload = () => {
+      const c = document.createElement("canvas"), s = Math.min(img.width, img.height); c.width = c.height = 240;
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 240, 240); URL.revokeObjectURL(u);
+      const d = c.toDataURL("image/jpeg", 0.82);
+      parApi({ action: "parent_photo", photo: d }).then(r => { if (!r || !r.ok) throw 0; parHome.photo = d; parMyRender(); showToast("사진을 저장했어요"); }).catch(() => showToast("사진을 저장하지 못했어요."));
+    };
+    img.src = u;
   }
   function hideStudentGate() {
     setTimeout(showTrialNotice, 0);
@@ -28819,20 +28911,17 @@
     // 홍보 포스터를 눌렀을 때와 똑같이: 전환 화면(Study Addict) → 학습 상담 사이트(상단 메뉴가 홈 · 선생님 소개 · 수업 프로그램 · 공부법 칼럼인 화면)의 홈
     showProductSplash(product, product === "academy" ? "consult-home" : "home");
   }
-  // 학생 · 학부모 선택. 학부모 로그인은 아직 만들기 전이라 안내만 한다.
+  // 학생 · 학부모 선택
   function slPickRole(b) {
     b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); });
     const m = document.getElementById("studentLoginMsg"); if (m) { m.textContent = ""; m.className = "apply-status-msg"; }
+    const par = b.dataset.role === "parent", lk = document.getElementById("slLoginSwitchLink");
+    if (lk) lk.innerHTML = par ? "학부모 계정은 독서실에서 알려 드려요" : '<a href="#" onclick="showStudentSignupTypePane();return false;">아직 계정이 없으신가요? 회원가입하기 →</a>';
   }
   function handleLoginGateSubmit(e) {
-    if (document.querySelector('.sl-role button.on[data-role="parent"]')) {
-      e.preventDefault();
-      const m = document.getElementById("studentLoginMsg"); m.textContent = "학부모 로그인은 아직 준비 중이에요."; m.className = "apply-status-msg error";
-      return;
-    }
-    studentLogin(e);
+    studentLogin(e, document.querySelector('.sl-role button.on[data-role="parent"]') ? "parent" : "student");
   }
-  function studentLogin(e) {
+  function studentLogin(e, role) {
     e.preventDefault();
     const id = document.getElementById("sl-id").value.trim();
     const pw = document.getElementById("sl-pw").value;
@@ -28844,7 +28933,7 @@
     btn.disabled = true;
     btn.textContent = "확인 중...";
     // 로그인 확인은 서버가 한다(비밀번호는 서버에 해시로만 있고, 성공하면 토큰을 준다)
-    authPost({ action: "auth_login", role: "student", id: id, pw: pw }).then(res => {
+    authPost({ action: "auth_login", role: role || "student", id: id, pw: pw }).then(res => {
       if (!res || !res.ok) {
         btn.disabled = false;
         btn.textContent = "로그인";
@@ -28855,6 +28944,13 @@
       }
       // 새 서버는 "내 정보 읽기"에도 토큰이 필요하므로, 토큰을 먼저 저장한 뒤에 읽는다
       localStorage.setItem("holoStudentToken", res.token);
+      if (role === "parent") {
+        btn.disabled = false; btn.textContent = "로그인";
+        document.getElementById("sl-pw").value = "";
+        localStorage.setItem("holoStudentId", id); localStorage.setItem("holoStudentLoginDate", getLoginDayKey()); localStorage.setItem("holoRole", "parent");
+        parEnter(); return;
+      }
+      localStorage.removeItem("holoRole");
       return db.collection("students").doc(id).get().then(doc => {
         btn.disabled = false;
         btn.textContent = "로그인";
@@ -29280,6 +29376,7 @@
     });
   }
   function studentLogout() {
+    localStorage.removeItem("holoRole");
     localStorage.removeItem("holoStudentId");
     localStorage.removeItem("holoStudentPw");
     localStorage.removeItem("holoStudentToken");
@@ -29375,6 +29472,7 @@
     renderAvatarInto(avatarEl, name, photo);
   }
   function initMypage() {
+    if (holoParent()) { parMyRender(); return; }
     const name = localStorage.getItem("holoStudentName") || "";
     const school = localStorage.getItem("holoStudentSchool") || "";
     const id = localStorage.getItem("holoStudentId") || "";
@@ -29701,7 +29799,7 @@
     document.body.appendChild(o);
   }
   function mpTogglePw() {
-    const who = localStorage.getItem("holoStudentName");
+    const who = holoParent() ? (parHome && parHome.teacher ? "로드맵" : "") : localStorage.getItem("holoStudentName");
     if (who === "선생님 계정" || who === "로드맵") { mpTeacherPwNotice(); return; }
     const box = document.getElementById("mpPw");
     if (box) box.hidden = !box.hidden;
@@ -29844,8 +29942,8 @@
     const loginDate = localStorage.getItem("holoStudentLoginDate");
     return loginDate !== getLoginDayKey();
   }
-  const STUDENT_LOCAL_KEYS = ["holoStudentId", "holoStudentPw", "holoStudentToken", "holoStudentJoinYm", "holoStudentJoinDate", "holoStudentStartDate", "holoStudentName", "holoStudentSchool", "holoStudentGender", "holoStudentBranch", "holoStudentGrade", "holoStudentBirth", "holoStudentGoalUniv", "holoStudentGoalMajor", "holoStudentPhoto", "holoStudentDdayList", "holoStudentNickname", "holoStudentNicknameChangeCount", "holoStudentLoginDate", "holoActiveProduct"];
-  function clearStudentLocal() { STUDENT_LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); trialSeenFor = ""; }
+  const STUDENT_LOCAL_KEYS = ["holoRole", "holoStudentId", "holoStudentPw", "holoStudentToken", "holoStudentJoinYm", "holoStudentJoinDate", "holoStudentStartDate", "holoStudentName", "holoStudentSchool", "holoStudentGender", "holoStudentBranch", "holoStudentGrade", "holoStudentBirth", "holoStudentGoalUniv", "holoStudentGoalMajor", "holoStudentPhoto", "holoStudentDdayList", "holoStudentNickname", "holoStudentNicknameChangeCount", "holoStudentLoginDate", "holoActiveProduct"];
+  function clearStudentLocal() { document.documentElement.classList.remove("holo-parent"); STUDENT_LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); trialSeenFor = ""; }
   function checkStudentSession() {
     const id = localStorage.getItem("holoStudentId");
     const token = localStorage.getItem("holoStudentToken");
@@ -29861,6 +29959,8 @@
       if (!res || !res.ok) { clearStudentLocal(); showStudentGate(); return; }
       localStorage.setItem("holoStudentToken", res.token);
       localStorage.removeItem("holoStudentPw");
+      if (res.role === "parent") { localStorage.setItem("holoRole", "parent"); parEnter(); return; }
+      localStorage.removeItem("holoRole"); document.documentElement.classList.remove("holo-parent");
       return db.collection("students").doc(id).get().then(doc => {
         if (!doc.exists) { clearStudentLocal(); showStudentGate(); return; }
         storeStudentJoinYm(doc.data());
