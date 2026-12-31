@@ -6326,8 +6326,18 @@
     .ov-card.adm .ov-ac { height: 46px; padding: 4px; } .ov-card.adm .ov-ac b { font-size: 0.7rem; } .ov-card.adm .ov-ac span { font-size: 0.58rem; white-space: nowrap; }
   }
   /* 한눈에 보기(학생 · 세로): 제출 · 미제출 횟수는 한 줄로, 주간 현황에는 공부한 시간도 */
+  .ov-card.self .ov-sum h4, .ov-card.self .ov-sum ul, .ov-card.self .ov-sum .ov-empty { text-align: center; }
   .ov-min, .ov-tot { display: none; }
   @media (max-width: 720px) {
+    /* 첫 줄 탭, 둘째 줄 날짜(정확히 가운데) · 오늘(오른쪽) */
+    .ov-card.self .ov-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px 4px; padding-right: 0; margin-bottom: 10px; }
+    .ov-card.self .ov-mode { grid-column: 1 / -1; grid-row: 1; justify-self: center; } .ov-card.self .ov-nav { grid-column: 2; grid-row: 2; } .ov-card.self .ov-nav b { white-space: nowrap; } .ov-card.self .ov-today { grid-column: 3; grid-row: 2; justify-self: end; white-space: nowrap; }
+    .ov-card.self .ov-nav b { font-size: 0.76rem; } .ov-card.self .ov-nav button { width: 18px; height: 17px; font-size: 0.42rem; border-radius: 5px; } .ov-card.self .ov-today { font-size: 0.58rem; padding: 2px 7px; }
+    /* 팝업 크기는 제출 현황 · 주간 현황이 똑같고, 넘치는 내용은 안에서만 스크롤 */
+    .ov-card.adm.self { display: flex; flex-direction: column; height: min(610px, calc(94 * var(--vh, 1vh))); overflow: hidden; } .ov-card.self .ov-head { flex: none; }
+    .ov-card.adm.self .ov-body { flex: 1; min-height: 0; height: auto; overflow-y: auto; padding: 2px; margin: 0 -2px; }
+    .ov-card.adm.self .ov-sub { min-height: 100%; grid-template-rows: auto minmax(0, 1fr); } .ov-card.adm.self .ov-acal { grid-auto-rows: minmax(46px, 1fr); } .ov-card.adm.self .ov-ac { height: auto; }
+    .ov-card.self .ov-memo, .ov-card.self .ov-wsum { order: -1; } /* 이번 주 특이 사항 · 요약은 월요일보다 먼저 */
     .ov-card.adm.self .ov-sum { height: auto; max-height: 190px; }
     .ov-card.adm.self .ov-cnt { flex-direction: row; gap: 0; }
     .ov-card.adm.self .ov-cnt span { flex: 1 1 0; justify-content: center; gap: 8px; } .ov-card.adm.self .ov-cnt span + span { border-left: 1px solid #D9D4C2; }
@@ -6370,6 +6380,8 @@
   html.holo-parent.holo-lite #liteTabs { width: min(318px, calc(100% - 32px)); }
   /* 학부모: 마이페이지는 오른쪽 끝, 아래 버튼 세 개는 학습 프로그램 페이지에서도 그대로 */
   html.holo-parent.holo-lite #view-home #liteMy { left: auto; right: max(28px, calc(50% - 272px)); } @media (max-width: 379px) { html.holo-parent.holo-lite #view-home #liteMy { right: 10px; } }
+  html.holo-parent #consultHeader .ch-switch-btn { display: none !important; }
+  html.holo-parent #chMy { position: absolute; right: max(28px, calc(50% - 272px)); top: 50%; transform: translateY(calc(-50% + 9px)); height: 20px; padding: 0; white-space: nowrap; font-family: inherit; font-size: 0.56rem; line-height: 1; font-weight: 800; color: #17181A; background: none; border: 0; cursor: pointer; } @media (max-width: 379px) { html.holo-parent #chMy { right: 10px; font-size: 0.5rem; } }
   html.holo-par-ac #liteTabs { display: flex; gap: 2px; position: fixed; left: 0; right: 0; width: min(318px, calc(100% - 32px)); box-sizing: border-box; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; z-index: 61; padding: 2px; background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; box-shadow: 0 3px 12px rgba(12,20,40,.14); }
   html.holo-par-ac #liteTabs button { white-space: nowrap; } html.holo-par-ac.holo-zoomed #liteTabs { display: none; }
   html.holo-par-ac #liteTabs [data-k][data-k] { background: none; color: var(--ink-soft); } html.holo-par-ac #liteTabs [data-k="study"][data-k] { background: #0D2155; color: #fff; }
@@ -6397,7 +6409,7 @@
   /* 관리자 목차: 학생 연락 · 학부모 연락을 나란히 */
   #adminDashboard .adk-two { display: flex; justify-content: center; gap: 6px; flex: none; margin-top: 8px; padding: 0 8px; }
   #adminDashboard .adk-two .admin-nav-item.home-item[data-nav][data-nav] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: 1 1 0 !important; width: auto; min-width: 0; margin: 0 !important; padding: 9px 3px !important; font-size: 0.72rem; white-space: nowrap; }
-  #adminDashboard .adk-two .admin-nav-item[data-nav] .adk-badge { margin-left: 0; height: 18px; } #adminDashboard .adk-two .admin-nav-item.home-item[data-nav][data-nav]:has(.adk-badge[hidden]) { padding-top: 20px !important; padding-bottom: 20px !important; }
+  #adminDashboard .adk-two .admin-nav-item[data-nav] .adk-badge { margin-left: 0; height: 18px; }
   #adminDashboard .admin-nav > .adk-two + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   #adminDashboard .admin-nav > .admin-nav-group.par-nav { margin-top: 2px !important; }
   /* 학부모 등록: 학생 등록과 같은 틀 */
@@ -11673,7 +11685,7 @@
   .vocab-wrong li + li { border-top: 1px solid rgba(23,24,26,0.08); }
   .vocab-wrong b { color: var(--ink); }
   .vocab-wrong span { color: var(--ink-soft); text-align: right; }
-  /* 타이머 · 스톱워치 · 시험 시뮬레이션을 시작하기 전에 뜨는 이어폰 안내 — "확인했습니다"를 눌러야만 닫힌다(바깥 클릭 · Esc로는 안 닫힘) */
+  /* 타이머 · 스톱워치 · 시험 시뮬레이션을 시작하기 전에 뜨는 이어폰 안내 — "확인했습니다"를 누르면 이어서 하고, X를 누르면 그만둔다(바깥 클릭 · Esc로는 안 닫힘) */
   .earphone-warn { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 20px; }
   .earphone-warn.on { display: flex; }
   .earphone-warn-card { background: #fff; border-radius: 16px; padding: 28px 26px 22px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
@@ -11682,6 +11694,7 @@
   .earphone-warn-body { margin: 0 0 20px; font-size: 0.82rem; line-height: 1.6; color: var(--ink-soft); text-wrap: balance; word-break: keep-all; }
   .earphone-warn-btn { width: 100%; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #fff; background: var(--green-deep); border: none; border-radius: 10px; padding: 12px 16px; cursor: pointer; }
   .earphone-warn-btn:hover { opacity: 0.9; }
+  .earphone-warn-card { position: relative; } .earphone-warn-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; font-family: inherit; font-size: 1.3rem; line-height: 1; color: var(--ink-soft); background: none; border: 0; border-radius: 8px; cursor: pointer; } .earphone-warn-x:hover { color: var(--ink); }
   .toast-msg {
     position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%) translateY(10px);
     background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600;
@@ -11963,6 +11976,7 @@
       </div>
 <div class="earphone-warn" id="earphoneWarn" role="alertdialog" aria-modal="true" aria-labelledby="earphoneWarnTitle">
   <div class="earphone-warn-card">
+    <button type="button" class="earphone-warn-x" onclick="earphoneCancel()" aria-label="닫기">&times;</button>
     <svg class="earphone-warn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
     <h3 class="earphone-warn-title" id="earphoneWarnTitle">이어폰을 꼭 착용해주세요</h3>
     <p class="earphone-warn-body">독서실에서 사용하는 경우, 다른 학생에게 방해가 되지 않도록 반드시 이어폰을 착용한 뒤 시작해주세요.</p>
@@ -12312,6 +12326,7 @@
         </button>
         <div class="home-brand-actions">
           <button type="button" class="consult-header-switch ch-switch-btn" onclick="switchProduct('manager')">Road Map →</button>
+          <button type="button" class="par-only" id="chMy" onclick="go('mypage')">마이페이지</button>
         </div>
       </div>
     </div>
@@ -14494,10 +14509,10 @@
         <nav class="admin-nav">
           <div class="adk-two">
           <button class="admin-nav-item home-item" type="button" data-nav="deskReq" onclick="showAdminPanel('deskReq', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생 연락 <span class="adk-badge" id="adkReqBadge" hidden></span>
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학생 연락 <span class="adk-badge" id="adkReqBadge">0</span>
               </button>
           <button class="admin-nav-item home-item" type="button" data-nav="deskPar" onclick="showAdminPanel('deskPar', this)">
-                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학부모 연락 <span class="adk-badge" id="adkParBadge" hidden></span>
+                <span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 학부모 연락 <span class="adk-badge" id="adkParBadge">0</span>
               </button>
           </div>
 
@@ -21002,7 +21017,7 @@
         h += '<div class="ov-wday' + (full ? " alldone" : "") + (k === today ? " today" : "") + '"><b>' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + OV_DOW[i] + ")</b>" + (ovSelf && (parts.length || ovMinBy[k]) ? ovTot(ovMinBy[k] || 0) : "") + (parts.length ? parts.join("") : '<div class="ov-empty">-</div>') + "</div>";
       }
       const avg = scores.length ? Math.round(scores.reduce((a, n) => a + n, 0) / scores.length) + "점" : "-";
-      h += '<div class="ov-wday"><b>이번 주 요약</b><div class="ov-blk">일기를 쓴 날</div><div class="ov-line">' + written + '일</div><div class="ov-blk">자기평가 평균</div><div class="ov-line">' + avg + "</div></div>";
+      h += '<div class="ov-wday ov-wsum"><b>이번 주 요약</b><div class="ov-blk">일기를 쓴 날</div><div class="ov-line">' + written + '일</div><div class="ov-blk">자기평가 평균</div><div class="ov-line">' + avg + "</div></div>";
       body.innerHTML = h + "</div>";
       return;
     }
@@ -23648,6 +23663,7 @@
     earphoneAfter = next;
     document.getElementById("earphoneWarn").classList.add("on");
   }
+  function earphoneCancel() { document.getElementById("earphoneWarn").classList.remove("on"); earphoneAfter = null; } // X: 시작하지 않고 원래 화면 그대로
   function earphoneConfirm() {
     document.getElementById("earphoneWarn").classList.remove("on");
     const next = earphoneAfter; earphoneAfter = null;
@@ -26667,7 +26683,7 @@
   }
   const parStu = id => adminAllStudents.concat(adminWithdrawn).find(s => s.id === id) || { id: id, name: "" };
   function parKidsOf(pid) { const p = (adminParents || []).find(x => x.id === pid); return ((p && p.children) || [pid]).map(parStu); }
-  const parName = pid => { const k = parKidsOf(pid); return (k[0].name || k[0].id) + " 학부모"; };
+  const parName = pid => { const k = parKidsOf(pid)[0] || parStu(pid); return (k.name || k.id) + " 학생 학부모님"; };
   function parFree(keep) { // 학부모 계정이 아직 없는 학생(keep에 적힌 학생은 넣는다)
     const used = new Set(); (adminParents || []).forEach(p => { if (p.status !== "withdrawn") (p.children || []).forEach(k => used.add(k)); });
     return adminAllStudents.filter(s => !admIsTch(s.id) && s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn" && (!used.has(s.id) || (keep || []).includes(s.id))).sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "ko"));
@@ -26774,11 +26790,11 @@
   function parDo(body, ok) { return adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요"); return false; } showToast(ok); parEdit = false; return parLoad().then(() => { parRender(true); return true; }); }).catch(() => { showToast("저장하지 못했어요"); return false; }); }
   function parSave(id) { parDo({ action: "admin_parent_save", id: id, children: parKidIds.filter(Boolean), phone: document.getElementById("pe-phone").value.trim(), note: document.getElementById("pe-note").value.trim() }, "저장했어요"); }
   function parPw(id) {
-    const ov = stuModal('<h4>비밀번호 재설정</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + '님의 새 비밀번호예요(4자 이상). 이미 로그인한 기기는 로그아웃돼요.</p><input type="text" id="parPwIn" class="stu-modal-in" autocomplete="off" value="' + parNewPw() + '"><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parPwGo">재설정하기</button></div>');
+    const ov = stuModal('<h4>비밀번호 재설정</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + '의 새 비밀번호예요(4자 이상). 이미 로그인한 기기는 로그아웃돼요.</p><input type="text" id="parPwIn" class="stu-modal-in" autocomplete="off" value="' + parNewPw() + '"><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parPwGo">재설정하기</button></div>');
     ov.querySelector("#parPwGo").onclick = () => { const pw = ov.querySelector("#parPwIn").value.trim(); if (pw.length < 4) { showToast("비밀번호는 4자 이상이어야 해요"); return; } parDo({ action: "admin_parent_pw", id: id, pw: pw }, "비밀번호를 재설정했어요").then(ok => { if (ok) parSent(parStu((parOf(id).children || [id])[0]).name, id, pw, "비밀번호를 재설정했어요"); }); };
   }
   function parSuspend(id) {
-    const ov = stuModal('<h4>이용 중지 사유</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + '님의 이용을 중지합니다. 기록은 남고, 이미 로그인한 기기도 바로 로그아웃돼요.</p><textarea id="parReasonIn" placeholder="이용 중지 사유를 적어 주세요"></textarea><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parSusGo">이용 중지하기</button></div>');
+    const ov = stuModal('<h4>이용 중지 사유</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + '의 이용을 중지합니다. 기록은 남고, 이미 로그인한 기기도 바로 로그아웃돼요.</p><textarea id="parReasonIn" placeholder="이용 중지 사유를 적어 주세요"></textarea><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parSusGo">이용 중지하기</button></div>');
     ov.querySelector("#parSusGo").onclick = () => { const v = ov.querySelector("#parReasonIn").value.trim(); if (!v) { showToast("이용 중지 사유를 적어 주세요"); return; } stuModalClose(); parTab = "cum"; parDo({ action: "admin_parent_status", id: id, status: "disabled", reason: v }, "이용을 중지했어요"); };
   }
   function parReason(id) {
@@ -28736,7 +28752,7 @@
   const adkIsPar = id => String(id).indexOf("p:") === 0, adkBare = id => adkIsPar(id) ? id.slice(2) : id;
   function admOnList(id) { const l = adminAllStudents || []; return !l.length || l.some(s => s.id === id); }
   function admIsTch(id) { id = adkBare(id); return (adminAllStudents || []).some(s => s.id === id && s.teacher) || (adminTeachers || []).some(t => t.id === id); }
-  function adkBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n > 99 ? "99+" : String(n); }
+  function adkBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.hidden = !n && id !== "adkReqBadge" && id !== "adkParBadge"; /* 학생 · 학부모 연락은 없어도 0을 띄워 두 칸 높이를 맞춘다 */ el.textContent = n > 99 ? "99+" : String(n); }
   // 관리자 화면이 열려 있는 동안 20초마다: 데스크 요청 · 승인 대기 수를 새로 읽고, 새 요청이면 소리
   // 1초마다 "새 글이 생겼나?"만 가볍게 물어보고, 번호가 바뀌었을 때만 전체 목록을 새로 받는다
   let adkPingKey = "", adkPingBusy = false, adkPingN = 0, adkExtra = {};
@@ -29066,6 +29082,7 @@
   function parGoTab(k) { if (currentView === "home") liteTab(k); else { document.documentElement.dataset.lite = k; switchProduct("manager"); } }
   function parEnter() {
     document.body.appendChild(document.getElementById("liteTabs")); // 홈 밖에서도 보이게
+    ["desk", "sched", "study"].forEach(k => document.getElementById("liteTabs").appendChild(document.querySelector('#liteTabs [data-k="' + k + '"]'))); // 버튼 순서: 톡 · 스케줄 · 학습 프로그램
     ["sched", "desk"].forEach(k => { document.querySelector('#liteTabs [data-k="' + k + '"]').onclick = () => parGoTab(k); });
     document.documentElement.classList.add("holo-parent");
     localStorage.setItem("holoActiveProduct", "manager");
@@ -30281,19 +30298,50 @@ if (!(typeof HOLO_DEMO !== "undefined" && HOLO_DEMO) && Date.now() < Date.parse(
     var pad = Math.max(0, Math.round((window.innerHeight - h) / 2 - a - 34));
     v.style.paddingTop = pad + "px"; if (l) l.style.top = Math.max(8, Math.round(a + pad)) + "px";
   }
-  // 노트북 · 가로 화면: "이전으로"를 본문 오른쪽 위, 제목 줄에 맞춘다(세로 화면과 같은 자리)
-  function backRight() {
-    var l = document.getElementById("topbarBackLink"); if (!l) return;
-    var v = ["plannerPage", "todayrecord", "vocabpick", "vocab", "cumulative", "recordhub"].indexOf(currentView) >= 0 && !holoFull() && document.getElementById("view-" + currentView);
-    var e = v && [].filter.call(v.querySelectorAll(".eyebrow, h2"), function (x) { return x.offsetWidth; })[0];
-    l.classList.toggle("bk-right", !!e);
-    if (!e) { l.style.left = ""; if (!holoFull()) l.style.top = ""; return; }
-    var r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(), bx = currentView === "recordhub" && document.getElementById("rh2Detail");
-    var right = bx && bx.offsetWidth ? bx.getBoundingClientRect().right : p.right - (parseFloat(getComputedStyle(e.parentElement).paddingRight) || 0);
-    l.style.top = Math.round(r.top + r.height / 2 - l.offsetHeight / 2) + "px";
-    l.style.left = Math.round(Math.min(right, window.innerWidth - 16) - l.offsetWidth) + "px";
+  // 그 페이지에서 가장 바깥 상자들의 오른쪽 끝(이전으로를 여기에 맞춘다). 상자가 없으면 0
+  function boxRight(v) {
+    var W = window.innerWidth, R = 0;
+    (function walk(p) {
+      [].forEach.call(p.children, function (e) {
+        var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+        var c = getComputedStyle(e); if (c.position === "fixed" || c.position === "absolute" || c.visibility === "hidden") return;
+        var box = r.width > W * 0.1 && r.height > 24 && parseFloat(c.borderTopLeftRadius) >= 6 && (parseFloat(c.borderTopWidth) > 0 || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(c.backgroundColor));
+        if (box) { if (r.right <= W + 1) R = Math.max(R, r.right); } else walk(e);
+      });
+    })(v);
+    return R;
   }
-  document.addEventListener("scroll", function () { try { backRight(); } catch (e) {} }, true);
+  // "이전으로"가 있는 모든 페이지: 오른쪽 끝을 아래 상자들의 오른쪽 끝에 맞춘다. 노트북 · 가로에서는 제목 줄 높이에 놓는다
+  var bkR = 0, bkV = "";
+  function backRight(scrolling) {
+    var l = document.getElementById("topbarBackLink"); if (!l) return;
+    var v = BACK_TARGET[currentView] && !/^consult-/.test(currentView) && document.getElementById("view-" + currentView);
+    if (!v) { l.classList.remove("bk-right"); l.style.left = l.style.right = ""; if (!holoFull()) l.style.top = ""; return; }
+    if (!scrolling || bkV !== currentView) { bkV = currentView; var rd = document.getElementById("rh2Detail"); bkR = currentView === "recordhub" && rd && rd.offsetWidth ? rd.getBoundingClientRect().right : boxRight(v); }
+    if (holoFull()) { // 세로: 화면 오른쪽에 붙어 있는 버튼을 상자 끝까지 옮긴다(높이는 center가 정한다)
+      l.classList.remove("bk-right"); l.style.left = "";
+      if (!bkR) { l.style.right = ""; return; }
+      if (!l.offsetWidth) return;
+      var now = parseFloat(getComputedStyle(l).right) || 0, d = (l.getBoundingClientRect().right - bkR) / holoRectScale();
+      if (Math.abs(d) >= 1) l.style.right = Math.max(8, Math.round(now + d)) + "px";
+      return;
+    }
+    l.style.right = "";
+    var e = [].filter.call(v.querySelectorAll(".eyebrow, h2"), function (x) { return x.offsetWidth; })[0];
+    l.classList.toggle("bk-right", !!e);
+    if (!e) { l.style.left = l.style.top = ""; return; }
+    var r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect();
+    var right = bkR || p.right - (parseFloat(getComputedStyle(e.parentElement).paddingRight) || 0);
+    // 창이 좁으면 화면이 자동으로 축소되므로, 지금 놓인 자리를 재서 모자란 만큼만 옮긴다
+    var tx = Math.min(right, window.innerWidth - 8), ty = r.top + r.height / 2;
+    if (!l.style.left) l.style.left = "0px"; if (!l.style.top) l.style.top = "0px";
+    for (var i = 0; i < 2; i++) {
+      var b = l.getBoundingClientRect(), k = b.width / l.offsetWidth || 1;
+      l.style.left = (parseFloat(l.style.left) + (tx - b.right) / k).toFixed(1) + "px";
+      l.style.top = (parseFloat(l.style.top) + (ty - (b.top + b.height / 2)) / k).toFixed(1) + "px";
+    }
+  }
+  document.addEventListener("scroll", function () { try { backRight(true); } catch (e) {} }, true);
   if (window.ResizeObserver && document.getElementById("rh2Detail")) new ResizeObserver(function () { try { backRight(); } catch (e) {} }).observe(document.getElementById("rh2Detail")); // 분석지가 늦게 떠도 자리를 다시 맞춘다
   function later() { if (busy) return; busy = true; setTimeout(function () { busy = false; try { center(); backRight(); } catch (e) {} }, 60); }
   var _go = window.go; window.go = function () { var r = _go.apply(this, arguments); later(); setTimeout(later, 700); return r; };
