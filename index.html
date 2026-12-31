@@ -6494,6 +6494,14 @@
   html.holo-lite #view-home .hdk-msgs { flex: 1; min-height: 0; overflow-y: auto; }
   html.holo-lite #view-home .hdk-quick { flex-wrap: wrap; }
   html.holo-lite #liteTabs { display: flex; gap: 2px; position: fixed; left: 0; right: 0; width: 264px; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; z-index: 20; padding: 2px; background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; }
+  /* 안 읽은 선생님 톡 수: 앱 아이콘처럼 버튼 오른쪽 위에 작은 빨간 숫자 */
+  .chat-n { position: absolute; top: -7px; right: -3px; z-index: 3; box-sizing: border-box; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: #E5383B; color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; letter-spacing: 0; pointer-events: none; }
+  .chat-n[hidden] { display: none; }
+  #liteTabs [data-k="desk"], #hdTab1, .ch-switch-btn { position: relative; }
+  .chat-pop { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 10080; box-sizing: border-box; width: min(400px, calc(100vw - 24px)); display: flex; align-items: center; gap: 11px; padding: 11px 14px; border: 1px solid var(--line-dark); border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(13,32,85,0.2); text-align: left; font-family: inherit; color: var(--ink); cursor: pointer; }
+  .chat-pop img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+  .chat-pop span { min-width: 0; } .chat-pop b { display: block; font-size: 0.82rem; font-weight: 800; }
+  .chat-pop i { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 0.8rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
   #liteTabs button { flex: 1; font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1.2; color: var(--ink-soft); background: none; border: 0; border-radius: 999px; padding: 4px 0; cursor: pointer; }
   html[data-lite="sched"] #liteTabs [data-k="sched"], html[data-lite="desk"] #liteTabs [data-k="desk"] { background: #0D2155; color: #fff; }
 
@@ -15884,7 +15892,8 @@
     if (view === "schedFixed") sfEnter();
     if (view === "schedAdhoc") saEnter();
     if (view === "home") { hdkLoad(); hrpLoad(); }
-    if (view !== "home") hdkStopPoll();
+    if (view !== "home" && (!localStorage.getItem("holoStudentToken") || location.hash === "#admin")) hdkStopPoll(); // 학생 · 학부모는 어느 페이지에 있어도 새 톡을 확인한다
+    setTimeout(pushSeen, 60);
     vocabCatClose();
     if (view === "vocab") { vocabStage = "home"; initVocab(); }
     if (view === "vocabpick") { engVocabRender(); vocabSync(); }
@@ -18923,6 +18932,7 @@
     if (right) right.inert = mode === "0" && !holoLite();
     try { localStorage.setItem("holoHomeView", mode); } catch (e) {}
     hdSyncHeight();
+    if (typeof pushSeen === "function") setTimeout(pushSeen, 60);
   }
   // 휴대폰에서는 두 페이지 높이가 달라서, 보이는 페이지 높이에 맞춘다(아래 빈칸 방지)
   // 포스터 · 공지 판의 세로 길이를 왼쪽 "이번 주 학습 현황" 박스와 똑같이 맞춘다(판 아래 간격 14px 포함해서 첫 줄 높이를 정한다)
@@ -19058,7 +19068,7 @@
       if (!d || !d.ok) return;
       const seat = document.getElementById("hdkSeat");
       if (seat) seat.textContent = d.seat ? "좌석 " + d.seat + "번" : "";
-      hdkApplyItems(d.items || []);
+      hdkApplyItems(d.items || [], d.seen);
     }).catch(() => {});
   }
   // 안내 말: 챗봇 인사처럼 사람 아이콘 + 글씨(말풍선 배경 없음)
@@ -19067,11 +19077,41 @@
   const chatDay = at => { const d = new Date(at); return isNaN(d) ? "" : d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + "일월화수목금토"[d.getDay()] + "요일"; };
   // 새로 읽어 온 요청 목록을 반영한다. 새 답장이나 '읽음'이 생긴 경우에만 다시 그린다(입력 중인 글은 그대로)
   const hdkSig = list => list.map(m => [m.id, m.pdf_sent, m.status, m.admin_read_at || "", (m.msgs || []).length].join(":")).join("|");
-  function hdkApplyItems(items) {
-    const old = hdkDeskItems, box = document.getElementById("hdkMsgs");
+  // 안 읽은 선생님 톡: 마지막으로 읽은 시각과 내가 마지막으로 쓴 글 뒤에 온 것(서버 push.ts unread와 같은 규칙)
+  let hdkSeenAt = "", hdkLoadedFor = "", hdkPopAt = "";
+  const hdkTeacher = () => hdkDeskItems.reduce((a, m) => a.concat((m.msgs || []).filter(x => x.sender === "admin")), []).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  function hdkUnreadN() {
+    let from = hdkSeenAt;
+    hdkDeskItems.forEach(m => [m].concat((m.msgs || []).filter(x => x.sender !== "admin")).forEach(x => { if (String(x.created_at) > from) from = String(x.created_at); }));
+    return hdkTeacher().filter(x => String(x.created_at) > from).length;
+  }
+  function hdkBadges() {
+    const n = window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken") ? 0 : hdkUnreadN();
+    [document.querySelector('#liteTabs [data-k="desk"]'), document.getElementById("hdTab1")].concat(Array.from(document.querySelectorAll(".ch-switch-btn")).filter(b => /'manager'/.test(b.getAttribute("onclick") || ""))).forEach(b => {
+      if (!b) return;
+      let s = b.querySelector(".chat-n"); if (!s) { s = document.createElement("span"); s.className = "chat-n"; b.appendChild(s); }
+      s.hidden = !n; s.textContent = n > 99 ? "99+" : n; s.setAttribute("aria-label", "안 읽은 선생님 톡 " + n + "개");
+    });
+  }
+  // 휴대폰 알림을 켜지 않은 기기: 앱을 보고 있을 때 온 톡은 화면 위에 띄운다(알림을 켠 기기는 휴대폰 알림이 뜬다)
+  function hdkPop(text) {
+    const o = document.getElementById("chatPop"); if (o) o.remove();
+    const b = document.createElement("button"); b.type = "button"; b.id = "chatPop"; b.className = "chat-pop"; b.setAttribute("role", "alert");
+    b.innerHTML = '<img src="holo-icon-192.png" alt=""><span><b>로드맵 독서실 선생님</b><i>' + escapeHtml(text) + '</i></span>';
+    b.onclick = () => { b.remove(); pushGoChat(); };
+    document.body.appendChild(b); setTimeout(() => b.remove(), 6000);
+  }
+  function hdkApplyItems(items, seen) {
+    const old = hdkDeskItems, box = document.getElementById("hdkMsgs"), me = localStorage.getItem("holoStudentId") || "";
     hdkDeskItems = items;
+    if (hdkLoadedFor !== me) { hdkSeenAt = ""; hdkPopAt = ""; }
+    if (typeof seen === "string" && seen > hdkSeenAt) hdkSeenAt = seen;
+    const last = hdkTeacher().pop();
+    if (last && hdkLoadedFor === me && String(last.created_at) > hdkPopAt && !pushOn() && !document.hidden && !window.dvSid && !window.pvSid) hdkPop(last.text);
+    if (last) hdkPopAt = String(last.created_at);
+    hdkLoadedFor = me;
     if (hdkSig(old) !== hdkSig(items) || !box || !box.children.length) hdkRenderMsgs();
-    pushSeen();
+    hdkBadges(); pushSeen();
   }
   // 선생님이 아직 안 읽은 내 글인가 ('1'). 읽음 시각이 없는 예전 요청은 '미확인'일 때만
   function hdkUnreadAt(m, at) { if (m.kind === "pdf") return false; /* 프린트 요청은 메일 주소를 바로 안내해서 이미 답을 받은 것이라 1을 띄우지 않는다 */ return m.admin_read_at ? String(at) > String(m.admin_read_at) : m.status === "new"; }
@@ -19096,7 +19136,7 @@
     planApi({ action: "desk_reply", id: id, text: text }).then(d => {
       if (!d || !d.ok) { showToast((d && d.error) || "보내지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
       document.getElementById("hdkInput").value = "";
-      return planApi({ action: "desk_list" }).then(r => { if (r && r.ok) { hdkApplyItems(r.items || []); hdkRenderMsgs(); } });
+      return planApi({ action: "desk_list" }).then(r => { if (r && r.ok) { hdkApplyItems(r.items || [], r.seen); hdkRenderMsgs(); } });
     }).catch(() => showToast("보내지 못했어요. 잠시 후 다시 시도해 주세요.")).finally(() => { hdkBusy = false; });
   }
   function hdkRenderMsgs() {
@@ -19152,7 +19192,7 @@
       if (!d || !d.ok) { showToast((d && d.error) || "보내지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
       document.getElementById("hdkInput").value = "";
       if (hdkNoise) hdkQuick("noise");
-      return planApi({ action: "desk_list" }).then(r => { if (r && r.ok) { hdkDeskItems = r.items || []; hdkRenderMsgs(); } });
+      return planApi({ action: "desk_list" }).then(r => { if (r && r.ok) { hdkApplyItems(r.items || [], r.seen); hdkRenderMsgs(); } });
     }).catch(() => showToast("보내지 못했어요. 잠시 후 다시 시도해 주세요.")).finally(() => { hdkBusy = false; });
   }
   function hdkPdfSent(id) {
@@ -19161,14 +19201,20 @@
   // 홈을 보고 있는 동안 새 답장 · 읽음이 있는지 번호표만 확인하고, 바뀌었을 때만 대화를 다시 받는다.
   // 대화 중(최근 2분)이면 2초, 톡을 열어만 두었으면 5초, 다른 탭이면 10초마다. 서버가 바쁘다고 하면 점점 뜸하게(최대 20초) 묻는다.
   let hdkHotAt = 0;
+  // 지금 톡 대화가 화면에 보이는가: 세로는 선생님 톡 버튼, 가로는 생활 관리 쪽일 때
+  function hdkOnScreen() {
+    if (currentView !== "home") return false;
+    if (document.documentElement.classList.contains("holo-lite")) return document.documentElement.dataset.lite === "desk";
+    const vp = document.getElementById("hdViewport"); return !vp || vp.dataset.page !== "0" || !holoIsLandscape();
+  }
   function hdkStartPoll() {
     if (hdkPollTimer) return;
     let key = "", busy = false, next = 0, slow = 0, fullAt = Date.now();
     const rest = () => { slow = Math.min(3, slow + 1); next = Date.now() + Math.min(20000, 3000 * Math.pow(2, slow)); };
     hdkPollTimer = setInterval(() => {
       const now = Date.now();
-      if (document.hidden || currentView !== "home" || !hdkDeskItems.length || busy || now < next) return;
-      const desk = document.documentElement.classList.contains("holo-lite") ? document.documentElement.dataset.lite === "desk" : true;
+      if (document.hidden || location.hash === "#admin" || !localStorage.getItem("holoStudentToken") || !hdkDeskItems.length || busy || now < next) return;
+      const desk = hdkOnScreen();
       const gap = !desk ? 10000 : now - hdkHotAt < 120000 ? 2000 : 5000;
       next = now + gap * (0.9 + Math.random() * 0.2); // 모두가 같은 순간에 묻지 않게 조금씩 어긋나게
       if (now - fullAt > 90000) { fullAt = now; hdkDeskLoad(); return; } // 놓친 것 보정
@@ -29126,9 +29172,17 @@
   const pushOn = () => "Notification" in window && Notification.permission === "granted";
   const pushApi = (a, x) => planApi(Object.assign({ action: "desk_push_" + a }, x));
   function pushSub() {
-    return navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription().then(s => s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(PUSH_KEY.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)) }))).then(s => {
+    return Promise.race([navigator.serviceWorker.ready, new Promise((ok, no) => setTimeout(() => no(new Error("sw")), 10000))]).then(r => r.pushManager.getSubscription().then(s => s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(PUSH_KEY.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)) }))).then(s => {
       const j = s.toJSON(); return pushApi("sub", { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
     }).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "push"); });
+  }
+  // 허용돼 있으면 앱을 열 때 · 다시 볼 때마다 이 기기가 등록돼 있는지 맞춘다(설정에서 나중에 허용했거나 등록이 실패했던 기기도 살아나게)
+  let pushRegFor = "", pushRegBusy = false, pushRegTry = 0;
+  function pushReg() {
+    const id = localStorage.getItem("holoStudentId");
+    if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || pushRegBusy || pushRegFor === id || !pushOn() || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    pushRegBusy = true;
+    pushSub().then(() => { pushRegFor = id; pushRegTry = 0; const a = document.getElementById("pushAsk"); if (a) a.remove(); }).catch(e => { console.error(e); if (++pushRegTry < 4) setTimeout(pushReg, 5000 * pushRegTry); }).then(() => { pushRegBusy = false; });
   }
   // 로그인한 날(하루 한 번 로그인)마다 한 번. 이미 켜져 있으면 창 없이 이 기기를 다시 등록만 한다
   function pushCheck() {
@@ -29138,7 +29192,7 @@
     const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, env = slInstEnv();
     if (!can && !env.ios && !env.inapp) return; // 알림을 아예 못 받는 브라우저
     localStorage.setItem("holoPushAsk", day);
-    if (can && pushOn()) { pushSub().catch(e => console.error(e)); return; }
+    if (can && pushOn()) { pushReg(); return; }
     const off = can && Notification.permission === "denied", need = !can;
     const box = (h, p, btn, fn) => {
       const ov = document.createElement("div"); ov.id = "pushAsk"; ov.className = "trial-ov";
@@ -29159,23 +29213,28 @@
   // 톡을 보고 있으면 읽은 것으로: 아이콘 숫자와 떠 있는 알림을 지운다
   let pushSeenId = null;
   function pushSeen() {
-    if (document.hidden || currentView !== "home" || window.dvSid || window.pvSid) return;
-    if (document.documentElement.classList.contains("holo-lite") && document.documentElement.dataset.lite !== "desk") return;
+    if (document.hidden || window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken") || hdkLoadedFor !== localStorage.getItem("holoStudentId") || !hdkOnScreen()) return;
     if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
-    if (!pushOn() || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications && r.getNotifications().then(l => l.forEach(n => n.close()))).catch(() => {});
-    let last = 0; hdkDeskItems.forEach(m => (m.msgs || []).forEach(x => { if (x.sender === "admin") last = Math.max(last, Number(x.id) || Date.parse(x.created_at) || 0); }));
-    if (last === pushSeenId) return; pushSeenId = last;
-    pushApi("read").catch(() => { pushSeenId = null; });
+    // 방금 뜬 알림은 볼 수 있게 두고, 8초가 지난 것만 치운다
+    if (pushOn() && "serviceWorker" in navigator) navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications && r.getNotifications().then(l => {
+      const young = l.filter(n => Date.now() - (Number(String(n.tag).split("-").pop()) || 0) < 8000);
+      l.forEach(n => { if (!young.includes(n)) n.close(); });
+      if (young.length) { clearTimeout(pushSeen._t); pushSeen._t = setTimeout(pushSeen, 8500); }
+    })).catch(() => {});
+    const t = hdkTeacher().pop(), last = t ? String(t.created_at) : "";
+    if (!last || last === pushSeenId || !hdkUnreadN()) return;
+    pushSeenId = last; hdkSeenAt = last > hdkSeenAt ? last : hdkSeenAt; hdkBadges();
+    pushApi("read", { upto: last }).then(r => { if (!r || !r.ok) pushSeenId = null; }).catch(() => { pushSeenId = null; });
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && localStorage.getItem("holoStudentToken")) { if (currentView === "home") hdkDeskLoad(); pushSeen(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && localStorage.getItem("holoStudentToken")) { hdkDeskLoad(); pushSeen(); pushReg(); } });
   function pushGoChat() {
     if (!localStorage.getItem("holoStudentToken") || location.hash === "#admin") return;
-    if (holoParent()) parGoTab("desk"); else { if (currentView !== "home") { holoSetFull(false); go("home"); } if (document.documentElement.classList.contains("holo-lite") || holoMobileOS()) liteTab("desk"); }
+    if (holoParent()) parGoTab("desk"); else { if (currentView !== "home") { holoSetFull(false); go("home"); } hdPage(1); if (document.documentElement.classList.contains("holo-lite") || holoMobileOS()) liteTab("desk"); }
     hdkDeskLoad(); setTimeout(pushSeen, 800);
   }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.holo === "chat") pushGoChat(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.holo === "chat") pushGoChat(); if (e.data && e.data.holo === "new") hdkDeskLoad(); });
   function pushStart() {
+    hdkDeskLoad(); hdkStartPoll(); pushReg();
     if (/[?&]go=chat/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(pushGoChat, 300); }
     setTimeout(pushCheck, 900);
   }

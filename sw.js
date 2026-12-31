@@ -13,6 +13,8 @@ self.addEventListener("push", (e) => {
     body: d.body || "새 톡이 도착했어요", icon: "holo-icon-192.png", lang: "ko", tag: "holo-chat-" + Date.now(), data: { chat: 1 }, // 톡마다 따로 띄운다(갤럭시는 알림 개수가 아이콘 숫자가 된다)
   })];
   if (self.navigator.setAppBadge) jobs.push(self.navigator.setAppBadge(n).catch(() => {}));
+  // 앱을 보고 있어도 알림은 항상 띄우고, 열려 있는 화면에는 새 톡을 바로 받아 가라고 알린다
+  jobs.push(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => ws.forEach((w) => w.postMessage({ holo: "new" }))));
   e.waitUntil(Promise.all(jobs));
 });
 // 알림을 누르면 앱을 열고 선생님 톡으로 간다
