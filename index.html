@@ -6082,7 +6082,7 @@
   /* 공지사항: 흰 상자 · 누런 안쪽 칸 + 윗선 가운데에 걸친 제목, 내용은 흰 칸 안에서 스크롤 */
   #homeNoticeRot .hn-tt { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap; font-size: 0.78rem; font-weight: 800; line-height: 1.5; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 0 14px; }
   #homeNoticeRot .home-notice-box { background: #fff; padding: 16px 10px 10px; gap: 0; min-height: 0; }
-  #homeNoticeRot .hn-body { flex: 1; min-height: 0; overflow-y: auto; background: #F7F6F1; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: safe center; }
+  #homeNoticeRot .hn-body { text-align: center; flex: 1; min-height: 0; overflow-y: auto; background: #F7F6F1; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: safe center; }
   #homeNoticeRot .hn-notice-empty { text-align: center; }
   html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk > .hd-right-top { display: block !important; height: auto; }
   html.holo-lite #view-home .hd-right-top .home-poster-rot { display: none; }
@@ -29553,7 +29553,7 @@
 </script>
 <script>
   // 새 버전 알림: 사이트가 업데이트되면 쓰고 있던 학생 화면에 "업데이트되었습니다" 안내가 뜬다.
-  // 5분마다(그리고 앱으로 돌아올 때) 번호표 파일(student-ver.txt, 몇 글자)만 가볍게 확인해서 처음 열었을 때와 달라졌는지 본다.
+  // 30초마다(그리고 화면 · 앱으로 돌아올 때 바로) 번호표 파일(student-ver.txt, 몇 글자)만 가볍게 확인해서 처음 열었을 때와 달라졌는지 본다.
   (function () {
     if (location.protocol !== "https:" && location.hostname !== "127.0.0.1" && location.hostname !== "localhost") return;
     var base = null, shown = false;
@@ -29570,8 +29570,9 @@
       document.body.appendChild(d);
     }
     function check() { if (shown || base === null) return; tag().then(function (t) { if (t && t !== "|" && base && t !== base) show(); }); }
-    window.addEventListener("load", function () { setTimeout(function () { tag().then(function (t) { base = t || ""; }); }, 4000); });
-    setInterval(check, 5 * 60 * 1000);
+    tag().then(function (t) { base = t || ""; }); // 처음 번호는 열자마자 적어 둔다
+    setInterval(function () { if (!document.hidden) check(); }, 30 * 1000);
+    window.addEventListener("focus", check); window.addEventListener("pageshow", check); // 휴대폰은 앱을 다시 열 때 이 둘 중 하나만 오기도 한다
     document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
   })();
 </script>
