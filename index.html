@@ -5947,24 +5947,34 @@
   #stuList .stu-row > span[data-no] { position: relative; }
   #stuList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 2px; top: 50%; transform: translateY(-50%); font-size: 0.66rem; font-weight: 700; color: #8A8D95; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
   .vq-ov-btn { margin-right: auto; }
-  .ov-card.adm { max-width: 720px; } .ov-card.adm .ov-wday { height: 170px; }
-  .ov-sub { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .ov-cnt { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 0.7rem; font-weight: 700; color: var(--ink-soft); }
+  .ov-card.adm { max-width: 940px; padding: 18px 24px 22px; } .ov-card.adm .ov-wday { height: 230px; }
+  .ov-card.adm .ov-mode button { font-size: 0.74rem; padding: 5px 14px; } .ov-card.adm .ov-nav b { font-size: 0.95rem; min-width: 150px; } .ov-card.adm .ov-today { font-size: 0.72rem; } .ov-card.adm .ov-dow { font-size: 0.8rem; }
+  .ov-sub { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .ov-cnt { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 0.84rem; font-weight: 700; color: var(--ink-soft); }
   .ov-cnt span { display: flex; justify-content: space-between; align-items: baseline; }
-  .ov-cnt b { font-size: 0.9rem; font-weight: 800; color: #17294F; } .ov-cnt .r b { color: #B3362C; }
-  .ov-sum h4 { margin: 10px 0 4px; font-size: 0.66rem; font-weight: 800; color: var(--ink); }
-  .ov-sum ul { list-style: none; margin: 0; padding: 0; max-height: 210px; overflow-y: auto; }
-  .ov-sum li { font-size: 0.66rem; font-weight: 700; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .ov-cnt b { font-size: 1.15rem; font-weight: 800; color: #17294F; } .ov-cnt .r b { color: #B3362C; }
+  .ov-sum h4 { margin: 12px 0 4px; font-size: 0.8rem; font-weight: 800; color: var(--ink); }
+  .ov-sum ul { list-style: none; margin: 0; padding: 0; max-height: 290px; overflow-y: auto; }
+  .ov-sum li { font-size: 0.8rem; font-weight: 700; color: var(--ink); padding: 6px 0; border-bottom: 1px solid var(--line); }
   .ov-sum li em { font-style: normal; color: var(--ink-soft); font-weight: 500; }
-  .ov-acal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-  .ov-ac { height: 40px; border: 1px solid var(--line); border-radius: 7px; padding: 3px 6px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-  .ov-ac b { font-size: 0.62rem; font-weight: 800; color: var(--ink); }
-  .ov-ac span { font-size: 0.56rem; font-weight: 700; text-align: center; color: #5A6785; }
+  .ov-acal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .ov-ac { height: 62px; border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .ov-ac b { font-size: 0.8rem; font-weight: 800; color: var(--ink); }
+  .ov-ac span { font-size: 0.72rem; font-weight: 700; text-align: center; color: #5A6785; }
   .ov-ac.miss { background: #FCF1EF; border-color: #EBC7C2; } .ov-ac.miss span { color: #B3362C; }
   .ov-ac.today { box-shadow: 0 0 0 2px #17294F; }
   /* 세로 홈은 가로에서 보던 학습 관리 · 생활 관리 선택과 상관없이 항상 내용을 보여 준다 */
   html.holo-lite #view-home .hd-viewport .home-dash { transform: none !important; }
   html.holo-lite #view-home .hd-viewport .home-top-row, html.holo-lite #view-home .hd-viewport .home-nav-grid, html.holo-lite #view-home .hd-viewport .home-promo-slot, html.holo-lite #view-home .hd-viewport .hd-right-top, html.holo-lite #view-home .hd-viewport .hd-ai { opacity: 1 !important; transform: none !important; }
+  /* 관리자 한눈에 보기: 제출 현황과 주간 현황의 창 크기를 똑같이, 왼쪽 요약은 누런 상자 */
+  .ov-card.adm .ov-body { height: 468px; }
+  .ov-card.adm .ov-nav { gap: 2px; } .ov-card.adm .ov-nav b { min-width: 0; padding: 0 6px; }
+  .ov-card.adm .ov-sub { height: 100%; align-items: stretch; }
+  .ov-card.adm .ov-sum { display: flex; flex-direction: column; min-height: 0; box-sizing: border-box; background: #EEEBDF; border-radius: 12px; padding: 14px 14px 10px; }
+  .ov-card.adm .ov-cnt { border-bottom-color: #D9D4C2; }
+  .ov-card.adm .ov-sum ul { flex: 1; min-height: 0; max-height: none; } .ov-card.adm .ov-sum li { border-bottom-color: #D9D4C2; }
+  .ov-card.adm .ov-acal { height: 100%; min-height: 0; grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr); }
+  .ov-card.adm .ov-ac { height: auto; min-height: 0; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -20317,6 +20327,7 @@
     const card = document.querySelector("#ovPop .ov-card"), b = document.getElementById("ovModeMonth");
     if (card) card.classList.toggle("adm", !!kind);
     if (b) b.textContent = kind ? "제출 현황" : "월";
+    const w = document.getElementById("ovModeWeek"); if (w) w.textContent = kind ? "주간 현황" : "주";
   }
   function ovAdmSid() { return ovAdm === "plan" ? window.pvSid : ovAdm === "diary" ? window.dvSid : window.vqSid; }
   function ovAdmin(kind, date) {
