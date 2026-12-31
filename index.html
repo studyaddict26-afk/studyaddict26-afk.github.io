@@ -5975,6 +5975,12 @@
   .ov-card.adm .ov-sum ul { flex: 1; min-height: 0; max-height: none; } .ov-card.adm .ov-sum li { border-bottom-color: #D9D4C2; }
   .ov-card.adm .ov-acal { height: 100%; min-height: 0; grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr); }
   .ov-card.adm .ov-ac { height: auto; min-height: 0; }
+  /* 수업 신청 팝업: 이름만 적힌 네모 상자, 종류마다 가로 세 칸 */
+  .apply-field .apply-pcols { display: block; } .apply-field .apply-pgroup { margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; } .apply-field .apply-pcols { margin: 0 !important; padding: 0 !important; }
+  .apply-field .apply-pgroup-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .apply-field .apply-pgroup-row .apply-check.apply-prog { display: flex; width: 100%; box-sizing: border-box; margin: 0; justify-content: center; border-radius: 6px; padding: 8px 4px; gap: 5px; }
+  /* 핸드폰 신청 팝업: 선택 상자를 낮게 */
+  @media (max-width: 600px) { html body .apply-field .apply-pgroup-row .apply-check.apply-prog { padding: 1px 3px !important; min-height: 0 !important; height: 21px; line-height: 1; gap: 4px; } html body .apply-field .apply-pgroup-row .apply-prog-t b { font-size: 0.6rem; } html body .apply-field .apply-pgroup-row .apply-prog .apply-check-box { width: 10px; height: 10px; border-radius: 2px; } }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -11802,22 +11808,22 @@
         <div class="apply-field"><label for="apply-student-phone">학생 연락처 <span class="apply-req">*</span></label><input type="tel" id="apply-student-phone" required autocomplete="tel" placeholder="010-0000-0000"></div>
         <div class="apply-field"><label for="apply-parent-phone">학부모 연락처 <span class="apply-req">*</span></label><input type="tel" id="apply-parent-phone" required placeholder="010-0000-0000"></div>
       </div>
-      <div class="apply-step"><span>2</span>학습 프로그램 종류 및 비용 <em>(중복 선택 가능)</em></div>
+      <div class="apply-step"><span>2</span>학습 프로그램 선택하기 <em>(중복 선택 가능)</em></div>
       <div class="apply-field">
         <div class="apply-checks apply-progs" id="applyChecks">
           <div class="apply-pgroup"><div class="apply-pgroup-t">학습 컨설팅</div><div class="apply-pgroup-row">
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="학습 컨설팅 90분 (1회, 8만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>90분 · 1회</b><em>1:1 대면 상담</em></span><span class="apply-prog-p">8만원</span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="학습 컨설팅 90분 (1회, 8만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>90분 · 1회</b></span></label>
           </div></div>
           <div class="apply-pcols">
           <div class="apply-pgroup"><div class="apply-pgroup-t">수학 문제 풀이 클리닉</div><div class="apply-pgroup-row">
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 4주 8회 (주 2회, 1회 2시간, 64만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 8회</b><em>주 2회, 1회 2시간</em></span><span class="apply-prog-p">64만원</span></label>
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b><em>주 1회, 1회 2시간 30분</em></span><span class="apply-prog-p">40만원</span></label>
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 시범 수업 · 1회성 특강 (90분, 7만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>시범 수업</b><em>1회성 특강 · 90분</em></span><span class="apply-prog-p">7만원</span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 4주 8회 (주 2회, 1회 2시간, 64만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 8회</b></span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b></span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 1회성 특강 (90분, 7만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>1회성 특강</b></span></label>
           </div></div>
           <div class="apply-pgroup"><div class="apply-pgroup-t">국어 독해력 클리닉</div><div class="apply-pgroup-row">
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 8회 (주 2회, 1회 2시간, 64만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 8회</b><em>주 2회, 1회 2시간</em></span><span class="apply-prog-p">64만원</span></label>
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b><em>주 1회, 1회 2시간 30분</em></span><span class="apply-prog-p">40만원</span></label>
-            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 시범 수업 · 1회성 특강 (90분, 7만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>시범 수업</b><em>1회성 특강 · 90분</em></span><span class="apply-prog-p">7만원</span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 8회 (주 2회, 1회 2시간, 64만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 8회</b></span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b></span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 1회성 특강 (90분, 7만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>1회성 특강</b></span></label>
           </div></div>
           </div>
         </div>
