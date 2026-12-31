@@ -6421,6 +6421,7 @@
   #parPane .stu-kv.wide dd select { flex: 1 1 0; width: 0; } #parPane .par-add { flex: none; white-space: nowrap; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: #0D2155; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
   .par-msg { white-space: pre-wrap; text-align: left; background: #F7F5EF; border: 1px solid #E4E1D8; border-radius: 10px; padding: 16px 18px; font-size: 0.82rem; line-height: 1.75; color: var(--ink); overflow-wrap: anywhere; }
   .par-same { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; padding: 9px 12px; border-radius: 8px; background: #EEF1F9; font-size: 0.78rem; color: var(--ink); } .par-same[hidden] { display: none; }
+  #stuPaneDetail .stu-kv.wide dd { grid-column: 2 / -1; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -25401,11 +25402,11 @@
     const name = g("name"), school = g("school"), grade = g("grade");
     if (!name) { showToast("이름은 비울 수 없어요"); return; }
     const cur = (adminAllStudents || []).find(x => x.id === id) || {};
-    let start = g("start");
-    if (cur.status === "pending") start = /^\d{4}-\d{2}-\d{2}$/.test(cur.startDate || "") ? cur.startDate : new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 대기 중 학생은 저장하는 날이 HOLO 등록일(자동, 직접 고치지 않음)
-    if (start && !/^\d{4}-\d{2}-\d{2}$/.test(start)) { showToast("HOLO 등록일을 다시 골라 주세요"); return; }
+    // HOLO 등록일은 화면에 없지만 제출 · 점수 계산에 쓰이므로 저장된 값을 건드리지 않는다(대기 중 학생만 저장하는 날로 채운다)
+    const start = cur.status === "pending" && !/^\d{4}-\d{2}-\d{2}$/.test(cur.startDate || "") ? new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10) : "";
     const D = firebase.firestore.FieldValue.delete(), opt = v => v ? v : D;
-    const up = { name: name, school: school, grade: grade, birth: g("birth"), gender: g("gender"), branch: g("branch"), phone: opt(g("phone")), parentPhone: opt(g("pphone")), startDate: opt(start), note: opt(g("note")), grades: opt(g("grades")) };
+    const up = { name: name, school: school, grade: grade, birth: g("birth"), gender: g("gender"), branch: g("branch"), phone: opt(g("phone")), parentPhone: opt(g("pphone")), note: opt(g("note")), grades: opt(g("grades")) };
+    if (start) up.startDate = start;
     const seat = g("seat");
     db.collection("students").doc(id).update(up).then(() => {
       if (seat === (adkSeats[id] || "")) return;
@@ -26639,7 +26640,6 @@
       const created = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().toISOString().slice(0, 10) : "-";
       const ed = stuEdit;
       const row = (k, v) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + v + "</dd></div>";
-      const start = /^\d{4}-\d{2}-\d{2}$/.test(s.startDate || "") ? s.startDate : "";
       const inp = (id, v, ph, type) => '<input type="' + (type || "text") + '" class="stu-in" id="se-' + id + '" value="' + escapeHtml(v || "") + '"' + (ph ? ' placeholder="' + ph + '"' : "") + ">";
       const sel = (id, opts, cur) => '<select class="stu-in" id="se-' + id + '">' + opts.map(o => '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>";
       const txt = v => escapeHtml(v || "") || "-";
@@ -26651,18 +26651,16 @@
         + (disabled ? ' <span class="admin-status-pill status-취소">이용 중지</span>' : "")
         + "" + "</span>" + btns + "</h3>"
         + '<dl class="stu-dl">'
-        + row(pend ? "회원가입" : "등록일", created)
+        // 학생 연락처 | 아이디 → 성별 | 생년월일 → 학교 | 학년 → 관 | 좌석
+        + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
         + row("아이디", escapeHtml(s.id))
         + row("성별", ed ? sel("gender", [["male", "남"], ["female", "여"]], s.gender) : stuGender(s.gender))
         + row("생년월일", ed ? inp("birth", s.birth, "2008-05-14") : escapeHtml(s.birth || "-") + " (" + stuAge(s.birth) + ")")
         + row("학교", ed ? inp("school", s.school) : txt(s.school))
         + row("학년", ed ? inp("grade", s.grade, "고2") : txt(s.grade))
-        + row("학생 연락처", ed ? inp("phone", s.phone, "010-0000-0000", "tel") : txt(s.phone))
-        + row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone))
         + row("관", ed ? sel("branch", [["", "선택"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], s.branch || "") : (s.branch ? escapeHtml(s.branch) : '<span style="color:#B03A2E;">선택 필요</span>'))
         + row("좌석", ed ? inp("seat", adkSeats[s.id], "-") : txt(adkSeats[s.id]))
-        + row("HOLO 등록일", pend ? (start ? txt(start) : '<span style="color:#8A8F99;">저장하면 오늘 날짜가 자동 입력돼요</span>') : (ed ? inp("start", start, "", "date") : (start ? txt(start) : "-"))).replace(/<dd>/, pend ? '<dd style="grid-column:2 / -1;">' : "<dd>")
-        + (pend ? "" : row("탈퇴일", "-"))
+        + (pend ? row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone)) + row("회원가입", created) : row("학부모 연락처", ed ? inp("pphone", s.parentPhone, "010-0000-0000", "tel") : txt(s.parentPhone)).replace('class="stu-kv"', 'class="stu-kv wide"'))
         + "</dl>"
         + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="se-note" placeholder="특이사항을 적어 두세요">' + escapeHtml(s.note || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.note || "") + "</div>") + "</div>"
         + '<div class="stu-note-wrap"><label>성적</label>' + (ed ? '<textarea class="stu-note-in" id="se-grades" placeholder="성적을 적어 두세요 (예: 9월 모의고사 국어 2 · 수학 3)">' + escapeHtml(s.grades || "") + "</textarea>" : '<div class="stu-note-in stu-ro">' + escapeHtml(s.grades || "") + "</div>") + "</div>"
