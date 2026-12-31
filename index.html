@@ -129,6 +129,8 @@
     if (d) d.textContent = tiny ? "창이 너무 작아서 화면이 깨져요. 브라우저 창을 넓혀 주세요" : split ? "화면 분할(Split View · 슬라이드 오버)에서는 사용할 수 없어요. 홀로를 전체 화면으로 열어 주세요" : "홀로는 가로 화면에서만 사용할 수 있어요";
     el.style.display = (port || split || tiny) && !holoLite() ? "flex" : "none";
   }
+  // 새로 고치면 늘 홈에서 시작한다: 남아 있는 전체 화면 표시를 지우지 않으면 세로 홈이 깨진 모양으로 그려진다
+  try { sessionStorage.removeItem("holoFull"); } catch (e) {}
   setViewportFor("home");
   var holoReZoom = function () {
     var v = typeof currentView !== "undefined" ? currentView : "home";
