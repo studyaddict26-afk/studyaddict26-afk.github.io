@@ -19145,7 +19145,7 @@
   }
   function hdkPost(kind, text, photo) {
     if (hdkBusy) return;
-    hdkBusy = true;
+    hdkBusy = true; hdkHotAt = Date.now();
     planApi({ action: "desk_send", kind: kind, text: text, photo: photo }).then(d => {
       if (!d || !d.ok) { showToast((d && d.error) || "보내지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
       document.getElementById("hdkInput").value = "";
@@ -19156,22 +19156,29 @@
   function hdkPdfSent(id) {
     planApi({ action: "desk_pdf_sent", id: id }).then(() => hdkDeskLoad()).catch(() => {});
   }
-  // 홈을 보고 있는 동안: 처리가 안 끝난 요청이 있으면 5초마다, 모두 끝났으면 30초마다 새 답장 · 읽음을 읽는다
+  // 홈을 보고 있는 동안 새 답장 · 읽음이 있는지 번호표만 확인하고, 바뀌었을 때만 대화를 다시 받는다.
+  // 대화 중(최근 2분)이면 2초, 톡을 열어만 두었으면 5초, 다른 탭이면 10초마다. 서버가 바쁘다고 하면 점점 뜸하게(최대 20초) 묻는다.
+  let hdkHotAt = 0;
   function hdkStartPoll() {
     if (hdkPollTimer) return;
-    let tick = 0, key = "", busy = false;
+    let key = "", busy = false, next = 0, slow = 0, fullAt = Date.now();
+    const rest = () => { slow = Math.min(3, slow + 1); next = Date.now() + Math.min(20000, 3000 * Math.pow(2, slow)); };
     hdkPollTimer = setInterval(() => {
-      if (document.hidden || currentView !== "home" || !hdkDeskItems.length || busy) return;
-      tick++;
-      // 30초마다는 무조건 새로 받아 두고(놓친 것 보정), 그 사이엔 1초마다 번호만 확인해서 바뀔 때만 받는다
-      if (tick % 30 === 0) { hdkDeskLoad(); return; }
+      const now = Date.now();
+      if (document.hidden || currentView !== "home" || !hdkDeskItems.length || busy || now < next) return;
+      const desk = document.documentElement.classList.contains("holo-lite") ? document.documentElement.dataset.lite === "desk" : true;
+      const gap = !desk ? 10000 : now - hdkHotAt < 120000 ? 2000 : 5000;
+      next = now + gap * (0.9 + Math.random() * 0.2); // 모두가 같은 순간에 묻지 않게 조금씩 어긋나게
+      if (now - fullAt > 90000) { fullAt = now; hdkDeskLoad(); return; } // 놓친 것 보정
       busy = true;
       planApi({ action: "desk_ping" }).then(d => {
-        if (!d || !d.ok) { hdkDeskLoad(); return; }
-        if (d.key !== key) { key = d.key; hdkDeskLoad(); }
-      }).catch(() => {}).then(() => { busy = false; });
-    }, 1000);
+        if (!d || !d.ok) { rest(); return; }
+        slow = 0;
+        if (d.key !== key) { if (key) hdkHotAt = Date.now(); key = d.key; hdkDeskLoad(); }
+      }).catch(rest).then(() => { busy = false; });
+    }, 500);
   }
+  document.addEventListener("focusin", e => { if (e.target && e.target.id === "hdkInput") hdkHotAt = Date.now(); });
   function hdkStopPoll() { if (hdkPollTimer) { clearInterval(hdkPollTimer); hdkPollTimer = null; } }
 
   // ── 홈: 6일 분석지 바로가기 ──
