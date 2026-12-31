@@ -21067,8 +21067,7 @@
     const avg = a => a.length ? Math.round(a.reduce((s, v) => s + v, 0) / a.length) : null;
     const tAvg = avg(days.map(teacher).filter(v => v !== null)), sAvg = avg(days.map(self).filter(v => v !== null));
     const goalSec = sec["목표에 비추어 보면"] || "", add = goalSec ? 1 : 0;
-    const total = 6 + add;
-    const foot = n => '<div class="ft"><span>로드맵 입시관리형 독서실 · ' + E(name) + ' 학생</span><span>' + n + ' / ' + total + '</span></div>';
+    const foot = n => '<div class="ft"><span>로드맵 입시관리형 독서실 · ' + E(name) + ' 학생</span><span>' + n + ' / __TOTAL__</span></div>';
     const bar = (kick, title, right) => '<div class="sh t3"><span></span><div><small>' + kick + '</small><h1>' + title + '</h1></div><div class="r">' + (right || "") + '</div></div>';
     const lg = (title, body, cls) => '<div class="lg ' + (cls || "") + '"><h3>' + title + '</h3>' + body + '</div>';
     const full = k => { const t = new Date(String(k).slice(0, 10) + "T00:00:00"); return t.getFullYear() + ". " + (t.getMonth() + 1) + ". " + t.getDate() + ". (" + "일월화수목금토"[t.getDay()] + ")"; };
@@ -21181,11 +21180,51 @@
     };
     const emptyMsg = kind => !att.some(a => a.kind === kind) ? "미응시" : att.some(a => a.kind === kind && a.miss > 0) ? "오답 기록 없음" : "틀린 문제 없음";
     const tbl = (head, list, st) => '<table class="wl"><thead><tr><th>#</th><th>' + head + '</th><th>뜻 · 핵심</th></tr></thead><tbody>' + list.map((w, i) => '<tr><td class="n">' + (st + i + 1) + '</td><td class="w">' + E(w.w) + '</td><td class="m">' + E(w.m) + '</td></tr>').join("") + '</tbody></table>';
-    const en20 = words("word", 20), half = Math.ceil(en20.length / 2);
-    const box = (title, kind, head) => { const l = words(kind, 8); return lg(title, l.length ? tbl(head, l, 0) : '<div class="none">' + emptyMsg(kind) + '</div>'); };
-    const p5 = '<div class="rp-pg">' + bar("ROUTINE 2", "틀린 단어 모음") +
-      '<div class="lg" style="margin-top:0"><h3>영단어</h3>' + (en20.length ? '<div class="wcol">' + tbl("단어", en20.slice(0, half), 0) + tbl("단어", en20.slice(half), half) + '</div>' : '<div class="none">' + emptyMsg("word") + '</div>') + '</div>' +
-      '<div class="g3c">' + box("영문법", "g", "정답") + box("국어 비문학", "nf", "어휘") + box("국어 문학", "lit", "용어") + '</div>' + foot(5 + add) + '</div>';
+    // 틀린 단어는 전부 담는다. 한 쪽에 안 들어가면 줄이 중간에 잘리지 않게 다음 쪽으로 넘긴다.
+    const head5 = bar("ROUTINE 2", "틀린 단어 모음");
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;left:-10000px;top:0;width:794px;visibility:hidden";
+    document.body.appendChild(probe);
+    const fits = blocks => {
+      probe.innerHTML = '<div class="rp-pg">' + head5 + blocks.join("") + foot(0) + '</div>';
+      const ft = probe.querySelector(".ft"), last = ft.previousElementSibling;
+      return last.offsetTop + last.offsetHeight <= ft.offsetTop - 6;
+    };
+    const most = (max, make, blocks) => { let lo = 0, hi = max; while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (fits(blocks.concat(make(m)))) lo = m; else hi = m - 1; } return lo; };
+    const sheets = [[]];
+    const cur = () => sheets[sheets.length - 1];
+    const wrongEn = words("word", Infinity);
+    const enBox = (st, n) => {
+      const part = wrongEn.slice(st, st + n), half = Math.ceil(part.length / 2);
+      return '<div class="lg" style="margin-top:' + (cur().length ? "14px" : "0") + '"><h3>영단어' + (st ? " (이어서)" : "") + '</h3>' + (part.length ? '<div class="wcol">' + tbl("단어", part.slice(0, half), st) + tbl("단어", part.slice(half), st + half) + '</div>' : '<div class="none">' + emptyMsg("word") + '</div>') + '</div>';
+    };
+    let at = 0;
+    do {
+      const rest = wrongEn.length - at, n = fits(cur().concat(enBox(at, rest))) ? rest : Math.max(1, most(rest, m => enBox(at, m), cur()));
+      cur().push(enBox(at, n));
+      at += n;
+      if (at < wrongEn.length) sheets.push([]);
+    } while (at < wrongEn.length);
+    const kinds = [["영문법", "g", "정답"], ["국어 비문학", "nf", "어휘"], ["국어 문학", "lit", "용어"]].map(k => ({ title: k[0], kind: k[1], head: k[2], list: words(k[1], Infinity) }));
+    const longest = Math.max(1, ...kinds.map(k => k.list.length));
+    const row = (st, n) => '<div class="g3c">' + kinds.map(k => {
+      const part = k.list.slice(st, st + n);
+      if (st && !part.length) return '<div></div>';
+      return lg(k.title + (st ? " (이어서)" : ""), part.length ? tbl(k.head, part, st) : '<div class="none">' + emptyMsg(k.kind) + '</div>');
+    }).join("") + '</div>';
+    let from = 0;
+    while (from < longest) {
+      const rest = longest - from;
+      if (fits(cur().concat(row(from, rest)))) { cur().push(row(from, rest)); break; }
+      if (cur().length && fits([row(from, rest)])) { sheets.push([row(from, rest)]); break; }
+      const n = most(rest, m => row(from, m), cur());
+      if (n < 3 && cur().length) { sheets.push([]); continue; }
+      cur().push(row(from, Math.max(1, n)));
+      from += Math.max(1, n);
+      if (from < longest) sheets.push([]);
+    }
+    probe.remove();
+    const p5 = sheets.map((blocks, i) => '<div class="rp-pg">' + head5 + blocks.join("") + foot(5 + add + i) + '</div>');
 
     // ── 6쪽: 공부일기 ──
     const dcard = x => {
@@ -21194,8 +21233,9 @@
       const size = text.length > 420 ? "xs" : text.length > 220 ? "sm" : "";
       return '<div class="pc dc2"><div class="ph">' + rptvDateLabel(x.date) + (s === null ? "" : '<span>자기평가 ' + s + '점</span>') + '</div><div class="tx ' + size + (text ? "" : " empty") + '">' + (text ? E(text) : "작성한 일기가 없어요.") + '</div><div class="sc"><b>자기평가</b><span>' + (s === null ? "-" : s + "점") + '</span></div></div>';
     };
-    const p6 = '<div class="rp-pg">' + bar("ROUTINE 3", "필수 루틴 ③ 공부일기", sAvg === null ? "" : '자기평가 평균<b>' + sAvg + '점</b>') + '<div class="g23">' + days.map(dcard).join("") + '</div>' + foot(6 + add) + '</div>';
-    return [p1, p2, pGoal, p3, p4, p5, p6].filter(Boolean);
+    const p6 = '<div class="rp-pg">' + bar("ROUTINE 3", "필수 루틴 ③ 공부일기", sAvg === null ? "" : '자기평가 평균<b>' + sAvg + '점</b>') + '<div class="g23">' + days.map(dcard).join("") + '</div>' + foot(5 + add + p5.length) + '</div>';
+    const pages = [p1, p2, pGoal, p3, p4, ...p5, p6].filter(Boolean);
+    return pages.map(h => h.split("__TOTAL__").join(pages.length));
   }
   // 화면에 보이는 상자: 양옆 화살표로 넘기고, 아래 − + 로 확대한다
   function rptvHtml(r) {
