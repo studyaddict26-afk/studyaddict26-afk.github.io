@@ -6220,6 +6220,18 @@
     html.holo-full #view-recordhub .consult-page .rh2-detail .report-card .report-card-head { display: flex !important; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 8px !important; margin: 0 0 8px !important; background: none !important; }
     html.holo-full #view-recordhub .consult-page .rh2-detail .report-card .report-card-head .report-print-btn { display: inline-block; white-space: nowrap; width: auto; margin: 0 !important; line-height: 1.6; box-shadow: none; }
   }
+  /* 휴대폰 세로: 학습 기록 · 6일 분석지의 흰 박스를 "공부 계획 세우기" 박스와 같은 폭 · 높이로 */
+  @media (orientation: portrait) {
+    html.holo-full #view-cumulative .mex-wrap.rec-wrap { margin-top: 0 !important; padding: 0 25px 16px !important; gap: 0; }
+    html.holo-full #view-cumulative .recv-stage { margin: 5px 0 0; gap: 0; }
+    html.holo-full #view-cumulative .recv-stage .recv-arrow { display: none; }
+    html.holo-full #view-cumulative .recv-card { flex: 1 1 auto; width: 100%; max-width: 100%; height: 518px; border-radius: 12px; }
+    html.holo-full #view-cumulative .recv-head { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    html.holo-full #view-cumulative .recv-head .pp-date-btn { order: -1; }
+    html.holo-full #view-cumulative .recv-head .pp-ov-btn { align-self: flex-end; font-size: 0.6rem; padding: 2px 8px; min-height: 0; }
+    html.holo-full #view-recordhub #rh2Detail { min-height: 549px; box-sizing: border-box; }
+    html.holo-full #view-cumulative .chat-head, html.holo-full #view-recordhub .consult-page { position: relative; top: -5px; }
+  }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
