@@ -2775,6 +2775,7 @@
   /* 전달 사항 두 칸: 제목은 흰 상자 윗선 가운데에 걸친다 */
   .lf-card.lf-note { gap: 16px; padding-top: 18px; }
   .lf-box { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .lf-box:first-child { flex-grow: 2; } /* 전달 사항 2 : 오늘의 전달 사항 1 */
   .lf-box .lf-in { padding-top: 14px; }
   .lf-tt { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); z-index: 2; white-space: nowrap; font-size: 0.8rem; font-weight: 800; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 2px 14px; }
   .lf-box .lf-add { position: absolute; top: -8px; right: 8px; z-index: 2; font-family: inherit; font-size: 0.6rem; font-weight: 800; line-height: 1.2; color: #fff; background: #0D2155; border: 0; border-radius: 6px; padding: 2px 7px; cursor: pointer; }
