@@ -4083,7 +4083,7 @@
   .pp-plan-blocks { display: flex; flex-direction: column; gap: 12px; height: 108px; overflow-y: auto; }
   /* 오전 · 오후 · 저녁: 제목을 왼쪽에, 그 시간대 계획은 오른쪽에 쓴다(제목 아래로 내려쓰지 않는다). "+ 추가하기"는 제목 바로 아래. */
   .pp-plan-blocks .planner-block { flex-direction: row; align-items: flex-start; gap: 6px; }
-  .pp-plan-blocks .planner-block-head-row { flex: 0 0 74px; margin-left: -12px; text-align: center; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding-top: 5px; }
+  .pp-plan-blocks .planner-block-head-row { flex: 0 0 46px; margin-left: 0; text-align: center; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding-top: 5px; }
   .pp-plan-blocks .planner-tasks { flex: 1; min-width: 0; }
   /* 제목 칸과 내용 사이에 세로 실선 하나, 오전 · 오후 · 저녁 사이에는 가로 실선(얇게) */
   .pp-plan-blocks { gap: 0; }
@@ -4091,7 +4091,7 @@
   .pp-plan-blocks .planner-block:first-child { padding-top: 0; }
   .pp-plan-blocks .planner-block:last-child { padding-bottom: 0; }
   .pp-plan-blocks .planner-block + .planner-block { border-top: 1px solid rgba(23,24,26,0.12); }
-  .pp-plan-blocks .planner-block::before { content: ""; position: absolute; left: 62px; top: 0; bottom: 0; width: 1px; background: rgba(23,24,26,0.12); }
+  .pp-plan-blocks .planner-block::before { content: ""; position: absolute; left: 46px; top: 0; bottom: 0; width: 1px; background: rgba(23,24,26,0.12); }
   .pp-plan-blocks .planner-block:first-child .planner-block-head-row { padding-top: 5px; }
   /* 플래너 박스: 누런 칸을 흰 박스 가장자리 가까이까지 넓히고, 계획 목록도 누런 칸의 남는 높이를 끝까지 채운다(넘치면 칸 안에서만 스크롤). */
   .pp-layout .sched-sidebar { padding: 0; border: none; background: none; border-radius: 0; }
@@ -5983,6 +5983,8 @@
   @media (max-width: 600px) { html body .apply-field .apply-pgroup-row .apply-check.apply-prog { padding: 1px 3px !important; min-height: 0 !important; height: 21px; line-height: 1; gap: 4px; } html body .apply-field .apply-pgroup-row .apply-prog-t b { font-size: 0.6rem; } html body .apply-field .apply-pgroup-row .apply-prog .apply-check-box { width: 10px; height: 10px; border-radius: 2px; } }
   /* 세로 목표 설정하기: 루틴 · 서브는 나란히, 남는 높이는 메인 칸이 차지한다 */
   html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx .pgx-stack { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  /* 플래너 "추가하기"는 아주 작게 */
+  html body .pp-plan-blocks .planner-block-head-row .planner-block-add-btn { font-size: 0.58rem !important; white-space: nowrap; letter-spacing: -0.03em; padding: 0 !important; min-height: 0 !important; height: auto !important; line-height: 1.3; font-weight: 700; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
