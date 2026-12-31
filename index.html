@@ -14028,10 +14028,6 @@
         <label for="admin-pw">비밀번호</label>
         <input type="password" id="admin-pw" autocomplete="current-password">
       </div>
-      <div class="apply-field" id="admin-otp-wrap" style="display:none;">
-        <label for="admin-otp">인증 앱의 6자리 숫자</label>
-        <input type="text" id="admin-otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
-      </div>
       <button type="button" class="apply-submit-btn" onclick="adminLogin()" style="width:100%;">로그인</button>
       <div class="apply-status-msg" id="adminLoginMsg"></div>
     </div>
@@ -15045,13 +15041,9 @@
       auth = {
         get currentUser() { return currentUser; },
         onAuthStateChanged(cb) { listeners.push(cb); if (ready) Promise.resolve().then(() => cb(currentUser)); },
-        hasDevice() { return !!lsGet("holoAdminDevice"); },
-        // 인증 숫자를 한 번 넘긴 기기는 서버가 준 열쇠를 저장해 두고, 다음부터는 비밀번호만으로 로그인한다
-        signInAdmin(email, pw, code) {
-          const device = code ? "" : (lsGet("holoAdminDevice") || "");
-          return authPost({ action: "admin_login", email, pw, code, device }).then(r => {
-            if (!r || !r.ok) { const er = new Error((r && r.error) || "로그인 정보가 올바르지 않아요."); er.usedDevice = !!device; throw er; }
-            if (r.device) lsSet("holoAdminDevice", r.device);
+        signInAdmin(email, pw) {
+          return authPost({ action: "admin_login", email, pw }).then(r => {
+            if (!r || !r.ok) throw new Error((r && r.error) || "로그인 정보가 올바르지 않아요.");
             lsSet("holoAdminEmail", r.email);
             setUser(r.email, r.token);
             notify();
@@ -15059,8 +15051,6 @@
         },
         signOut() { setUser("", ""); notify(); return Promise.resolve(); },
       };
-      const otpWrap = document.getElementById("admin-otp-wrap");
-      if (otpWrap) otpWrap.style.display = "none"; // 인증 숫자는 서버에서 꺼 둔 상태라 어느 기기에서도 숨긴다(서버가 요구하면 그때만 연다)
       // authPost · CHAT_API_URL은 아래쪽 스크립트에서 정의되므로, 페이지가 모두 읽힌 뒤에 확인한다
       document.addEventListener("DOMContentLoaded", checkAdmin);
     })();
@@ -24392,19 +24382,11 @@
     const msg = document.getElementById("adminLoginMsg");
     msg.textContent = "";
     msg.className = "apply-status-msg";
-    // 이메일 + 비밀번호 + 인증 앱 6자리 숫자(서버가 확인한다)
-    const code = (document.getElementById("admin-otp").value || "").trim();
-    auth.signInAdmin(email, pw, code).then(() => {
+    auth.signInAdmin(email, pw).then(() => {
       document.getElementById("admin-pw").value = "";
-      document.getElementById("admin-otp").value = "";
     }).catch(err => {
       msg.textContent = (err && err.message) || "로그인 정보가 올바르지 않아요.";
       msg.className = "apply-status-msg error";
-      // 인증 숫자 없이 들어가려다 막히면(비밀번호 오류 · 기기 인증 만료) 인증 숫자 칸을 열어 준다
-      if (err && /인증 코드/.test(err.message || "")) {
-        document.getElementById("admin-otp-wrap").style.display = "";
-        
-      }
     });
   }
   function adminLogout() {
