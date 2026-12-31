@@ -6206,7 +6206,7 @@
     html.holo-full #view-cumulative .mex-wrap.rec-wrap { padding-top: 0 !important; margin-top: 0 !important; }
     html.holo-full #view-cumulative .rec-tab { padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 20px; font-size: 0.62rem !important; line-height: 20px; }
     html.holo-full #view-recordhub .consult-page { display: block !important; } html.holo-full #view-recordhub .consult-page .rh2-reports { width: 100%; min-width: 0; }
-    html.holo-full #view-recordhub .consult-page .rh2-detail { min-width: 0 !important; width: auto !important; max-width: 100%; }
+    html.holo-full #view-recordhub .consult-page .rh2-detail { min-width: 0 !important; width: auto !important; max-width: 100%; height: auto !important; max-height: none !important; align-self: start; } html.holo-full #view-recordhub .rh2-reports, html.holo-full #view-recordhub .rh2-detail .report-card, html.holo-full #view-recordhub .rh2-detail .rpv { height: auto !important; max-height: none !important; }
     html.holo-full #view-recordhub .rh2-detail .report-card, html.holo-full #view-recordhub .rh2-detail .rpv, html.holo-full #view-recordhub .rh2-detail .rpv-row { min-width: 0; max-width: 100%; } html.holo-full #view-recordhub .rh2-detail .rpv-stage { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: auto; }
     html.holo-full #view-recordhub .rh2-detail .rh-dbtn { font-size: 0.62rem; padding: 3px 8px; gap: 4px; border-radius: 7px; }
     html.holo-full #view-recordhub .rh2-detail .rh-dbtn svg { width: 11px; height: 11px; }
@@ -6341,6 +6341,8 @@
   html.holo-full #view-mypage .mpx-me .mpx-actions { grid-column: 1 / 3; grid-row: 3; flex-direction: row; gap: 8px; margin-top: 13px; }
   html.holo-full #view-mypage .mpx-me .mpx-actions .mpx-btn { flex: 1 1 0; background: #fff; border: 1px solid var(--line-dark); color: var(--ink); font-weight: 700; padding: 6px 9px !important; }
   html.holo-full #view-mypage .mpx-side .mpx-legal { position: static; order: 3; }
+  /* 내신 시험 일정 창: 아이폰의 날짜 칸이 창 밖으로 나가지 않게 */
+  #mexNaeshinDdayOverlay .mex-field { min-width: 0; } #mexNaeshinDdayOverlay input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: 42px; margin: 0; padding: 0 12px; } #mexNaeshinDdayOverlay input[type="date"]::-webkit-date-and-time-value { text-align: center; margin: 0; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -13131,23 +13133,19 @@
     </div>
   </div>
 
-  <!-- ─── 내신 디데이 설정 팝업 ─── -->
-  <div class="exsim-picker-overlay" id="mexNaeshinDdayOverlay" onclick="if(event.target===this) mexCloseNaeshinDdaySetup()">
+  <!-- ─── 모의고사 · 내신 디데이 설정 팝업(날짜 하루) ─── -->
+  <div class="exsim-picker-overlay" id="mexNaeshinDdayOverlay" onclick="if(event.target===this) mexCloseDdaySetup()">
     <div class="exsim-picker-box" style="max-width:360px;">
       <div class="exsim-picker-head">
-        <span>내신 시험 일정 설정</span>
-        <button type="button" class="exsim-picker-close" onclick="mexCloseNaeshinDdaySetup()" aria-label="닫기">&times;</button>
+        <span id="mexDdaySetTitle">내신 디데이 설정</span>
+        <button type="button" class="exsim-picker-close" onclick="mexCloseDdaySetup()" aria-label="닫기">&times;</button>
       </div>
       <div style="padding:20px; display:flex; flex-direction:column; gap:14px;">
         <div class="mex-field">
-          <label>내신 시험 시작일</label>
-          <input type="date" id="mexNaeshinDdayInput" onchange="const e=document.getElementById('mexNaeshinDdayEndInput'); if(e.value < this.value) e.value = this.value;">
+          <label id="mexDdaySetLabel" for="mexNaeshinDdayInput">내신 시험 날짜</label>
+          <input type="date" id="mexNaeshinDdayInput">
         </div>
-        <div class="mex-field">
-          <label>내신 시험 종료일</label>
-          <input type="date" id="mexNaeshinDdayEndInput">
-        </div>
-        <button type="button" class="exsim-picker-submit-btn" style="width:100%; padding:12px; font-size:0.86rem;" onclick="mexSaveNaeshinDday()">저장</button>
+        <button type="button" class="exsim-picker-submit-btn" style="width:100%; padding:12px; font-size:0.86rem;" onclick="mexSaveDday()">저장</button>
       </div>
     </div>
   </div>
@@ -15646,7 +15644,7 @@
     const label = n => n > 0 ? "D-" + n : (n === 0 ? "D-DAY" : "D+" + Math.abs(n));
     // 모의고사: 다음 일정이 발표돼 있을 때만, 내신: 일정을 입력했을 때만 보여준다(없으면 칸 자체를 숨김)
     let mock = "", nae = "";
-    try { const next = mexNextNationalMock(); if (next) mock = "모의고사 " + label(diff(next.date)); } catch (e) {}
+    try { const next = mexMockDday(); if (next && diff(next.date) >= 0) mock = "모의고사 " + label(diff(next.date)); } catch (e) {}
     try {
       const r = mexNaeshinRange();
       if (r && diff(r.end) >= 0) nae = "내신 " + (diff(r.start) > 0 ? label(diff(r.start)) : "시험 중"); // 끝난 내신은 홈에서 숨김
@@ -21619,12 +21617,13 @@
       var maxBox = page.clientWidth - (list ? list.offsetWidth : 200) - 22;
       availW = maxBox - 130;
     }
+    if (box && !big) availH = Math.max(380, window.innerHeight - st.getBoundingClientRect().top - window.scrollY - 70); // 세로 화면(아이패드): 흰 박스가 한 화면에 들어오게
     const base = Math.min(availW / 794, availH / 1123, 1);
     const i = Number(v.dataset.i), z = Number(v.dataset.z), s = base * z;
     // 분석지 확인 화면은 안내문 보기처럼: 확대하면 A4 틀에 갇히지 않고 상자 전체로 커진다
     const wide = !!box;
     let stageH = Math.floor(1123 * base);
-    if (box && !big) stageH = Math.max(stageH, Math.floor(box.getBoundingClientRect().bottom - st.getBoundingClientRect().top - 34)); // 가로줄 아래 흰 박스 끝까지
+    if (box && !big) stageH = Math.max(stageH, Math.floor(549 - (st.getBoundingClientRect().top - box.getBoundingClientRect().top) - 34)); // 흰 박스 최소 높이(549)를 채운다. 박스의 지금 높이로 재면 다시 잴 때마다 길어진다
     st.style.width = wide ? "100%" : Math.floor(794 * base) + "px"; st.style.height = stageH + "px";
     sizer.style.width = Math.floor(794 * s) + "px"; sizer.style.height = Math.floor(1123 * s) + "px";
     pages.style.transform = "scale(" + s + ")";
@@ -23886,7 +23885,7 @@
   function mexNaeshinDdayKey() {
     return "mexNaeshinDday_" + (localStorage.getItem("holoStudentId") || "guest");
   }
-  function mexDdayCardHtml(label, dateStr, subName) {
+  function mexDdayCardHtml(label, dateStr, subName, editKind) { // editKind: 학생이 직접 고치는 디데이(mock · nae)면 '수정' 단추를 단다
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const target = new Date(dateStr + "T00:00:00");
     const dday = Math.round((target - today) / 86400000);
@@ -23895,7 +23894,7 @@
     return '<div class="mex-dday-card">' +
       '<div class="mex-dday-top">' +
         '<div class="mex-dday-date">' + dateStr.replace(/-/g, ".") + (subName ? " · " + escapeHtml(subName) : "") + '</div>' +
-        '<div class="mex-dday-name">' + escapeHtml(label) + '</div>' +
+        (editKind ? '<div class="mex-dday-name-row"><span class="mex-dday-name">' + escapeHtml(label) + '</span><button type="button" class="mex-dday-edit-btn" onclick="mexOpenDdaySetup(\'' + editKind + '\')">수정</button></div>' : '<div class="mex-dday-name">' + escapeHtml(label) + '</div>') +
         '<div class="mex-dday-num">' + num + '</div>' +
       '</div>' +
       '<div class="mex-dday-bar"><div class="mex-dday-bar-fill" style="width:' + pct + '%"></div></div>' +
@@ -23908,39 +23907,22 @@
     if (raw[0] === "{") { try { const o = JSON.parse(raw); if (o && o.start) return { start: o.start, end: o.end || o.start }; } catch (e) {} return null; }
     return { start: raw, end: raw };
   }
+  // 모의고사 디데이: 학생이 정한 날짜가 먼저, 없으면 발표된 전국 모의고사 일정
+  function mexMockDday() {
+    const own = localStorage.getItem("mexMockDday_" + (localStorage.getItem("holoStudentId") || "guest"));
+    return /^\d{4}-\d{2}-\d{2}$/.test(own || "") ? { date: own, name: "", own: true } : mexNextNationalMock();
+  }
+  function mexDdaySetupCardHtml(label, desc, kind) {
+    return '<div class="mex-dday-card mex-dday-setup"><div class="mex-dday-name">' + label + '</div><div class="mex-dday-setup-desc">' + desc + '</div>' +
+      '<button type="button" class="mex-dday-setup-btn" onclick="mexOpenDdaySetup(\'' + kind + '\')">설정하기 →</button></div>';
+  }
   function mexNaeshinDdayCardHtml() {
     const range = mexNaeshinRange();
-    if (range) {
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      const start = new Date(range.start + "T00:00:00"), end = new Date(range.end + "T00:00:00");
-      const toStart = Math.round((start - today) / 86400000);
-      // 시작 전 = D-숫자, 시험 기간 중 = "시험 중", 끝난 뒤 = "종료"
-      const num = toStart > 0 ? "D-" + toStart : (today <= end ? "시험 중" : "종료");
-      const pct = toStart > 0 ? Math.max(2, Math.min(100, 100 - toStart / 200 * 100)) : 100;
-      const dateLabel = range.start.replace(/-/g, ".") + (range.end !== range.start ? " ~ " + range.end.slice(5).replace("-", ".") : "");
-      return '<div class="mex-dday-card">' +
-        '<div class="mex-dday-top">' +
-          '<div class="mex-dday-date">' + dateLabel + '</div>' +
-          '<div class="mex-dday-name-row"><span class="mex-dday-name">내신 디데이</span>' +
-            '<button type="button" class="mex-dday-edit-btn" onclick="mexOpenNaeshinDdaySetup()">수정</button></div>' +
-          '<div class="mex-dday-num">' + num + '</div>' +
-        '</div>' +
-        '<div class="mex-dday-bar"><div class="mex-dday-bar-fill" style="width:' + pct + '%"></div></div>' +
-      '</div>';
-    }
-    return '<div class="mex-dday-card mex-dday-setup">' +
-      '<div class="mex-dday-name">내신 디데이</div>' +
-      '<div class="mex-dday-setup-desc">학교마다 일정이 달라요</div>' +
-      '<button type="button" class="mex-dday-setup-btn" onclick="mexOpenNaeshinDdaySetup()">설정하기 →</button>' +
-    '</div>';
+    return range ? mexDdayCardHtml("내신 디데이", range.start, "", "nae") : mexDdaySetupCardHtml("내신 디데이", "시험 날짜를 정해 주세요", "nae");
   }
   function mexMockDdayCardHtml() {
-    const next = mexNextNationalMock();
-    if (next) return mexDdayCardHtml("모의고사 디데이", next.date, next.name);
-    return '<div class="mex-dday-card mex-dday-setup">' +
-      '<div class="mex-dday-name">모의고사 디데이</div>' +
-      '<div class="mex-dday-setup-desc">아직 발표 전입니다.</div>' +
-    '</div>';
+    const next = mexMockDday();
+    return next ? mexDdayCardHtml("모의고사 디데이", next.date, next.name, "mock") : mexDdaySetupCardHtml("모의고사 디데이", "시험 날짜를 정해 주세요", "mock");
   }
   function mexRenderDday() {
     const el = document.getElementById("mexDdayRow");
@@ -23950,27 +23932,25 @@
       mexMockDdayCardHtml() +
       mexNaeshinDdayCardHtml();
   }
-  function mexOpenNaeshinDdaySetup() {
-    const range = mexNaeshinRange();
-    const todayKey = getLocalDateKey();
-    document.getElementById("mexNaeshinDdayInput").value = range ? range.start : todayKey;
-    document.getElementById("mexNaeshinDdayEndInput").value = range ? range.end : todayKey;
+  let mexDdaySetKind = "nae";
+  function mexOpenDdaySetup(kind) {
+    mexDdaySetKind = kind;
+    const nm = kind === "mock" ? "모의고사" : "내신", cur = kind === "mock" ? (mexMockDday() || {}).date : (mexNaeshinRange() || {}).start;
+    document.getElementById("mexDdaySetTitle").textContent = nm + " 디데이 설정";
+    document.getElementById("mexDdaySetLabel").textContent = nm + " 시험 날짜";
+    document.getElementById("mexNaeshinDdayInput").value = cur || getLocalDateKey();
     document.getElementById("mexNaeshinDdayOverlay").classList.add("on");
   }
-  function mexCloseNaeshinDdaySetup() {
-    document.getElementById("mexNaeshinDdayOverlay").classList.remove("on");
-  }
-  function mexSaveNaeshinDday() {
-    const start = document.getElementById("mexNaeshinDdayInput").value;
-    const end = document.getElementById("mexNaeshinDdayEndInput").value;
-    if (!start) { showToast("시험 시작일을 선택해주세요"); return; }
-    if (!end) { showToast("시험 종료일을 선택해주세요"); return; }
-    if (end < start) { showToast("종료일은 시작일보다 빠를 수 없어요"); return; }
-    localStorage.setItem(mexNaeshinDdayKey(), JSON.stringify({ start: start, end: end }));
-    mexCloseNaeshinDdaySetup();
+  function mexCloseDdaySetup() { document.getElementById("mexNaeshinDdayOverlay").classList.remove("on"); }
+  function mexSaveDday() {
+    const day = document.getElementById("mexNaeshinDdayInput").value, mock = mexDdaySetKind === "mock";
+    if (!day) { showToast("시험 날짜를 선택해주세요"); return; }
+    if (mock) localStorage.setItem("mexMockDday_" + (localStorage.getItem("holoStudentId") || "guest"), day);
+    else localStorage.setItem(mexNaeshinDdayKey(), JSON.stringify({ start: day, end: day }));
+    mexCloseDdaySetup();
     mexRenderDday();
     renderConsultDday();
-    showToast("내신 시험 일정이 저장됐어요!");
+    showToast((mock ? "모의고사" : "내신") + " 디데이를 저장했어요");
   }
 
   // ── 모의고사 관리하기 / 내신 관리하기: 같은 목록·상세·채점 화면을 mexCategory로 구분해서 쓴다 ──
@@ -28780,7 +28760,7 @@
   let trialSeenFor = "";
   function trialClearDevice() {
     if (Date.now() < TRIAL_END || localStorage.getItem("holoTrialCleared")) return;
-    Object.keys(localStorage).filter(k => /^(holoChatConv|holoEngVocab|exsimHistory_|holoGrammar|holoLearnMbti|holoMexAn|mexNaeshinDday|mexQueue|mexExams|holoPlanGuide|holoPpgThreads|holoVocab|holoChNote)/.test(k)).forEach(k => localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k => /^(holoChatConv|holoEngVocab|exsimHistory_|holoGrammar|holoLearnMbti|holoMexAn|mexNaeshinDday|mexMockDday|mexQueue|mexExams|holoPlanGuide|holoPpgThreads|holoVocab|holoChNote)/.test(k)).forEach(k => localStorage.removeItem(k));
     localStorage.setItem("holoTrialCleared", "1");
   }
   trialClearDevice();
