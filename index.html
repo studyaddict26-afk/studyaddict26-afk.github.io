@@ -6569,6 +6569,22 @@
     .gentimer-lap-list { max-height: 260px; }
   }
 
+  /* 세로 화면 스톱워치 · 타이머: 시계와 버튼은 위에 고정, 랩 목록은 6줄 높이로 고정하고 그 안에서만 스크롤 */
+  @media (orientation: portrait) {
+    #genTimerLive.exlv { flex-direction: column; justify-content: flex-start; align-items: center; gap: 12px; padding: 40px 24px 16px; overflow: hidden; }
+    #genTimerLive .exlv-badge { margin-bottom: 8px; }
+    #genTimerLive .exlv-clock-wrap { width: min(220px, 27vh); height: min(220px, 27vh); width: min(220px, 27dvh); height: min(220px, 27dvh); margin-bottom: 14px; }
+    #genTimerLive .exlv-controls { margin-bottom: 0; }
+    #genTimerLive .exlv-end-btn { margin-top: 10px; }
+    #genTimerLive .gentimer-laps.exlv-passages { flex: 0 1 auto; min-height: 0; width: 100%; max-width: 360px; max-height: none; }
+    #genTimerLive .exlv-passages-title { margin-bottom: 8px; }
+    #genTimerLive .gentimer-lap-btn { margin-bottom: 8px; }
+    #genTimerLive .gentimer-lap-list { flex: 0 1 254px; height: 254px; max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; }
+    #genTimerLive .gentimer-lap-head, #genTimerLive .gentimer-lap-row { flex: none; box-sizing: border-box; align-items: center; }
+    #genTimerLive .gentimer-lap-head { height: 32px; padding-top: 0; padding-bottom: 0; }
+    #genTimerLive .gentimer-lap-row { height: 37px; padding-top: 0; padding-bottom: 0; }
+  }
+
   /* ── 시험 시뮬레이션: 처음 화면을 켰을 때(처음 한 번만) 주요 요소를 하나씩 짚어주는 튜토리얼.
      스포트라이트는 대상 요소 위치에 딱 맞춘 빈 박스에 화면 전체를 덮는 초대형 box-shadow를
      둘러서, 그 박스 안(대상 요소)만 뚫려 보이게 하는 방식 — 대상 요소 자체는 그대로 두고
