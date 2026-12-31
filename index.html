@@ -11243,7 +11243,7 @@
   .vq-pos { margin-top: 6px; font-size: 0.7rem; color: var(--ink-soft); }
   .vq-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; }
   .vq-opt { font-family: inherit; font-size: 0.92rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line-dark); border-radius: 10px; padding: 13px 14px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-  .vq-opt:hover:not(:disabled) { background: var(--cream); }
+  @media (hover: hover) { .vq-opt:hover:not(:disabled) { background: var(--cream); } } /* 터치 화면에서는 방금 누른 자리에 색이 남으므로 마우스가 있을 때만 */
   .vq-opt { position: relative; }
   .vq-opt.correct { background: #EAF4EA; border-color: #4C9A5B; color: #1F5E2E; }
   .vq-opt.wrong { background: #FDECEC; border-color: #D96A6A; color: #9B2C2C; }
