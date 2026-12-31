@@ -6091,6 +6091,24 @@
   /* 선생님께 연락하기 제목: 나의 고정 스케줄과 같은 글자 */
   #view-home #hdk .hdk-desk .hdk-title { font-size: 0.95rem; font-weight: 800; color: #17294F; letter-spacing: normal; }
   html:not(.holo-lite) #view-home #hdk .hdk-desk .hdk-title { font-size: 0.8rem; }
+  /* 6일 분석지 확인하기: 목록 대신 가운데 날짜 버튼, 인쇄는 오른쪽 끝 */
+  #view-recordhub .rh2-list { display: none !important; }
+  #view-recordhub .rh2-reports { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  @media (min-width: 821px) {
+    #view-recordhub .consult-page { grid-template-columns: max-content; }
+    #view-recordhub .consult-page .rh2-detail { grid-column: 1; justify-self: stretch; min-width: 640px; }
+  }
+  #view-recordhub .consult-page .rh2-detail .report-card { overflow: visible; }
+  #view-recordhub .consult-page .rh2-detail .report-card .report-card-head { position: relative; z-index: 15; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+  #view-recordhub .rh2-detail .report-card-head .rpt-title, #view-recordhub .rh2-detail .report-card-head > .report-period { display: none; }
+  #view-recordhub .consult-page .rh2-detail .report-card-head .report-print-btn { grid-column: 3; justify-self: end; }
+  .rh-dp { grid-column: 2; position: relative; justify-self: center; }
+  .rh-dbtn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.8rem; color: #17181A; background: #fff; border: 1px solid #D5D9E1; border-radius: 9px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .rh-dbtn svg, .rh-dbtn i { color: #6A6F7A; font-style: normal; } .rh-dbtn b { font-weight: 800; }
+  .rh-dmenu { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 20; min-width: 100%; max-height: 260px; overflow-y: auto; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(13,33,85,.14); padding: 4px; }
+  .rh-dmenu[hidden] { display: none; }
+  .rh-dmenu button { display: block; width: 100%; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #17181A; background: none; border: 0; border-radius: 7px; padding: 7px 10px; cursor: pointer; white-space: nowrap; }
+  .rh-dmenu button.on { background: #0D2155; color: #fff; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -16953,8 +16971,24 @@
     const r = rhReports.find(x => String(x.id) === String(id));
     if (!detailEl || !r) return;
     detailEl.innerHTML = renderReportCards([r], "");
+    rhDatePicker(detailEl, r); // 머리줄 가운데 날짜 버튼(목록 대신)
     rptvInit(detailEl); // 기존 분석지 카드(기간 · 인쇄 버튼 · 내용)를 그대로 재사용한다
     detailEl.scrollTop = 0;
+  }
+
+  function rhDateLabel(r) {
+    const a = (r.period_start || "").slice(0, 10), b = (r.period_end || "").slice(0, 10);
+    const md = k => Number(k.slice(5, 7)) + "월 " + Number(k.slice(8, 10)) + "일";
+    return a.slice(0, 4) + "년 " + md(a) + (a === b ? "" : " ~ " + md(b));
+  }
+  function rhDatePicker(detailEl, r) {
+    const head = detailEl.querySelector(".report-card-head"); if (!head) return;
+    const box = document.createElement("div"); box.className = "rh-dp";
+    box.innerHTML = '<button type="button" class="rh-dbtn" aria-haspopup="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg><b>' + rhDateLabel(r) + '</b><i>▾</i></button>' +
+      '<div class="rh-dmenu" hidden>' + rhReports.map(x => '<button type="button" class="' + (x.id === r.id ? "on" : "") + '" onclick="rhSelectReport(' + x.id + ')">' + rhDateLabel(x) + '</button>').join("") + '</div>';
+    const menu = box.querySelector(".rh-dmenu");
+    box.querySelector(".rh-dbtn").onclick = ev => { ev.stopPropagation(); menu.hidden = !menu.hidden; if (!menu.hidden) document.addEventListener("click", () => { menu.hidden = true; }, { once: true }); };
+    head.insertBefore(box, head.firstChild);
   }
 
   // ── 오늘의 학습 기록 (플래너+챗봇+일기 통합) ──
