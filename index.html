@@ -6232,6 +6232,29 @@
     html.holo-full #view-recordhub #rh2Detail { min-height: 549px; box-sizing: border-box; }
     html.holo-full #view-cumulative .chat-head > *, html.holo-full #view-recordhub .consult-page > * { position: relative; top: -5px; }
   }
+  /* 휴대폰 세로 학습 기록: 내용은 계획 · 성찰 화면 모양을 작게, 넘김 버튼은 흰 박스 양옆 바깥 */
+  @media (orientation: portrait) {
+    html.holo-full #view-cumulative .mex-wrap.rec-wrap { padding-left: 6px !important; padding-right: 6px !important; }
+    html.holo-full #view-cumulative .rec-tabs { margin: 0 19px; }
+    html.holo-full #view-cumulative .recv-stage { gap: 3px; }
+    html.holo-full #view-cumulative .recv-stage .recv-arrow { display: flex; flex: 0 0 24px; width: 24px; height: 36px; padding: 0; margin: 0; align-items: center; justify-content: center; font-size: 1.1rem; border-radius: 8px; }
+    html.holo-full #view-cumulative .recv-card { flex: 1 1 0; min-width: 0; width: auto; }
+    html.holo-full #view-cumulative .recv-card .recv-head .pp-date-btn { font-size: 0.66rem; padding: 4px 9px; min-height: 0; }
+    html.holo-full #view-cumulative .recv-card .recv-head .pp-ov-btn { font-size: 0.55rem; }
+    html.holo-full #view-cumulative .recv-card .recv-body { padding: 6px 10px 10px; }
+    html.holo-full #view-cumulative .recv-card .recv-total { font-size: 0.58rem; margin: 0 0 4px; } html.holo-full #view-cumulative .recv-card .recv-total b { font-size: 0.66rem; }
+    html.holo-full #view-cumulative .recv-card .recv-body > .recv-scroll { display: flex; flex-direction: column; }
+    html.holo-full #view-cumulative .recv-card .recv-block { flex: 1 1 0; min-height: 60px; }
+    html.holo-full #view-cumulative .recv-card .recv-block-h { font-size: 0.64rem; }
+    html.holo-full #view-cumulative .recv-card .recv-text { font-size: 0.62rem; } html.holo-full #view-cumulative .recv-card .recv-task { padding-top: 3px; padding-bottom: 3px; gap: 6px; }
+    html.holo-full #view-cumulative .recv-card .recv-check { width: 13px; height: 13px; min-width: 13px; font-size: 0.55rem; line-height: 13px; }
+    html.holo-full #view-cumulative .recv-card .recv-task [class*="min"], html.holo-full #view-cumulative .recv-card .recv-task em { font-size: 0.52rem; padding: 1px 6px; }
+    html.holo-full #view-cumulative .recv-card .recv-note-h { font-size: 0.64rem; margin-top: 6px; }
+    html.holo-full #view-cumulative .recv-card .recv-q { font-size: 0.56rem; line-height: 1.4; letter-spacing: -0.03em; margin-bottom: 3px; }
+    html.holo-full #view-cumulative .recv-card .recv-box, html.holo-full #view-cumulative .recv-card .recv-body > .recv-box:not(.recv-note) { font-size: 0.64rem; padding: 6px 9px; }
+    html.holo-full #view-cumulative .recv-card .recv-body > .recv-box:not(.recv-note) { margin-bottom: 8px; }
+    html.holo-full #view-cumulative .recv-card .recv-empty { font-size: 0.66rem; }
+  }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
