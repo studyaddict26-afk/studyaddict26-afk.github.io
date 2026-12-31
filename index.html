@@ -7762,8 +7762,8 @@
   .review-track {
     display: flex; align-items: center; gap: 14px; width: max-content;
     animation: reviewScroll 55s linear infinite;
+    pointer-events: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; /* 손을 대거나 눌러도 멈추지 않고 계속 돈다 */
   }
-  .review-track-wrap:hover .review-track { animation-play-state: paused; }
   @keyframes reviewScroll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
