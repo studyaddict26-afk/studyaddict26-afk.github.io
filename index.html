@@ -6026,6 +6026,10 @@
   /* 세로 미통과 칸의 점수 · 재응시 글자는 옆 DAY 칸 글자 크기와 같게 */
   html.holo-full #view-vocab .vocab-day .vd-retry { font-size: 0.6rem !important; gap: 1px; line-height: 1.35; }
   html.holo-full #view-vocab .vocab-day .vd-retry b { font-size: 0.66rem !important; }
+  /* 세로 국어 비문학 단어장: 검색 · 별표 · 뜻 가리기 한 줄, 분야 상자는 그 아래 가운데 */
+  html.holo-full #view-vocab .vbc.ko .vbc-tools { grid-template-columns: minmax(0,1fr) auto auto !important; }
+  html.holo-full #view-vocab .vbc.ko .vbc-tools > .vcat-btn { order: 9; grid-column: 1 / -1; justify-self: center; width: 172px !important; }
+  html.holo-full #view-vocab .vbc.ko .vbc-tools > .vcat-btn em { font-size: 0.52rem !important; padding: 2px 7px !important; line-height: 1.5; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
