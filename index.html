@@ -6079,10 +6079,10 @@
   html:not(.holo-pre) #liteWeek.no-fixed .sf-day { position: relative; }
   html:not(.holo-pre) #liteWeek.no-fixed .sf-day::after { content: "고정 스케줄이 아직\A입력되지 않았습니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 0.88rem; pointer-events: none; }
   html:not(.holo-pre):not(.holo-lite) #hdk #liteWeek.no-fixed .sf-day::after { font-size: 0.68rem; }
-  /* 공지사항: 옅은 남색 상자 + 윗선 가운데에 걸친 제목, 내용은 흰 칸 안에서 스크롤 */
+  /* 공지사항: 흰 상자 · 누런 안쪽 칸 + 윗선 가운데에 걸친 제목, 내용은 흰 칸 안에서 스크롤 */
   #homeNoticeRot .hn-tt { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap; font-size: 0.78rem; font-weight: 800; line-height: 1.5; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 0 14px; }
-  #homeNoticeRot .home-notice-box { background: #E3E8F5; padding: 16px 10px 10px; gap: 0; min-height: 0; }
-  #homeNoticeRot .hn-body { flex: 1; min-height: 0; overflow-y: auto; background: #fff; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: safe center; }
+  #homeNoticeRot .home-notice-box { background: #fff; padding: 16px 10px 10px; gap: 0; min-height: 0; }
+  #homeNoticeRot .hn-body { flex: 1; min-height: 0; overflow-y: auto; background: #F7F6F1; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: safe center; }
   #homeNoticeRot .hn-notice-empty { text-align: center; }
   html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk > .hd-right-top { display: block !important; height: auto; }
   html.holo-lite #view-home .hd-right-top .home-poster-rot, html.holo-lite #view-home #hnDots { display: none; }
