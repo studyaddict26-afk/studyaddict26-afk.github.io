@@ -5653,8 +5653,9 @@
   html.holo-tab.holo-lite #view-home .home-brand-row::after { content: ""; position: absolute; bottom: 0; left: 50%; width: var(--tabw); margin-left: calc(var(--tabw) / -2); height: 1px; background: var(--line); pointer-events: none; }
   html.holo-tab body { overflow-x: hidden; }
   html.holo-tab.holo-full .consult-brand-inner .home-brand-actions .consult-header-switch.ch-switch-btn, html.holo-tab.holo-parent #chMy { right: calc(50% - 168.5px); } /* 오른쪽 위 버튼: 핸드폰과 같은 세로선 */
-  html.holo-tab :is(#studentLoginGate, #mpPw, .mbti-pop, .pp-cal-pop, .ov-pop, .tsf-pop, .sfw-modal, .exend, .stu-modal-ov, .trial-ov, .fx-ack, .rs-cf, .pvz-pop, .pgx-ex, .vcat-pop, .ss-pop, .tp-pop, .earphone-warn) { padding-left: calc((var(--tabw) - 393px) / 2 + 18px); padding-right: calc((var(--tabw) - 393px) / 2 + 18px); } /* 팝업도 핸드폰 폭 */
+  html.holo-tab :is(#mpPw, .mbti-pop, .pp-cal-pop, .ov-pop, .tsf-pop, .sfw-modal, .exend, .stu-modal-ov, .trial-ov, .fx-ack, .rs-cf, .pvz-pop, .pgx-ex, .vcat-pop, .ss-pop, .tp-pop, .earphone-warn) { padding-left: calc((var(--tabw) - 393px) / 2 + 18px); padding-right: calc((var(--tabw) - 393px) / 2 + 18px); } /* 팝업도 핸드폰 폭 */
   html.holo-tab .vlive-body { max-width: 393px; }
+  html.holo-tab #studentLoginGate { padding-left: calc((var(--tabw) - 393px) / 2); padding-right: calc((var(--tabw) - 393px) / 2); }
   /* 선생님 톡 대화창: 스크롤은 되고 막대만 숨긴다 */
   #hdk #hdkMsgs, #hdk #hdkMsgs * { scrollbar-width: none !important; }
   #hdk #hdkMsgs::-webkit-scrollbar, #hdk #hdkMsgs *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
