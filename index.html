@@ -16143,7 +16143,7 @@
         localStorage.setItem("holoVocabStar:" + id + ":v30days", "1");
       } catch (e) {} finally { vocabMerging = false; }
       engVocabRender();
-      if (currentView === "vocab" && !vocabRun && vocabStage === "hub" && vocabTab !== "book") vocabRenderHub(); // 시험 · 연습 중에는 화면을 건드리지 않는다
+      if (currentView === "vocab" && !vocabRun && !document.querySelector("#vocabLive.on") && vocabStage === "hub" && vocabTab !== "book") vocabRenderHub(); // 시험 · 연습 중이거나 결과 화면이 열려 있으면 건드리지 않는다
       const cur = vocabLoad(), out = { studied: cur.studied, best: cur.best, pbest: cur.pbest, count: cur.count, start: cur.start, tests: [], grammar: gr, stars: stars };
       if (!dirty && synced && r.state) return;
       return planApi({ action: "vocab_state_save", data: out }).then(x => {
