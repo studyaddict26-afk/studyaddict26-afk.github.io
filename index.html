@@ -6119,6 +6119,40 @@
   /* 시험 시뮬레이션 · 모의고사 성찰하기는 화면에서 뺀다(코드와 기록은 남겨 둔다) */
   #view-home .home-tools-box .hxl-card[onclick="go('examhub')"], #cumSubtabs .rec-tab[data-tab="exam"] { display: none !important; }
   #view-home .home-tools-box .hxl-tool { flex: 1 1 0; min-height: 0; } /* 스톱워치 · 타이머: 위아래 두 칸 */
+  /* 휴대폰 세로 "누적 기록" 탭: 이번 주 학습 현황 → 6일 분석지 → 학습 기록 | 스톱워치 · 타이머 */
+  .hdf-week { display: none; }
+  html[data-lite="cum"] #liteTabs [data-k="cum"] { background: #0D2155; color: #fff; }
+  html.holo-lite #liteTabs button { white-space: nowrap; }
+  html.holo-lite[data-lite="cum"] #view-home .hdf-routine { display: none; }
+  html.holo-lite[data-lite="cum"] #view-home .hdf-week { display: inline-flex; align-items: center; gap: 6px; }
+  html.holo-lite[data-lite="cum"] #view-home .hdf-week svg { width: 15px; height: 15px; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-right { display: none; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-left { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 38px 62px repeat(2, calc((100% - 72px) / 3)) 2px; align-content: space-between; row-gap: 8px; column-gap: 8px; width: 100%; height: calc(100vh - 202px); height: calc(100dvh - 202px); min-height: 420px; box-sizing: border-box; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line-dark); border-radius: 16px; overflow: hidden; opacity: 1; visibility: visible; transform: none; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-topleft, html.holo-lite[data-lite="cum"] #view-home .home-top-row, html.holo-lite[data-lite="cum"] #view-home .home-dash .home-promo-slot, html.holo-lite[data-lite="cum"] #view-home .hd-today-col, html.holo-lite[data-lite="cum"] #view-home .hd-stack, html.holo-lite[data-lite="cum"] #view-home .home-exam-links { display: contents !important; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-left > :not(.hd-topleft):not(.home-promo-slot), html.holo-lite[data-lite="cum"] #view-home .hd-topleft > :not(.home-top-row), html.holo-lite[data-lite="cum"] #view-home .home-top-row > :not(.home-week-overview), html.holo-lite[data-lite="cum"] #view-home .home-daily-steps, html.holo-lite[data-lite="cum"] #view-home .hd-today-col > *, html.holo-lite[data-lite="cum"] #view-home .hd-stack > :not(.hrp-box), html.holo-lite[data-lite="cum"] #view-home .home-tools-box > :not(.hxl-tool), html.holo-lite[data-lite="cum"] #view-home .home-exam-links > :not(.hxl-rec), html.holo-lite[data-lite="cum"] #view-home .hwo-top-row { display: none !important; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame { grid-column: 1 / -1; grid-row: 1 / 6; margin: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-week-overview { grid-column: 1 / -1; grid-row: 2; justify-self: center; align-self: stretch; z-index: 1; width: calc(100% - 20px); height: auto; min-height: 0; margin: 0; padding: 8px; box-sizing: border-box; display: flex !important; flex-direction: column; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-body { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; margin: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-stat-pair { flex: 0 0 40%; width: 40%; display: flex; flex-direction: column; gap: 3px; margin: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-stat-row { width: 100%; box-sizing: border-box; padding: 4px 5px; gap: 3px; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-stat-label { font-size: 0.5rem; white-space: nowrap; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-stat-val { font-size: 0.58rem; white-space: nowrap; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-chart-col { flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg { overflow: visible; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg line, html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg polyline, html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg circle { stroke-width: 0.8px !important; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-day-label { font-size: 0.52rem; white-space: nowrap; }
+  html.holo-lite[data-lite="cum"] #view-home .hwo-day-label .n { font-size: 0.52rem; margin-left: 1px; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .hrp-box, html.holo-lite[data-lite="cum"] #view-home .home-dash .home-exam-links .hxl-rec, html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box .hxl-tool { margin: 0; min-width: 0; min-height: 0; box-sizing: border-box; z-index: 1; overflow: hidden; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .hrp-box { grid-column: 1 / -1; grid-row: 3; justify-self: center; align-self: stretch; width: min(248px, 100% - 24px); display: flex !important; flex-direction: column; padding: 12px 10px 10px; gap: 6px; }
+  html.holo-lite[data-lite="cum"] #view-home .hrp-box .home-schedule-inner { flex: 1 1 auto; min-height: 0; margin: 0; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-exam-links .hxl-rec { grid-column: 1; grid-row: 4; justify-self: end; align-self: stretch; width: min(120px, 100% - 12px); height: auto; padding: 10px 6px; display: flex !important; flex-direction: column; align-items: center; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box { grid-column: 2; grid-row: 4; justify-self: start; align-self: stretch; width: min(120px, 100% - 12px); margin: 0; min-height: 0; display: flex !important; flex-direction: column; gap: 8px; z-index: 1; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box .hxl-tool { flex: 1 1 0; width: 100%; display: flex !important; align-items: center; justify-content: center; gap: 5px; padding: 4px 6px; }
+  html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-ico { display: flex !important; align-items: center; justify-content: center; width: 26px; height: 26px; flex: none; }
+  html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-ico svg { width: 15px; height: 15px; }
+  html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-text { flex: none; min-width: 0; }
+  html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-text b { font-size: 0.64rem; white-space: nowrap; }
+  html.holo-lite[data-lite="cum"] #view-home .hxl-tool .hxl-arrow { display: none; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -12075,7 +12109,7 @@
 
     <div class="home-promo-slot">
       <!-- 매일 꼭 해야 하는 3가지(공부 전: 공부 계획 · 공부 중: 어휘력 Test · 공부 후: 성찰)를 감싸는 바탕. 세 카드보다 앞에 두어야 카드 뒤에 깔린다 -->
-      <div class="home-daily-frame"><h3>매일 필수 루틴 3가지</h3></div>
+      <div class="home-daily-frame"><h3><span class="hdf-routine">매일 필수 루틴 3가지</span><span class="hdf-week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 9h16M9 4v16"/></svg>이번 주 학습 현황</span></h3></div>
       <ol class="home-daily-steps" aria-label="하루 순서"><li>공부 전</li><li>공부 중</li><li>공부 후</li></ol>
       <div class="hd-today-col">
       <div class="rh-tile">
@@ -12250,6 +12284,7 @@
     </div>
       <div id="liteTabs">
         <button type="button" data-k="routine" onclick="liteTab('routine')">필수 루틴</button>
+        <button type="button" data-k="cum" onclick="liteTab('cum')">누적 기록</button>
         <button type="button" data-k="sched" onclick="liteTab('sched')">내 스케줄</button>
         <button type="button" data-k="desk" onclick="liteTab('desk')">선생님 톡</button>
       </div>
@@ -15466,7 +15501,7 @@
   document.addEventListener("click", () => requestAnimationFrame(chHomePlace)); // 페이지 안 탭 전환(수업 안내 · 칼럼 글 등)
   function go(view) {
     // 핸드폰 세로 "필수 루틴" 카드는 해당 페이지를 그대로 연다. 홈으로 돌아오면 다시 간단 화면
-    if (holoLite() && (view === "plannerPage" || view === "vocabpick" || view === "todayrecord")) holoSetFull(true);
+    if (holoLite() && (view === "plannerPage" || view === "vocabpick" || view === "todayrecord" || view === "cumulative" || view === "recordhub")) holoSetFull(true);
     else if (view === "home" && holoFull()) holoSetFull(false);
     if (holoLite()) view = "home"; // 간단 화면에서는 홈(내 스케줄 · 데스크)만
     if (view === "schedAdhoc") { showToast("준비 중입니다"); return; } // 돌발 스케줄은 잠시 막아 둔다 (화면·데이터는 그대로 두었다 — 이 줄만 지우면 다시 열린다)
@@ -16074,9 +16109,11 @@
           return { x: HWO_CHART_X[i], y: y, score: score, isFuture: score === null, isToday: dateStr === todayKey };
         });
         const knownPts = points.filter(p => !p.isFuture);
-        svgEl.setAttribute("viewBox", "0 0 " + HWO_CHART_W + " 26");
+        const sx = document.documentElement.classList.contains("holo-lite") ? 160 / HWO_CHART_W : 1;
+        points.forEach(p => { p.x *= sx; });
+        svgEl.setAttribute("viewBox", "0 0 " + HWO_CHART_W * sx + " 26");
         svgEl.innerHTML =
-          '<line x1="0" y1="' + HWO_CHART_BASE_Y + '" x2="' + HWO_CHART_W + '" y2="' + HWO_CHART_BASE_Y +
+          '<line x1="0" y1="' + HWO_CHART_BASE_Y + '" x2="' + HWO_CHART_W * sx + '" y2="' + HWO_CHART_BASE_Y +
           '" style="stroke:var(--line);stroke-width:1" />' +
           (knownPts.length > 1
             ? '<polyline points="' + knownPts.map(p => p.x + "," + p.y).join(" ") +
