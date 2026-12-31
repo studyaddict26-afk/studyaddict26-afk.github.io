@@ -4679,7 +4679,8 @@
   .hdk-sys b { color: #0D2155; }
   .hdk-day { align-self: center; margin: 6px 0 2px; font-size: 0.64rem; color: #8A8F99; }
   .hdk-mail { margin-top: 6px; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; font-size: 0.72rem; }
-  .hdk-mail th, .hdk-mail td { padding: 6px 10px; border: 1px solid #E3E1DA; text-align: left; }
+  .hdk-mail.hdk-mail { border-collapse: separate; border-spacing: 0; border: 1px solid #5B6785; border-width: 1px 0 0 1px; border-radius: 0; overflow: visible; }
+  .hdk-mail th, .hdk-mail td { padding: 6px 10px; border: 1px solid #5B6785; border-width: 0 1px 1px 0; text-align: left; }
   .hdk-mail th { background: #F4F1EA; color: #0D2155; font-weight: 800; white-space: nowrap; }
   .hdk-mail td { font-weight: 700; color: #0D2155; user-select: all; }
   .hdk-sys button { display: block; margin-top: 6px; font-family: inherit; font-size: 0.66rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #0D2155; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
@@ -6129,7 +6130,7 @@
   html.holo-lite #view-home #homeNoticeRot { margin-bottom: 20px; }
   html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { margin-top: 0; }
   html.holo-lite #view-home #homeNoticeRot { display: block; height: 92px; min-height: 0; margin: 10px 0 12px; }
-  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { height: calc(var(--fullh, 100vh) - 324px); height: calc(var(--fullh, 100dvh) - 324px); min-height: 300px; }
+  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { height: calc(var(--fullh, 100vh) - 316px); height: calc(var(--fullh, 100dvh) - 316px); min-height: 300px; }
   /* 선생님께 연락하기 제목: 나의 고정 스케줄과 같은 글자 */
   #view-home #hdk .hdk-desk .hdk-title { font-size: 0.95rem; font-weight: 800; color: #17294F; letter-spacing: normal; }
   html:not(.holo-lite) #view-home #hdk .hdk-desk .hdk-title { font-size: 0.8rem; }
@@ -30282,10 +30283,16 @@
     }
     function show() {
       if (shown || document.getElementById("holoUpdBar")) return; shown = true;
+      // 새 화면 파일을 미리 받아 둔 뒤에 버튼을 띄운다(늦어도 10초 뒤). 그래서 누르면 다시 받지 않고 바로 열린다
+      var done = false, bar = function () { if (!done) { done = true; showBar(); } };
+      setTimeout(bar, 10000);
+      fetch(location.pathname + location.search, { cache: "reload" }).then(function (r) { return r.text(); }).then(bar, bar);
+    }
+    function showBar() {
       var d = document.createElement("div"); d.id = "holoUpdBar";
       d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;background:#0D2155;color:#fff;border-radius:14px;padding:12px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.3);font-family:inherit;";
       d.innerHTML = '<span style="font-size:0.76rem;font-weight:800;">업데이트 되었습니다.</span><button type="button" style="font-family:inherit;font-weight:800;font-size:0.7rem;color:#0D2155;background:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;">새로 고침하기 →</button>';
-      d.querySelector("button").onclick = function () { location.reload(); };
+      d.querySelector("button").onclick = function () { this.textContent = "여는 중…"; this.disabled = true; setTimeout(function () { location.reload(); }, 30); };
       document.body.appendChild(d);
     }
     function check() { if (shown || base === null) return; tag().then(function (t) { if (t && t !== "|" && base && t !== base) show(); }); }
