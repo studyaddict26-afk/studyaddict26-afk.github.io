@@ -6401,10 +6401,10 @@
   .pmy-h { font-size: 0.7rem; font-weight: 800; color: #0D2155; }
   .pmy-dl { margin: 0; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 5px 6px; font-size: 0.68rem; } .pmy-dl + .pmy-dl { border-top: 1px solid var(--line); padding-top: 9px; }
   .pmy-dl dt { color: #6B7280; } .pmy-dl dd { margin: 0; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
-  .pmy-acc { margin-top: 13px; border: 1px solid var(--line); border-radius: 10px; }
+  .pmy-acc { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 13px; border: 1px solid var(--line); border-radius: 10px; }
   .pmy-acc div { padding: 8px 6px; text-align: center; min-width: 0; } .pmy-acc div + div { border-left: 1px solid var(--line); }
   .pmy-acc span { display: block; font-size: 0.62rem; color: #6B7280; margin-bottom: 2px; } .pmy-acc b { font-size: 0.78rem; color: var(--ink); overflow-wrap: anywhere; }
-  .pmy-btns { display: flex; gap: 8px; margin-top: 10px; } .pmy-btns .mpx-btn { flex: 1 1 0; }
+  .pmy-btns { display: flex; justify-content: center; margin-top: 10px; } .pmy-btns .mpx-btn { flex: 0 0 130px; margin: 0; }
   .pmy-legal { display: flex; justify-content: center; gap: 10px; padding: 12px 0 0; font-size: 0.6rem; color: #6B7280; } .pmy-legal a { color: inherit; text-decoration: none; }
   /* 관리자 목차: 학생 연락 · 학부모 연락을 나란히 */
   #adminDashboard .adk-two { display: flex; justify-content: center; gap: 6px; flex: none; margin-top: 8px; padding: 0 8px; }
@@ -29042,7 +29042,7 @@
     const kv = (k, v) => v ? '<dt>' + k + '</dt><dd>' + escapeHtml(v) + '</dd>' : "";
     box.innerHTML = '<div class="pmy-card"><div class="pmy-top"><div class="pmy-me"><div class="mypage-avatar-wrap"><div class="mypage-avatar" id="parAv"></div><label class="mypage-avatar-edit-btn" for="parPhoto" title="사진 변경" aria-label="사진 변경">' + document.querySelector("#view-mypage .mpx .mypage-avatar-edit-btn").innerHTML + '</label><input type="file" id="parPhoto" accept="image/*" style="display:none" onchange="parPhotoPick(this)"></div><b>' + escapeHtml(nm) + '</b></div>'
       + '<div class="pmy-kids"><div class="pmy-h">자녀분 정보</div>' + (ks.length ? ks.map(k => '<dl class="pmy-dl">' + kv("이름", k.name) + kv("학년", k.grade) + kv("학교", k.school) + kv("생년월일", k.birth) + kv("소속", k.branch) + '</dl>').join("") : '<div style="font-size:.68rem">연결된 자녀 정보가 없어요. 독서실에 문의해 주세요.</div>') + '</div></div>'
-      + '<div class="pmy-acc"><div><span>학부모 아이디</span><b>' + escapeHtml(parHome.id) + '</b></div></div>'
+      + '<div class="pmy-acc"><div><span>학부모 아이디</span><b>' + escapeHtml(parHome.id) + '</b></div>' + (parHome.pw ? '<div><span>비밀번호</span><b>' + escapeHtml(parHome.pw) + '</b></div>' : "") + '</div>'
       + '<div class="pmy-btns"><button type="button" class="mpx-btn" onclick="studentLogout()">로그아웃</button></div></div>'
       + '<div class="pmy-legal"><a href="#" onclick="go(\'privacy\');return false;">개인정보 처리방침</a><span>·</span><a href="#" onclick="go(\'terms\');return false;">이용약관</a></div>';
     renderAvatarInto(document.getElementById("parAv"), nm, parHome.photo);
