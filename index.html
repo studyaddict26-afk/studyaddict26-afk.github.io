@@ -6079,6 +6079,15 @@
   html:not(.holo-pre) #liteWeek.no-fixed .sf-day { position: relative; }
   html:not(.holo-pre) #liteWeek.no-fixed .sf-day::after { content: "고정 스케줄이 아직\A입력되지 않았습니다"; white-space: pre; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; border-radius: 10px; background: rgba(247,246,241,0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #17294F; font-weight: 800; font-size: 0.88rem; pointer-events: none; }
   html:not(.holo-pre):not(.holo-lite) #hdk #liteWeek.no-fixed .sf-day::after { font-size: 0.68rem; }
+  /* 공지사항: 옅은 남색 상자 + 윗선 가운데에 걸친 제목, 내용은 흰 칸 안에서 스크롤 */
+  #homeNoticeRot .hn-tt { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap; font-size: 0.78rem; font-weight: 800; line-height: 1.5; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 0 14px; }
+  #homeNoticeRot .home-notice-box { background: #E3E8F5; padding: 16px 10px 10px; gap: 0; min-height: 0; }
+  #homeNoticeRot .hn-body { flex: 1; min-height: 0; overflow-y: auto; background: #fff; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: safe center; }
+  #homeNoticeRot .hn-notice-empty { text-align: center; }
+  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk > .hd-right-top { display: block !important; height: auto; }
+  html.holo-lite #view-home .hd-right-top .home-poster-rot, html.holo-lite #view-home #hnDots { display: none; }
+  html.holo-lite #view-home #homeNoticeRot { display: block; height: 92px; min-height: 0; margin: 10px 0 12px; }
+  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { height: calc(100vh - 316px); height: calc(100dvh - 316px); min-height: 300px; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -15953,9 +15962,9 @@
     const box = document.getElementById("homeNoticeRot");
     if (!box) return;
     const list = HOME_NOTICES.length ? HOME_NOTICES : [null];
-    const slides = list.map(n => '<div class="home-notice-box"><div class="hn-notice-title">공지사항</div>' +
-      (n ? '<div class="hn-notice-text"><b>' + escapeHtml(n.title || "") + '</b>' + (n.text ? " " + escapeHtml(n.text) : "") + '</div>' : '<div class="hn-notice-empty">등록된 공지가 없어요.</div>') + '</div>').join("");
-    box.innerHTML = '<div class="hn-track" id="hnTrack">' + slides + '</div>' +
+    const slides = list.map(n => '<div class="home-notice-box"><div class="hn-body">' +
+      (n ? '<div class="hn-notice-text"><b>' + escapeHtml(n.title || "") + '</b>' + (n.text ? " " + escapeHtml(n.text) : "") + '</div>' : '<div class="hn-notice-empty">등록된 공지사항이 없습니다</div>') + '</div></div>').join("");
+    box.innerHTML = '<b class="hn-tt">공지사항</b><div class="hn-track" id="hnTrack">' + slides + '</div>' +
       '<div class="hp-dots" id="hnDots">' + list.map((n, i) => '<button type="button" class="hp-dot' + (i === 0 ? " on" : "") + '" aria-label="공지 ' + (i + 1) + '번 보기"></button>').join("") + '</div>';
     const track = document.getElementById("hnTrack"), dots = Array.from(document.querySelectorAll("#hnDots .hp-dot"));
     const sync = () => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
