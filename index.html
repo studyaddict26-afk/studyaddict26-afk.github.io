@@ -29321,7 +29321,7 @@
       if (role === "parent") {
         btn.disabled = false; btn.textContent = "로그인";
         document.getElementById("sl-pw").value = "";
-        localStorage.setItem("holoStudentId", id); localStorage.setItem("holoStudentLoginDate", getLoginDayKey()); localStorage.setItem("holoRole", "parent");
+        localStorage.setItem("holoStudentId", id); localStorage.setItem("holoStudentLoginDate", getLoginDayKey()); localStorage.removeItem("holoPushAsk"); localStorage.setItem("holoRole", "parent");
         parEnter(); return;
       }
       localStorage.removeItem("holoRole");
@@ -29331,6 +29331,7 @@
         localStorage.setItem("holoStudentToken", res.token);
         localStorage.setItem("holoStudentId", id);
         localStorage.setItem("holoStudentLoginDate", getLoginDayKey());
+        localStorage.removeItem("holoPushAsk"); // 로그인할 때마다 알림이 꺼져 있으면 다시 묻는다
         storeStudentJoinYm(doc.exists ? doc.data() : {});
         enterAfterLogin();
         chatUsageRefresh();
