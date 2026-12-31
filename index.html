@@ -6443,10 +6443,9 @@
   #adminDashboard .adk-two .admin-nav-item[data-nav] .adk-badge { margin-left: 0; height: 18px; }
   #adminDashboard .admin-nav > .adk-two + .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
   /* 학생 명단: 성별 대신 맨 오른쪽에 학부모(누적 명단은 성별 그대로) */
-  #adminPanelStudents .stu-lbox:not(.cum) :is(.stu-list-head, .stu-row) { grid-template-columns: 1.1fr 1.05fr 0.75fr 1.4fr 0.75fr 0.8fr; } #adminPanelStudents .stu-lbox:not(.cum) .stu-gc { display: none; }
+  #adminPanelStudents .stu-lbox:not(.cum) :is(.stu-list-head, .stu-row) { grid-template-columns: 1.1fr 1.05fr 0.8fr 0.6fr 1.45fr 0.7fr; }
   .par-telin { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 6px; }
   .par-bar { display: flex; align-items: center; justify-content: space-between; padding: 7px 18px; background: #F7F8FC; border-bottom: 1px solid var(--line); font-size: 0.74rem; color: var(--ink); } .par-bar[hidden] { display: none; }
-  #adminPanelStudents .stu-pc { text-align: center; } /* 학부모 칸: 가로 가운데 */
   .par-ok, .par-no { font-size: 0.7rem; font-weight: 700; } .par-ok { color: #14603A; } .par-no { color: #B03A2E; }
   /* 학생 정보 안의 학부모 정보 */
   .par-sh { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 6px; font-size: 0.78rem; color: var(--ink); } .par-add, .par-btn { font-family: inherit; font-size: 0.68rem; font-weight: 700; color: #0D2155; cursor: pointer; white-space: nowrap; } .par-go { font-family: inherit; font-size: 0.7rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; white-space: nowrap; margin-left: auto; } .par-go:hover { background: #1A2F68; }
@@ -15258,7 +15257,7 @@
               <div class="stu-seg"><button type="button" id="stuSegReg" onclick="stuSetTab('reg')">등록 학생 현황</button><button type="button" id="stuSegPend" onclick="stuSetTab('pending')">대기 명단 <span class="stu-badge" id="adminStudentsPendingCount" style="display:none;"></span></button><button type="button" id="stuSegCum" onclick="stuSetTab('cum')">누적 명단</button></div>
               <div class="stu-lbox">
               <div class="stu-tools"><input type="search" id="stuSearch" placeholder="이름 · 학교 · 학년 검색" autocomplete="off" oninput="stuQ=this.value;renderStudents()"><div class="stu-dd" id="stuDdBranch"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('branch')"><span>학습관</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdStatus" hidden><button type="button" class="stu-dd-btn" onclick="stuDdToggle('status')"><span>상태</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div><div class="stu-dd" id="stuDdSort"><button type="button" class="stu-dd-btn" onclick="stuDdToggle('sort')"><span>정렬 기준</span><i>▾</i></button><div class="stu-dd-menu" hidden></div></div></div>
-              <div class="stu-list-head"><span>이름</span><span class="stu-nc">학습관</span><span class="stu-nc">좌석번호</span><span class="stu-gc">성별</span><span>학교</span><span>학년</span><span class="stu-nc stu-pc">학부모</span><span class="stu-cum-col">상태</span></div>
+              <div class="stu-list-head"><span>이름</span><span class="stu-nc">학습관</span><span class="stu-nc">좌석번호</span><span class="stu-gc">성별</span><span>학교</span><span>학년</span><span class="stu-cum-col">상태</span></div>
               <div class="stu-list" id="stuList"></div>
               </div>
             </section>
@@ -26686,7 +26685,7 @@
     const teacherRows = teachers.map(t => '<button type="button" class="stu-row stu-teacher' + (t.id === stuSel && stuMode === "detail" ? " on" : "") + '" onclick="stuSelect(\'' + q(t) + '\')"><span>' + TEACHER_NAME + "</span><span></span><span></span><span></span><span></span><span></span></button>").join("");
     listEl.innerHTML = teacherRows + (reg.length ? reg.map((s, i) =>
       '<button type="button" class="stu-row' + (s.id === stuSel && stuMode === "detail" ? " on" : "") + (s.status === "disabled" || s.status === "withdrawn" ? " off" : "") + '" onclick="stuSelect(\'' + q(s) + '\')">'
-      + "<span data-no=\"" + (i + 1) + "\">" + escapeHtml(s.name || s.id) + "</span><span class=\"stu-nc\">" + escapeHtml(s.branch || "-") + "</span><span class=\"stu-nc\">" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span class=\"stu-gc\">" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + parCell(s) + (stuTab === "cum" ? "<span class=\"stu-cum-col\">" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
+      + "<span data-no=\"" + (i + 1) + "\">" + escapeHtml(s.name || s.id) + "</span><span class=\"stu-nc\">" + escapeHtml(s.branch || "-") + "</span><span class=\"stu-nc\">" + escapeHtml(String(adkSeats[s.id] || "-")) + "</span><span class=\"stu-gc\">" + stuGender(s.gender) + "</span><span>" + escapeHtml(s.school || "-") + "</span><span>" + escapeHtml(s.grade || "-") + "</span>" + (stuTab === "cum" ? "<span class=\"stu-cum-col\">" + stuStatusLabel[stuStatus(s)] + "</span>" : "") + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : stuTab === "pending" ? "등록 대기 중인 학생이 없어요." : "등록된 학생이 없어요.") + '</div>');
     document.getElementById("stuSegReg").classList.toggle("on", stuTab === "reg");
     document.getElementById("stuSegPend").classList.toggle("on", stuTab === "pending");
@@ -26777,7 +26776,6 @@
     const all = g => ks.every(k => k.gender === g), rel = all("male") ? "형제" : all("female") ? "자매" : ks.every(k => k.gender === "male" || k.gender === "female") ? "남매" : "형제자매";
     return ks.map(k => (k.name || k.id) + " 학생").join(", ") + " (" + rel + ")";
   }
-  const parCell = s => '<span class="stu-nc stu-pc">' + (!adminParents || s.status === "pending" ? "-" : parOfKid(s.id) ? '<b class="par-ok">등록 완료</b>' : '<b class="par-no">미등록</b>') + "</span>"; // 명단의 학부모 칸
   // 학생 정보 안의 "학부모 정보" 표
   function parSection(s, ed, inp, sel) {
     const p = parOfKid(s.id), dim = t => '<span style="color:#8A8F99;">' + t + '</span>', btn = (f, t) => '<button type="button" class="par-btn" onclick="' + f + '">' + t + '</button>', cell = (k, v, c) => '<dt>' + k + '</dt><dd' + (c ? ' class="' + c + '"' : "") + '>' + v + '</dd>';
