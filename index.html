@@ -6205,7 +6205,7 @@
     html.holo-full #view-recordhub .consult-page { padding: 0 24px 24px !important; margin: 0 !important; min-width: 0; }
     html.holo-full #view-cumulative .mex-wrap.rec-wrap { padding-top: 0 !important; margin-top: 0 !important; }
     html.holo-full #view-cumulative .rec-tab { padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 20px; font-size: 0.62rem !important; line-height: 20px; }
-    html.holo-full #view-recordhub .consult-page .rh2-detail { min-width: 0; }
+    html.holo-full #view-recordhub .consult-page .rh2-detail { min-width: 470px; }
     html.holo-full #view-recordhub .rh2-detail .rh-dbtn { font-size: 0.62rem; padding: 3px 8px; gap: 4px; border-radius: 7px; }
     html.holo-full #view-recordhub .rh2-detail .rh-dbtn svg { width: 11px; height: 11px; }
     html.holo-full #view-recordhub .rh2-detail .report-card .report-card-head .report-print-btn { font-size: 0.58rem; padding: 3px 8px; margin-left: 8px; min-height: 0; height: auto; }
@@ -6328,6 +6328,7 @@
   #view-plannerPage#view-plannerPage .pp-layout .pp-note-box { flex: none; } #view-plannerPage#view-plannerPage .pp-layout .pp-note-box .planner-special-note-input { flex: none; height: 46px; }
   #adminPanelPlanView#adminPanelPlanView .recv-body > .recv-scroll { flex: 1 1 0; }
   #adminPanelPlanView#adminPanelPlanView .recv-body > .recv-note, #view-cumulative .recv-body > .recv-note { flex: none; height: 46px; min-height: 0; box-sizing: border-box; overflow-y: auto; }
+  #topbarBackLink#topbarBackLink.bk-right { position: fixed; right: auto; margin: 0; translate: none; transform: none; padding: 6px 0; z-index: 60; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -29960,7 +29961,21 @@ if (!(typeof HOLO_DEMO !== "undefined" && HOLO_DEMO) && Date.now() < Date.parse(
     var pad = Math.max(0, Math.round((window.innerHeight - h) / 2 - a - 34));
     v.style.paddingTop = pad + "px"; if (l) l.style.top = Math.max(8, Math.round(a + pad)) + "px";
   }
-  function later() { if (busy) return; busy = true; setTimeout(function () { busy = false; try { center(); } catch (e) {} }, 60); }
+  // 노트북 · 가로 화면: "이전으로"를 본문 오른쪽 위, 제목 줄에 맞춘다(세로 화면과 같은 자리)
+  function backRight() {
+    var l = document.getElementById("topbarBackLink"); if (!l) return;
+    var v = ["plannerPage", "todayrecord", "vocabpick", "vocab", "cumulative", "recordhub"].indexOf(currentView) >= 0 && !holoFull() && document.getElementById("view-" + currentView);
+    var e = v && [].filter.call(v.querySelectorAll(".eyebrow, h2"), function (x) { return x.offsetWidth; })[0];
+    l.classList.toggle("bk-right", !!e);
+    if (!e) { l.style.left = ""; if (!holoFull()) l.style.top = ""; return; }
+    var r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(), bx = currentView === "recordhub" && document.getElementById("rh2Detail");
+    var right = bx && bx.offsetWidth ? bx.getBoundingClientRect().right : p.right - (parseFloat(getComputedStyle(e.parentElement).paddingRight) || 0);
+    l.style.top = Math.round(r.top + r.height / 2 - l.offsetHeight / 2) + "px";
+    l.style.left = Math.round(Math.min(right, window.innerWidth - 16) - l.offsetWidth) + "px";
+  }
+  document.addEventListener("scroll", function () { try { backRight(); } catch (e) {} }, true);
+  if (window.ResizeObserver && document.getElementById("rh2Detail")) new ResizeObserver(function () { try { backRight(); } catch (e) {} }).observe(document.getElementById("rh2Detail")); // 분석지가 늦게 떠도 자리를 다시 맞춘다
+  function later() { if (busy) return; busy = true; setTimeout(function () { busy = false; try { center(); backRight(); } catch (e) {} }, 60); }
   var _go = window.go; window.go = function () { var r = _go.apply(this, arguments); later(); setTimeout(later, 700); return r; };
   window.addEventListener("resize", later); document.addEventListener("click", function () { later(); setTimeout(later, 600); });
 })();
