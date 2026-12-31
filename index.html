@@ -41,13 +41,13 @@
   // 화면 폭에 따라 배치를 바꾸는 CSS 규칙(@media)을 '실제 화면 폭'이 아니라 '노트북 폭 1280'으로 판단하게 바꾼다
   var holoMediaRules = null;
   function holoFixMedia() {
-    var z = window.holoZoom || 1, LW = Math.max(HOLO_W, holoLogicalW()), LH = window.innerHeight / z;
-    if (!holoMediaRules) { if (z === 1) return; holoMediaRules = new Map(); } // 한 번도 바꾼 적 없으면 그대로 둔다
+    var z = window.holoZoom || 1, LW = holoTabW ? HOLO_PW : Math.max(HOLO_W, holoLogicalW()), LH = holoTabW ? HOLO_PH : window.innerHeight / z;
+    if (!holoMediaRules) { if (z === 1 && !holoTabW) return; holoMediaRules = new Map(); } // 한 번도 바꾼 적 없으면 그대로 둔다
     var walk = function (rules) { for (var i = 0; i < rules.length; i++) { var r = rules[i]; if (r.type === 4 && !holoMediaRules.has(r)) holoMediaRules.set(r, r.media.mediaText); if (r.cssRules) walk(r.cssRules); } };
     for (var k = 0; k < document.styleSheets.length; k++) { try { walk(document.styleSheets[k].cssRules); } catch (e) {} }
     holoMediaRules.forEach(function (orig, rule) { var p = [rule, orig];
       var orig = p[1], t = orig;
-      if (z !== 1 && /(min|max)-(width|height)/.test(orig)) {
+      if ((z !== 1 || holoTabW) && /(min|max)-(width|height)/.test(orig)) {
         t = orig.split(",").map(function (q) {
           if (!/(min|max)-(width|height)/.test(q)) return q.trim();
           var ok = true;
@@ -71,13 +71,14 @@
     de.style.zoom = z === 1 ? "" : String(z);
     de.classList.toggle("holo-zoom", z !== 1);
     // 화면 높이(vh) · 폭(vw) 단위도 zoom 때문에 작아지지 않게 실제 화면 크기로 다시 계산
-    if (z === 1) { de.style.removeProperty("--vh"); de.style.removeProperty("--vw"); }
+    if (holoTabW) { de.style.setProperty("--vh", (HOLO_PH / 100) + "px"); de.style.setProperty("--vw", (HOLO_PW / 100) + "px"); } // 태블릿 세로: 핸드폰 크기 기준
+    else if (z === 1) { de.style.removeProperty("--vh"); de.style.removeProperty("--vw"); }
     else { de.style.setProperty("--vh", (window.innerHeight / z / 100) + "px"); de.style.setProperty("--vw", (window.innerWidth / z / 100) + "px"); }
     holoFixMedia();
   }
   // 화면 위치(getBoundingClientRect) → CSS px로 바꾸는 비율(엔진마다 zoom 처리 방식이 달라서 직접 잰다)
   function holoRectScale() { var b = document.body; if (!b || !b.offsetWidth) return 1; var r = b.getBoundingClientRect().width / b.offsetWidth; return r > 0 ? r : 1; }
-  function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return window.holoZoom !== 1 ? Math.max(HOLO_W, holoLogicalW()) : window.innerWidth; }
+  function holoLayoutW() { if (HOLO_DEMO) return HOLO_W; /* 체험판: 아이폰은 확대하면 innerWidth가 줄어들어 폰 배치로 착각하므로 늘 1280 */ return holoTabW ? HOLO_PW : window.holoZoom !== 1 ? Math.max(HOLO_W, holoLogicalW()) : window.innerWidth; }
   // 간단 화면(내 스케줄 · 데스크만): 핸드폰 · 태블릿은 세로로 들었을 때, 컴퓨터는 창 세로가 가로의 1.2배를 넘을 때.
   // 핸드폰에서 키보드가 올라와 창이 낮아져도 바뀌지 않게, 모바일은 창 크기가 아니라 기기 방향으로 본다.
   // 세로 화면에서 '학습 프로그램'을 누르면 그 페이지의 세로 모양을 연다(노트북 모양은 가로에서만)
@@ -119,6 +120,15 @@
     if (holoMobileOS()) return !holoIsLandscape() || (holoTabletSplit() && window.innerWidth < 600);
     return window.innerHeight > window.innerWidth * 1.2;
   }
+  // 태블릿 세로: 아이폰 15 프로(393×852에서 위쪽 시계 줄 59를 뺀 393×793)를 기준으로, 비율은 그대로 두고 세로가 맞을 때까지만 통째로 키운다.
+  // 세로가 793으로 그려지게 화면 폭 값을 정하면 브라우저가 알아서 키우고, 남는 가로는 양옆 여백이 된다
+  var HOLO_PW = 393, HOLO_PH = 793, holoTabW = 0, holoTabR = 0;
+  function holoTabCalc() {
+    var r = window.innerHeight / Math.max(1, window.innerWidth); // 키보드가 올라와 낮아진 값은 쓰지 않는다
+    if (r > 1 && r < 2.4) holoTabR = Math.max(holoTabR, r);
+    if (!holoTabR) holoTabR = Math.max(screen.width, screen.height) / Math.min(screen.width, screen.height);
+    return Math.max(HOLO_PW, Math.round(HOLO_PH / holoTabR));
+  }
   function setViewportFor(view) {
     var m = document.getElementById("vpMeta"); if (!m) return;
     var mobile = holoMobileOS();
@@ -133,7 +143,9 @@
     var demoFixed = HOLO_DEMO && mobile && !phoneHome;
     // 핸드폰 세로의 단어 · 문법 화면: 넓은 화면 모양 그대로 그리고 브라우저가 통째로 줄여 보여 준다
     var vocabWide = false; // 단어 · 문법 화면은 핸드폰 세로 전용 디자인을 쓴다
-    var want = vocabWide ? "width=860" : demoFixed ? "width=1280" : short ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
+    var tabP = holoTabletPortrait() && (lite || holoFull()); holoTabW = tabP ? holoTabCalc() : 0;
+    de0.classList.toggle("holo-tab", !!holoTabW);
+    var want = holoTabW ? "width=" + holoTabW : vocabWide ? "width=860" : demoFixed ? "width=1280" : short ? "width=1280" : (mobile || phoneHome) ? "width=device-width, initial-scale=1, maximum-scale=1" : "width=1280";
     if (m.getAttribute("content") !== want) m.setAttribute("content", want);
     document.documentElement.classList.toggle("phone-home", phoneHome);
     holoApplyZoom(!lite && !short && !holoFull() && ((mobile && !phoneHome && !demoFixed) || (!mobile && !HOLO_DEMO)));
@@ -142,7 +154,7 @@
   function holoTabletPortrait() { return !HOLO_DEMO && holoMobileOS() && Math.min(screen.width, screen.height) >= 600 && !holoIsLandscape(); }
   // 태블릿이 화면 분할(Split View) · 슬라이드 오버로 좁아졌는지: 가로로 든 기기에서 창 폭이 기기 화면 폭보다 훨씬 작으면 분할이다
   function holoTabletSplit() {
-    if (HOLO_DEMO || !holoMobileOS() || Math.min(screen.width, screen.height) < 600) return false;
+    if (HOLO_DEMO || !holoMobileOS() || Math.min(screen.width, screen.height) < 600 || !holoIsLandscape()) return false; // 세로는 창 폭을 560으로 그리므로 따지지 않는다
     var longSide = Math.max(screen.width, screen.height), shortSide = Math.min(screen.width, screen.height);
     var iw = window.innerWidth, ih = window.innerHeight;
     return (holoIsLandscape() ? iw < longSide * 0.9 : iw < shortSide * 0.9);
@@ -5628,6 +5640,15 @@
   #liteTabs, #liteWeek, #liteStudy { display: none; }
   html.holo-zoomed .ph-floats { display: none !important; }
   /* 핸드폰 세로의 학습 프로그램: 카드 대신 아래쪽 작은 버튼 두 개만, 머리글 버튼은 작게 */
+  /* 태블릿 세로: 본문은 핸드폰 폭 그대로 가운데 */
+  html.holo-tab .view.on { width: 393px !important; max-width: 393px !important; margin-left: auto !important; margin-right: auto !important; }
+  html.holo-tab .view.dark-consult.on { width: 100% !important; max-width: none !important; box-sizing: border-box; border: 0 solid transparent; border-width: 0 calc((100vw - 393px) / 2); background-clip: border-box; } /* 학습 프로그램: 배경은 끝까지 */
+  html.holo-tab #view-todayrecord.on { width: calc(393px / 1.05) !important; } /* 이 페이지만 1.05배로 그린다 */
+  html.holo-tab.holo-lite #view-home.on { overflow: visible !important; }
+  html.holo-tab.holo-lite #view-home .hd-viewport .home-dash { gap: 0; }
+  html.holo-tab.holo-lite #view-home .home-brand-row { border-bottom: 0; padding-bottom: 11px; position: relative; }
+  html.holo-tab.holo-lite #view-home .home-brand-row::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: var(--line); pointer-events: none; }
+  html.holo-tab body { overflow-x: hidden; }
   html.holo-full .ph-floats { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto; flex-direction: row; gap: 8px; }
   html.holo-full .ph-float { flex: 1; min-width: 0; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
   html.holo-full .ph-float > :not(.pcar-btn) { display: none; }
