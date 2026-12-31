@@ -6182,7 +6182,7 @@
   html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg line { stroke: #D3CFC0 !important; stroke-width: 0.6px !important; }
   html.holo-lite[data-lite="cum"] #view-home .hwo-chart-svg circle[r="2.5"] { r: 1.8px; fill: #C9C5B5 !important; stroke: none; }
   .cum-toolframe { display: none !important; }
-  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-left { grid-template-rows: 34px 54px calc((100vh - 292px) * .28) minmax(0, calc((100vh - 292px) / 3)) 2px 32px minmax(0, 54px) 2px; grid-template-rows: 34px 54px calc((100dvh - 292px) * .28) minmax(0, calc((100dvh - 292px) / 3)) 2px 32px minmax(0, 54px) 2px; row-gap: 6px; align-content: space-between; }
+  html.holo-lite[data-lite="cum"] #view-home .hd-viewport .hd-left { grid-template-rows: 34px 54px calc((100vh - 292px) * .28) minmax(0, calc((100vh - 292px) / 3)) 2px 32px minmax(0, 70px) 2px; grid-template-rows: 34px 54px calc((100dvh - 292px) * .28) minmax(0, calc((100dvh - 292px) / 3)) 2px 32px minmax(0, 70px) 2px; row-gap: 6px; align-content: space-between; }
   html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame { grid-row: 1 / 6; }
   html.holo-lite[data-lite="cum"] #view-home .home-dash .home-daily-frame.cum-toolframe { display: block !important; grid-column: 1 / -1; grid-row: 6 / 9; margin: 0; }
   html.holo-lite[data-lite="cum"] #view-home .cum-toolframe h3 { display: flex; justify-content: center; align-items: center; gap: 6px; }
@@ -6195,6 +6195,30 @@
   html.holo-lite #view-home #hdk .hdk-desk { position: relative; overflow: visible; margin-top: 10px; height: calc(100vh - 212px); height: calc(100dvh - 212px); padding-top: 18px; }
   html.holo-lite #view-home #hdk .hdk-desk .hdk-desk-head { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 3; margin: 0; padding: 0; min-height: 0; border: 0; background: none; width: max-content; }
   html.holo-lite #view-home #hdk .hdk-desk .hdk-desk-head .hdk-title { margin: 0; white-space: nowrap; font-size: 0.78rem; font-weight: 800; line-height: 1.5; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 0 14px; }
+  /* 휴대폰 세로: 학습 기록 · 6일 분석지 머리(작은 영문표 · 제목 · 밑줄)를 "공부 계획 세우기"와 같은 크기 · 위치로 */
+  @media (orientation: portrait) {
+    html.holo-full #view-cumulative .eyebrow, html.holo-full #view-recordhub .eyebrow { font-size: 0.5rem !important; padding: 2px 8px !important; margin: 0 0 6px !important; }
+    html.holo-full #view-cumulative h2, html.holo-full #view-recordhub h2 { font-size: 1.15rem !important; line-height: 1.4; margin: 0 0 6px !important; }
+    html.holo-full #view-cumulative .split, html.holo-full #view-recordhub .split { margin: 0 0 8px !important; }
+    html.holo-full #view-cumulative .chat-head { padding: 0 24px !important; margin: 0 !important; border: 0; background: none; }
+    html.holo-full #view-recordhub .consult-page { padding: 0 24px 24px !important; margin: 0 !important; min-width: 0; }
+    html.holo-full #view-cumulative .mex-wrap.rec-wrap { padding-top: 0 !important; margin-top: 0 !important; }
+    html.holo-full #view-cumulative .rec-tab { padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 20px; font-size: 0.62rem !important; line-height: 20px; }
+    html.holo-full #view-recordhub .consult-page .rh2-detail { min-width: 0; }
+    html.holo-full #view-recordhub .rh2-detail .rh-dbtn { font-size: 0.62rem; padding: 3px 8px; gap: 4px; border-radius: 7px; }
+    html.holo-full #view-recordhub .rh2-detail .rh-dbtn svg { width: 11px; height: 11px; }
+    html.holo-full #view-recordhub .rh2-detail .report-card .report-card-head .report-print-btn { font-size: 0.58rem; padding: 3px 8px; margin-left: 8px; min-height: 0; height: auto; }
+    html.holo-full #view-recordhub .rh2-detail .rh-dmenu button { font-size: 0.66rem; }
+  }
+  /* 학습 도구 두 버튼: 분석지 박스와 양 끝을 맞추고, 그림은 왼쪽 · 이름은 바로 옆 */
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box { width: min(268px, 100% - 16px); }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box .hxl-tool { justify-content: flex-start; gap: 9px; padding: 4px 8px 4px 12px; }
+  html.holo-lite[data-lite="cum"] #view-home .home-dash .home-tools-box .hxl-tool .hxl-text { flex: none; margin: 0; padding: 0; width: auto; text-align: left; align-items: flex-start; }
+  /* 휴대폰 세로 분석지 머리줄: 날짜는 가운데, 인쇄 버튼은 그 아래 한 줄 */
+  @media (orientation: portrait) {
+    html.holo-full #view-recordhub .consult-page .rh2-detail .report-card .report-card-head { display: flex !important; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 8px !important; margin: 0 0 8px !important; background: none !important; }
+    html.holo-full #view-recordhub .consult-page .rh2-detail .report-card .report-card-head .report-print-btn { display: inline-block; white-space: nowrap; width: auto; margin: 0 !important; line-height: 1.6; box-shadow: none; }
+  }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -29716,7 +29740,7 @@ if (!(typeof HOLO_DEMO !== "undefined" && HOLO_DEMO) && Date.now() < Date.parse(
 (function () {
   var busy = false;
   function center() {
-    var l = document.getElementById("topbarBackLink"), ids = ["plannerPage", "todayrecord", "vocabpick", "vocab"];
+    var l = document.getElementById("topbarBackLink"), ids = ["plannerPage", "todayrecord", "vocabpick", "vocab", "cumulative", "recordhub"];
     ids.forEach(function (n) { var e = document.getElementById("view-" + n); if (e && (!holoFull() || currentView !== n)) e.style.paddingTop = ""; });
     if (!holoFull() || ids.indexOf(currentView) < 0) { if (l) l.style.top = holoFull() && ""; return; }
     var v = document.getElementById("view-" + currentView); v.style.paddingTop = "0px";
