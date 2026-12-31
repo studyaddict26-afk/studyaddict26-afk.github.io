@@ -6118,7 +6118,7 @@
   html.holo-lite #view-home #homeNoticeRot .hn-body { text-align: center; align-items: stretch; }
   /* 시험 시뮬레이션 · 모의고사 성찰하기는 화면에서 뺀다(코드와 기록은 남겨 둔다) */
   #view-home .home-tools-box .hxl-card[onclick="go('examhub')"], #cumSubtabs .rec-tab[data-tab="exam"] { display: none !important; }
-  #view-home .home-tools-box .hxl-card[onclick="toolsPickOpen()"] { grid-column: 1 / -1; flex: 1 1 100%; }
+  #view-home .home-tools-box .hxl-tool { flex: 1 1 0; min-height: 0; } /* 스톱워치 · 타이머: 위아래 두 칸 */
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -12137,7 +12137,8 @@
       </div>
       </div>
       <div class="home-tools-box">
-        <button type="button" class="hxl-card" onclick="toolsPickOpen()"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg></span><span class="hxl-text"><b>스톱워치 · 타이머</b></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="hxl-card hxl-tool" onclick="toolsPick('stopwatch')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14V9.5M9.5 2.5h5M12 2.5V6M18.5 6.5l1.6-1.6"/></svg></span><span class="hxl-text"><b>스톱워치</b></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="hxl-card hxl-tool" onclick="toolsPick('timer')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 6 5 6 5 10s-5 4-5 10M17 2c0 6-5 6-5 10s5 4 5 10"/></svg></span><span class="hxl-text"><b>타이머</b></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
         <button type="button" class="hxl-card" onclick="go('examhub')"><span class="hxl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9 2.5h6"/></svg></span><span class="hxl-text"><b>시험 시뮬레이션</b></span><span class="hxl-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="home-exam-links">
