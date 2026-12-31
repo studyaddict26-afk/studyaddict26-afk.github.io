@@ -6018,7 +6018,7 @@
   html.holo-full #view-vocab .vocab-callout li { font-size: 0.52rem !important; white-space: nowrap; letter-spacing: -0.05em; background: none !important; width: auto !important; }
   html.holo-full #view-vocab .vocab-callout .vc-ico { width: 13px; height: 13px; font-size: 0.5rem !important; }
   /* 세로 단어 문제 화면: "그만두기"가 있으므로 오른쪽 위 "이전으로"는 숨긴다(자리는 그대로) */
-  html.holo-full body:has(#vocabLive.on .vocab-back) #topbarBackLink { visibility: hidden !important; }
+  html.holo-full body:has(#vocabLive.on :is(.vocab-back, .vocab-result)) #topbarBackLink { visibility: hidden !important; }
   /* 세로 시험 결과의 통과 · 미통과 상자는 글자를 작게 */
   html.holo-full .vverdict { padding: 10px 8px; gap: 3px; margin: 10px 0; }
   html.holo-full .vverdict b { font-size: 0.72rem !important; }
@@ -16672,6 +16672,7 @@
       '<div class="vocab-result ' + (r.score / r.qs.length >= VOCAB_PASS_RATE ? "pass" : "fail") + '"><div class="vr-label">' + escapeHtml(r.label) + ' 결과</div><div class="vr-score">' + r.score + ' <span>/ ' + r.qs.length + '</span></div><div class="vr-verdict">' + Math.round(r.score / r.qs.length * 100) + '%</div></div>' + (r.test ? vocabVerdictHtml(r.score / r.qs.length >= VOCAB_PASS_RATE) + '<p class="vocab-hint" style="text-align:center">' + (r.score / r.qs.length >= VOCAB_PASS_RATE ? "오늘 통과 완료로 기록됐어요." : "") + '</p>' : "") +
       (r.wrong.length ? '<div class="vocab-group-title">틀린 문제 ' + r.wrong.length + '개</div><ul class="vocab-wrong">' + r.wrong.map(q => '<li style="display:block"><b>' + escapeHtml(q.stem) + '</b><span style="display:block;margin-top:4px">' + escapeHtml(q.opts[q.answer].t) + ' — ' + escapeHtml(q.ex) + '</span></li>').join("") + '</ul>' : '<p class="vocab-hint">모두 맞혔어요!</p>') +
       '<div class="vocab-actions"><button type="button" class="vocab-btn ghost" onclick="initVocab()">목록으로</button><button type="button" class="vocab-btn" onclick="grammarStart(\'' + r.scope + '\'' + (r.test ? ', true' : '') + ')">다시 풀기</button></div>';
+    vrFitWrong();
     vocabRun = null;
   }
   // ── 홈 "영어 단어 Test" 박스: 영단어 클래스카드(응시 완료 / 미응시)와 영단어 Test(통과 / 미통과 / 미응시)를
