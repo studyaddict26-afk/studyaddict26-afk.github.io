@@ -178,7 +178,7 @@
     holoRotateGate(); setViewportFor(v);
     if (holoLite() && typeof currentView !== "undefined" && currentView !== "home") go("home");
   };
-  function liteTab(k) { document.documentElement.dataset.lite = k; window.scrollTo(0, 0); if (k === "desk") { var m = document.getElementById("hdkMsgs"); if (m) m.scrollTop = m.scrollHeight; } }
+  function liteTab(k) { document.documentElement.dataset.lite = k; window.scrollTo(0, 0); if (k === "desk") { if (typeof pushSeen === "function") pushSeen(); var m = document.getElementById("hdkMsgs"); if (m) m.scrollTop = m.scrollHeight; } }
   document.addEventListener("DOMContentLoaded", holoRotateGate); window.addEventListener("load", holoRotateGate);
   window.addEventListener("orientationchange", function () {
     // 돌리는 동안에는 화면을 살짝 가렸다가, 새 배치가 자리를 잡으면 부드럽게 보여 준다
@@ -8874,6 +8874,7 @@
   .trial-ov { position: fixed; inset: 0; z-index: 10060; background: rgba(23,24,26,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .trial-box { width: 420px; max-width: 100%; background: #fff; border-radius: 14px; padding: 26px 24px 20px; text-align: center; word-break: keep-all; }
   .trial-box h4 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; color: #0D2155; }
+  .trial-box .push-later { background: none; color: #6A7384; min-width: 0; font-weight: 700; margin-left: 4px; }
   .trial-box p { margin: 0 0 8px; font-size: 0.86rem; line-height: 1.65; color: var(--ink); }
   .trial-box button { margin-top: 10px; min-width: 120px; padding: 9px 22px; border: 0; border-radius: 999px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; }
   .stu-row.stu-teacher span:first-child, .stu-teacher-name { color: #14603A; font-weight: 800; }
@@ -19070,6 +19071,7 @@
     const old = hdkDeskItems, box = document.getElementById("hdkMsgs");
     hdkDeskItems = items;
     if (hdkSig(old) !== hdkSig(items) || !box || !box.children.length) hdkRenderMsgs();
+    pushSeen();
   }
   // 선생님이 아직 안 읽은 내 글인가 ('1'). 읽음 시각이 없는 예전 요청은 '미확인'일 때만
   function hdkUnreadAt(m, at) { if (m.kind === "pdf") return false; /* 프린트 요청은 메일 주소를 바로 안내해서 이미 답을 받은 것이라 1을 띄우지 않는다 */ return m.admin_read_at ? String(at) > String(m.admin_read_at) : m.status === "new"; }
@@ -29087,6 +29089,64 @@
     document.body.appendChild(ov);
   }
   // 체험 안내를 확인하면 이어서(핸드폰 · 태블릿만): 세로와 가로 화면이 다르다는 안내
+  // ── 선생님 톡 알림(앱이 꺼져 있어도) ── 로그인할 때마다 알림이 켜져 있는지 보고, 꺼져 있으면 켜 달라는 창을 띄운다
+  const PUSH_KEY = "BAoMs4mTaXBTC9ikdIRUBC1-naP6OKOCp0XBnMD_gfre9XqsdNhN6TCgAOnmCz-0wzolrzS9iWMn7nIBDYpAmaY";
+  const pushOn = () => "Notification" in window && Notification.permission === "granted";
+  const pushApi = (a, x) => planApi(Object.assign({ action: "desk_push_" + a }, x));
+  function pushSub() {
+    return navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription().then(s => s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(PUSH_KEY.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)) }))).then(s => {
+      const j = s.toJSON(); return pushApi("sub", { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
+    }).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "push"); });
+  }
+  // 로그인한 날(하루 한 번 로그인)마다 한 번. 이미 켜져 있으면 창 없이 이 기기를 다시 등록만 한다
+  function pushCheck() {
+    const id = localStorage.getItem("holoStudentId"), day = id + ":" + localStorage.getItem("holoStudentLoginDate");
+    if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || localStorage.getItem("holoPushAsk") === day) return;
+    if (document.querySelector(".trial-ov")) { setTimeout(pushCheck, 700); return; } // 다른 안내 창이 닫힌 다음에
+    const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, env = slInstEnv();
+    if (!can && !env.ios && !env.inapp) return; // 알림을 아예 못 받는 브라우저
+    localStorage.setItem("holoPushAsk", day);
+    if (can && pushOn()) { pushSub().catch(e => console.error(e)); return; }
+    const off = can && Notification.permission === "denied", need = !can;
+    const box = (h, p, btn, fn) => {
+      const ov = document.createElement("div"); ov.id = "pushAsk"; ov.className = "trial-ov";
+      ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>' + h + '</h4>' + p + '<button type="button">' + btn + '</button><button type="button" class="push-later">나중에</button></div>';
+      const b = ov.querySelectorAll("button"); b[1].onclick = () => ov.remove(); b[0].onclick = () => fn(ov, b[0]);
+      document.body.appendChild(ov);
+    };
+    if (need) return box("선생님 톡 알림 받기", "<p>홈 화면에 HOLO 앱을 설치하고<br>그 앱으로 로그인하면 알림을 받을 수 있어요.</p>", "설치 방법 보기", ov => { ov.remove(); slInstallClick(); });
+    if (off) return box("알림이 꺼져 있어요", "<p>선생님 톡이 와도 알 수 없어요.<br>아래에서 HOLO 알림을 켜 주세요.</p><p><b>" + (env.ios ? "설정 → 알림 → HOLO → 알림 허용" : env.android ? "HOLO 앱 아이콘 길게 누르기 → 앱 정보 → 알림" : "주소창 왼쪽 아이콘 → 알림 → 허용") + "</b></p>", "확인", ov => ov.remove());
+    box("선생님 톡 알림을 켜 주세요", "<p>선생님이 톡을 보내면<br>앱을 열지 않아도 바로 알려 드려요.</p><p>다음에 나오는 창에서 <b>허용</b>을 눌러 주세요.</p>", "알림 켜기", (ov, b) => {
+      b.disabled = true; b.textContent = "켜는 중…";
+      Promise.resolve(Notification.requestPermission()).then(p => {
+        if (p !== "granted") { ov.remove(); showToast("알림이 꺼져 있어요. 다음 로그인 때 다시 물어볼게요."); return; }
+        return pushSub().then(() => { ov.remove(); showToast("알림을 켰어요"); });
+      }).catch(e => { console.error(e); ov.remove(); localStorage.removeItem("holoPushAsk"); showToast("알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요."); });
+    });
+  }
+  // 톡을 보고 있으면 읽은 것으로: 아이콘 숫자와 떠 있는 알림을 지운다
+  let pushSeenId = null;
+  function pushSeen() {
+    if (document.hidden || currentView !== "home" || window.dvSid || window.pvSid) return;
+    if (document.documentElement.classList.contains("holo-lite") && document.documentElement.dataset.lite !== "desk") return;
+    if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+    if (!pushOn() || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications && r.getNotifications().then(l => l.forEach(n => n.close()))).catch(() => {});
+    let last = 0; hdkDeskItems.forEach(m => (m.msgs || []).forEach(x => { if (x.sender === "admin") last = Math.max(last, Number(x.id) || Date.parse(x.created_at) || 0); }));
+    if (last === pushSeenId) return; pushSeenId = last;
+    pushApi("read").catch(() => { pushSeenId = null; });
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && localStorage.getItem("holoStudentToken")) { if (currentView === "home") hdkDeskLoad(); pushSeen(); } });
+  function pushGoChat() {
+    if (!localStorage.getItem("holoStudentToken") || location.hash === "#admin") return;
+    if (holoParent()) parGoTab("desk"); else { if (currentView !== "home") { holoSetFull(false); go("home"); } if (document.documentElement.classList.contains("holo-lite") || holoMobileOS()) liteTab("desk"); }
+    hdkDeskLoad(); setTimeout(pushSeen, 800);
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.holo === "chat") pushGoChat(); });
+  function pushStart() {
+    if (/[?&]go=chat/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(pushGoChat, 300); }
+    setTimeout(pushCheck, 900);
+  }
   function showRotateTip() {
     if (document.getElementById("rotateTip")) return;
     const ov = document.createElement("div"); ov.id = "rotateTip"; ov.className = "trial-ov";
@@ -29099,7 +29159,7 @@
   const parApi = body => authPost(Object.assign({}, body, { token: localStorage.getItem("holoStudentToken") || "" }));
   // 학생 화면이 쓰는 요청을 학부모용으로 바꿔 보낸다. 학부모에게 없는 기능은 아무 일도 하지 않는다
   function parentApi(q) {
-    if (/^desk_(list|send|reply|photo|ping)$/.test(q.action)) return parApi(Object.assign({}, q, { action: "parent_" + q.action }));
+    if (/^desk_(list|send|reply|photo|ping|push_\w+)$/.test(q.action)) return parApi(Object.assign({}, q, { action: "parent_" + q.action }));
     if (q.action === "sched_overview") return parApi({ action: "parent_home" }).then(r => { if (!r || !r.ok) return r; parSet(r); return parSched(); });
     return new Promise(() => {});
   }
@@ -29156,7 +29216,7 @@
     img.src = u;
   }
   function hideStudentGate() {
-    setTimeout(showTrialNotice, 0);
+    setTimeout(showTrialNotice, 0); pushStart();
     const boot = document.documentElement.getAttribute("data-boot");
     if (boot === "login" || boot === "teacher") {
       document.documentElement.removeAttribute("data-boot");
@@ -29658,6 +29718,14 @@
     });
   }
   function studentLogout() {
+    // 로그아웃한 기기에는 알림이 가지 않게(길어야 1.5초만 기다린다)
+    if (pushOn() && "serviceWorker" in navigator && !studentLogout.done) {
+      studentLogout.done = true;
+      const off = navigator.serviceWorker.getRegistration().then(r => r && r.pushManager.getSubscription()).then(s => s && pushApi("off", { endpoint: s.endpoint })).catch(() => {});
+      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+      Promise.race([off, new Promise(r => setTimeout(r, 1500))]).then(studentLogout); return;
+    }
+    localStorage.removeItem("holoPushAsk");
     localStorage.removeItem("holoRole");
     localStorage.removeItem("holoStudentId");
     localStorage.removeItem("holoStudentPw");
