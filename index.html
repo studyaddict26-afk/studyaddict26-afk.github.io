@@ -6388,7 +6388,7 @@
   html.holo-par-ac.holo-full .ph-floats { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   html.holo-par-ac .view.dark-consult .consult-page { padding-bottom: 136px !important; }
   html.holo-parent #liteTabs [data-k="sched"] { flex: 1.35; } html.holo-parent #liteTabs [data-k="study"] { flex: 1.2; color: var(--ink); }
-  /* + 버튼: 학생과 같이 두 버튼 중에 고르고, 자주 하는 질문을 고르면 문장 3개가 세로로 */
+  /* + 버튼: 학생과 같이 두 버튼 중에 고르고, 자주 하는 질문을 고르면 문장들이 세로로 */
   html.holo-parent #view-home .hdk-desk.asking .hdk-quick.faq { grid-template-columns: minmax(0, 1fr); }
   html.holo-parent #view-home .hdk-desk .hdk-quick.faq button { padding: 11px 12px; line-height: 1.4; }
   @media (orientation: landscape) { html.holo-parent.holo-lite #view-home { max-width: 480px; margin-left: auto; margin-right: auto; } @media (max-height: 560px) { html.holo-parent.holo-lite #view-home { padding-bottom: 84px !important; } } }
@@ -11479,31 +11479,6 @@
   .vbc-dlbtns button { flex: 1; font-family: inherit; border-radius: 10px; padding: 11px; font-weight: 800; font-size: 0.8rem; border: 1px solid #D5D9E1; background: #fff; cursor: pointer; }
   .vbc-dlbtns .go.off { opacity: 0.45; }
   .vbc-dlbtns .go { background: #0D2155; color: #fff; border-color: #0D2155; }
-  /* 단어장 A4 인쇄 */
-  #vbPrintArea { display: none; }
-  @page vbdoc { size: A4; margin: 0; }
-  @media print {
-    body.vb-printing > *:not(#vbPrintArea) { display: none !important; }
-    body.vb-printing { background: #fff !important; display: block !important; }
-    body.vb-printing #vbPrintArea { display: block !important; page: vbdoc; width: 794px; margin: 0; }
-    body.vb-printing #vbPrintArea, body.vb-printing #vbPrintArea * { visibility: visible !important; }
-    .vbp-page { width: 794px; height: 1120px; box-sizing: border-box; padding: 44px 44px 30px; display: flex; flex-direction: column; break-after: page; page-break-after: always; overflow: hidden; background: #fff; color: #17181A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .vbp-page:last-child { break-after: auto; page-break-after: auto; }
-    .vbp-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0D2155; padding-bottom: 10px; }
-    .vbp-top h1 { margin: 0; font-size: 24px; font-weight: 900; }
-    .vbp-top h1 small { font-size: 13px; font-weight: 800; color: #0D2155; background: #EEF1F8; border-radius: 999px; padding: 4px 12px; margin-left: 10px; vertical-align: middle; }
-    .vbp-top span { font-size: 11px; color: #6A6F7A; font-weight: 700; }
-    .vbp-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px 26px; margin-top: 16px; min-height: 0; }
-    .vbp-day { border: 1px solid #D9D6CC; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-    .vbp-day h3 { margin: 0; padding: 6px 12px; background: #0D2155; color: #fff; font-size: 12px; font-weight: 900; display: flex; justify-content: space-between; }
-    .vbp-day h3 em { font-style: normal; font-weight: 600; opacity: 0.75; font-size: 10.5px; }
-    .vbp-r { display: grid; grid-template-columns: 18px 1fr 1.15fr; align-items: center; gap: 4px; padding: 0 10px; flex: 1; border-bottom: 1px solid #EFEDE6; font-size: 11px; }
-    .vbp-r:last-child { border: 0; }
-    .vbp-r i { width: 10px; height: 10px; border: 1.4px solid #B9BDC6; border-radius: 3px; }
-    .vbp-r b { font-weight: 800; font-size: 11.5px; }
-    .vbp-r span { color: #4B505A; font-size: 10.5px; }
-    .vbp-ft { display: flex; justify-content: space-between; font-size: 10px; color: #8A8F99; margin-top: 10px; }
-  }
   .vb-empty { border-top: 1px solid #EEECE5; padding: 22px 14px; text-align: center; font-size: 0.72rem; color: var(--ink-soft); }
   @media (max-width: 560px) {
     #view-vocab.vhub .vocab-days:not(.gr-days) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -16810,7 +16785,7 @@
     vbcPickDay(Math.max(0, Math.min(total - 1, vocabBook.day + d)));
   }
   document.addEventListener("click", e => { const d = document.getElementById("vbcDd"); if (d && !d.hidden && !e.target.closest(".vbc-dsel")) d.hidden = true; });
-  // 단어장 다운받기: 받을 단계를 고르면 A4 단어장(한 장에 DAY 4개, 체크 칸 포함)을 인쇄 창으로 보내 PDF로 저장할 수 있다
+  // 단어장 다운받기: 받을 단계를 고르면 A4 단어장(한 장에 DAY 4개, 체크 칸 포함)을 PDF 파일로 바로 저장한다(글자뿐이라 그림판에 직접 그려서 빠르다)
   // 받을 단계(영어) · 분야(국어)를 여러 개 고를 수 있고, "전체"를 누르면 한꺼번에 선택된다
   let vbcDlSel = new Set();
   const vbcDlKeys = () => vocabIsKo() ? vocabCatList().map(c => c[0]) : VBC_LEVELS.map(l => l.key);
@@ -16843,28 +16818,73 @@
     else if (vbcDlSel.has(k)) vbcDlSel.delete(k); else vbcDlSel.add(k);
     vbcDlSync();
   }
-  function vbcPrintHtml(sel) {
-    const keys = Array.isArray(sel) ? sel : [sel], many = keys.length > 1;
-    const sets = vocabSets().filter(st => keys.indexOf(st.level) >= 0);
-    const allOn = vbcDlKeys().every(k => keys.indexOf(k) >= 0);
+  function vbcPdfPages(keys) {
+    const many = keys.length > 1, sets = vocabSets().filter(st => keys.indexOf(st.level) >= 0), allOn = vbcDlKeys().every(k => keys.indexOf(k) >= 0);
     const name = allOn ? "전체" : many ? "선택 " + keys.length + "개" : vocabIsKo() ? vbcCatNameOf(keys[0]) : (VBC_LEVELS.find(l => l.key === keys[0]) || {}).name;
-    const pages = []; for (let i = 0; i < sets.length; i += 4) pages.push(sets.slice(i, i + 4));
-    return pages.map((pg, pi) => '<div class="vbp-page"><div class="vbp-top"><h1>' + (vocabIsKo() ? vocabSubjectName() : "영어 단어") + '장<small>' + escapeHtml(name || "") + '</small></h1><span>로드맵 독서실 · 홀로 HOLO</span></div><div class="vbp-grid">' +
-      pg.map(st => '<div class="vbp-day"><h3>' + escapeHtml(many || allOn ? st.label : st.label.replace(/^.* DAY /, "DAY ")) + '<em>' + st.items.length + '개</em></h3>' +
-        st.items.map(i => { const e = vocabE(i); return '<div class="vbp-r"><i></i><b>' + escapeHtml(e[0]) + '</b><span>' + escapeHtml(e[2]) + '</span></div>'; }).join("") + '</div>').join("") +
-      '</div><div class="vbp-ft"><span>□ 외운 단어는 체크하세요</span><span>' + (pi + 1) + ' / ' + pages.length + '</span></div></div>').join("");
+    const days = sets.map(st => ({ label: many || allOn ? st.label : st.label.replace(/^.* DAY /, "DAY "), rows: st.items.map(i => { const e = vocabE(i); return [String(e[0] || ""), String(e[2] || "")]; }) }));
+    const pages = []; for (let i = 0; i < days.length; i += 4) pages.push(days.slice(i, i + 4));
+    return { title: (vocabIsKo() ? vocabSubjectName() : "영어 단어") + "장", name: name || "", pages: pages };
   }
-  function vbcDlGo() {
+  // A4 한 장(794 × 1123)을 그린다: 위 제목 줄, DAY 상자 4개(2 × 2), 아래 안내 줄
+  function vbcDrawPage(c, doc, pi) {
+    const x = c.getContext("2d"), F = (w, s) => { x.font = w + " " + s + "px 'Pretendard Variable', Pretendard, sans-serif"; }, S = 2;
+    x.setTransform(S, 0, 0, S, 0, 0); x.fillStyle = "#fff"; x.fillRect(0, 0, 794, 1123); x.textBaseline = "middle"; x.textAlign = "left";
+    const box = (l, t, w, h, r) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); };
+    const text = (s, px, py, color, align) => { x.fillStyle = color; x.textAlign = align || "left"; x.fillText(s, px, py); };
+    // 칸 폭에 맞춰 줄을 나눈다(띄어쓰기에서 먼저, 안 되면 글자에서). 줄이 칸 높이를 넘으면 글자를 줄인다
+    const lines = (s, w) => {
+      if (x.measureText(s).width <= w) return [s]; // 대부분은 한 줄이라 여기서 끝난다
+      const out = []; let cur = "";
+      s.split(/(\s+)/).forEach(tok => {
+        if (x.measureText(cur + tok).width <= w) { cur += tok; return; }
+        if (cur.trim()) out.push(cur.trim()); cur = "";
+        for (const ch of tok.trim()) { if (x.measureText(cur + ch).width > w) { out.push(cur); cur = ""; } cur += ch; }
+      });
+      if (cur.trim()) out.push(cur.trim()); return out;
+    };
+    const cell = (s, px, mid, w, h, weight, size, color) => {
+      let z = size, L; for (;;) { F(weight, z); L = lines(s, w); if (L.length * z * 1.2 <= h || z <= 5) break; z -= 0.5; }
+      L.forEach((l, i) => text(l, px, mid + (i - (L.length - 1) / 2) * z * 1.2, color));
+    };
+    F(900, 24); text(doc.title, 44, 60, "#17181A"); const tw = x.measureText(doc.title).width;
+    F(800, 13); const nw = x.measureText(doc.name).width; x.fillStyle = "#EEF1F8"; box(54 + tw, 49, nw + 24, 24, 12); x.fill(); text(doc.name, 66 + tw, 61.5, "#0D2155");
+    F(700, 11); text("로드맵 독서실 · 홀로 HOLO", 750, 67, "#6A6F7A", "right");
+    x.fillStyle = "#0D2155"; x.fillRect(44, 82, 706, 2);
+    const W = 340, H = 474, HD = 27;
+    doc.pages[pi].forEach((d, k) => {
+      const l = 44 + (k % 2) * (W + 26), t = 100 + (k > 1 ? H + 18 : 0), rh = (H - HD) / Math.max(1, d.rows.length);
+      x.save(); box(l, t, W, H, 10); x.clip(); x.fillStyle = "#0D2155"; x.fillRect(l, t, W, HD);
+      F(900, 12); text(d.label, l + 12, t + HD / 2 + 0.5, "#fff"); F(600, 10.5); text(d.rows.length + "개", l + W - 12, t + HD / 2 + 0.5, "#C3C9DA", "right");
+      d.rows.forEach((r, i) => {
+        const top = t + HD + i * rh, mid = top + rh / 2;
+        if (i) { x.fillStyle = "#EFEDE6"; x.fillRect(l, top - 0.5, W, 1); }
+        x.lineWidth = 1.2; x.strokeStyle = "#B9BDC6"; box(l + 11, mid - 4.5, 9, 9, 2.5); x.stroke();
+        cell(r[0], l + 32, mid, 130, rh - 1, 800, 11.5, "#17181A"); cell(r[1], l + 170, mid, 160, rh - 1, 500, 10.5, "#4B505A");
+      });
+      x.restore(); x.lineWidth = 1; x.strokeStyle = "#D9D6CC"; box(l + 0.5, t + 0.5, W - 1, H - 1, 10); x.stroke();
+    });
+    F(500, 10); text("□ 외운 단어는 체크하세요", 44, 1086, "#8A8F99"); text((pi + 1) + " / " + doc.pages.length, 750, 1086, "#8A8F99", "right");
+  }
+  let vbcDlBusy = false;
+  async function vbcDlGo() {
     const keys = vbcDlKeys().filter(k => vbcDlSel.has(k));
     if (!keys.length) { showToast("받을 " + (vocabIsKo() ? "분야" : "단계") + "를 하나 이상 골라 주세요."); return; }
-    vbcDlClose();
-    let area = document.getElementById("vbPrintArea");
-    if (!area) { area = document.createElement("div"); area.id = "vbPrintArea"; document.body.appendChild(area); }
-    area.innerHTML = vbcPrintHtml(keys);
-    const cleanup = () => { document.body.classList.remove("vb-printing"); area.innerHTML = ""; };
-    window.addEventListener("afterprint", cleanup, { once: true });
-    document.body.classList.add("vb-printing");
-    setTimeout(() => window.print(), 150);
+    if (vbcDlBusy) return; vbcDlBusy = true;
+    const say = t => { const go = document.getElementById("vbcDlGo"); if (go) { go.disabled = true; go.textContent = t; } };
+    try {
+      say("PDF 만드는 중...");
+      const doc = vbcPdfPages(keys);
+      if (document.fonts && document.fonts.load) { // 쓰이는 글자의 글꼴 조각을 먼저 받는다
+        const all = Array.from(new Set(doc.title + doc.name + "로드맵 독서실 · 홀로 HOLO□ 외운 단어는 체크하세요개0123456789/" + doc.pages.map(p => p.map(d => d.label + d.rows.map(r => r.join("")).join("")).join("")).join(""))).join("");
+        await Promise.race([Promise.all([500, 900].map(w => document.fonts.load(w + " 12px 'Pretendard Variable'", all))), new Promise(ok => setTimeout(ok, 6000))]).catch(() => {});
+      }
+      const c = document.createElement("canvas"), out = []; c.width = 1588; c.height = 2246;
+      for (let i = 0; i < doc.pages.length; i++) { vbcDrawPage(c, doc, i); out.push(await pdfPageOf(c)); if (i % 5 === 4) say("PDF 만드는 중 " + (i + 1) + " / " + doc.pages.length); }
+      pdfDownload(out, (doc.title + "_" + doc.name).replace(/[\\/:*?"<>|\s]+/g, "") + ".pdf");
+      vbcDlClose(); showToast("단어장을 저장했어요");
+    } catch (err) {
+      console.error(err); vbcDlClose(); showToast("PDF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
+    } finally { vbcDlBusy = false; }
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") vbcDlClose(); });
   function vocabRenderHub() {
@@ -21576,13 +21596,14 @@
     // ── 3쪽: 목표에 비추어 보면 (루틴 · 메인 · 서브가 먼저, 지금 목표, 최종 목표는 맨 아래 참고로만) ──
     let pGoal = "";
     if (goalSec) {
-      const G = S.goals || {}, said = {};
-      goalSec.split("\n").forEach(l => { const m = rptvPlain(l.replace(/^\s*[-•*]\s*/, "")).match(/^(루틴|메인|서브|지금 목표)\s*[:：]\s*(.+)$/); if (m) said[m[1]] = m[2]; });
+      const G = Object.assign({}, S.goals), said = {};
+      G.habit = [G.pros ? "장점: " + G.pros : "", G.cons ? "고치고 싶은 점: " + G.cons : ""].filter(Boolean).join(" / ");
+      goalSec.split("\n").forEach(l => { const m = rptvPlain(l.replace(/^\s*[-•*]\s*/, "")).match(/^(루틴|메인|서브|지금 목표|습관)\s*[:：]\s*(.+)$/); if (m) said[m[1]] = m[2]; });
       const card = (label, sub, key, cls) => '<div class="gl ' + (cls || "") + '"><div class="gh"><b>' + label + '</b><span>' + sub + '</span></div>' +
-        '<div class="gp"><em>하기로 한 것</em><p class="' + (G[key] ? "" : "no") + '">' + (G[key] ? E(G[key]) : "아직 적지 않았어요") + '</p></div>' +
+        '<div class="gp"><em>' + (key === "habit" ? "내가 적은 것" : "하기로 한 것") + '</em><p class="' + (G[key] ? "" : "no") + '">' + (G[key] ? E(G[key]) : "아직 적지 않았어요") + '</p></div>' +
         '<div class="gr"><em>이번 6일</em><p>' + E(said[label] || (G[key] ? "이번 기록만으로는 확인하기 어려웠어요." : "적어 두면 다음 분석지에서 함께 살펴볼게요.")) + '</p></div></div>';
       const last = [G.univ, G.grade].filter(Boolean).join(" · ");
-      pGoal = '<div class="rp-pg">' + bar("MY PLAN", "목표에 비추어 보면") + card("루틴", "매일 하는 공부", "routine") + card("메인", "가장 핵심적인 공부", "main") + card("서브", "일주일에 한두 번 하는 공부", "sub") + card("지금 목표", "가까운 목표", "goal", "near") +
+      pGoal = '<div class="rp-pg">' + bar("MY PLAN", "목표에 비추어 보면") + card("루틴", "매일 하는 공부", "routine") + card("메인", "가장 핵심적인 공부", "main") + card("서브", "일주일에 한두 번 하는 공부", "sub") + card("지금 목표", "가까운 목표", "goal", "near") + (G.habit ? card("습관", "내 공부 습관", "habit", "near") : "") +
         (last ? '<div class="gf"><b>최종 목표</b> ' + E(last) + '</div>' : "") + foot(3) + '</div>';
     }
 
@@ -21692,6 +21713,7 @@
     let pages;
     try { pages = rptvPages(r); } catch (e) { console.error("분석지 보기 오류", e); return ""; }
     rptvStore[r.id] = pages;
+    pdfLoadLibs().catch(() => {}); // PDF 버튼을 누르기 전에 미리 받아 둔다
     return '<div class="rpv" data-rid="' + Number(r.id) + '" data-i="0" data-z="1">' +
       '<div class="rpv-row"><button type="button" class="rpv-arr" data-d="-1" aria-label="이전 쪽" onclick="rptvGo(this, -1)">‹</button>' +
       '<div class="rpv-stage"><div class="rpv-sizer"><div class="rpv-pages">' + pages.join("") + '</div></div></div>' +
@@ -21866,10 +21888,9 @@
   }
 
   // ── 6일 분석지: 인쇄 창 없이 바로 PDF 파일로 저장 ──
-  // 도구 두 개는 버튼을 누를 때만 불러온다. 버전을 고정하고 검증값(integrity)을 걸어, 파일이 바뀌면 실행되지 않는다.
+  // 화면을 그림으로 바꾸는 도구 하나만 불러온다(분석지를 열면 미리). PDF 파일은 pdfBuild가 직접 묶는다. 버전을 고정하고 검증값(integrity)을 걸어, 파일이 바뀌면 실행되지 않는다.
   const PDF_LIBS = [
     ["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", "sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="],
-    ["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],
   ];
   let pdfLibs = null;
   function pdfLoadLibs() {
@@ -21878,6 +21899,46 @@
       el.onload = ok; el.onerror = () => { el.remove(); no(new Error("load " + src)); }; document.head.appendChild(el);
     }))).catch(err => { pdfLibs = null; throw err; });
     return pdfLibs;
+  }
+  // JPEG 그림들을 A4 PDF 한 파일로 묶는다. list = [{ data: Uint8Array, w, h }], 그림은 종이 폭에 맞추고 위에서부터 놓는다
+  function pdfBuild(list) {
+    const enc = new TextEncoder(), parts = [], at = []; let len = 0;
+    const put = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (n, head, data) => { at[n] = len; put(n + " 0 obj\n" + head); if (data) { put("\nstream\n"); put(data); put("\nendstream"); } put("\nendobj\n"); };
+    const W = 595.28, H = 841.89, N = list.length;
+    put("%PDF-1.4\n");
+    obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2, "<< /Type /Pages /Count " + N + " /Kids [" + list.map((_, i) => (3 + i * 3) + " 0 R").join(" ") + "] >>");
+    list.forEach((p, i) => {
+      const n = 3 + i * 3, h = Math.min(H, p.h * W / p.w), c = enc.encode("q " + W + " 0 0 " + h.toFixed(2) + " 0 " + (H - h).toFixed(2) + " cm /I Do Q");
+      obj(n, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /XObject << /I " + (n + 2) + " 0 R >> >> /Contents " + (n + 1) + " 0 R >>");
+      obj(n + 1, "<< /Length " + c.length + " >>", c);
+      obj(n + 2, "<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + p.data.length + " >>", p.data);
+    });
+    const x = len, total = 3 + N * 3;
+    put("xref\n0 " + total + "\n0000000000 65535 f \n" + at.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + "trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + x + "\n%%EOF");
+    return new Blob(parts, { type: "application/pdf" });
+  }
+  async function pdfPageOf(canvas) {
+    const b = await new Promise(ok => canvas.toBlob(ok, "image/jpeg", 0.9));
+    if (!b) throw new Error("canvas");
+    return { data: new Uint8Array(await b.arrayBuffer()), w: canvas.width, h: canvas.height };
+  }
+  function pdfDownload(list, name) {
+    const a = document.createElement("a"), u = URL.createObjectURL(pdfBuild(list));
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+  }
+  // 그림으로 바꿀 상자에 실제로 쓰이는 꾸밈 규칙만 골라 모은다(전체 규칙이 수천 개라 통째로 복사하면 느리다)
+  function pdfCssFor(box) {
+    const out = [], hit = q => { try { const t = q.replace(/::?(before|after|placeholder|marker|first-line|first-letter)/g, ""); return !!box.querySelector(t) || document.documentElement.matches(t) || document.body.matches(t); } catch (e) { return false; } };
+    const walk = rules => { for (const r of rules) {
+      if (r.selectorText) { if (hit(r.selectorText)) out.push(r.cssText); }
+      else if (r.media && r.cssRules) { if (window.matchMedia(r.media.mediaText).matches) walk(r.cssRules); }
+      else if (r.cssRules && r.conditionText && window.CSS && CSS.supports(r.conditionText)) walk(r.cssRules);
+    } };
+    for (const s of document.styleSheets) if (s.ownerNode && s.ownerNode.tagName === "STYLE") walk(s.cssRules);
+    return out.join("\n");
   }
   async function saveReportPdf(id, btn) {
     const card = document.getElementById("report-content-" + id);
@@ -21899,23 +21960,28 @@
           (card.classList.contains("prose") ? '<div class="report-body prose">' + card.innerHTML + '</div>' : '<div class="report-body">' + card.innerHTML + '</div>');
       }
       document.body.appendChild(box);
-      const pages = paged ? [...box.querySelectorAll(":scope > .rp-pg")] : [box];
-      if (paged) pages.forEach(pg => { pg.style.display = "flex"; pg.style.width = "794px"; pg.style.height = "1123px"; });
+      // 새 분석지는 네 쪽씩 묶어 한 번에 그린다(그릴 때마다 화면을 통째로 복사해서, 횟수를 줄일수록 빠르다)
+      const pages = paged ? [...box.querySelectorAll(":scope > .rp-pg")] : [], groups = [];
+      pages.forEach((pg, i) => {
+        pg.style.display = "flex"; pg.style.width = "794px"; pg.style.height = "1123px";
+        if (i % 4 === 0) { const g = document.createElement("div"); g.style.width = "794px"; box.appendChild(g); groups.push(g); }
+        groups[groups.length - 1].appendChild(pg);
+      });
+      if (!paged) groups.push(box);
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      const pdf = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
-      let n = 0;
-      for (const pg of pages) {
-        const c = await window.html2canvas(pg, { scale: 2, backgroundColor: "#ffffff", logging: false, windowWidth: 1200,
-          onclone: d => { d.documentElement.style.zoom = "1"; d.body.style.zoom = "1"; } });
-        const step = Math.floor(c.width * 297 / 210); // A4 한 장에 들어가는 높이
+      const out = [], css = pdfCssFor(box);
+      for (const g of groups) {
+        const c = await window.html2canvas(g, { scale: 2, backgroundColor: "#ffffff", logging: false, windowWidth: 1200,
+          ignoreElements: el => (el.parentNode === document.body && el !== box) || el.tagName === "SCRIPT" || (el.tagName === "STYLE" && !el.closest("svg")), // 분석지 말고 다른 화면은 복사하지 않는다
+          onclone: d => { const st = d.createElement("style"); st.textContent = css; d.head.appendChild(st); d.documentElement.style.zoom = "1"; d.body.style.zoom = "1"; } });
+        const step = paged ? 2246 : Math.floor(c.width * 297 / 210); // A4 한 장에 들어가는 높이
         for (let y = 0; y < c.height - 4; y += step) {
           const part = document.createElement("canvas"); part.width = c.width; part.height = Math.min(step, c.height - y);
           part.getContext("2d").drawImage(c, 0, y, c.width, part.height, 0, 0, c.width, part.height);
-          if (n++) pdf.addPage();
-          pdf.addImage(part.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, part.height * 210 / c.width);
+          out.push(await pdfPageOf(part));
         }
       }
-      pdf.save("6일분석지_" + (period.replace(/[^0-9~-]+/g, "") || getLocalDateKey()) + ".pdf");
+      pdfDownload(out, "6일분석지_" + (period.replace(/[^0-9~-]+/g, "") || getLocalDateKey()) + ".pdf");
     } catch (err) {
       console.error(err);
       alert("PDF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
@@ -29018,7 +29084,7 @@
   function parPick(i) { parKid = i; parSet(parHome); schedData = parSched(); liteWeekRender(); }
   const parKidTitle = () => { const k = parHome && parHome.children[parKid]; return k ? escapeHtml(k.name) + " 학생 고정 스케줄" : "우리 아이 고정 스케줄"; };
   const parKidsHtml = () => parHome && parHome.children.length > 1 ? '<div class="pw-kids">' + parHome.children.map((k, i) => '<button type="button" class="' + (i === parKid ? "on" : "") + '" onclick="parPick(' + i + ')">' + escapeHtml(k.name) + '</button>').join("") + '</div>' : "";
-  const PAR_ASKS = ["아이가 저에게 전화할 수 있도록 부탁드립니다.", "아이의 학습 상담을 받고 싶습니다.", "아이와 통화를 원합니다."];
+  const PAR_ASKS = ["아이가 저에게 전화할 수 있도록 부탁드립니다.", "아이의 학습 상담을 받고 싶습니다."];
   function parStudy() { if (currentView === "consult-home") window.scrollTo(0, 0); else if (/^consult-/.test(currentView)) go("consult-home"); else holoOpenAcademy(); }
   // 학습 프로그램 페이지에서 누르면 Road Map 버튼과 같은 전환 화면을 거쳐 그 탭으로 돌아온다
   function parGoTab(k) { if (currentView === "home") liteTab(k); else { document.documentElement.dataset.lite = k; switchProduct("manager"); } }
