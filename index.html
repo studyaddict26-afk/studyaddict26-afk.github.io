@@ -5983,8 +5983,8 @@
   html.holo-full #view-mypage button:not(.mypage-avatar-edit-btn) { font-size: 0.64rem !important; min-height: 0 !important; padding: 5px 9px !important; }
   html.holo-full #view-mypage input, html.holo-full #view-mypage select { font-size: 0.68rem !important; height: 30px !important; min-height: 0 !important; padding: 0 8px !important; box-sizing: border-box; }
   html.holo-full #view-mypage .mpx-legal { font-size: 0.6rem; }
-  #stuList .stu-row > span[data-no] { position: relative; }
-  #stuList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 2px; top: 50%; transform: translateY(-50%); font-size: 0.66rem; font-weight: 700; color: #8A8D95; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
+  #stuList .stu-row > span[data-no] { position: relative; margin: -4px 0 -4px -12px; padding: 4px 0 4px 12px; }
+  #stuList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 0; top: 50%; transform: translateY(-50%); box-sizing: border-box; min-width: 20px; height: 18px; padding: 0 3px; line-height: 16px; text-align: center; border: 1px solid #B9BDC7; border-radius: 3px; background: #fff; font-size: 0.62rem; font-weight: 700; color: #6B6F7A; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
   .vq-ov-btn { margin-right: auto; }
   .ov-card.adm { max-width: 940px; padding: 18px 24px 22px; } .ov-card.adm .ov-wday { height: 230px; }
   .ov-card.adm .ov-mode button { font-size: 0.74rem; padding: 5px 14px; } .ov-card.adm .ov-nav b { font-size: 0.95rem; min-width: 150px; } .ov-card.adm .ov-today { font-size: 0.72rem; } .ov-card.adm .ov-dow { font-size: 0.8rem; }
@@ -6414,8 +6414,8 @@
   #adminDashboard .admin-nav > .admin-nav-group.par-nav { margin-top: 2px !important; }
   /* 학부모 등록: 학생 등록과 같은 틀 */
   #adminPanelParents .admin-page-head > div { width: 100%; } #adminPanelParents .stu-tools input { min-width: 64px; }
-  #parList .stu-row > span[data-no] { position: relative; }
-  #parList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 2px; top: 50%; transform: translateY(-50%); font-size: 0.66rem; font-weight: 700; color: #8A8D95; font-variant-numeric: tabular-nums; }
+  #parList .stu-row > span[data-no] { position: relative; margin: -4px 0 -4px -12px; padding: 4px 0 4px 12px; }
+  #parList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 0; top: 50%; transform: translateY(-50%); box-sizing: border-box; min-width: 20px; height: 18px; padding: 0 3px; line-height: 16px; text-align: center; border: 1px solid #B9BDC7; border-radius: 3px; background: #fff; font-size: 0.62rem; font-weight: 700; color: #6B6F7A; font-variant-numeric: tabular-nums; }
   #parPane { height: 100%; display: flex; flex-direction: column; } #parPane > form { flex: 1; display: flex; flex-direction: column; }
   #parPane .stu-kv.wide dd { grid-column: 2 / -1; gap: 6px; }
   #parPane .stu-kv.wide dd select { flex: 1 1 0; width: 0; } #parPane .par-add { flex: none; white-space: nowrap; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: #0D2155; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
