@@ -18578,7 +18578,7 @@
       body = (day.mode === "duty" && !why ? msg("의무 시간표대로 학습") : sfDayBody(day, why)) + sfNextHtml(sfNext(liteWd)) +
         (pend && !sfSame(sfPendDay(pend, liteWd), day) ? '<div class="sfc-note">수정 요청 승인 대기 중</div>' : "");
     }
-    box.innerHTML = '<div class="lw-head"><b>고정 스케줄</b><p>돌발 스케줄은 반영되지 않습니다</p></div><div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
+    box.innerHTML = '<div class="lw-head"><b>나의 고정 스케줄</b><p>돌발 스케줄은 반영되지 않습니다</p></div><div class="lw-days">' + [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="' + (n === liteWd ? "on" : "") + '" onclick="liteWeekRender(' + n + ')">' + WEEKDAY_LABELS[n] + '</button>').join("") + '</div>' +
       '<div class="sf-day"><div class="sf-day-h">' + head + '</div><div class="sfc sfc-week">' + body + '</div></div>';
   }
 
