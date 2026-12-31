@@ -5981,6 +5981,8 @@
   .apply-field .apply-pgroup-row .apply-check.apply-prog { display: flex; width: 100%; box-sizing: border-box; margin: 0; justify-content: center; border-radius: 6px; padding: 8px 4px; gap: 5px; }
   /* 핸드폰 신청 팝업: 선택 상자를 낮게 */
   @media (max-width: 600px) { html body .apply-field .apply-pgroup-row .apply-check.apply-prog { padding: 1px 3px !important; min-height: 0 !important; height: 21px; line-height: 1; gap: 4px; } html body .apply-field .apply-pgroup-row .apply-prog-t b { font-size: 0.6rem; } html body .apply-field .apply-pgroup-row .apply-prog .apply-check-box { width: 10px; height: 10px; border-radius: 2px; } }
+  /* 세로 목표 설정하기: 루틴 · 서브는 나란히, 남는 높이는 메인 칸이 차지한다 */
+  html.holo-full #view-plannerPage .pp-layout[data-tab="goal"] .pgx .pgx-stack { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
