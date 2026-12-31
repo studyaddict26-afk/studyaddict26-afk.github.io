@@ -6420,6 +6420,7 @@
   #parPane .stu-kv.wide dd { grid-column: 2 / -1; gap: 6px; }
   #parPane .stu-kv.wide dd select { flex: 1 1 0; width: 0; } #parPane .par-add { flex: none; white-space: nowrap; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: #0D2155; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
   .par-msg { white-space: pre-wrap; text-align: left; background: #F7F5EF; border: 1px solid #E4E1D8; border-radius: 10px; padding: 16px 18px; font-size: 0.82rem; line-height: 1.75; color: var(--ink); overflow-wrap: anywhere; }
+  .par-same { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; padding: 9px 12px; border-radius: 8px; background: #EEF1F9; font-size: 0.78rem; color: var(--ink); } .par-same[hidden] { display: none; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -26688,9 +26689,20 @@
     const used = new Set(); (adminParents || []).forEach(p => { if (p.status !== "withdrawn") (p.children || []).forEach(k => used.add(k)); });
     return adminAllStudents.filter(s => !admIsTch(s.id) && s.status !== "pending" && s.status !== "disabled" && s.status !== "withdrawn" && (!used.has(s.id) || (keep || []).includes(s.id))).sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "ko"));
   }
+  // 형제 · 자매 찾기: 학생 정보의 학부모 연락처가 같은 학생(숫자만 비교). 큰아이(생년월일이 빠른 학생)가 먼저 오게 한다
+  const parTel = v => { const d = String(v || "").replace(/\D/g, "").replace(/^82(?=10)/, "0"); return d.length >= 10 && !/^01\d0+$/.test(d) ? d : ""; };
+  const parByAge = ids => ids.slice().sort((a, b) => (String(parStu(a).birth || "9").replace(/\D/g, "") || "9").localeCompare(String(parStu(b).birth || "9").replace(/\D/g, "") || "9"));
+  function parWithSibs(id) { const t = parTel(parStu(id).parentPhone); return parByAge([id].concat(t ? parFree().filter(s => s.id !== id && parTel(s.parentPhone) === t).map(s => s.id) : [])).slice(0, 6); }
+  const parTelsOf = p => [p.phone].concat((p.children || []).map(k => parStu(k).parentPhone)).map(parTel).filter(Boolean);
+  const parNewSibs = p => { const t = parTelsOf(p); return (p.children || []).length < 6 && t.length ? parFree().filter(s => t.includes(parTel(s.parentPhone))) : []; }; // 이미 있는 학부모 계정에 아직 안 들어간 형제 · 자매
+  const parSameTel = sid => { const t = parTel(parStu(sid).parentPhone); return t ? (adminParents || []).find(p => p.status !== "withdrawn" && (p.children || []).length < 6 && parTelsOf(p).includes(t)) : null; };
+  function parLink(pid, sid) {
+    const p = parOf(pid); if (!p.id) return;
+    parDo({ action: "admin_parent_save", id: pid, children: (p.children || []).concat(sid), phone: p.phone || "", note: p.note || "" }, "자녀로 추가했어요").then(ok => { if (!ok) return; if (parTab === "pending") parTab = "reg"; parSel = pid; parMode = "detail"; parRender(true); });
+  }
   function parSetTab(t) { parTab = t; parSel = ""; parMode = "detail"; parEdit = false; if (t !== "cum") parStatusF = ""; stuDdClose(); parRender(true); }
   function parSetMode(m) { parMode = parMode === m ? "detail" : m; parEdit = false; if (parMode === "add") parKidIds = [""]; parRender(true); }
-  function parPickRow(id) { parSel = id; parMode = "detail"; parEdit = false; if (parTab === "pending") parKidIds = [id]; parRender(true); }
+  function parPickRow(id) { parSel = id; parMode = "detail"; parEdit = false; if (parTab === "pending") parKidIds = parWithSibs(id); parRender(true); }
   function parDdBy(which, v) { if (which === "branch") parBranch = v; else if (which === "status") parStatusF = v; else parSort = v; stuDdClose(); parRender(); }
   const PAR_DD = { branch: [["", "전체관"], ["하이엔드관", "하이엔드관"], ["N수관", "N수관"]], status: [["", "전체 상태"], ["active", "등록중"], ["disabled", "이용 정지"], ["withdrawn", "탈퇴"]], sort: [["name", "이름"], ["school", "학교"], ["grade", "학년"], ["seat", "좌석번호"]] };
   const parDdBox = w => document.getElementById({ branch: "parDdBranch", status: "parDdStatus", sort: "parDdSort" }[w]), parDdCur = w => w === "branch" ? parBranch : w === "status" ? parStatusF : parSort;
@@ -26745,14 +26757,16 @@
     sel.innerHTML = ids.length ? ids.map(k => '<option value="' + escapeHtml(k) + '">' + escapeHtml(k + (ids.length > 1 ? " (" + (parStu(k).name || k) + ")" : "")) + '</option>').join("") : '<option value="">자녀를 먼저 골라 주세요</option>';
     if (ids.includes(cur)) sel.value = cur;
     const ph = document.getElementById("pf-phone"); if (first && !ph.value) ph.value = first.parentPhone || "";
-    document.getElementById("parFormName").textContent = first ? (first.name || first.id) + " 학부모님" : "새로운 학부모 계정";
+    document.getElementById("parFormName").textContent = first ? (first.name || first.id) + " 학생 학부모님" : "새로운 학부모 계정";
+    const same = first && parSameTel(first.id), tip = document.getElementById("parSame"); tip.hidden = !same;
+    tip.innerHTML = same ? '<span>이미 등록된 <b>' + escapeHtml(parName(same.id)) + '</b>과 연락처가 같아요.</span><button type="button" class="par-add" onclick="parLink(\'' + escapeHtml(same.id).replace(/'/g, "&#39;") + '\',\'' + escapeHtml(first.id).replace(/'/g, "&#39;") + '\')">그 계정에 자녀로 추가</button>' : "";
   }
-  function parKidSet(i, v) { parKidIds[i] = v; if (!i && !parEdit) document.getElementById("pf-phone").value = ""; parKidDraw(); }
+  function parKidSet(i, v) { parKidIds[i] = v; if (!i && !parEdit) { document.getElementById("pf-phone").value = ""; if (v) parKidIds = parWithSibs(v); } parKidDraw(); }
   function parKidAdd() { parKidIds.push(""); parKidDraw(); }
   function parKidDel(i) { parKidIds.splice(i, 1); parKidDraw(); }
   const parNewPw = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
   function parForm(pane) {
-    pane.innerHTML = '<form onsubmit="parCreate(event)"><h3 class="stu-h"><span class="stu-h-name" id="parFormName"></span></h3><dl class="stu-dl"><div id="parKidBox" style="display:contents"></div>'
+    pane.innerHTML = '<form onsubmit="parCreate(event)"><h3 class="stu-h"><span class="stu-h-name" id="parFormName"></span></h3><div class="par-same" id="parSame" hidden></div><dl class="stu-dl"><div id="parKidBox" style="display:contents"></div>'
       + parRow("학부모 아이디", '<select class="stu-in" id="pf-id"></select>') + parRow("비밀번호", '<input type="text" class="stu-in" id="pf-pw" value="' + parNewPw() + '" autocomplete="off" required>') + parRow("학부모 연락처", '<input type="tel" class="stu-in" id="pf-phone" placeholder="010-0000-0000">', true)
       + '</dl><div class="stu-note-wrap"><label>특이사항</label><textarea class="stu-note-in" id="pf-note" placeholder="특이사항을 적어 두세요"></textarea></div>'
       + '<div class="stu-actions stu-bottom stu-bottom1"><button type="submit" id="pfGo">+ 계정 추가</button></div></form>';
@@ -26778,8 +26792,9 @@
   }
   function parDetail(pane, r) {
     const p = r.p, id = escapeHtml(p.id).replace(/'/g, "&#39;"), st = p.status, gone = st === "withdrawn", ed = parEdit && !gone;
-    const kids = ed ? '<div id="parKidBox" style="display:contents">' + parKidPick() + '</div>' : r.kids.map((k, i) => parRow("자녀" + (r.kids.length > 1 ? " " + (i + 1) : ""), escapeHtml([k.name || k.id, k.grade, k.school, k.branch].filter(Boolean).join(" · ")), true)).join("");
-    pane.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.s.name || r.s.id) + ' 학부모님' + (st === "disabled" ? ' <span class="admin-status-pill status-취소">이용 중지</span>' : "") + '</span>'
+    const kids = ed ? '<div id="parKidBox" style="display:contents">' + parKidPick() + '</div>' : r.kids.map((k, i) => parRow("자녀" + (r.kids.length > 1 ? " " + (i + 1) : ""), escapeHtml([k.name || k.id, k.grade, k.school, k.branch].filter(Boolean).join(" · ")), true)).join("")
+      + (gone ? "" : parNewSibs(p).map(k => parRow("형제 · 자매", '<span>' + escapeHtml([k.name || k.id, k.grade, k.school, k.branch].filter(Boolean).join(" · ")) + ' <span style="color:#8A8F99;">(연락처 같음)</span></span><button type="button" class="par-add" onclick="parLink(\'' + id + '\',\'' + escapeHtml(k.id).replace(/'/g, "&#39;") + '\')">자녀로 추가</button>', true)).join(""));
+    pane.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + escapeHtml(r.s.name || r.s.id) + ' 학생 학부모님' + (st === "disabled" ? ' <span class="admin-status-pill status-취소">이용 중지</span>' : "") + '</span>'
       + (gone ? '<button type="button" class="stu-save-btn danger" onclick="parPurge(\'' + id + '\')">삭제하기</button>' : ed ? '<span class="stu-edit-btns"><button type="button" class="stu-cancel-btn" onclick="parEdit=false;parRender(true)">취소</button><button type="button" class="stu-save-btn" onclick="parSave(\'' + id + '\')">저장하기</button></span>' : '<button type="button" class="stu-edit-btn" onclick="parEditStart(\'' + id + '\')">수정하기</button>') + '</h3>'
       + '<dl class="stu-dl">' + parRow("등록일", parDay(p.createdAt)) + parRow("탈퇴일", gone ? parDay(p.withdrawnAt) : "-") + parRow("학부모 아이디", escapeHtml(p.id)) + parRow("학부모 연락처", ed ? '<input type="tel" class="stu-in" id="pe-phone" value="' + escapeHtml(p.phone || "") + '">' : escapeHtml(p.phone || "-")) + (gone ? "" : parRow("처음 비밀번호", p.firstPw ? escapeHtml(p.firstPw) : '<span style="color:#8A8F99;">' + (p.pwChanged ? "학부모님이 새 비밀번호로 바꿨어요" : "기록이 없어요. 비밀번호를 재설정하면 보여요") + '</span>', true)) + kids + '</dl>'
       + '<div class="stu-note-wrap"><label>특이사항</label>' + (ed ? '<textarea class="stu-note-in" id="pe-note">' + escapeHtml(p.note || "") + '</textarea>' : '<div class="stu-note-in stu-ro">' + escapeHtml(p.note || "") + '</div>') + '</div>'
