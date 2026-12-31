@@ -2740,8 +2740,8 @@
   .lf-main { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 2.5fr); gap: 14px; height: calc(100vh - 150px); min-height: 560px; }
   .lf-left { display: flex; flex-direction: column; gap: 12px; min-height: 0; } .lf-left .lf-note { flex: 1; }
   .lf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: none; }
-  .lf-bt { font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #F2F1ED; border: 1px solid #E4E1D8; border-radius: 12px; padding: 16px 8px; cursor: pointer; }
-  .lf-bt b { font-size: 0.92rem; font-weight: 800; color: #0D2155; } .lf-bt span { font-size: 0.7rem; font-weight: 700; color: #6A6F7A; } .lf-bt span.rd { color: #B03A2E; }
+  .lf-bt { font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: #F2F1ED; border: 1px solid #E4E1D8; border-radius: 12px; padding: 11.5px 8px; cursor: pointer; } /* 아래 네 상자는 낮게, 남는 높이는 전달 사항에 */
+  .lf-bt b { font-size: 0.82rem; font-weight: 800; color: #0D2155; } .lf-bt span { font-size: 0.62rem; font-weight: 700; color: #6A6F7A; } .lf-bt span.rd { color: #B03A2E; }
   .lf-right { display: flex; flex-direction: column; min-height: 0; } .lf-right .rt { flex: 1; }
   .lftt { font-size: 0.95rem; font-weight: 800; color: #0D2155; }
   #adminPanelLifeHome .lf-pf .two { grid-template-columns: 1fr 2fr; }
@@ -2772,6 +2772,12 @@
   .lf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; height: calc(100vh - 170px); min-height: 560px; }
   .lf-card { background: #F2F1ED; border: 1px solid #E4E1D8; border-radius: 14px; padding: 12px 14px 14px; display: flex; flex-direction: column; min-height: 0; }
   .lf-wide { grid-column: span 3; }
+  /* 전달 사항 두 칸: 제목은 흰 상자 윗선 가운데에 걸친다 */
+  .lf-card.lf-note { gap: 16px; padding-top: 18px; }
+  .lf-box { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .lf-box .lf-in { padding-top: 14px; }
+  .lf-tt { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); z-index: 2; white-space: nowrap; font-size: 0.8rem; font-weight: 800; color: #0D2155; background: #fff; border: 1px solid #C9C6BC; border-radius: 999px; padding: 2px 14px; }
+  .lf-box .lf-add { position: absolute; top: -8px; right: 8px; z-index: 2; font-family: inherit; font-size: 0.6rem; font-weight: 800; line-height: 1.2; color: #fff; background: #0D2155; border: 0; border-radius: 6px; padding: 2px 7px; cursor: pointer; }
   .lf-h { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; min-height: 26px; }
   .lf-h b { font-size: 0.95rem; font-weight: 800; color: #0D2155; }
   .lf-h button { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: inherit; font-size: 0.7rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
@@ -14213,7 +14219,7 @@
           </div>
           <div class="lf-main">
             <div class="lf-left">
-              <div class="lf-card lf-note"><div class="lf-h"><b>오늘의 전달 사항</b><button type="button" onclick="lfAdd('note')">+ 입력</button></div><div class="lf-in" id="lfNote"></div></div>
+              <div class="lf-card lf-note"><div class="lf-box"><b class="lf-tt">전달 사항</b><button type="button" class="lf-add" onclick="lfAdd('memo')">+ 입력</button><div class="lf-in" id="lfMemo"></div></div><div class="lf-box"><b class="lf-tt">오늘의 전달 사항</b><button type="button" class="lf-add" onclick="lfAdd('note')">+ 입력</button><div class="lf-in" id="lfNote"></div></div></div>
               <div class="lf-btns">
                 <button type="button" class="lf-bt" onclick="lfBigOpen('sleep')"><b>취침권 및 외출권</b><span id="lfBtSleep"></span></button>
                 <button type="button" class="lf-bt" onclick="lfBigOpen('rent')"><b>대여 물품</b><span id="lfBtRent"></span></button>
@@ -27375,6 +27381,7 @@
     const D = lf.data; if (!D) return;
     const none = t => '<div class="lf-none">' + t + '</div>';
     const q = (v, t) => (v || "").length ? v : none(t);
+    document.getElementById("lfMemo").innerHTML = q((D.memos || []).map(x => '<div class="lf-row"><span class="t">' + escapeHtml(x.text) + '<small>' + escapeHtml((x.writer ? x.writer + " · " : "") + Number(x.date.slice(5, 7)) + "월 " + Number(x.date.slice(8)) + "일부터") + '</small></span><span class="a"><button type="button" class="x" onclick="lfDel(' + x.id + ')" aria-label="지우기">×</button></span></div>').join(""), "전달 사항이 없어요.");
     document.getElementById("lfNote").innerHTML = q(D.notes.map(x => '<div class="lf-row"><span class="t">' + escapeHtml(x.text) + '<small>' + escapeHtml((x.writer ? x.writer + " · " : "") + (x.createdAt ? new Date(x.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) : "")) + '</small></span><span class="a"><button type="button" class="x" onclick="lfDel(' + x.id + ')" aria-label="지우기">×</button></span></div>').join(""), "전달 사항이 없어요.");
     document.getElementById("lfSleepSum").innerHTML = '<span>오늘 사용<b>' + lfPassSum(D.sleep) + '</b></span>';
     document.getElementById("lfSleep").innerHTML = q(D.sleep.map(x => '<div class="lf-row">' + lfWho(x) + '<span class="t">' + escapeHtml(x.text || "사용") + '<small>이번 달 ' + x.monthUsed + '회 사용</small></span><span class="a">' + lfWriteBtns(x, "sleep") + '</span></div>').join(""), "오늘 사용한 취침권이 없어요.");
@@ -27434,6 +27441,7 @@
     document.getElementById("lfText").focus();
   }
   const LF_FORM = {
+    memo: { title: "전달 사항 입력", f: [["text", "전달 사항", "area"]] },
     note: { title: "오늘의 전달 사항 입력", f: [["text", "전달 사항", "area"]] },
     sleep: { title: "취침권 사용 입력", f: [["who"]] },
     outing: { title: "외출권 사용 입력", f: [["who"]] },
