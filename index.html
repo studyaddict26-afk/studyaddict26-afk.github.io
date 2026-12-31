@@ -6085,9 +6085,12 @@
   #homeNoticeRot .hn-body { flex: 1; min-height: 0; overflow-y: auto; background: #F7F6F1; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: safe center; }
   #homeNoticeRot .hn-notice-empty { text-align: center; }
   html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk > .hd-right-top { display: block !important; height: auto; }
-  html.holo-lite #view-home .hd-right-top .home-poster-rot, html.holo-lite #view-home #hnDots { display: none; }
+  html.holo-lite #view-home .hd-right-top .home-poster-rot { display: none; }
+  html.holo-lite #view-home #homeNoticeRot { margin-bottom: 20px; }
+  html.holo-lite #view-home #hnDots .hp-dot:only-child { visibility: hidden; }
+  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { margin-top: 0; }
   html.holo-lite #view-home #homeNoticeRot { display: block; height: 92px; min-height: 0; margin: 10px 0 12px; }
-  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { height: calc(100vh - 316px); height: calc(100dvh - 316px); min-height: 300px; }
+  html.holo-lite:not([data-lite="desk"]):not([data-lite="routine"]) #view-home .hdk-fixed { height: calc(100vh - 324px); height: calc(100dvh - 324px); min-height: 300px; }
   /* 선생님께 연락하기 제목: 나의 고정 스케줄과 같은 글자 */
   #view-home #hdk .hdk-desk .hdk-title { font-size: 0.95rem; font-weight: 800; color: #17294F; letter-spacing: normal; }
   html:not(.holo-lite) #view-home #hdk .hdk-desk .hdk-title { font-size: 0.8rem; }
