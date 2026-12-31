@@ -6255,6 +6255,19 @@
     html.holo-full #view-cumulative .recv-card .recv-body > .recv-box:not(.recv-note) { margin-bottom: 8px; }
     html.holo-full #view-cumulative .recv-card .recv-empty { font-size: 0.66rem; }
   }
+  /* 로그인: 학생 · 학부모 선택 */
+  .sl-role { display: flex; gap: 4px; padding: 3px; margin: 0 0 10px; background: #ECEAE4; border-radius: 10px; }
+  .sl-role button { flex: 1; border: 0; border-radius: 8px; background: none; padding: 6px 0; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: #6A6F7A; cursor: pointer; }
+  .sl-role button.on { background: #0D2155; color: #fff; }
+  /* 휴대폰 · 패드 세로: 흰 박스는 모든 단계에서 같은 크기, 안의 내용만 바뀐다 */
+  @media (orientation: portrait) and (max-width: 1100px) {
+    #studentLoginGate .student-login-box { height: 446px; box-sizing: border-box; display: flex; flex-direction: column; padding-top: 12px; padding-bottom: 14px; overflow-y: auto; }
+    #studentLoginGate .student-login-box .sl-header { flex: none; margin-bottom: 8px; }
+    #studentLoginGate .student-login-box > div[id$="Pane"] { flex: none; margin-top: auto; margin-bottom: auto; }
+    #studentLoginGate .student-login-box #slLoginPane { flex: 1 0 auto; display: flex; flex-direction: column; margin: 0; padding-top: 8px; }
+    #studentLoginGate .student-login-box #slLoginPane > .sl-switch-link { margin-top: 30px !important; }
+    #studentLoginGate .student-login-box #studentLoginForm .sl-switch-link { margin-top: 34px !important; }
+  }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
   html.holo-full .consult-header-switch.ch-switch-btn { font-size: 0.6rem; padding: 4px 9px; height: auto; min-height: 0; white-space: nowrap; margin-left: 28px; translate: 22px 0; }
@@ -11583,6 +11596,10 @@
     </div>
 
     <div id="slLoginPane">
+      <div class="sl-role" role="radiogroup" aria-label="로그인 구분">
+        <button type="button" class="on" role="radio" aria-checked="true" data-role="student" onclick="slPickRole(this)">학생</button>
+        <button type="button" role="radio" aria-checked="false" data-role="parent" onclick="slPickRole(this)">학부모</button>
+      </div>
       <form id="studentLoginForm" onsubmit="handleLoginGateSubmit(event)">
         <div class="apply-field">
           <div class="sl-input-group">
@@ -28662,7 +28679,17 @@
     // 홍보 포스터를 눌렀을 때와 똑같이: 전환 화면(Study Addict) → 학습 상담 사이트(상단 메뉴가 홈 · 선생님 소개 · 수업 프로그램 · 공부법 칼럼인 화면)의 홈
     showProductSplash(product, product === "academy" ? "consult-home" : "home");
   }
+  // 학생 · 학부모 선택. 학부모 로그인은 아직 만들기 전이라 안내만 한다.
+  function slPickRole(b) {
+    b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); });
+    const m = document.getElementById("studentLoginMsg"); if (m) { m.textContent = ""; m.className = "apply-status-msg"; }
+  }
   function handleLoginGateSubmit(e) {
+    if (document.querySelector('.sl-role button.on[data-role="parent"]')) {
+      e.preventDefault();
+      const m = document.getElementById("studentLoginMsg"); m.textContent = "학부모 로그인은 아직 준비 중이에요."; m.className = "apply-status-msg error";
+      return;
+    }
     studentLogin(e);
   }
   function studentLogin(e) {
