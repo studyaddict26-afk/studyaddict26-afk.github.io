@@ -6498,10 +6498,16 @@
   .chat-n { position: absolute; top: -7px; right: -3px; z-index: 3; box-sizing: border-box; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: #E5383B; color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; letter-spacing: 0; pointer-events: none; }
   .chat-n[hidden] { display: none; }
   #liteTabs [data-k="desk"], #hdTab1, .ch-switch-btn { position: relative; }
-  .chat-pop { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 10080; box-sizing: border-box; width: min(400px, calc(100vw - 24px)); display: flex; align-items: center; gap: 11px; padding: 11px 14px; border: 1px solid var(--line-dark); border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(13,32,85,0.2); text-align: left; font-family: inherit; color: var(--ink); cursor: pointer; }
-  .chat-pop img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
-  .chat-pop span { min-width: 0; } .chat-pop b { display: block; font-size: 0.82rem; font-weight: 800; }
-  .chat-pop i { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 0.8rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  /* 앱을 보고 있을 때 온 선생님 톡: 버튼을 눌러야 닫힌다 */
+  .chat-pop { position: fixed; inset: 0; z-index: 1000000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(23,24,26,0.55); }
+  .chat-pop-box { width: 360px; max-width: 100%; box-sizing: border-box; padding: 22px 20px 18px; border-radius: 16px; background: #fff; color: var(--ink); text-align: center; }
+  .chat-pop-box > img { width: 44px; height: 44px; border-radius: 11px; }
+  .chat-pop-box h4 { margin: 8px 0 12px; font-size: 1rem; font-weight: 800; color: #0D2155; }
+  .chat-pop-list { max-height: 38vh; overflow-y: auto; display: grid; gap: 6px; }
+  .chat-pop-list p { margin: 0; padding: 10px 13px; border-radius: 11px; background: #F3F5FA; font-size: 0.9rem; line-height: 1.5; text-align: center; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+  .chat-pop-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .chat-pop-box button { display: flex; align-items: center; justify-content: center; min-width: 0; margin: 0; padding: 12px 6px; text-align: center; white-space: nowrap; border: 0; border-radius: 999px; background: #0D2155; color: #fff; font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; }
+  .chat-pop-box button + button { background: #E6EAF4; color: #0D2155; }
   #liteTabs button { flex: 1; font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1.2; color: var(--ink-soft); background: none; border: 0; border-radius: 999px; padding: 4px 0; cursor: pointer; }
   html[data-lite="sched"] #liteTabs [data-k="sched"], html[data-lite="desk"] #liteTabs [data-k="desk"] { background: #0D2155; color: #fff; }
 
@@ -19093,25 +19099,33 @@
       s.hidden = !n; s.textContent = n > 99 ? "99+" : n; s.setAttribute("aria-label", "안 읽은 선생님 톡 " + n + "개");
     });
   }
-  // 휴대폰 알림을 켜지 않은 기기: 앱을 보고 있을 때 온 톡은 화면 위에 띄운다(알림을 켠 기기는 휴대폰 알림이 뜬다)
-  function hdkPop(text) {
-    const o = document.getElementById("chatPop"); if (o) o.remove();
-    const b = document.createElement("button"); b.type = "button"; b.id = "chatPop"; b.className = "chat-pop"; b.setAttribute("role", "alert");
-    b.innerHTML = '<img src="holo-icon-192.png" alt=""><span><b>로드맵 독서실 선생님</b><i>' + escapeHtml(text) + '</i></span>';
-    b.onclick = () => { b.remove(); pushGoChat(); };
-    document.body.appendChild(b); setTimeout(() => b.remove(), 6000);
+  // 앱을 보고 있을 때 온 톡: 휴대폰 알림이 꺼져 있거나 막혀 있어도 어느 화면에서든 팝업을 띄운다. 버튼을 눌러야 닫힌다.
+  // hdkPopAt까지는 확인한 것. 지금 대화창에 글을 쓰고 있으면(2분 안) 답장이 바로 보이므로 띄우지 않는다
+  let hdkTalkAt = 0;
+  ["focusin", "input"].forEach(t => document.addEventListener(t, e => { if (e.target && e.target.id === "hdkInput") hdkTalkAt = Date.now(); }));
+  function hdkPopNew() {
+    if (document.hidden || window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken")) return;
+    const o = document.getElementById("chatPop"), list = hdkTeacher().filter(x => String(x.created_at) > hdkPopAt), last = list.length ? String(list[list.length - 1].created_at) : "";
+    if (!last) { if (o) o.remove(); return; }
+    if (!o && hdkOnScreen() && Date.now() - hdkTalkAt < 120000) { hdkPopAt = last; return; }
+    if (o && o.dataset.last === last) return;
+    if (o) o.remove();
+    const d = document.createElement("div"); d.id = "chatPop"; d.className = "chat-pop"; d.dataset.last = last;
+    d.innerHTML = '<div class="chat-pop-box" role="alertdialog" aria-modal="true" aria-label="선생님 톡"><img src="holo-icon-192.png" alt=""><h4>선생님 톡이 왔어요' + (list.length > 1 ? " (" + list.length + ")" : "") + '</h4><div class="chat-pop-list">' + list.slice(-1).map(x => "<p>" + escapeHtml(x.text) + "</p>").join("") + '</div><div class="chat-pop-btns"><button type="button">네, 확인했어요</button><button type="button">답장하기</button></div></div>';
+    const b = d.querySelectorAll("button"), ok = () => { hdkPopAt = last; d.remove(); hdkMarkRead(last); };
+    b[0].onclick = ok; b[1].onclick = () => { ok(); pushGoChat(); };
+    document.body.appendChild(d);
   }
   function hdkApplyItems(items, seen) {
     const old = hdkDeskItems, box = document.getElementById("hdkMsgs"), me = localStorage.getItem("holoStudentId") || "";
     hdkDeskItems = items;
-    if (hdkLoadedFor !== me) { hdkSeenAt = ""; hdkPopAt = ""; }
+    if (hdkLoadedFor !== me) { hdkSeenAt = ""; hdkPopAt = new Date(Date.now() - 3 * 86400000).toISOString(); } // 앱을 새로 열면 사흘 안에 온 안 읽은 톡부터
     if (typeof seen === "string" && seen > hdkSeenAt) hdkSeenAt = seen;
-    const last = hdkTeacher().pop();
-    if (last && hdkLoadedFor === me && String(last.created_at) > hdkPopAt && (!pushOn() || pushRegFor !== me) && !document.hidden && !window.dvSid && !window.pvSid) hdkPop(last.text);
-    if (last) hdkPopAt = String(last.created_at);
+    if (typeof seen === "string" && seen > hdkPopAt && seen !== pushSeenId) hdkPopAt = seen; // 다른 기기에서 읽은 것
+    items.forEach(m => [m].concat((m.msgs || []).filter(x => x.sender !== "admin")).forEach(x => { if (String(x.created_at) > hdkPopAt) hdkPopAt = String(x.created_at); })); // 답장했으면 확인한 것
     hdkLoadedFor = me;
     if (hdkSig(old) !== hdkSig(items) || !box || !box.children.length) hdkRenderMsgs();
-    hdkBadges(); pushSeen();
+    hdkBadges(); hdkPopNew(); pushSeen();
   }
   // 선생님이 아직 안 읽은 내 글인가 ('1'). 읽음 시각이 없는 예전 요청은 '미확인'일 때만
   function hdkUnreadAt(m, at) { if (m.kind === "pdf") return false; /* 프린트 요청은 메일 주소를 바로 안내해서 이미 답을 받은 것이라 1을 띄우지 않는다 */ return m.admin_read_at ? String(at) > String(m.admin_read_at) : m.status === "new"; }
@@ -29228,12 +29242,15 @@
       l.forEach(n => { if (!young.includes(n)) n.close(); });
       if (young.length) { clearTimeout(pushSeen._t); pushSeen._t = setTimeout(pushSeen, 8500); }
     })).catch(() => {});
-    const t = hdkTeacher().pop(), last = t ? String(t.created_at) : "";
-    if (!last || last === pushSeenId || !hdkUnreadN()) return;
+    const t = hdkTeacher().pop(); if (t) hdkMarkRead(String(t.created_at));
+  }
+  function hdkMarkRead(last) {
+    if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+    if (last === pushSeenId || !hdkUnreadN()) return;
     pushSeenId = last; hdkSeenAt = last > hdkSeenAt ? last : hdkSeenAt; hdkBadges();
     pushApi("read", { upto: last }).then(r => { if (!r || !r.ok) pushSeenId = null; }).catch(() => { pushSeenId = null; });
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && localStorage.getItem("holoStudentToken")) { hdkDeskLoad(); pushSeen(); pushReg(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && localStorage.getItem("holoStudentToken")) { hdkPopNew(); hdkDeskLoad(); pushSeen(); pushReg(); } });
   function pushGoChat() {
     if (!localStorage.getItem("holoStudentToken") || location.hash === "#admin") return;
     if (holoParent()) parGoTab("desk"); else { if (currentView !== "home") { holoSetFull(false); go("home"); } hdPage(1); if (document.documentElement.classList.contains("holo-lite") || holoMobileOS()) liteTab("desk"); }
