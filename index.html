@@ -19093,6 +19093,7 @@
     return hdkTeacher().filter(x => String(x.created_at) > from).length;
   }
   function hdkBadges() {
+    if (location.hash === "#admin") return;
     const n = window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken") ? 0 : hdkUnreadN();
     // 앱 아이콘 숫자도 똑같이 맞춘다(톡 화면을 열기 전까지 남는다)
     if (navigator.setAppBadge && !window.dvSid && !window.pvSid && hdkLoadedFor && hdkLoadedFor === localStorage.getItem("holoStudentId")) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
@@ -19107,7 +19108,7 @@
   let hdkTalkAt = 0;
   ["focusin", "input"].forEach(t => document.addEventListener(t, e => { if (e.target && e.target.id === "hdkInput") hdkTalkAt = Date.now(); }));
   function hdkPopNew() {
-    if (document.hidden || window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken")) return;
+    if (document.hidden || location.hash === "#admin" || window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken")) return; // 관리자 페이지에는 띄우지 않는다
     const o = document.getElementById("chatPop"), list = hdkTeacher().filter(x => String(x.created_at) > hdkPopAt), last = list.length ? String(list[list.length - 1].created_at) : "";
     if (!last) { if (o) o.remove(); return; }
     if (!o && hdkOnScreen() && Date.now() - hdkTalkAt < 120000) { hdkPopAt = last; return; }
@@ -29237,7 +29238,7 @@
   // 톡을 보고 있으면 읽은 것으로: 아이콘 숫자와 떠 있는 알림을 지운다
   let pushSeenId = null;
   function pushSeen() {
-    if (document.hidden || window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken") || hdkLoadedFor !== localStorage.getItem("holoStudentId") || !hdkOnScreen()) return;
+    if (document.hidden || location.hash === "#admin" || window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken") || hdkLoadedFor !== localStorage.getItem("holoStudentId") || !hdkOnScreen()) return;
     if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
     // 방금 뜬 알림은 볼 수 있게 두고, 8초가 지난 것만 치운다
     if (pushOn() && "serviceWorker" in navigator) navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications && r.getNotifications().then(l => {
