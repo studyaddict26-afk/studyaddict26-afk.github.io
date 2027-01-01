@@ -6016,8 +6016,8 @@
   html.holo-full #view-mypage button:not(.mypage-avatar-edit-btn) { font-size: 0.64rem !important; min-height: 0 !important; padding: 5px 9px !important; }
   html.holo-full #view-mypage input, html.holo-full #view-mypage select { font-size: 0.68rem !important; height: 30px !important; min-height: 0 !important; padding: 0 8px !important; box-sizing: border-box; }
   html.holo-full #view-mypage .mpx-legal { font-size: 0.6rem; }
-  #stuList .stu-row > span[data-no] { position: relative; margin: -4px 0 -4px -12px; padding: 4px 0 4px 12px; }
-  #stuList .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 0; top: 50%; transform: translateY(-50%); box-sizing: border-box; min-width: 20px; height: 18px; padding: 0 3px; line-height: 16px; text-align: center; border: 1px solid #B9BDC7; border-radius: 3px; background: #fff; font-size: 0.62rem; font-weight: 700; color: #6B6F7A; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
+  :is(#stuList, #fxList, #pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no] { position: relative; margin: -4px 0 -4px -12px; padding: 4px 0 4px 12px; }
+  :is(#stuList, #fxList, #pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 0; top: 50%; transform: translateY(-50%); box-sizing: border-box; min-width: 20px; height: 18px; padding: 0 3px; line-height: 16px; text-align: center; border: 1px solid #B9BDC7; border-radius: 3px; background: #fff; font-size: 0.62rem; font-weight: 700; color: #6B6F7A; font-variant-numeric: tabular-nums; } /* 학생 명단 번호: 지금 보이는 순서 그대로 */
   .vq-ov-btn { margin-right: auto; }
   .ov-card.adm { max-width: 940px; padding: 18px 24px 22px; } .ov-card.adm .ov-wday { height: 230px; }
   .ov-card.adm .ov-mode button { font-size: 0.74rem; padding: 5px 14px; } .ov-card.adm .ov-nav b { font-size: 0.95rem; min-width: 150px; } .ov-card.adm .ov-today { font-size: 0.72rem; } .ov-card.adm .ov-dow { font-size: 0.8rem; }
@@ -9206,6 +9206,8 @@
   #pvList .stu-row > span, #vqList .stu-row > span, #dvList .stu-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #rzList .stu-row, #adminPanelTscore .stu-list-head { grid-template-columns: 1fr 1.1fr 0.75fr 0.5fr 1.3fr 0.55fr 3.1rem; gap: 3px; padding-left: 8px; padding-right: 8px; font-size: 0.7rem; }
   #rzList .stu-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :is(#pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no] { margin-left: -4px; padding-left: 22px; } /* 줄 여백이 좁은 명단: 숫자 네모가 잘리지 않게 안쪽으로 */
+  :is(#fxList, #pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no=""]::before { display: none; }
   #adminPanelResView .stu-list-head, #adminPanelResView .stu-row { grid-template-columns: 1fr 0.9fr 1.35fr 0.6fr 0.65fr; }
   #rsBox { display: flex; flex-direction: column; overflow: hidden; }
   #rsBox > .stu-empty { margin: auto; }
@@ -25824,6 +25826,7 @@
   document.addEventListener("mousedown", e => { if (!e.target.closest || !e.target.closest("#pvDdBranch, #pvDdSort")) pvDdClose(); });
   function pvBranchBy(b) { pvBranch = b; pvDdClose(); pvRender(); }
   function pvSortBy(k) { pvSortKey = k; pvDdClose(); pvRender(); }
+  const stuNo = (l, i) => l[i].teacher ? "" : l.slice(0, i + 1).filter(x => !x.teacher).length; // 명단 번호(학생 등록과 같이 선생님 계정은 세지 않는다)
   function pvRender() {
     const listEl = document.getElementById("pvList"); if (!listEl) return;
     const nm = x => String(x.name || x.id), kq = pvQ.trim().toLowerCase(), seatOf = x => String(adkSeats[x.id] || "");
@@ -25835,9 +25838,9 @@
     document.querySelectorAll("#pvBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === pvBranch));
     document.querySelector("#pvDdSort .stu-dd-btn span").textContent = pvSortKey === "name" ? "정렬 기준" : sortLabel[pvSortKey];
     document.querySelector("#pvDdSort .stu-dd-btn").classList.toggle("on", pvSortKey !== "name");
-    listEl.innerHTML = reg.length ? reg.map(x =>
+    listEl.innerHTML = reg.length ? reg.map((x, i) =>
       '<button type="button" class="stu-row' + (x.id === pvSid ? " on" : "") + '" onclick="pvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdPlanCells(x, pvDay || getLocalDateKey()) + "</button>"
+      + "<span data-no=\"" + stuNo(reg, i) + "\">" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdPlanCells(x, pvDay || getLocalDateKey()) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   // ── 플래너 · 어휘력 test 목록의 제출·응시 현황 + 목차 숫자(오늘 아직 안 낸 학생 수) ──
@@ -26069,9 +26072,9 @@
     document.querySelectorAll("#dvBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === dvBranch));
     document.querySelector("#dvDdSort .stu-dd-btn span").textContent = dvSortKey === "name" ? "정렬 기준" : sortLabel[dvSortKey];
     document.querySelector("#dvDdSort .stu-dd-btn").classList.toggle("on", dvSortKey !== "name");
-    listEl.innerHTML = reg.length ? reg.map(x =>
+    listEl.innerHTML = reg.length ? reg.map((x, i) =>
       '<button type="button" class="stu-row' + (x.id === dvSid ? " on" : "") + '" onclick="dvSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdDiaCell(x, dvDay || getLocalDateKey()) + "</button>"
+      + "<span data-no=\"" + stuNo(reg, i) + "\">" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdDiaCell(x, dvDay || getLocalDateKey()) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   function dvSelect(id) { dvSid = id; window.dvSid = id; dvRender(); dvLoad(); }
@@ -26114,9 +26117,9 @@
     document.querySelectorAll("#vqBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === vqBranch));
     document.querySelector("#vqDdSort .stu-dd-btn span").textContent = vqSortKey === "name" ? "정렬 기준" : sortLabel[vqSortKey];
     document.querySelector("#vqDdSort .stu-dd-btn").classList.toggle("on", vqSortKey !== "name");
-    listEl.innerHTML = reg.length ? reg.map(x =>
+    listEl.innerHTML = reg.length ? reg.map((x, i) =>
       '<button type="button" class="stu-row' + (x.id === vqSid ? " on" : "") + '" onclick="vqSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdVocCell(x, vqDay || getLocalDateKey()) + "</button>"
+      + "<span data-no=\"" + stuNo(reg, i) + "\">" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rdVocCell(x, vqDay || getLocalDateKey()) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   function vqSelect(id) { vqSid = id; window.vqSid = id; vqRender(); vqLoad(); }
@@ -26208,9 +26211,9 @@
     document.querySelectorAll("#rzBrSeg button").forEach(b => b.classList.toggle("on", b.dataset.br === rzBranch));
     document.querySelector("#rzDdSort .stu-dd-btn span").textContent = rzSortKey === "name" ? "정렬 기준" : sortLabel[rzSortKey];
     document.querySelector("#rzDdSort .stu-dd-btn").classList.toggle("on", rzSortKey !== "name");
-    listEl.innerHTML = reg.length ? reg.map(x =>
+    listEl.innerHTML = reg.length ? reg.map((x, i) =>
       '<button type="button" class="stu-row' + (x.id === rzSid ? " on" : "") + '" onclick="rzSelect(\'' + escapeHtml(x.id).replace(/'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rzPubCell(x) + "</button>"
+      + "<span data-no=\"" + stuNo(reg, i) + "\">" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span>" + rzPubCell(x) + "</button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : "등록된 학생이 없어요.") + "</div>";
   }
   // 배포 현황: AI가 가장 최근에 끝난 6일(월~토) 분석지를 학생별로 실제로 만들어 냈는지 (학생이 하는 일이 아니라 점검용)
@@ -26562,9 +26565,9 @@
     document.querySelector("#fxDdSort .stu-dd-btn").classList.toggle("on", fxSortKey !== "name");
     [["fxSegOk", "ok"], ["fxSegPend", "pend"], ["fxSegLog", "log"]].forEach(x => document.getElementById(x[0]).classList.toggle("on", fxTabNow === x[1]));
     const bd = document.getElementById("fxPendCount"); if (bd) { const n = [...pend].filter(id => !admIsTch(id)).length; bd.textContent = n; bd.style.display = n ? "inline-block" : "none"; }
-    listEl.innerHTML = reg.length ? reg.map(x =>
+    listEl.innerHTML = reg.length ? reg.map((x, i) =>
       '<button type="button" class="stu-row' + (x.id === fxSid ? " on" : "") + '" onclick="fxSelect(\'' + escapeHtml(x.id).replace(/\'/g, "&#39;") + '\')">'
-      + "<span>" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
+      + "<span data-no=\"" + stuNo(reg, i) + "\">" + escapeHtml(nm(x)) + "</span><span>" + escapeHtml(x.branch || "-") + "</span><span>" + escapeHtml(seatOf(x) || "-") + "</span><span>" + stuGender(x.gender) + "</span><span>" + escapeHtml(x.school || "-") + "</span><span>" + escapeHtml(x.grade || "-") + "</span></button>"
     ).join("") : '<div class="stu-empty">' + (kq ? "검색 결과가 없어요." : fxTabNow === "pend" ? "변경 대기 중인 학생이 없어요." : fxTabNow === "log" ? "고정 스케줄 기록이 있는 학생이 없어요." : "등록된 학생이 없어요.") + "</div>";
     fxShow();
   }
