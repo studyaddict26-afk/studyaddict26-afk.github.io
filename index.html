@@ -6457,6 +6457,7 @@
   .par-new { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; text-align: left; margin-bottom: 14px; } .par-new label { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); min-width: 0; } .par-new .stu-modal-in { width: 100%; box-sizing: border-box; margin: 4px 0 0; } .par-new input[readonly] { background: #F5F2EA; }
   .par-new .w2 { grid-column: auto; }
   .par-mg { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; } .par-mg button { width: 100%; padding: 10px 0; }
+  .stu-modal .par-gh { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .stu-modal textarea.par-gta { height: 46vh; max-height: 400px; font-size: 0.82rem; line-height: 1.75; padding: 16px 18px; }
   .par-msg { white-space: pre-wrap; text-align: left; background: #F7F5EF; border: 1px solid #E4E1D8; border-radius: 10px; padding: 16px 18px; font-size: 0.82rem; line-height: 1.75; color: var(--ink); overflow-wrap: anywhere; }
   br.m-br { display: none; } html.holo-full br.m-br { display: inline; } html.holo-full .m-no { display: none; } /* 세로에서만 줄바꿈 */
   html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
@@ -26904,7 +26905,7 @@
   function parLoad() {
     return adminAuthPost({ action: "admin_parent_list" }).then(r => {
       if (!r || !r.ok) return;
-      adminParents = r.items || [];
+      adminParents = r.items || []; parGuideAll = r.guide || "";
       if (adkPanel === "students") renderStudents();
       adkBadgeAll(); if (adkPanel === "deskReq" && adkWho === "par") adkRenderReq();
     }).catch(() => {});
@@ -26968,11 +26969,41 @@
   const parNewPw = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, "0"); // 무작위 숫자 4자리
   function parDo(body, ok) { return adminAuthPost(body).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요"); return false; } showToast(ok); return parLoad().then(() => true); }).catch(() => { showToast("저장하지 못했어요"); return false; }); }
   const parSaveBody = (p, ch) => Object.assign({ action: "admin_parent_save", id: p.id, children: p.children || [], name: p.name || "", gender: p.gender || "", phone: p.phone || "", note: p.note || "" }, ch);
-  const parGuide = (id, pw) => "[로드맵 독서실] 학부모 페이지 안내\n\n" + parName(id) + ", 안녕하세요.\n자녀의 고정 스케줄을 확인하고 선생님께 바로 연락하실 수 있는 학부모 페이지를 안내드립니다.\n\n1. 핸드폰에서 studyholo.com 에 접속해 주세요.\n2. 로그인 화면에서 '학부모'를 눌러 주세요.\n3. 아래 아이디와 비밀번호로 로그인해 주세요.\n\n아이디: " + id + "\n비밀번호: " + (pw || "독서실에서 따로 알려 드린 비밀번호");
+  // 학부모 안내글: 글에는 {학부모님} · {학생} · {아이디} · {비밀번호} 자리를 남겨 저장하고, 보여 줄 때 학부모님마다 자기 것으로 채운다
+  let parGuideAll = ""; // 모두에게 적용한 글(없으면 처음 글)
+  const PAR_GUIDE = "[로드맵 독서실] 학부모 페이지 안내\n\n{학부모님}, 안녕하세요.\n자녀의 고정 스케줄을 확인하고 선생님께 바로 연락하실 수 있는 학부모 페이지를 안내드립니다.\n\n1. 핸드폰에서 studyholo.com 에 접속해 주세요.\n2. 로그인 화면에서 '학부모'를 눌러 주세요.\n3. 아래 아이디와 비밀번호로 로그인해 주세요.\n\n아이디: {아이디}\n비밀번호: {비밀번호}";
+  const parVals = (id, pw) => ({ "{학부모님}": parName(id), "{학생}": parKidsOf(id).map(k => k.name || k.id).join(", "), "{아이디}": id, "{비밀번호}": pw || "독서실에서 따로 알려 드린 비밀번호" });
+  const parGuide = (id, pw) => { const v = parVals(id, pw); return (parOf(id).guide || parGuideAll || PAR_GUIDE).replace(/\{(학부모님|학생|아이디|비밀번호)\}/g, k => v[k]); };
+  // 고친 글에서 이 학부모님의 이름 · 아이디 · 비밀번호를 다시 자리로 바꾼다(다른 학부모님께 이 학부모님 것이 나가지 않게)
+  function parGuideTpl(t, id, pw) {
+    const v = parVals(id, pw), esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), one = x => "(?<![\\w-])" + esc(x) + "(?![\\w]|-\\d|년)";
+    t = t.split(v["{학부모님}"]).join("{학부모님}"); if (v["{학생}"]) t = t.split(v["{학생}"]).join("{학생}");
+    t = t.replace(new RegExp("(비밀번호[^\\n\\d]{0,12})" + one(v["{비밀번호}"]), "g"), (m, a) => a + "{비밀번호}").replace(new RegExp("(아이디[^\\n\\d]{0,12})" + one(id), "g"), (m, a) => a + "{아이디}");
+    return t.replace(new RegExp(one(v["{비밀번호}"]), "g"), "{비밀번호}").replace(new RegExp(one(id), "g"), "{아이디}");
+  }
   function parCopy(t) { navigator.clipboard.writeText(t).then(() => showToast("복사했어요")).catch(() => showToast("복사하지 못했어요. 글을 직접 선택해 복사해 주세요.")); }
   function parSent(id, pw, title) {
-    const t = parGuide(id, pw), ov = stuModal('<h4>' + title + '</h4><p class="stu-modal-sub">아래 글을 복사해 학부모님께 보내 주세요.' + "" + '</p><div class="par-msg" style="max-height:46vh;overflow:auto">' + escapeHtml(t) + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="parCp">안내 글 복사하기</button></div>');
+    const t = parGuide(id, pw), ov = stuModal('<h4 class="par-gh"><span>' + title + '</span><button type="button" class="stu-edit-btn" id="parEd">수정하기</button></h4><p class="stu-modal-sub">아래 글을 복사해 학부모님께 보내 주세요.' + "" + '</p><div class="par-msg" style="max-height:46vh;overflow:auto">' + escapeHtml(t) + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="parCp">안내 글 복사하기</button></div>');
     ov.querySelector("#parCp").onclick = () => parCopy(t);
+    ov.querySelector("#parEd").onclick = () => parGuideEdit(id, pw, title);
+  }
+  function parGuideEdit(id, pw, title) {
+    const ov = stuModal('<h4>' + title + ' 수정하기</h4><p class="stu-modal-sub">모두에게 적용해도 이름 · 아이디 · 비밀번호는 학부모님마다 자기 것으로 나와요.</p><textarea class="par-gta" id="parGt" maxlength="3000"></textarea><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" id="parGx">취소</button><button type="button" class="stu-save-btn" id="parG1">이 학부모님에게만 적용</button><button type="button" class="stu-save-btn" id="parGa">모두에게 적용</button></div>');
+    ov.addEventListener("mousedown", e => { if (e.target === ov) e.stopImmediatePropagation(); }, true); // 고치는 중에 바깥을 눌러 글이 사라지지 않게
+    const ta = ov.querySelector("#parGt"), t0 = parGuide(id, pw); ta.value = t0; ta.focus(); ta.setSelectionRange(0, 0); ta.scrollTop = 0;
+    const go = all => {
+      const t = ta.value.trim(); if (!t) { showToast("안내글을 적어 주세요"); ta.focus(); return; }
+      const tpl = parGuideTpl(t, id, pw), miss = ["아이디", "비밀번호"].filter(k => tpl.indexOf("{" + k + "}") < 0), own = all ? (adminParents || []).filter(p => p.guide && p.id !== id).length : 0;
+      if (miss.length && !confirm("글에 " + miss.join("와 ") + "가 빠져 있어요. 그대로 적용할까요?")) return;
+      if (own && !confirm("따로 고쳐 둔 학부모님 " + own + "명의 안내글도 이 글로 바뀌어요. 모두에게 적용할까요?")) return;
+      const bs = ov.querySelectorAll("button"); bs.forEach(b => { b.disabled = true; });
+      adminAuthPost({ action: "admin_parent_guide", id: all ? "" : id, text: tpl }).then(r => {
+        if (!r || !r.ok) throw new Error((r && r.error) || "");
+        if (all) { parGuideAll = tpl; (adminParents || []).forEach(p => { delete p.guide; }); } else parOf(id).guide = tpl;
+        showToast(all ? "모두에게 적용했어요" : "이 학부모님에게만 적용했어요"); parSent(id, pw, title);
+      }).catch(e => { bs.forEach(b => { b.disabled = false; }); showToast(e.message || "저장하지 못했어요"); });
+    };
+    ov.querySelector("#parGx").onclick = () => parSent(id, pw, title); ov.querySelector("#parG1").onclick = () => go(false); ov.querySelector("#parGa").onclick = () => go(true);
   }
   function parPw(id) {
     const ov = stuModal('<h4>비밀번호 재설정</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + '의 새 비밀번호예요(4자 이상). 이미 로그인한 기기는 로그아웃돼요.</p><input type="text" id="parPwIn" class="stu-modal-in" autocomplete="off" value="' + parNewPw() + '"><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parPwGo">재설정하기</button></div>');
