@@ -9282,6 +9282,10 @@
   .fxp-head { position: relative; display: flex; align-items: center; justify-content: center; margin: 0 -20px 16px; padding: 15px 20px; background: #0D2155; color: #fff; }
   .fxp-head h3 { margin: 0; font-size: 0.92rem; font-weight: 800; color: #fff; }
   .fxp-head .sfw-x { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: #fff; font-size: 1.3rem; opacity: 0.85; }
+  .fx-nx { margin-left: 6px; padding: 2px 7px; border: 0; border-radius: 999px; background: #C0392B; color: #fff; font-family: inherit; font-size: 0.58rem; font-weight: 800; line-height: 1.5; vertical-align: middle; cursor: pointer; white-space: nowrap; } .fx-nx:hover { background: #A42E20; } .fx-nx-d { color: #C0392B; }
+  .stu-modal .fx-nx-p .sfpk-new { box-shadow: inset 0 0 0 1.5px #0D2155; } .stu-modal .fx-nx-p .sfpk-new h5 { color: #0D2155; } .fx-nx-p .sfc { min-height: 150px; box-sizing: border-box; } .fx-nx-b { display: flex; justify-content: flex-end; gap: 6px; margin: 8px 0 14px; }
+  .fxp-nx { margin: 0 0 10px; text-align: center; font-size: 0.72rem; font-weight: 700; color: #C0392B; word-break: keep-all; }
+  .fxp-start { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 12px; padding: 9px 12px; background: #EEF1F8; border-radius: 10px; font-size: 0.76rem; color: var(--ink-soft); } .fxp-start label { font-weight: 800; color: #0D2155; } .fxp-start input { font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 4px 8px; border: 1px solid #C9D2E6; border-radius: 8px; background: #fff; color: var(--ink); }
   .fxp-body { flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 12px; }
   .fx-pop .sft { height: auto; max-height: none; overflow: visible; }
   .fx-pop .sfw-h { margin: 2px 0 10px; text-align: center; }
@@ -26614,6 +26618,23 @@
   // 확정 스케줄 한 요일 → 학생 화면과 같은 모양의 값 (입실 · 외출 · 재입실 · 퇴실 · 사유)
   function fxDayOf(f) { if (!f) return { mode: "duty", entry: "", exit: "", outs: [] }; if (!(f.blocks || []).length) return { mode: "off", entry: "", exit: "", outs: [] }; return Object.assign({ mode: "custom" }, schedFromBlocks(f.blocks, f.reason)); }
   function fxReqDayOf(r, wd) { const p = ((r.payload || {}).days || []).find(x => Number(x.weekday) === wd); if (!p || p.mode === "duty") return { mode: "duty", entry: "", exit: "", outs: [] }; if (p.mode === "off") return { mode: "off", entry: "", exit: "", outs: [] }; return Object.assign({ mode: "custom" }, schedFromBlocks(p.blocks, p.reason)); }
+  // ── 예약된 변경(적용일이 아직 안 된 것): 요일 제목 옆 "특이사항"을 누르면 언제부터 어떻게 바뀌는지 보인다 ──
+  const fxNext = (sid, wd) => ((fxData.next || {})[sid] || {})[String(wd)] || [];
+  const fxMd = ymd => Number(ymd.slice(5, 7)) + "월 " + Number(ymd.slice(8, 10)) + "일";
+  // 그 요일이 실제로 처음 바뀌는 날(적용 시작일이 다른 요일이면 그 뒤 첫 그 요일)
+  const fxFirst = (from, wd) => { const d = new Date(from + "T12:00:00"); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const fxNextWhy = (sid, wd, n) => { const r = fxData.reqs.find(r => r.student_id === sid && r.status === "approved" && sfFromOf(r, wd) === n.from); return r ? fxReqWhy(r, wd) : ""; };
+  function fxNextOpen(wd) {
+    const sid = fxSid, l = fxNext(sid, wd); if (!l.length) return;
+    const st = (adminAllStudents || []).find(x => x.id === sid), day = SCHED_WD[wd] + "요일";
+    const ov = stuModal('<h4>' + escapeHtml((st && st.name) || sid) + ' 학생 ' + day + ' 특이사항</h4><p class="stu-modal-sub"><b class="fx-nx-d">' + fxMd(fxFirst(l[0].from, wd)) + ' ' + day + '</b>부터 고정 스케줄이 바뀌어요. 그 전까지는 지금 스케줄 그대로예요.</p>'
+      + l.map((n, i) => { const p = l[i - 1]; return '<div class="fx-pair fx-nx-p">' + fxCard(p ? fxMd(fxFirst(p.from, wd)) + "부터" : "지금 스케줄", p ? sfNextDay(p) : fxDayOf(fxCur(sid, wd)), p ? fxNextWhy(sid, wd, p) : fxCurWhy(sid, wd), "") + fxCard(fxMd(fxFirst(n.from, wd)) + "부터", sfNextDay(n), fxNextWhy(sid, wd, n), "sfpk-new") + '</div><div class="fx-nx-b"><button type="button" class="stu-cancel-btn" data-x="' + i + '">이 변경 취소하기</button><button type="button" class="stu-cancel-btn" data-e="' + i + '">이 변경 수정하기</button></div>'; }).join("")
+      + '<div class="stu-modal-btns"><button type="button" class="stu-save-btn" onclick="stuModalClose()">닫기</button></div>');
+    ov.querySelectorAll("[data-e]").forEach(b => { b.onclick = () => { stuModalClose(); fxEditStart(wd, l[+b.dataset.e]); }; });
+    ov.querySelectorAll("[data-x]").forEach(b => { b.onclick = () => { const n = l[+b.dataset.x]; stuConfirm(fxMd(fxFirst(n.from, wd)) + "부터 바뀌기로 한 " + day + " 변경을 취소할까요?\n취소하면 지금 스케줄이 그대로 이어져요.", "변경 취소하기", () => {
+      adminAuthPost({ action: "admin_desk_fixed_next_del", studentId: sid, weekday: wd, from: n.from }).then(r => { if (!r || !r.ok) { showToast((r && r.error) || "취소하지 못했어요"); return; } showToast("예약된 변경을 취소했어요"); fxLoad(); }).catch(() => showToast("취소하지 못했어요"));
+    }); }; });
+  }
   const fxShape = d => JSON.stringify([d.mode, d.entry || "", d.exit || "", (d.outs || []).map(o => [o.out, o.back, String(o.reason || "").trim()])]);
   const fxReqWhy = (r, wd) => { const t = sfParseReason(r.reason)[wd]; return t === undefined || t === SF_AUTO.duty || t === SF_AUTO.custom ? "" : t; };
   const fxCurWhy = (sid, wd) => { const now = fxShape(fxDayOf(fxCur(sid, wd))); const hit = fxData.reqs.find(r => r.student_id === sid && r.status === "approved" && sfParseReason(r.reason)[wd] !== undefined && fxShape(fxReqDayOf(r, wd)) === now); return hit ? fxReqWhy(hit, wd) : ""; };
@@ -26631,7 +26652,7 @@
     const WD = [1, 2, 3, 4, 5, 6];
     const wrap = (inner, bottom) => head(fxTabNow === "ok" ? '<button type="button" class="stu-edit-btn" onclick="fxEditStart()">수정하기</button>' : pendReq ? '<span class="fx-when">' + (Number(pendReq.is_first) ? "처음 제출" : "변경 요청") + " " + fxDate(pendReq.created_at) + "</span>" : "") + '<div class="fx-scroll">' + inner + "</div>" + (bottom || "");
     if (fxTabNow === "ok") {
-      box.innerHTML = wrap('<div class="fx-days fx-fill">' + WD.map(wd => fxCard(SCHED_WD[wd] + "요일", fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "", sfNextHtml(((fxData.next || {})[sid] || {})[String(wd)]))).join("") + '</div>');
+      box.innerHTML = wrap('<div class="fx-days fx-fill">' + WD.map(wd => fxCard(SCHED_WD[wd] + "요일" + (fxNext(sid, wd).length ? '<button type="button" class="fx-nx" onclick="fxNextOpen(' + wd + ')">특이사항 →</button>' : ""), fxDayOf(fxCur(sid, wd)), fxCurWhy(sid, wd), "")).join("") + '</div>');
       return;
     }
     if (fxTabNow === "pend") {
@@ -26647,17 +26668,19 @@
     box.innerHTML = wrap(done.length ? done.map(r => { return '<div class="fx-req"><div class="fx-rh"><span class="fx-pill">' + (r.admin_note === "선생님이 직접 수정" ? "선생님 수정" : "학생 요청") + '</span><span class="d">' + fxDate(r.created_at) + '</span></div><div class="fx-days">' + WD.map(wd => fxCard(SCHED_WD[wd] + "요일" + (sfFromOf(r, wd) ? '<small class="sf-from">적용일: ' + escapeHtml(sfFromOf(r, wd)) + '</small>' : ""), fxReqDayOf(r, wd), fxReqWhy(r, wd), "")).join("") + "</div></div>"; }).join("") : '<div class="stu-empty">고정 스케줄 변경 기록이 없어요.</div>');
   }
   // ── 수정 팝업: 왼쪽 명단 위에 크게 띄운다. 위에서 월~토를 고르고, 그 아래에서 그 요일 스케줄을 작성 (학생 화면과 같은 방식) ──
-  let fxPopOn = false, fxpWd = 1, fxpHow = "input", fxpSid = "", fxpCp = null;
+  let fxpStart = "", fxpDrop = null, fxPopOn = false, fxpWd = 1, fxpHow = "input", fxpSid = "", fxpCp = null;
   const fxpHowOf = m => m === "duty" ? "duty" : m === "off" ? "off" : "input";
   const fxpClone = o => JSON.parse(JSON.stringify(o));
-  function fxEditStart() {
+  function fxEditStart(wd0, n0) { // n0이 있으면 예약된 변경을 고친다(그 요일은 바뀔 스케줄로 채운다)
     const sid = fxSid; if (!sid) return;
     fxpSid = sid; fxDraft = {};
     [1, 2, 3, 4, 5, 6].forEach(wd => {
       const d = fxDayOf(fxCur(sid, wd)), why = fxCurWhy(sid, wd);
       fxDraft[wd] = { mode: d.mode, entry: d.entry, exit: d.exit, outs: (d.outs || []).map(o => ({ out: o.out, back: o.back, reason: o.reason || "" })), late: sfLatePart(why), early: sfEarlyPart(why), off: d.mode === "off" ? fxWhyTxt(why) : "" };
     });
-    fxpWd = 1; fxpCp = null; fxpHow = fxpHowOf(fxDraft[1].mode); fxPopOn = true; fxpRender();
+    fxpWd = wd0 || 1; fxpCp = null; fxpStart = getCalendarDateKey(); fxpDrop = null;
+    if (n0) { const d = sfNextDay(n0), why = fxNextWhy(sid, wd0, n0); fxDraft[wd0] = { mode: d.mode, entry: d.entry, exit: d.exit, outs: (d.outs || []).map(o => ({ out: o.out, back: o.back, reason: o.reason || "" })), late: sfLatePart(why), early: sfEarlyPart(why), off: d.mode === "off" ? fxWhyTxt(why) : "" }; fxpStart = n0.from > fxpStart ? n0.from : fxpStart; fxpDrop = { weekday: wd0, from: n0.from }; }
+    fxpHow = fxpHowOf(fxDraft[fxpWd].mode); fxPopOn = true; fxpRender();
   }
   function fxEditCancel() { fxPopOn = false; fxDraft = null; fxpCp = null; const p = document.getElementById("fxPop"); if (p) p.hidden = true; }
   // 지금 고치고 있는 대상: 다른 요일에서 가져온 복사본이 있으면 그것, 아니면 그 요일의 초안
@@ -26701,6 +26724,9 @@
       '<label>의무 시간보다 늦게 입실하는 사유</label><input type="text" id="fxpLate" class="sft-reason" maxlength="100" placeholder="예: 병원 정기 진료가 있어요" value="' + escapeHtml(d.late || "") + '">' +
       '<label>의무 시간보다 일찍 퇴실하는 사유</label><input type="text" id="fxpEarly" class="sft-reason" maxlength="100" placeholder="예: 저녁에 수학 과외가 있어요" value="' + escapeHtml(d.early || "") + '"></div>';
   }
+  // 적용 시작일: 오늘이면 바로, 뒤의 날짜면 그날부터 바뀐 요일만 자동으로 바뀐다
+  const fxpStartTxt = () => fxpStart > getCalendarDateKey() ? Number(fxpStart.slice(5, 7)) + "월 " + Number(fxpStart.slice(8)) + "일부터 바뀌고, 그 전까지는 지금 스케줄 그대로예요" : "저장하면 바로 바뀌어요";
+  function fxpStartSet(el) { const t = getCalendarDateKey(); if (!el.value || el.value < t) { if (el.value) showToast("오늘이나 그 뒤의 날짜를 골라 주세요"); el.value = t; } fxpStart = el.value; document.getElementById("fxpStartTxt").textContent = fxpStartTxt(); }
   function fxpRender() {
     const pop = document.getElementById("fxPop"); if (!pop || !fxDraft) return;
     const st = (adminAllStudents || []).find(x => x.id === fxpSid), wd = fxpWd;
@@ -26715,12 +26741,14 @@
         (fxpCp ? '<div class="sfw-from-h">' + SCHED_WD[fxpCp.from] + "요일 스케줄을 가져왔어요</div>" + '<div class="sfw-box">' + fxpEditorHtml(fxpCp.d) + "</div>" : "");
     } else body = '<div class="sfw-box">' + fxpEditorHtml(fxDraft[wd]) + "</div>";
     pop.innerHTML = '<div class="fxp-head"><h3>' + escapeHtml((st && st.name) || fxpSid) + ' 고정 스케줄 수정</h3><button type="button" class="sfw-x" onclick="fxEditCancel()" aria-label="닫기">×</button></div>' +
-      days + '<div class="sfw-h">' + SCHED_WD[wd] + "요일 스케줄 작성</div>" + chips + '<div class="fxp-body">' + body + "</div>" +
+      days + '<div class="sfw-h">' + SCHED_WD[wd] + "요일 스케줄 작성</div>" + (fxNext(fxpSid, wd).length && !(fxpDrop && fxpDrop.weekday === wd) ? '<div class="fxp-nx">' + fxNext(fxpSid, wd).map(n => fxMd(fxFirst(n.from, wd)) + "부터 " + escapeHtml(sfDayTxt(sfNextDay(n)))).join(" · ") + " (예약된 변경)</div>" : "") + chips + '<div class="fxp-body">' + body + "</div>" +
+      '<div class="fxp-start"><label for="fxpStart">적용 시작일</label><input type="date" id="fxpStart" min="' + getCalendarDateKey() + '" value="' + fxpStart + '" onchange="fxpStartSet(this)"><span id="fxpStartTxt">' + fxpStartTxt() + "</span></div>" +
       '<div class="stu-actions stu-bottom stu-bottom2"><button type="button" class="admin-status-btn" onclick="fxSave()">저장하기</button><button type="button" class="admin-delete-btn" onclick="fxEditCancel()">취소</button></div>';
     pop.hidden = false;
   }
   function fxSave() {
     fxpRead(); fxpCommit();
+    const later = fxpStart > getCalendarDateKey() ? fxpStart : "";
     const days = [], whys = [], sid = fxpSid, join = t => String(t || "").replace(/ \/ /g, " ∙ ").trim();
     for (const wd of [1, 2, 3, 4, 5, 6]) {
       const d = fxDraft[wd], who = SCHED_WD[wd] + "요일";
@@ -26732,9 +26760,9 @@
       const late = join(d.late), early = join(d.early), t = (late ? SF_LATE + late : "") + (late && early ? " · " : "") + (early ? SF_EARLY + early : "");
       if (t) whys.push(SCHED_WD[wd] + ": " + t);
     }
-    adminAuthPost({ action: "admin_desk_fixed_save", studentId: sid, days: days, reason: whys.join(" / ") }).then(r => {
+    adminAuthPost({ action: "admin_desk_fixed_save", studentId: sid, days: days, reason: whys.join(" / "), from: later, drop: fxpDrop }).then(r => {
       if (!r || !r.ok) { showToast((r && r.error) || "저장하지 못했어요."); return; }
-      fxEditCancel(); showToast("저장했어요"); fxLoad();
+      fxEditCancel(); showToast(later ? Number(later.slice(5, 7)) + "월 " + Number(later.slice(8)) + "일부터 적용되게 저장했어요" : "저장했어요"); fxLoad();
     }).catch(() => showToast("저장하지 못했어요."));
   }
   function fxDecide(id, decision) {
