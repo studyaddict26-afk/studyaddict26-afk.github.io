@@ -15685,8 +15685,9 @@
     el.querySelector(".consult-splash-logo span").innerHTML = content.name;
     el.querySelector(".consult-splash-tagline").textContent = content.tagline;
     el.classList.add("on");
-    setTimeout(() => {
-      go(targetView);
+    clearTimeout(showProductSplash._t);
+    showProductSplash._t = setTimeout(() => {
+      showProductSplash._t = 0; go(targetView);
       setTimeout(() => { el.classList.remove("on"); }, 60);
     }, 1900);
   }
@@ -19111,7 +19112,7 @@
     if (o && o.dataset.last === last) return;
     if (o) o.remove();
     const d = document.createElement("div"); d.id = "chatPop"; d.className = "chat-pop"; d.dataset.last = last;
-    d.innerHTML = '<div class="chat-pop-box" role="alertdialog" aria-modal="true" aria-label="선생님 톡"><img src="holo-icon-192.png" alt=""><h4>선생님 톡이 왔어요' + (list.length > 1 ? " (" + list.length + ")" : "") + '</h4><div class="chat-pop-list">' + list.slice(-1).map(x => "<p>" + escapeHtml(x.text) + "</p>").join("") + '</div><div class="chat-pop-btns"><button type="button">네, 확인했어요</button><button type="button">답장하기</button></div></div>';
+    d.innerHTML = '<div class="chat-pop-box" role="alertdialog" aria-modal="true" aria-label="선생님 톡"><img src="holo-icon-192.png" alt=""><h4>선생님 톡이 왔어요' + (list.length > 1 ? " (" + list.length + ")" : "") + '</h4><div class="chat-pop-list">' + list.slice(-1).map(x => "<p>" + escapeHtml(x.text) + "</p>").join("") + '</div><div class="chat-pop-btns"><button type="button">네, 확인할게요</button><button type="button">답장하기</button></div></div>';
     const b = d.querySelectorAll("button"), ok = () => { hdkPopAt = last; d.remove(); hdkMarkRead(last); };
     b[0].onclick = ok; b[1].onclick = () => { ok(); pushGoChat(); };
     document.body.appendChild(d);
@@ -29253,7 +29254,13 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && localStorage.getItem("holoStudentToken")) { hdkPopNew(); hdkDeskLoad(); pushSeen(); pushReg(); } });
   function pushGoChat() {
     if (!localStorage.getItem("holoStudentToken") || location.hash === "#admin") return;
-    if (holoParent()) parGoTab("desk"); else { if (currentView !== "home") { holoSetFull(false); go("home"); } hdPage(1); if (document.documentElement.classList.contains("holo-lite") || holoMobileOS()) liteTab("desk"); }
+    if (holoParent()) parGoTab("desk"); else {
+      // 학습 프로그램으로 넘어가는 중에 눌러도 톡으로 온다
+      if (showProductSplash._t) { clearTimeout(showProductSplash._t); showProductSplash._t = 0; document.getElementById("consultSplash").classList.remove("on"); holoSetFull(false); }
+      localStorage.setItem("holoActiveProduct", "manager");
+      if (currentView !== "home") { holoSetFull(false); go("home"); } hdPage(1); if (document.documentElement.classList.contains("holo-lite") || holoMobileOS()) liteTab("desk"); }
+    // 핸드폰 가로처럼 낮은 화면에서는 글 쓰는 칸까지 내려 준다
+    setTimeout(() => { const i = document.getElementById("hdkInput"), r = i && i.getBoundingClientRect(); if (r && r.width && r.bottom > innerHeight) i.closest(".hdk-input").scrollIntoView({ block: "end", behavior: "smooth" }); }, 500);
     hdkDeskLoad(); setTimeout(pushSeen, 800);
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.holo === "chat") pushGoChat(); if (e.data && e.data.holo === "new") hdkDeskLoad(); });
