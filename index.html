@@ -6452,6 +6452,7 @@
   .par-ok, .par-no { font-size: 0.7rem; font-weight: 700; } .par-ok { color: #14603A; } .par-no { color: #B03A2E; }
   /* 학생 정보 안의 학부모 정보 */
   .par-sh { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 6px; font-size: 0.78rem; color: var(--ink); } .par-add, .par-btn { font-family: inherit; font-size: 0.68rem; font-weight: 700; color: #0D2155; cursor: pointer; white-space: nowrap; } .par-go { font-family: inherit; font-size: 0.7rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; white-space: nowrap; margin-left: auto; } .par-go:hover { background: #1A2F68; }
+  .par-pw { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .par-btn { background: #EEF1F9; border: 1px solid #C9D2E6; border-radius: 6px; padding: 2px 10px; } .par-btn:hover { background: #E2E8F5; }
   #stuPaneDetail .stu-kv.wide dd { grid-column: 2 / -1; } .stu-note-row { flex: 1; min-height: 70px; display: flex; gap: 12px; margin-top: 4px; } .stu-note-row .stu-note-wrap { flex: 1 1 0; min-width: 0; } .stu-note-row .stu-note-wrap label { text-align: center; }
   .par-new { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; text-align: left; margin-bottom: 14px; } .par-new label { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); min-width: 0; } .par-new .stu-modal-in { width: 100%; box-sizing: border-box; margin: 4px 0 0; } .par-new input[readonly] { background: #F5F2EA; }
@@ -26935,8 +26936,8 @@
   function parSection(s, ed, inp, sel) {
     const p = parOfKid(s.id), dim = t => '<span style="color:#8A8F99;">' + t + '</span>', btn = (f, t) => '<button type="button" class="par-btn" onclick="' + f + '">' + t + '</button>', cell = (k, v, c) => '<dt>' + k + '</dt><dd' + (c ? ' class="' + c + '"' : "") + '>' + v + '</dd>';
     const phone = (p && p.phone) || s.parentPhone || "", gen = (p && p.gender) || s.parentGender || "", who = gen === "male" ? "(부) " : gen === "female" ? "(모) " : "", same = !p && s.status !== "pending" && s.status !== "disabled" && parSameTel(s.id);
-    // 비밀번호: 학부모는 바꿀 수 없어서 처음 준 것이 늘 보인다(남아 있지 않은 계정만 재설정 버튼)
-    const pw = !adminParents ? dim("불러오는 중…") : p ? (p.firstPw ? escapeHtml(p.firstPw) : btn("parPw('" + parQ(p.id) + "')", "학부모 비밀번호 재설정")) : s.status === "pending" ? dim("승인하면 자동으로 만들어져요") : s.status === "disabled" ? "-"
+    // 비밀번호: 학부모는 스스로 바꿀 수 없고, 바꿔 달라고 하면 선생님이 오른쪽 끝 버튼으로 새 번호를 준다
+    const pw = !adminParents ? dim("불러오는 중…") : p ? '<span class="par-pw"><span>' + escapeHtml(p.firstPw || "-") + "</span>" + (ed ? "" : btn("parPw('" + parQ(p.id) + "')", "비밀번호 변경하기")) + "</span>" : s.status === "pending" ? dim("승인하면 자동으로 만들어져요") : s.status === "disabled" ? "-"
       : same || parTel(s.parentPhone) ? dim("자동으로 만드는 중이에요") : dim("학부모 연락처를 적으면 만들어져요");
     return '<div class="par-sh"><b>학부모 정보</b>' + (p && !ed ? '<button type="button" class="par-go" onclick="parSent(\'' + parQ(p.id) + "','" + parQ(p.firstPw || "") + '\',\'학부모 안내글\')">학부모 안내글 →</button>' : "") + '</div><dl class="stu-dl"><div class="stu-kv">'
       + cell("아이디", p ? escapeHtml(p.id) + (p.status === "disabled" ? '&nbsp;' + btn("parReason('" + parQ(p.id) + "')", "이용 중지됨 · 해제하기") : "") : adminParents ? dim("없음") : "-") + cell("비밀번호", pw)
@@ -26988,7 +26989,7 @@
     ov.querySelector("#parEd").onclick = () => parGuideEdit(id, pw, title);
   }
   function parGuideEdit(id, pw, title) {
-    const ov = stuModal('<h4>' + title + ' 수정하기</h4><p class="stu-modal-sub">모두에게 적용해도 이름 · 아이디 · 비밀번호는 학부모님마다 자기 것으로 나와요.</p><textarea class="par-gta" id="parGt" maxlength="3000"></textarea><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" id="parGx">취소</button><button type="button" class="stu-save-btn" id="parG1">이 학부모님에게만 적용</button><button type="button" class="stu-save-btn" id="parGa">모두에게 적용</button></div>');
+    const ov = stuModal('<h4>학부모 안내글 수정하기</h4><p class="stu-modal-sub">모두에게 적용해도 이름 · 아이디 · 비밀번호는 학부모님마다 자기 것으로 나와요.</p><textarea class="par-gta" id="parGt" maxlength="3000"></textarea><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" id="parGx">취소</button><button type="button" class="stu-save-btn" id="parG1">이 학부모님에게만 적용</button><button type="button" class="stu-save-btn" id="parGa">모두에게 적용</button></div>');
     ov.addEventListener("mousedown", e => { if (e.target === ov) e.stopImmediatePropagation(); }, true); // 고치는 중에 바깥을 눌러 글이 사라지지 않게
     const ta = ov.querySelector("#parGt"), t0 = parGuide(id, pw); ta.value = t0; ta.focus(); ta.setSelectionRange(0, 0); ta.scrollTop = 0;
     const go = all => {
@@ -27006,8 +27007,11 @@
     ov.querySelector("#parGx").onclick = () => parSent(id, pw, title); ov.querySelector("#parG1").onclick = () => go(false); ov.querySelector("#parGa").onclick = () => go(true);
   }
   function parPw(id) {
-    const ov = stuModal('<h4>비밀번호 재설정</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + '의 새 비밀번호예요(4자 이상). 이미 로그인한 기기는 로그아웃돼요.</p><input type="text" id="parPwIn" class="stu-modal-in" autocomplete="off" value="' + parNewPw() + '"><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parPwGo">재설정하기</button></div>');
-    ov.querySelector("#parPwGo").onclick = () => { const pw = ov.querySelector("#parPwIn").value.trim(); if (pw.length < 4) { showToast("비밀번호는 4자 이상이어야 해요"); return; } parDo({ action: "admin_parent_pw", id: id, pw: pw }, "비밀번호를 재설정했어요").then(ok => { if (ok) parSent(id, pw, "비밀번호를 재설정했어요"); }); };
+    const ov = stuModal('<h4>비밀번호를 변경하시겠습니까?</h4><div class="stu-modal-msg">' + escapeHtml(parName(id)) + '께 무작위 숫자 네 자리가 새 비밀번호로 부여됩니다.\n지금 로그인되어 있는 기기는 모두 로그아웃되고, 새 비밀번호로 다시 로그인해야 합니다.</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">취소</button><button type="button" class="stu-save-btn" id="parPwGo">진행</button></div>');
+    ov.querySelector("#parPwGo").onclick = e => {
+      e.target.disabled = true; let pw = parNewPw(); while (pw === parOf(id).firstPw || pw === id) pw = parNewPw();
+      parDo({ action: "admin_parent_pw", id: id, pw: pw }, "비밀번호를 변경했어요").then(ok => { if (ok) parSent(id, pw, "새 비밀번호: " + pw); else e.target.disabled = false; });
+    };
   }
   function parReason(id) {
     const p = parOf(id), ov = stuModal('<h4>이용 중지 사유</h4><p class="stu-modal-sub">' + escapeHtml(parName(id)) + (p.disabledAt ? " · 중지일 " + parDay(p.disabledAt) : "") + '</p><div class="stu-modal-reason">' + escapeHtml(p.disabledReason || "적어 둔 사유가 없어요.") + '</div><div class="stu-modal-btns"><button type="button" class="stu-cancel-btn" onclick="stuModalClose()">닫기</button><button type="button" class="stu-save-btn" id="parResGo">이용 중지 해제하기</button></div>');
