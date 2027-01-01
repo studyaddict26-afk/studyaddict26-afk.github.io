@@ -19107,7 +19107,7 @@
     if (hdkLoadedFor !== me) { hdkSeenAt = ""; hdkPopAt = ""; }
     if (typeof seen === "string" && seen > hdkSeenAt) hdkSeenAt = seen;
     const last = hdkTeacher().pop();
-    if (last && hdkLoadedFor === me && String(last.created_at) > hdkPopAt && !pushOn() && !document.hidden && !window.dvSid && !window.pvSid) hdkPop(last.text);
+    if (last && hdkLoadedFor === me && String(last.created_at) > hdkPopAt && (!pushOn() || pushRegFor !== me) && !document.hidden && !window.dvSid && !window.pvSid) hdkPop(last.text);
     if (last) hdkPopAt = String(last.created_at);
     hdkLoadedFor = me;
     if (hdkSig(old) !== hdkSig(items) || !box || !box.children.length) hdkRenderMsgs();
@@ -29173,16 +29173,18 @@
   const pushApi = (a, x) => planApi(Object.assign({ action: "desk_push_" + a }, x));
   function pushSub() {
     return Promise.race([navigator.serviceWorker.ready, new Promise((ok, no) => setTimeout(() => no(new Error("sw")), 10000))]).then(r => r.pushManager.getSubscription().then(s => s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(PUSH_KEY.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)) }))).then(s => {
-      const j = s.toJSON(); return pushApi("sub", { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
-    }).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "push"); });
+      const j = s.toJSON(); return pushApi("sub", { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent });
+    }).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "push"); pushRegFor = localStorage.getItem("holoStudentId"); }).catch(e => { pushFail(String((e && e.name) || "") + " " + String((e && e.message) || e)); throw e; });
   }
+  // 못 켠 까닭을 서버에 남긴다(어느 기기가 왜 안 되는지 찾으려고)
+  function pushFail(why) { pushApi("fail", { why: why + (slInstStandalone() ? " · 설치 앱" : " · 브라우저"), ua: navigator.userAgent }).catch(() => {}); }
   // 허용돼 있으면 앱을 열 때 · 다시 볼 때마다 이 기기가 등록돼 있는지 맞춘다(설정에서 나중에 허용했거나 등록이 실패했던 기기도 살아나게)
   let pushRegFor = "", pushRegBusy = false, pushRegTry = 0;
   function pushReg() {
     const id = localStorage.getItem("holoStudentId");
     if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || pushRegBusy || pushRegFor === id || !pushOn() || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
     pushRegBusy = true;
-    pushSub().then(() => { pushRegFor = id; pushRegTry = 0; const a = document.getElementById("pushAsk"); if (a) a.remove(); }).catch(e => { console.error(e); if (++pushRegTry < 4) setTimeout(pushReg, 5000 * pushRegTry); }).then(() => { pushRegBusy = false; });
+    pushSub().then(() => { pushRegFor = id; pushRegTry = 0; const a = document.getElementById("pushAsk"); if (a) a.remove(); }).catch(e => { console.error(e); if (++pushRegTry < 3) setTimeout(pushReg, 4000 * pushRegTry); else if (pushRegTry === 3) pushBox("알림을 연결해 주세요", "<p>알림은 허용되어 있는데<br>이 기기가 아직 연결되지 않았어요.</p>", "알림 연결하기", pushTurnOn); }).then(() => { pushRegBusy = false; });
   }
   // 로그인한 날(하루 한 번 로그인)마다 한 번. 이미 켜져 있으면 창 없이 이 기기를 다시 등록만 한다
   function pushCheck() {
@@ -29190,25 +29192,30 @@
     if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || localStorage.getItem("holoPushAsk") === day) return;
     if (document.querySelector(".trial-ov")) { setTimeout(pushCheck, 700); return; } // 다른 안내 창이 닫힌 다음에
     const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, env = slInstEnv();
-    if (!can && !env.ios && !env.inapp) return; // 알림을 아예 못 받는 브라우저
     localStorage.setItem("holoPushAsk", day);
     if (can && pushOn()) { pushReg(); return; }
-    const off = can && Notification.permission === "denied", need = !can;
-    const box = (h, p, btn, fn) => {
+    const off = can && Notification.permission === "denied", app = slInstStandalone(), box = pushBox;
+    if (off || !can) pushFail(off ? "알림 거부됨" : "알림을 지원하지 않음");
+    if (!can && env.ios && app) return box("기기 업데이트가 필요해요", "<p>선생님 톡 알림은<br>iOS · iPadOS 16.4부터 받을 수 있어요.</p><p><b>설정 → 일반 → 소프트웨어 업데이트</b></p>", "확인", ov => ov.remove(), true);
+    if (!can && env.ios) return box("선생님 톡 알림 받기", "<p>홈 화면에 HOLO 앱을 설치하고<br>그 앱으로 로그인하면 알림을 받을 수 있어요.</p>", "설치 방법 보기", ov => { ov.remove(); slInstallClick(); });
+    if (!can && env.inapp) return box("선생님 톡 알림 받기", "<p>지금 여신 앱 안에서는 알림을 받을 수 없어요.<br>크롬이나 삼성 인터넷으로 열어 주세요.</p>", "여는 방법 보기", ov => { ov.remove(); slInstallClick(); });
+    if (!can) return box("이 브라우저는 알림이 안 돼요", "<p>" + (env.android ? "크롬이나 삼성 인터넷으로 열면" : "크롬이나 엣지로 열면") + "<br>선생님 톡 알림을 받을 수 있어요.</p>", "주소 복사", ov => { slInstCopy(); ov.remove(); });
+    if (off) return box("알림이 꺼져 있어요", "<p>선생님 톡이 와도 알 수 없어요.<br>아래에서 HOLO 알림을 켜 주세요.</p><p><b>" + (env.ios ? "설정 → 알림 → HOLO → 알림 허용" : env.android && app ? "HOLO 앱 아이콘 길게 누르기 → 앱 정보 → 알림" : env.android ? "주소창 왼쪽 아이콘 → 권한 → 알림 → 허용" : /^((?!chrome|android|firefox).)*safari/i.test(navigator.userAgent) ? "Safari → 설정 → 웹 사이트 → 알림 → 허용" : "주소창 왼쪽 아이콘 → 알림 → 허용") + "</b></p>", "확인", ov => ov.remove(), true);
+    box("선생님 톡 알림을 켜 주세요", "<p>선생님이 톡을 보내면<br>앱을 열지 않아도 바로 알려 드려요.</p><p>다음에 나오는 창에서 <b>허용</b>을 눌러 주세요.</p>", "알림 켜기", pushTurnOn);
+  }
+  function pushBox(h, p, btn, fn, only) {
+      if (document.getElementById("pushAsk")) return;
       const ov = document.createElement("div"); ov.id = "pushAsk"; ov.className = "trial-ov";
-      ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>' + h + '</h4>' + p + '<button type="button">' + btn + '</button><button type="button" class="push-later">나중에</button></div>';
-      const b = ov.querySelectorAll("button"); b[1].onclick = () => ov.remove(); b[0].onclick = () => fn(ov, b[0]);
+      ov.innerHTML = '<div class="trial-box" role="dialog" aria-modal="true"><h4>' + h + '</h4>' + p + '<button type="button">' + btn + '</button>' + (only ? '' : '<button type="button" class="push-later">나중에</button>') + '</div>';
+      const b = ov.querySelectorAll("button"); if (b[1]) b[1].onclick = () => ov.remove(); b[0].onclick = () => fn(ov, b[0]);
       document.body.appendChild(ov);
-    };
-    if (need) return box("선생님 톡 알림 받기", "<p>홈 화면에 HOLO 앱을 설치하고<br>그 앱으로 로그인하면 알림을 받을 수 있어요.</p>", "설치 방법 보기", ov => { ov.remove(); slInstallClick(); });
-    if (off) return box("알림이 꺼져 있어요", "<p>선생님 톡이 와도 알 수 없어요.<br>아래에서 HOLO 알림을 켜 주세요.</p><p><b>" + (env.ios ? "설정 → 알림 → HOLO → 알림 허용" : env.android ? "HOLO 앱 아이콘 길게 누르기 → 앱 정보 → 알림" : "주소창 왼쪽 아이콘 → 알림 → 허용") + "</b></p>", "확인", ov => ov.remove());
-    box("선생님 톡 알림을 켜 주세요", "<p>선생님이 톡을 보내면<br>앱을 열지 않아도 바로 알려 드려요.</p><p>다음에 나오는 창에서 <b>허용</b>을 눌러 주세요.</p>", "알림 켜기", (ov, b) => {
+  }
+  function pushTurnOn(ov, b) {
       b.disabled = true; b.textContent = "켜는 중…";
       Promise.resolve(Notification.requestPermission()).then(p => {
         if (p !== "granted") { ov.remove(); showToast("알림이 꺼져 있어요. 다음 로그인 때 다시 물어볼게요."); return; }
         return pushSub().then(() => { ov.remove(); showToast("알림을 켰어요"); });
       }).catch(e => { console.error(e); ov.remove(); localStorage.removeItem("holoPushAsk"); showToast("알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요."); });
-    });
   }
   // 톡을 보고 있으면 읽은 것으로: 아이콘 숫자와 떠 있는 알림을 지운다
   let pushSeenId = null;
