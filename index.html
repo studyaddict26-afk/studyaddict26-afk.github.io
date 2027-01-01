@@ -19094,6 +19094,8 @@
   }
   function hdkBadges() {
     const n = window.dvSid || window.pvSid || !localStorage.getItem("holoStudentToken") ? 0 : hdkUnreadN();
+    // 앱 아이콘 숫자도 똑같이 맞춘다(톡 화면을 열기 전까지 남는다)
+    if (navigator.setAppBadge && !window.dvSid && !window.pvSid && hdkLoadedFor && hdkLoadedFor === localStorage.getItem("holoStudentId")) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
     [document.querySelector('#liteTabs [data-k="desk"]'), document.getElementById("hdTab1")].concat(Array.from(document.querySelectorAll(".ch-switch-btn")).filter(b => /'manager'/.test(b.getAttribute("onclick") || ""))).forEach(b => {
       if (!b) return;
       let s = b.querySelector(".chat-n"); if (!s) { s = document.createElement("span"); s.className = "chat-n"; b.appendChild(s); }
@@ -19113,14 +19115,14 @@
     if (o) o.remove();
     const d = document.createElement("div"); d.id = "chatPop"; d.className = "chat-pop"; d.dataset.last = last;
     d.innerHTML = '<div class="chat-pop-box" role="alertdialog" aria-modal="true" aria-label="선생님 톡"><img src="holo-icon-192.png" alt=""><h4>선생님 톡이 왔어요' + (list.length > 1 ? " (" + list.length + ")" : "") + '</h4><div class="chat-pop-list">' + list.slice(-1).map(x => "<p>" + escapeHtml(x.text) + "</p>").join("") + '</div><div class="chat-pop-btns"><button type="button">네, 확인할게요</button><button type="button">답장하기</button></div></div>';
-    const b = d.querySelectorAll("button"), ok = () => { hdkPopAt = last; d.remove(); hdkMarkRead(last); };
+    const b = d.querySelectorAll("button"), ok = () => { hdkPopAt = last; try { localStorage.setItem("holoPopOk", localStorage.getItem("holoStudentId") + "|" + last); } catch (e) {} d.remove(); }; // 팝업만 닫는다. 빨간 숫자는 선생님 톡 화면을 열어야 사라진다
     b[0].onclick = ok; b[1].onclick = () => { ok(); pushGoChat(); };
     document.body.appendChild(d);
   }
   function hdkApplyItems(items, seen) {
     const old = hdkDeskItems, box = document.getElementById("hdkMsgs"), me = localStorage.getItem("holoStudentId") || "";
     hdkDeskItems = items;
-    if (hdkLoadedFor !== me) { hdkSeenAt = ""; hdkPopAt = new Date(Date.now() - 3 * 86400000).toISOString(); } // 앱을 새로 열면 사흘 안에 온 안 읽은 톡부터
+    if (hdkLoadedFor !== me) { hdkSeenAt = ""; hdkPopAt = new Date(Date.now() - 3 * 86400000).toISOString(); const ok = String(localStorage.getItem("holoPopOk") || "").split("|"); if (ok[0] === me && ok[1] > hdkPopAt) hdkPopAt = ok[1]; } // 앱을 새로 열면 사흘 안에 온 안 읽은 톡부터
     if (typeof seen === "string" && seen > hdkSeenAt) hdkSeenAt = seen;
     if (typeof seen === "string" && seen > hdkPopAt && seen !== pushSeenId) hdkPopAt = seen; // 다른 기기에서 읽은 것
     items.forEach(m => [m].concat((m.msgs || []).filter(x => x.sender !== "admin")).forEach(x => { if (String(x.created_at) > hdkPopAt) hdkPopAt = String(x.created_at); })); // 답장했으면 확인한 것
