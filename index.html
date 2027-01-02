@@ -27090,7 +27090,7 @@
     const pw = !adminParents ? dim("불러오는 중…") : p ? '<span class="par-pw"><span>' + escapeHtml(p.firstPw || "-") + "</span>" + (ed ? "" : btn("parPw('" + parQ(p.id) + "')", "비밀번호 변경하기")) + "</span>" : s.status === "pending" ? dim("승인하면 자동으로 만들어져요") : s.status === "disabled" ? "-"
       : same || parTel(s.parentPhone) ? dim("자동으로 만드는 중이에요") : dim("학부모 연락처를 적으면 만들어져요");
     return '<div class="par-sh"><b>학부모 정보</b>' + (p && !ed ? '<button type="button" class="par-go" onclick="parSent(\'' + parQ(p.id) + "','" + parQ(p.firstPw || "") + '\',\'학부모 안내글\')">학부모 안내글 →</button>' : "") + '</div><dl class="stu-dl"><div class="stu-kv">'
-      + cell("아이디", p ? escapeHtml(p.id) + (p.status === "disabled" ? '&nbsp;' + btn("parReason('" + parQ(p.id) + "')", "이용 중지됨 · 해제하기") : "") : adminParents ? dim("없음") : "-") + cell("비밀번호", pw)
+      + cell("아이디", p ? escapeHtml(p.id) + (p.status === "disabled" ? '&nbsp;' + btn("parReason('" + parQ(p.id) + "')", "이용 중지됨 · 해제하기") : "") : !adminParents ? "-" : s.status === "pending" ? dim("승인하면 자동으로 만들어져요") : dim("없음")) + cell("비밀번호", pw)
       + cell("연락처", ed ? '<div class="par-telin">' + sel("pgender", [["", "부 · 모"], ["male", "부"], ["female", "모"]], gen) + inp("pphone", phone, "010-0000-0000", "tel") + "</div>" : phone ? who + escapeHtml(phone) : "-") + cell("형제 · 자매", (same ? escapeHtml(parName(same.id)) + "과 연락처가 같아요" : escapeHtml(parSibLine(s.id))) || "-") + '</div></dl>';
   }
   // 학부모 계정 자동 만들기: 학생을 승인하거나 등록하면 부른다. 잇달아 승인해도 한 번에 모아서 차례로 처리한다
