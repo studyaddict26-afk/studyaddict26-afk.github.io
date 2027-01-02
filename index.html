@@ -5634,8 +5634,11 @@
   #view-home .hdk-desk.asking .hdk-quick > button.m1 { padding: 18px 0; font-size: 0.84rem; }
   img.desk-ph { display: block; width: 160px; max-width: 100%; min-height: 60px; border-radius: 10px; background: #E9E7E0; cursor: zoom-in; }
   #view-home .hdk-m-b.ph { background: none; padding: 0; }
-  .desk-ph-ov { position: fixed; inset: 0; z-index: 2147482000; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
-  .desk-ph-ov img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+  .desk-ph-ov { position: fixed; inset: 0; z-index: 2147482000; background: rgba(23,24,26,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; cursor: pointer; }
+  .desk-ph-box { position: relative; max-width: min(460px, 100%); cursor: default; }
+  .desk-ph-box img { display: block; max-width: 100%; max-height: calc(66 * var(--vh, 1vh)); min-width: 60px; min-height: 60px; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); }
+  html.holo-tab .desk-ph-box { max-width: 300px; } html.holo-tab .desk-ph-box img { max-height: calc(56 * var(--vh, 1vh)); }
+  .desk-ph-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(23,24,26,0.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
   #view-home .hdk-input .hdk-more { flex: none; align-self: center; width: 16px; height: 16px; min-height: 0; padding: 0 0 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: none; color: #17181A; border: 1.5px solid #17181A; border-radius: 50%; font-size: 0.85rem; font-weight: 700; line-height: 1; cursor: pointer; }
   #liteTabs, #liteWeek, #liteStudy { display: none; }
@@ -18892,8 +18895,12 @@
   }
   function deskPhotoOpen(img) {
     if (!img.src) return;
-    const ov = document.createElement("div"); ov.className = "desk-ph-ov"; const big = document.createElement("img"); big.src = img.src; ov.appendChild(big);
-    ov.onclick = () => ov.remove(); document.body.appendChild(ov);
+    const ov = document.createElement("div"); ov.className = "desk-ph-ov";
+    ov.innerHTML = '<div class="desk-ph-box" role="dialog" aria-modal="true" aria-label="사진"><img alt="보낸 사진"><button type="button" class="desk-ph-x" aria-label="닫기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
+    ov.querySelector("img").src = img.src;
+    const esc = e => { if (e.key === "Escape") close(); }, close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
+    ov.onclick = e => { if (e.target === ov || e.target.closest(".desk-ph-x")) close(); };
+    document.addEventListener("keydown", esc); document.body.appendChild(ov);
   }
   function hdkPhotoPick(input) {
     const file = input.files && input.files[0]; input.value = ""; if (!file) return;
