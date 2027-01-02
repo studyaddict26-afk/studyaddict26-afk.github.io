@@ -87,7 +87,7 @@
   window.addEventListener("orientationchange", function () { setTimeout(setView, 120); setTimeout(setView, 500); setTimeout(function () { setView(); window.dispatchEvent(new Event("resize")); }, 900); });
   if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var de = document.documentElement; de.classList.toggle("holo-zoomed", holoMobileOS() && window.visualViewport.width < de.clientWidth * 0.92); });
 </script>
-<title>공부중독 학습 관리 시스템</title>
+<title>공부중독 상담 및 수업 관리</title>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
   :root { --cream: #F7F5F0; --paper: #FFFFFF; --ink: #17181A; --ink-soft: #5C5E58; --green: #0D2155; --green-deep: #0A1A44; --green-soft: #EEF1F7; --line: #E6E3DB; --line-dark: #CFCBC0; --tan: #B99A62; --sidebar-w: 264px; }
@@ -459,7 +459,7 @@
   </div>
   <div class="admin-shell" id="adminDashboard" style="display:none;">
     <aside class="admin-sidebar">
-      <div class="admin-sidebar-top"><div class="admin-logo aot-brand aot-brand-sm"><div class="aot-eyebrow">공부중독</div><div class="aot-title gb-t">학습 관리 시스템</div></div></div>
+      <div class="admin-sidebar-top"><div class="admin-logo aot-brand aot-brand-sm"><div class="aot-eyebrow">공부중독</div><div class="aot-title gb-t">상담 및 수업 관리</div></div></div>
       <nav class="admin-nav"><div class="admin-nav-group">
         <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="home" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>수업 관리 Home</span><em>→</em></button>
         <div class="admin-nav-group-items">

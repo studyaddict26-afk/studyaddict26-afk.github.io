@@ -808,21 +808,9 @@
   html.gb-narrow .ph-float > :not(.pcar-btn) { display: none; }
   html.gb-narrow .ph-float .pcar-btn { margin: 0; padding: 11px 18px; white-space: nowrap; color: #14213F; background: #F0A04B; box-shadow: 0 3px 10px rgba(12,20,40,.18); }
   html.gb-narrow .ph-float:nth-of-type(1) .pcar-btn { background: #8FD0F7; }
-  /* 신청 팝업: 학생 · 학부모 버튼은 입력란과 같은 모양, 컨설팅 오른쪽에 수학, 스크롤 없이 한 화면에 */
+  /* 신청 팝업: 학생 · 학부모 버튼은 입력란과 같은 모양 */
   #applyModalOverlay .apply-who .inq-radios .inq-pill { height: 30px; min-height: 0; padding: 0 8px; box-sizing: border-box; font-size: .72rem; font-weight: 500; color: var(--ink); background: var(--cream); border: 1px solid var(--line-dark); border-radius: 8px; }
   #applyModalOverlay .apply-who .inq-radios .inq-pill.on { background: var(--green-deep); border-color: var(--green-deep); color: #fff; font-weight: 700; }
-  #applyModalOverlay #applyChecks { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px 8px; }
-  #applyModalOverlay .apply-pcols { display: contents; }
-  #applyModalOverlay .apply-pgroup { margin: 0 !important; min-width: 0; }
-  #applyModalOverlay .apply-pgroup-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  #applyModalOverlay { padding: 10px 20px; }
-  #applyModalOverlay .apply-modal { max-height: 100%; padding: 20px 26px 14px; }
-  #applyModalOverlay h3 { margin-bottom: 12px; }
-  #applyModalOverlay .apply-field { margin-bottom: 9px; }
-  #applyModalOverlay .apply-field label { margin-bottom: 4px; }
-  #applyModalOverlay .apply-step { margin-top: 12px; padding-top: 12px; margin-bottom: 8px; }
-  #applyModalOverlay .apply-actions { margin-top: 12px; }
-  #applyModalOverlay .apply-status-msg { min-height: 18px; margin-top: 6px; }
 </style>
 <script>holoFixMedia();</script>
 </head>
@@ -1630,11 +1618,8 @@
     const f = $("applyForm"); f.reset(); pillClear(f); say("applyStatusMsg", "apply-status-msg", "");
     $("applySubmitBtn").disabled = false; $("applySubmitBtn").textContent = "신청하기";
     const first = [...document.querySelectorAll('input[name="apply-type"]')].find(i => i.value.indexOf(type) === 0); if (first) first.checked = true;
-    applySyncReq(); $("applyModalOverlay").classList.add("on"); fitApply();
+    applySyncReq(); $("applyModalOverlay").classList.add("on");
   }
-  // 화면이 아주 낮으면 팝업을 통째로 조금 줄여서 스크롤 없이 다 보이게 한다(글자판이 올라올 때는 크기를 바꾸지 않는다)
-  function fitApply() { const o = $("applyModalOverlay"), m = o.querySelector(".apply-modal"); if (!o.classList.contains("on")) return; m.style.zoom = ""; for (let z = 0.97; z >= 0.7 && m.scrollHeight > m.clientHeight + 1; z -= 0.03) m.style.zoom = z; }
-  let fitW = innerWidth; window.addEventListener("resize", () => { if (innerWidth !== fitW) { fitW = innerWidth; setTimeout(fitApply, 200); } });
   function closeApplyModal() { $("applyModalOverlay").classList.remove("on"); }
   $("applyChecks").addEventListener("change", applySyncReq); applySyncReq();
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeApplyModal(); });
@@ -1663,6 +1648,29 @@
   (function () {
     const h = /^#(home|fee|programs|teacher|inquiry)(-info)?(?:-([123]))?$/.exec(location.hash), s = h ? { v: "consult-" + h[1], m: h[2] ? "teacher" : "", n: +h[3] || 0 } : { v: "consult-home" };
     history.replaceState(s, "", location.hash || location.pathname + location.search); show(s);
+  })();
+
+  // ── 새로 배포되면 저절로 새 화면으로 바꾼다(보고 있을 때 20초마다 확인). 신청서를 적는 중에는 기다렸다가 바꾼다 ──
+  const PAGE_VER = "645d594fad71";
+  const mem = { get: k => { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+  const writing = () => $("applyModalOverlay").classList.contains("on") || [...$("inqForm").querySelectorAll("input, textarea")].some(i => i.value.trim()) || !!$("inqForm").querySelector(".inq-pill.on");
+  const scrollers = () => [document.scrollingElement, document.querySelector(".main"), document.querySelector(".view.on")];
+  function checkVer() {
+    if (document.hidden || writing()) return;
+    fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
+      v = v.trim(); if (!/^[0-9a-f]{12}$/.test(v) || v === PAGE_VER || document.hidden || writing()) return;
+      const last = mem.get("gbTry"); if (last && last.v === v && Date.now() - last.t < 60000) return; // 새 화면이 아직 덜 퍼졌으면 1분 뒤에 다시
+      if (!mem.set("gbTry", { v: v, t: Date.now() })) return;
+      mem.set("gbPos", { h: location.hash, y: scrollers().map(e => e ? e.scrollTop : 0), f: [...document.querySelectorAll("#view-consult-fee .fee-tab")].findIndex(b => b.classList.contains("on")) });
+      location.reload();
+    }).catch(() => {});
+  }
+  setInterval(checkVer, 20000); document.addEventListener("visibilitychange", checkVer); window.addEventListener("pageshow", e => { if (e.persisted) checkVer(); });
+  (function () { // 저절로 바뀐 뒤에도 보던 자리를 그대로 둔다
+    const p = mem.get("gbPos"); try { sessionStorage.removeItem("gbPos"); } catch (e) {}
+    if (!p || p.h !== location.hash) return;
+    if (currentView === "consult-fee" && p.f > 0) feeTab(p.f);
+    const back = () => scrollers().forEach((e, i) => { if (e) e.scrollTop = p.y[i]; }); requestAnimationFrame(back); setTimeout(back, 300);
   })();
 </script>
 </body>
