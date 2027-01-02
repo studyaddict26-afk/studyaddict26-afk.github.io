@@ -5636,7 +5636,12 @@
   #view-home .hdk-m-b.ph { background: none; padding: 0; }
   .desk-ph-ov { position: fixed; inset: 0; z-index: 2147482000; background: rgba(23,24,26,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; cursor: pointer; }
   .desk-ph-box { position: relative; max-width: min(460px, 100%); cursor: default; }
-  .desk-ph-box img { display: block; max-width: 100%; max-height: calc(66 * var(--vh, 1vh)); min-width: 60px; min-height: 60px; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); }
+  .desk-ph-box img { display: block; max-width: 100%; max-height: calc(66 * var(--vh, 1vh)); min-width: 60px; min-height: 60px; object-fit: contain; }
+  .desk-ph-s { overflow: hidden; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); touch-action: none; cursor: zoom-in; } .desk-ph-s.z { cursor: grab; }
+  .desk-ph-s img { transform-origin: 0 0; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+  .desk-ph-z { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; border-radius: 999px; background: rgba(23,24,26,0.72); color: #fff; }
+  .desk-ph-z button { width: 36px; height: 32px; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 800; line-height: 1; cursor: pointer; } .desk-ph-z button:disabled { opacity: 0.35; }
+  .desk-ph-z span { min-width: 40px; text-align: center; font-size: 0.68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   html.holo-tab .desk-ph-box { max-width: 300px; } html.holo-tab .desk-ph-box img { max-height: calc(56 * var(--vh, 1vh)); }
   .desk-ph-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(23,24,26,0.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   @keyframes hdkUp { from { transform: translateY(100%); } to { transform: none; } }
@@ -18896,11 +18901,42 @@
   function deskPhotoOpen(img) {
     if (!img.src) return;
     const ov = document.createElement("div"); ov.className = "desk-ph-ov";
-    ov.innerHTML = '<div class="desk-ph-box" role="dialog" aria-modal="true" aria-label="사진"><img alt="보낸 사진"><button type="button" class="desk-ph-x" aria-label="닫기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
-    ov.querySelector("img").src = img.src;
+    ov.innerHTML = '<div class="desk-ph-box" role="dialog" aria-modal="true" aria-label="사진"><div class="desk-ph-s"><img alt="보낸 사진" draggable="false"></div><button type="button" class="desk-ph-x" aria-label="닫기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="desk-ph-z"><button type="button" aria-label="작게">−</button><span>100%</span><button type="button" aria-label="크게">+</button></div></div>';
+    ov.querySelector("img").src = img.src; deskPhotoZoom(ov);
     const esc = e => { if (e.key === "Escape") close(); }, close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
     ov.onclick = e => { if (e.target === ov || e.target.closest(".desk-ph-x")) close(); };
     document.addEventListener("keydown", esc); document.body.appendChild(ov);
+  }
+  // 창 크기는 그대로 두고 그 안에서만 확대한다: − · + 버튼, 두 손가락, 두 번 누르기, 마우스 휠. 확대한 뒤에는 끌어서 옮긴다
+  function deskPhotoZoom(ov) {
+    const st = ov.querySelector(".desk-ph-s"), im = st.querySelector("img"), lab = ov.querySelector(".desk-ph-z span"), b = ov.querySelectorAll(".desk-ph-z button"), pts = new Map();
+    let z = 1, x = 0, y = 0, moved = 0, lastTap = null, many = false;
+    const W = () => st.clientWidth, H = () => st.clientHeight;
+    const at = (cx, cy) => { const r = st.getBoundingClientRect(), k = r.width / W() || 1; return [(cx - r.left) / k, (cy - r.top) / k]; }; // 화면 배율(태블릿 확대)을 감안한 창 안의 위치
+    const draw = () => {
+      x = Math.min(0, Math.max(W() * (1 - z), x)); y = Math.min(0, Math.max(H() * (1 - z), y));
+      im.style.transform = z === 1 ? "" : "translate(" + x + "px," + y + "px) scale(" + z + ")";
+      lab.textContent = Math.round(z * 100) + "%"; b[0].disabled = z <= 1; b[1].disabled = z >= 5; st.classList.toggle("z", z > 1);
+    };
+    const to = (n, c) => { n = Math.min(5, Math.max(1, n)); x = c[0] - (c[0] - x) * n / z; y = c[1] - (c[1] - y) * n / z; z = n; draw(); };
+    const mid = () => { const a = [...pts.values()], n = a.length; return { c: [a.reduce((s, p) => s + p[0], 0) / n, a.reduce((s, p) => s + p[1], 0) / n], d: n > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0 }; };
+    b[0].onclick = () => to(Math.ceil(z * 2 - 1.001) / 2, [W() / 2, H() / 2]);
+    b[1].onclick = () => to(Math.floor(z * 2 + 1.001) / 2, [W() / 2, H() / 2]);
+    st.onpointerdown = e => { if (e.button) return; if (!pts.size) { moved = 0; many = false; } try { st.setPointerCapture(e.pointerId); } catch (err) {} pts.set(e.pointerId, at(e.clientX, e.clientY)); if (pts.size > 1) many = true; };
+    st.onpointermove = e => {
+      if (!pts.has(e.pointerId)) return;
+      const o = mid(); pts.set(e.pointerId, at(e.clientX, e.clientY)); const n = mid();
+      moved += Math.abs(n.c[0] - o.c[0]) + Math.abs(n.c[1] - o.c[1]); x += n.c[0] - o.c[0]; y += n.c[1] - o.c[1];
+      if (o.d && n.d) to(z * n.d / o.d, n.c); else draw();
+    };
+    st.onpointerup = e => {
+      if (!pts.delete(e.pointerId) || pts.size || many || moved > 12) { if (!pts.size) lastTap = null; return; }
+      const p = at(e.clientX, e.clientY), t = e.timeStamp; // 두 번 누르면 그 자리를 2.5배로, 다시 두 번 누르면 원래대로
+      if (lastTap && t - lastTap.t < 350 && Math.hypot(p[0] - lastTap.p[0], p[1] - lastTap.p[1]) < 40) { lastTap = null; to(z > 1 ? 1 : 2.5, p); } else lastTap = { t: t, p: p };
+    };
+    st.onpointercancel = e => { pts.delete(e.pointerId); lastTap = null; };
+    st.addEventListener("wheel", e => { e.preventDefault(); to(z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.0035), at(e.clientX, e.clientY)); }, { passive: false });
+    st.ondragstart = () => false; draw();
   }
   function hdkPhotoPick(input) {
     const file = input.files && input.files[0]; input.value = ""; if (!file) return;
