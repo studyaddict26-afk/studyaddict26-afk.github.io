@@ -25940,7 +25940,7 @@
       const el = document.getElementById("shBox_" + k), cnt = document.getElementById("shCnt_" + k); if (!el) return;
       if (pred === null) { el.innerHTML = '<div class="sh-col" style="grid-column:1/-1"><p class="sh-ok">불러오는 중…</p></div>'; cnt.textContent = ""; return; }
       const by = { "하이엔드관": [], "N수관": [] };
-      rdRegular().forEach(s => { if (pred(s) && by[s.branch]) by[s.branch].push([String(s.name || s.id), shSeat(s)]); });
+      rdRegular().forEach(s => { if (!s.teacher && s.name !== TEACHER_NAME && pred(s) && by[s.branch]) /* 선생님 계정은 명단 · 명수에서 뺀다 */ by[s.branch].push([String(s.name || s.id), shSeat(s)]); });
       Object.keys(by).forEach(b => by[b].sort(seatCmp));
       const col = (t, a) => '<div class="sh-col"><h4>' + t + "</h4>" + (a.length ? a.map(x => "<p>" + escapeHtml(x[0]) + "<span>" + escapeHtml(x[1] || "-") + "</span></p>").join("") : '<p class="sh-ok">' + W[1] + "</p>") + "</div>";
       el.innerHTML = col("하이엔드관", by["하이엔드관"]) + '<div class="sh-vl"></div>' + col("N수관", by["N수관"]);
