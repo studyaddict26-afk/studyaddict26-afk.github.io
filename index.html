@@ -10093,6 +10093,15 @@
   .apc-time { margin-top: 6px; text-align: right; font-size: 0.7rem; color: #7A7F8C; }
   .apc-time b { margin-left: 6px; color: #0D2155; }
   #ppPlanBlocks .planner-task-text.editable { cursor: text; }
+  /* 적는 칸은 입력 상자가 아니라 반영된 글과 같은 글 상자를 쓴다: 어느 기기에서나 적을 때와 반영된 뒤의 글자 크기가 같다
+     (아이패드는 입력 상자의 글자만 따로 키워 그린다) */
+  #ppPlanBlocks .pp-ed { -webkit-user-select: text; user-select: text; outline: none; border-bottom: 1px solid var(--line-dark); min-height: 1.4em; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; cursor: text; }
+  #ppPlanBlocks .pp-ed.planner-task-subject { flex: 0 0 auto; min-width: 44px; max-width: 40%; }
+  #ppPlanBlocks .pp-ed:focus { border-bottom-color: var(--green); }
+  #ppPlanBlocks .pp-ed:empty::before { content: attr(data-ph); color: var(--ink-soft); font-weight: 400; opacity: 0.75; pointer-events: none; }
+  #ppPlanEditBtn:disabled { opacity: 0.45; }
+  #view-plannerPage :is(input, textarea) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (hover: none) { #ppPlanBlocks .planner-task-del { opacity: 1; } } /* 손가락으로 쓰는 기기는 마우스를 올릴 수 없어 삭제 버튼을 늘 보여 준다 */
 
   .record-back-link-row {
     max-width: 1100px; width: 100%; margin: 18px auto 0 auto; padding: 0 20px; box-sizing: border-box;
@@ -15868,6 +15877,7 @@
     if (view === "mockexam") { mexGoList("mock"); return; } // "누적된 기록" 중간 페이지는 없앴다 — 홈의 모의고사 디데이 등에서는 바로 모의고사 관리하기로 간다
     if (currentView && currentView !== view && !navGoingBack) { if (view === "home") navStack = []; else { navStack.push(currentView); if (navStack.length > 30) navStack.shift(); } }
     if (currentView === "consult-home" && view !== "consult-home") chomeStopAuto();
+    if (currentView === "plannerPage" && view !== "plannerPage") ppLeave(); // 완료를 안 누르고 나가도 적던 계획을 저장한다
     currentView = view;
     ppToggleCalPop(false); ovClose(); // 화면을 옮기면 열려 있던 달력 · 한눈에 보기 팝업은 닫는다
     document.documentElement.classList.toggle("holo-par-ac", holoParent() && /^consult-/.test(view));
@@ -17678,7 +17688,6 @@
   // 페이지의 핵심이라, 미래 날짜도 자유롭게 눌러서 미리 쓸 수 있다) / 오른쪽: 계획 상담 AI 챗봇.
   let ppSelectedDate = null;
   let ppPlanItems = [];
-  const ppAddRowOpen = {};
   // 숙제 확인하면서도 바로 플래너를 고칠 수 있게 "수정하기" 버튼으로 켜고 끄는 편집 모드.
   // 지난 날짜는 기록이라 편집 불가 — 오늘/미래 날짜를 고를 때만 버튼이 보인다.
   let ppPlanEditMode = false;
@@ -17718,6 +17727,8 @@
 
   function loadPpDate(dateStr, onDone) {
     ptClose(true); // 다른 날짜로 넘어가기 전에 적던 시간을 저장한다
+    if (ppPlanEditMode) ppCommitAll(); // 적던 계획도 저장한다
+    ppDropDrafts(); ppReady = false;
     ppSelectedDate = dateStr;
     ppHeadSync(dateStr);
     ptSyncTotal([], dateStr);
@@ -17735,22 +17746,30 @@
     const editBtn = document.getElementById("ppPlanEditBtn");
     if (editBtn) {
       editBtn.style.display = dateStr < today ? "none" : "";
+      editBtn.disabled = true; // 계획을 다 불러온 뒤에 고칠 수 있다
       editBtn.textContent = "수정하기 →";
       editBtn.classList.remove("on");
     }
     if (dateStr >= today) {
       // 오늘이거나 미래 날짜 — 미리 계획을 써둘 수 있게 편집 가능한 형태로 보여준다.
       wrap.innerHTML = '<div class="planner-orig-empty">불러오는 중...</div>';
-      planApi({ action: "plan_list", date: dateStr })
+      // 저장하는 중인 글이 있으면 끝난 뒤에 불러와야 빠지지 않는다
+      Promise.allSettled([...ppPending]).then(() => planApi({ action: "plan_list", date: dateStr }))
         .then(data => {
-          ppPlanItems = data.items || [];
+          if (ppSelectedDate !== dateStr) return; // 그사이 다른 날짜를 골랐다
+          if (!data || !Array.isArray(data.items)) throw new Error("plan_list");
+          ppPlanItems = data.items; ppReady = true;
+          if (editBtn) editBtn.disabled = false;
           ppDateHadItemsOnLoad = ppPlanItems.length > 0; // 지운 것까지 있으면 최초 계획은 이미 세운 날
           const auto = ppAutoEdit && dateStr === today;
           ppAutoEdit = false;
           if (auto) ppSetEditMode(true); else renderPpPlanBlocks();
           if (onDone) onDone();
         })
-        .catch(err => console.error(err));
+        .catch(err => {
+          console.error(err);
+          if (ppSelectedDate === dateStr && !ppReady) wrap.innerHTML = '<div class="planner-orig-empty">계획을 불러오지 못했어요. <button type="button" class="planner-block-add-btn" onclick="loadPpDate(ppSelectedDate)">다시 불러오기</button></div>';
+        });
       return;
     }
     // 지난 날짜 — 편집 없이, 오전/오후/저녁 형태 그대로(글로 풀어쓰지 않고) 읽기 전용으로 보여준다.
@@ -17802,44 +17821,111 @@
 
   // 오늘/미래 날짜일 때 호출된다. 플래너를 쓰고 고치는 곳은 이 페이지 하나다.
   // 완료 체크는 오늘 계획에 늘 보이고, 추가 · 글 고치기 · 삭제는 "수정하기"(ppPlanEditMode)를 켰을 때만 된다.
+  // 적는 중인 글은 화면이 아니라 ppDrafts(새 계획) · ppEdit(고치는 계획)에 늘 담아 둔다.
+  // 아이패드는 "완료"를 눌러도 커서가 입력칸에 남아 "벗어남" 신호가 오지 않으므로, 완료 · 추가하기를 누르는 순간 여기 담긴 글을 저장한다.
+  const ppDrafts = {}; // { 오전: { s: 과목, c: 내용 } }
+  let ppEdit = null, ppTmpSeq = 0, ppReady = false;
+  const ppPending = new Set(); // 서버에 저장하는 중인 요청
+  const ppFind = id => ppPlanItems.find(it => it.id === id || it.tmp === id);
+  const ppKeyOf = it => it.tmp || it.id; // 저장 전에 붙인 임시 번호를 화면에서는 계속 쓴다(번호가 바뀌었다고 다시 그리지 않게)
+  const ppTrack = p => { ppPending.add(p); const off = () => ppPending.delete(p); p.then(off, off); return p; };
+  // 아직 번호를 받지 못한 계획이면 저장이 끝난 뒤에 보낸다
+  function ppSend(id, payload) {
+    const it = ppFind(id);
+    return ppTrack(Promise.resolve(it && it.saving).then(() => planApi(Object.assign({}, payload, { itemId: it ? it.id : id }))));
+  }
+  const ppDraftAt = f => { const a = f.split("|"); return a[0] === "edit" ? ppEdit : ppDrafts[a[0]]; };
+  const ppFieldHtml = (f, ph) => '<span class="pp-ed ' + (f.endsWith("|s") ? "planner-task-subject" : "planner-task-content") + '" contenteditable="plaintext-only" role="textbox" spellcheck="false" autocapitalize="off" data-f="' + f + '" data-ph="' + ph + '" aria-label="' + ph + '"></span>';
+  const ppFieldsHtml = k => '<span class="planner-task-text pp-eds">' + ppFieldHtml(k + "|s", "과목") + ppFieldHtml(k + "|c", "내용 작성하면 자동 저장됩니다") + '</span>';
+  function ppCaret(el, all) {
+    el.focus({ preventScroll: true });
+    const r = document.createRange(), s = window.getSelection(); r.selectNodeContents(el); if (!all) r.collapse(false);
+    s.removeAllRanges(); s.addRange(r);
+  }
+  const ppField = f => document.querySelector('#ppPlanBlocks [data-f="' + f + '"]');
   function renderPpPlanBlocks() {
     const wrap = document.getElementById("ppPlanBlocks");
-    if (!wrap) return;
+    if (!wrap || !ppReady) return;
     ptSyncTotal(ppPlanItems, ppSelectedDate);
     const isToday = ppSelectedDate === getLocalDateKey(); // 완료 체크는 오늘 계획에만(수정하기를 안 눌러도 된다)
-    wrap.innerHTML = PLAN_BLOCKS.map(block => {
-      const items = ppPlanItems.filter(it => it.block === block && it.active);
-      const rows = items.map(it =>
-        '<div class="planner-task-row' + (it.done ? ' done' : '') + '" data-id="' + it.id + '">' +
-          (isToday ? '<div class="planner-task-check" role="checkbox" tabindex="0" aria-label="완료 체크" aria-checked="' + (it.done ? 'true' : 'false') + '" onclick="togglePpPlanItem(' + it.id + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();togglePpPlanItem(' + it.id + ');}"></div>' : '') +
-          (ppPlanEditMode ? '<span class="planner-task-text editable" title="눌러서 고치기" onclick="editPpPlanItem(' + it.id + ')">' : '<span class="planner-task-text">') +
-            (it.subject ? '<span class="planner-task-subject">[' + escapeHtml(it.subject) + ']</span>' : '') +
-            '<span class="planner-task-content">' + escapeHtml(it.text) + '</span>' +
-          '</span>' +
-          (isToday ? '<button type="button" class="pt-btn' + (Number(it.minutes) ? ' set' : '') + '" data-id="' + it.id + '" onclick="ptOpen(' + it.id + ')" aria-label="공부한 시간">' + (Number(it.minutes) ? ptFmt(it.minutes) : '시간 기록') + '</button>' : '') +
-          (ppPlanEditMode ? '<button type="button" class="planner-task-del" onclick="deletePpPlanItem(' + it.id + ')" aria-label="삭제">×</button>' : '') +
-        '</div>'
-      ).join("");
-      const addRow = (ppPlanEditMode && ppAddRowOpen[block])
-        ? '<div class="planner-task-row planner-task-new">' +
-            '<input type="text" class="planner-new-subject-input" id="ppNewSubject-' + block + '" placeholder="과목" ' +
-              'onkeydown="if(event.key===\'Enter\'){submitPpNewRow(\'' + block + '\');event.preventDefault();}" ' +
-              'onblur="handlePpNewRowBlur(\'' + block + '\')">' +
-            '<input type="text" class="planner-new-content-input" id="ppNewContent-' + block + '" placeholder="내용 작성하면 자동 저장됩니다"' +
-              'onkeydown="if(event.key===\'Enter\'){submitPpNewRow(\'' + block + '\');event.preventDefault();}" ' +
-              'onblur="handlePpNewRowBlur(\'' + block + '\')">' +
-          '</div>'
-        : '';
-      return '<div class="planner-block" data-block="' + block + '">' +
-        '<div class="planner-block-head-row">' +
+    const act = document.activeElement, focusF = act && act.dataset && wrap.contains(act) ? act.dataset.f : "";
+    if (wrap.children.length !== PLAN_BLOCKS.length || ![...wrap.children].every(e => e.ppHtml)) wrap.innerHTML = PLAN_BLOCKS.map(b => '<div class="planner-block" data-block="' + b + '"></div>').join("");
+    PLAN_BLOCKS.forEach((block, i) => {
+      const rows = ppPlanItems.filter(it => it.block === block && it.active).map(it => {
+        const id = ppKeyOf(it), editing = ppPlanEditMode && ppEdit && ppEdit.id === id;
+        return '<div class="planner-task-row' + (it.done ? ' done' : '') + '" data-id="' + id + '">' +
+          (isToday ? '<div class="planner-task-check" role="checkbox" tabindex="0" aria-label="완료 체크" aria-checked="' + (it.done ? 'true' : 'false') + '" onclick="togglePpPlanItem(' + id + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();togglePpPlanItem(' + id + ');}"></div>' : '') +
+          (editing ? ppFieldsHtml("edit") :
+            (ppPlanEditMode ? '<span class="planner-task-text editable" title="눌러서 고치기" onclick="editPpPlanItem(' + id + ')">' : '<span class="planner-task-text">') +
+              (it.subject ? '<span class="planner-task-subject">[' + escapeHtml(it.subject) + ']</span>' : '') +
+              '<span class="planner-task-content">' + escapeHtml(it.text) + '</span>' +
+            '</span>') +
+          (isToday ? '<button type="button" class="pt-btn' + (Number(it.minutes) ? ' set' : '') + '" data-id="' + id + '" onclick="ptOpen(' + id + ')" aria-label="공부한 시간">' + (Number(it.minutes) ? ptFmt(it.minutes) : '시간 기록') + '</button>' : '') +
+          (ppPlanEditMode ? '<button type="button" class="planner-task-del" onclick="deletePpPlanItem(' + id + ')" aria-label="삭제">×</button>' : '') +
+        '</div>';
+      }).join("");
+      const html = '<div class="planner-block-head-row">' +
           '<span class="planner-block-head">' + block + '</span>' +
           (ppPlanEditMode ? '<button type="button" class="planner-block-add-btn" onclick="showPpAddRow(\'' + block + '\')">+ 추가하기</button>' : '') +
         '</div>' +
-        '<div class="planner-tasks">' + rows + addRow + '</div>' +
-      '</div>';
-    }).join("");
+        '<div class="planner-tasks">' + rows + (ppPlanEditMode && ppDrafts[block] ? '<div class="planner-task-row planner-task-new">' + ppFieldsHtml(block) + '</div>' : '') + '</div>';
+      const el = wrap.children[i];
+      if (el.ppHtml === html) return; // 달라진 칸만 다시 그린다(다른 칸에 적고 있는 글은 건드리지 않는다)
+      el.ppHtml = html; el.innerHTML = html;
+      el.querySelectorAll(".pp-ed").forEach(f => {
+        if (!f.isContentEditable) f.contentEditable = "true"; // 글자만 받는 방식을 모르는 옛 브라우저
+        const d = ppDraftAt(f.dataset.f); f.textContent = d ? d[f.dataset.f.split("|")[1]] : "";
+      });
+    });
+    if (focusF && !wrap.contains(document.activeElement)) { const f = ppField(focusF); if (f) ppCaret(f); }
   }
-  function togglePpPlanEditMode() { ppSetEditMode(!ppPlanEditMode); }
+  // 적던 글 하나를 저장한다. k: 오전 · 오후 · 저녁(새 계획) 또는 "edit"(고치는 계획). 한 칸이 비어 저장할 수 없으면 false
+  function ppCommit(k) {
+    if (k === "edit") {
+      const e = ppEdit; ppEdit = null;
+      const item = e && ppFind(e.id), s = e ? e.s.trim() : "", c = e ? e.c.trim() : "";
+      if (!item || !c || (s === (item.subject || "") && c === item.text)) return true;
+      const old = { subject: item.subject, text: item.text };
+      item.subject = s; item.text = c; item.edited_at = new Date().toISOString();
+      const undo = () => { if (item.text === c && item.subject === s) Object.assign(item, old); renderPpPlanBlocks(); showToast("고친 내용을 저장하지 못했어요. 다시 해 주세요."); };
+      ppSend(e.id, { action: "plan_edit", text: c, subject: s }).then(r => { if (!r || !r.ok) undo(); }, undo);
+      return true;
+    }
+    const d = ppDrafts[k]; if (!d) return true;
+    const s = d.s.trim(), c = d.c.trim();
+    if (!s && !c) { delete ppDrafts[k]; return true; }
+    if (!s || !c) return false;
+    delete ppDrafts[k];
+    const list = ppPlanItems, date = ppSelectedDate, isInitial = !ppDateHadItemsOnLoad;
+    const item = { id: 0, tmp: -(++ppTmpSeq), block: k, subject: s, text: c, original_text: c, done: 0, active: 1, is_initial: isInitial ? 1 : 0 };
+    list.push(item); // 화면에 먼저 보여 주고 저장한다
+    item.saving = ppTrack(planApi({ action: "plan_add", date: date, block: k, text: c, subject: s, isInitial: isInitial }).then(r => { if (!r || !r.ok || !Number(r.id)) throw new Error((r && r.error) || "plan_add"); item.id = Number(r.id); }));
+    item.saving.catch(err => {
+      console.error(err);
+      const at = list.indexOf(item); if (at >= 0) list.splice(at, 1);
+      showToast("계획을 저장하지 못했어요. 완료를 다시 눌러 주세요.");
+      if (list !== ppPlanItems || currentView !== "plannerPage") return;
+      if (!ppDrafts[k]) ppDrafts[k] = { s: s, c: c }; // 적은 글은 그대로 되돌려 둔다
+      if (ppPlanEditMode) renderPpPlanBlocks(); else ppSetEditMode(true);
+    });
+    return true;
+  }
+  // 적던 글을 모두 저장한다. 저장하지 못한 칸(한쪽만 적은 줄)의 이름을 돌려준다
+  const ppCommitAll = () => ["edit"].concat(PLAN_BLOCKS).filter(k => !ppCommit(k));
+  const ppDropDrafts = () => { ppEdit = null; PLAN_BLOCKS.forEach(b => delete ppDrafts[b]); };
+  function ppAskMissing(k) {
+    showToast("과목과 내용을 모두 입력해주세요.");
+    const d = ppDrafts[k], f = d && ppField(k + "|" + (d.s.trim() ? "c" : "s")); if (f) ppCaret(f);
+  }
+  function togglePpPlanEditMode() {
+    if (!ppReady) return;
+    if (!ppPlanEditMode) return ppSetEditMode(true);
+    const left = ppCommitAll();
+    if (left.length) { renderPpPlanBlocks(); ppAskMissing(left[0]); return; }
+    ppSetEditMode(false);
+  }
+  // 플래너 페이지를 떠날 때: 다 적은 글은 저장하고 수정 상태를 끈다
+  function ppLeave() { if (ppPlanEditMode) { ppCommitAll(); ppDropDrafts(); ppSetEditMode(false); } }
   // 공부 계획 세우기의 전환 버튼: 'plan'(플래너 작성하기) · 'goal'(목표 설정하기)
   function ppSetTab(t) {
     const lay = document.getElementById("ppLayout"); if (!lay) return;
@@ -17847,63 +17933,66 @@
     document.querySelectorAll("#view-plannerPage .pp-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   }
   function showPpAddRow(block) {
-    ppAddRowOpen[block] = true;
+    ppCommitAll();
+    if (!ppDrafts[block]) ppDrafts[block] = { s: "", c: "" };
     renderPpPlanBlocks();
-    const el = document.getElementById("ppNewSubject-" + block);
-    if (el) el.focus();
+    const d = ppDrafts[block], el = ppField(block + "|" + (d.s.trim() && !d.c.trim() ? "c" : "s"));
+    if (el) ppCaret(el);
   }
-  function submitPpNewRow(block, silent) {
-    const subjInput = document.getElementById("ppNewSubject-" + block);
-    const contInput = document.getElementById("ppNewContent-" + block);
-    if (!subjInput || !contInput) return;
-    const subject = subjInput.value.trim();
-    const content = contInput.value.trim();
-    if (!subject || !content) {
-      if (!silent) showToast("과목과 내용을 모두 입력해주세요.");
-      return;
-    }
-    const studentId = localStorage.getItem("holoStudentId");
-    if (!studentId) return;
-    subjInput.value = ""; contInput.value = "";
-    const isInitial = !ppDateHadItemsOnLoad;
-    planApi({ action: "plan_add", date: ppSelectedDate, block: block, text: content, subject: subject, isInitial: isInitial })
-      .then(data => {
-        if (!data.ok) return;
-        ppPlanItems.push({ id: Number(data.id), block: block, subject: subject, text: content, original_text: content, done: 0, active: 1, is_initial: isInitial ? 1 : 0 });
-        ppAddRowOpen[block] = false;
-        renderPpPlanBlocks();
-      })
-      .catch(err => console.error(err));
+  // Enter: 과목 칸에서는 내용 칸으로, 내용 칸에서는 저장
+  function ppEnter(f) {
+    const k = f.split("|")[0], d = ppDraftAt(f); if (!d) return;
+    if (f.endsWith("|s") && (k === "edit" || !d.c.trim())) { const c = ppField(k + "|c"); if (c) ppCaret(c); return; }
+    if (!ppCommit(k)) return ppAskMissing(k);
+    renderPpPlanBlocks();
   }
-  function handlePpNewRowBlur(block) {
-    setTimeout(() => {
-      const subjInput = document.getElementById("ppNewSubject-" + block);
-      const contInput = document.getElementById("ppNewContent-" + block);
-      if (!subjInput || !contInput) return;
-      if (document.activeElement === subjInput || document.activeElement === contInput) return;
-      const subject = subjInput.value.trim();
-      const content = contInput.value.trim();
-      if (!subject && !content) {
-        ppAddRowOpen[block] = false;
-        renderPpPlanBlocks();
-        return;
-      }
-      if (subject && content) submitPpNewRow(block, true);
-    }, 0);
-  }
+  (function () {
+    const wrap = document.getElementById("ppPlanBlocks"); if (!wrap) return;
+    const fieldOf = e => e.target && e.target.closest ? e.target.closest(".pp-ed") : null;
+    wrap.addEventListener("input", e => {
+      const el = fieldOf(e), d = el && ppDraftAt(el.dataset.f); if (!d) return;
+      const v = el.textContent.replace(/[\r\n\u00a0]+/g, " ");
+      if (!v && el.firstChild && !e.isComposing) el.textContent = ""; // 다 지우면 남는 줄바꿈 표시를 없애 안내 글이 다시 보이게
+      d[el.dataset.f.split("|")[1]] = v;
+    });
+    wrap.addEventListener("keydown", e => {
+      const el = fieldOf(e); if (!el || e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault(); ppEnter(el.dataset.f);
+    });
+    wrap.addEventListener("beforeinput", e => { // 글자 조합 중에 누른 Enter · 화면 키보드의 줄바꿈
+      const el = fieldOf(e); if (!el || !/^insert(Paragraph|LineBreak)$/.test(e.inputType)) return;
+      e.preventDefault(); const f = el.dataset.f; setTimeout(() => { if (ppField(f)) ppEnter(f); }, 0);
+    });
+    wrap.addEventListener("paste", e => {
+      if (!fieldOf(e)) return; e.preventDefault();
+      document.execCommand("insertText", false, ((e.clipboardData && e.clipboardData.getData("text/plain")) || "").replace(/\s+/g, " "));
+    });
+    wrap.addEventListener("drop", e => { if (fieldOf(e)) e.preventDefault(); });
+    // 그 줄에서 완전히 벗어나면 자동 저장(같은 줄의 다른 칸으로 옮긴 것은 그대로 둔다)
+    wrap.addEventListener("focusout", e => {
+      const el = fieldOf(e); if (!el) return;
+      const k = el.dataset.f.split("|")[0], d = ppDraftAt(el.dataset.f), inRow = n => !!(n && n.dataset && n.dataset.f && n.dataset.f.split("|")[0] === k && wrap.contains(n));
+      if (inRow(e.relatedTarget)) return;
+      setTimeout(() => {
+        if (!d || ppDraftAt(el.dataset.f) !== d || inRow(document.activeElement) || !document.hasFocus()) return;
+        if (ppCommit(k)) renderPpPlanBlocks();
+      }, 150);
+    });
+  })();
   function togglePpPlanItem(id) {
-    const item = ppPlanItems.find(it => it.id === id);
+    const item = ppFind(id);
     if (!item) return;
     item.done = item.done ? 0 : 1;
     refreshAllPpPlanViews();
-    planApi({ action: "plan_toggle", itemId: id }).catch(err => console.error(err));
+    ppSend(id, { action: "plan_toggle" }).catch(err => console.error(err));
   }
   function deletePpPlanItem(id) {
-    const item = ppPlanItems.find(it => it.id === id);
+    const item = ppFind(id);
     if (!item) return;
     item.active = 0;
+    if (ppEdit && ppEdit.id === id) ppEdit = null;
     refreshAllPpPlanViews();
-    planApi({ action: "plan_delete", itemId: id }).catch(err => console.error(err));
+    ppSend(id, { action: "plan_delete" }).catch(err => console.error(err));
   }
 
   // ── 계획 상담 챗봇 안에서 바로 계획을 입력하는 카드 ──
@@ -18484,7 +18573,7 @@
       body: JSON.stringify(Object.assign({ studentId: studentId }, payload)),
     }).then(res => res.json());
     // 제출 상태가 바뀔 수 있는 저장은 끝난 뒤에 화면의 제출 표시를 다시 맞춘다
-    if (/^(plan_add|plan_toggle|plan_delete|plan_time|diary_save|special_note_save)$/.test(payload.action)) request.then(() => scheduleSubmitRefresh()).catch(() => {});
+    if (/^(plan_add|plan_edit|plan_toggle|plan_delete|plan_time|diary_save|special_note_save)$/.test(payload.action)) request.then(() => scheduleSubmitRefresh()).catch(() => {});
     return request;
   }
 
@@ -20232,7 +20321,7 @@
     el.innerHTML = show ? (dateStr === today ? "오늘 공부한 시간" : "공부한 시간") + "<b>" + ptFmt(sum) + "</b>" : "";
   }
   // 시간 입력 창은 하나를 두 화면(공부 계획 세우기 · 학습 기록)이 같이 쓴다
-  const ptItems = id => [ppPlanItems, (rvPlan && rvPlan.list.items) || []].map(l => l.find(it => it.id === id)).filter(Boolean);
+  const ptItems = id => [ppPlanItems, (rvPlan && rvPlan.list.items) || []].map(l => l.find(it => it.id === id || it.tmp === id)).filter(Boolean);
   function ptPark() { const pop = document.getElementById("ptPop"), home = document.querySelector("#view-plannerPage .pp-plan-inner"); if (pop && home && pop.parentElement !== home) { pop.hidden = true; home.appendChild(pop); } }
   function ptRedraw() { refreshAllPpPlanViews(); if (rvPlan && document.getElementById("view-cumulative").classList.contains("on")) rvPlanDraw(); }
   let ptState = null; // { id, min } — 입력 창이 열려 있는 계획
@@ -20280,7 +20369,7 @@
     const before = Number(item.minutes) || 0;
     put(st.min);
     const undo = () => { put(before); showToast("공부한 시간을 저장하지 못했어요."); };
-    planApi({ action: "plan_time", itemId: st.id, minutes: st.min }).then(r => { if (!r || !r.ok) undo(); }).catch(undo);
+    ppSend(st.id, { action: "plan_time", minutes: st.min }).then(r => { if (!r || !r.ok) undo(); }).catch(undo);
   }
   document.addEventListener("click", e => {
     if (ptState && !e.target.closest("#ptPop") && !e.target.closest(".pt-btn")) ptClose(true);
@@ -20293,48 +20382,12 @@
 
   // ── 공부 계획 세우기: 계획 글 고치기 ──
   function editPpPlanItem(id) {
-    const item = ppPlanItems.find(it => it.id === id);
-    if (!item) return;
-    const row = document.querySelector('#ppPlanBlocks .planner-task-row[data-id="' + id + '"]');
-    if (!row || row.querySelector("input")) return;
-    const span = row.querySelector(".planner-task-text");
-    const subjInput = document.createElement("input");
-    subjInput.type = "text";
-    subjInput.className = "planner-new-subject-input";
-    subjInput.placeholder = "과목";
-    subjInput.value = item.subject || "";
-    const contInput = document.createElement("input");
-    contInput.type = "text";
-    contInput.className = "planner-new-content-input";
-    contInput.placeholder = "내용 작성하면 자동 저장됩니다";
-    contInput.value = item.text;
-    span.replaceWith(subjInput, contInput);
-    contInput.focus();
-    contInput.select();
-    let committed = false;
-    function commit() {
-      if (committed) return;
-      committed = true;
-      const newSubject = subjInput.value.trim();
-      const newText = contInput.value.trim();
-      if (!newText) { refreshAllPpPlanViews(); return; }
-      if (newSubject !== (item.subject || "") || newText !== item.text) {
-        item.subject = newSubject;
-        item.text = newText;
-        item.edited_at = new Date().toISOString();
-        planApi({ action: "plan_edit", itemId: id, text: newText, subject: newSubject }).catch(err => console.error(err));
-      }
-      refreshAllPpPlanViews();
-    }
-    // "새 항목 추가" 입력줄과 같은 방식 — 같은 줄의 다른 칸으로 포커스가 옮겨간 것뿐이면
-    // 그냥 두고, 진짜로 벗어났을 때만 커밋한다.
-    function handleBlur(other) {
-      setTimeout(() => { if (document.activeElement !== other) commit(); }, 0);
-    }
-    subjInput.addEventListener("blur", () => handleBlur(contInput));
-    contInput.addEventListener("blur", () => handleBlur(subjInput));
-    subjInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); contInput.focus(); contInput.select(); } });
-    contInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); contInput.blur(); } });
+    const item = ppFind(id);
+    if (!item || !ppPlanEditMode || (ppEdit && ppEdit.id === id)) return;
+    ppCommitAll();
+    ppEdit = { id: id, s: item.subject || "", c: item.text };
+    renderPpPlanBlocks();
+    const c = ppField("edit|c"); if (c) ppCaret(c, true);
   }
 
   // ── 학습 상담 후기 캐러셀 + 확대 보기 ──
