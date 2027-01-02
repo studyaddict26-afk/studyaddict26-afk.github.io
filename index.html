@@ -29389,7 +29389,7 @@
     document.body.appendChild(ov);
   }
   // 체험 안내를 확인하면 이어서(핸드폰 · 태블릿만): 세로와 가로 화면이 다르다는 안내
-  // ── 선생님 톡 알림(앱이 꺼져 있어도) ── 로그인할 때마다 알림이 켜져 있는지 보고, 꺼져 있으면 켜 달라는 창을 띄운다
+  // ── 선생님 톡 알림(앱이 꺼져 있어도) ── 홀로에 접속할 때마다 알림이 켜져 있는지 보고, 꺼져 있으면 켜 달라는 창을 띄운다
   const PUSH_KEY = "BAoMs4mTaXBTC9ikdIRUBC1-naP6OKOCp0XBnMD_gfre9XqsdNhN6TCgAOnmCz-0wzolrzS9iWMn7nIBDYpAmaY";
   const pushOn = () => "Notification" in window && Notification.permission === "granted";
   const pushApi = (a, x) => planApi(Object.assign({ action: "desk_push_" + a }, x));
@@ -29406,23 +29406,30 @@
     const id = localStorage.getItem("holoStudentId");
     if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || pushRegBusy || pushRegFor === id || !pushOn() || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
     pushRegBusy = true;
-    pushSub().then(() => { pushRegFor = id; pushRegTry = 0; const a = document.getElementById("pushAsk"); if (a) a.remove(); }).catch(e => { console.error(e); if (++pushRegTry < 3) setTimeout(pushReg, 4000 * pushRegTry); else if (pushRegTry === 3) pushBox("알림을 연결해 주세요", "<p>알림은 허용되어 있는데<br>이 기기가 아직 연결되지 않았어요.</p>", "알림 연결하기", pushTurnOn); }).then(() => { pushRegBusy = false; });
+    pushSub().then(() => { pushRegFor = id; pushRegTry = 0; const a = document.getElementById("pushAsk"); if (a) { a.remove(); showToast("알림을 켰어요"); } }).catch(e => { console.error(e); if (++pushRegTry < 3) setTimeout(pushReg, 4000 * pushRegTry); else if (pushRegTry === 3) pushBox("알림을 연결해 주세요", "<p>알림은 허용되어 있는데<br>이 기기가 아직 연결되지 않았어요.</p>", "알림 연결하기", pushTurnOn); }).then(() => { pushRegBusy = false; });
   }
-  // 로그인한 날(하루 한 번 로그인)마다 한 번. 이미 켜져 있으면 창 없이 이 기기를 다시 등록만 한다
+  // 접속할 때마다 한 번: 앱 · 사이트를 열 때, 로그인할 때, 5분 넘게 나가 있다가 돌아왔을 때. 이미 켜져 있으면 창 없이 이 기기를 다시 등록만 한다
+  let pushAsked = "", pushAwayAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { pushAwayAt = Date.now(); return; }
+    if (pushAwayAt && Date.now() - pushAwayAt >= 300000) { pushAsked = ""; setTimeout(pushCheck, 900); }
+    pushAwayAt = 0;
+  });
   function pushCheck() {
     const id = localStorage.getItem("holoStudentId"), day = id + ":" + localStorage.getItem("holoStudentLoginDate");
-    if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || localStorage.getItem("holoPushAsk") === day) return;
+    if (!id || !localStorage.getItem("holoStudentToken") || location.hash === "#admin" || window.dvSid || window.pvSid || pushAsked === id) return;
     if (document.querySelector(".trial-ov")) { setTimeout(pushCheck, 700); return; } // 다른 안내 창이 닫힌 다음에
     const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, env = slInstEnv();
-    localStorage.setItem("holoPushAsk", day);
+    pushAsked = id;
     if (can && pushOn()) { pushReg(); return; }
     const off = can && Notification.permission === "denied", app = slInstStandalone(), box = pushBox;
-    if (off || !can) pushFail(off ? "알림 거부됨" : "알림을 지원하지 않음");
+    if ((off || !can) && localStorage.getItem("holoPushAsk") !== day) pushFail(off ? "알림 거부됨" : "알림을 지원하지 않음");
+    localStorage.setItem("holoPushAsk", day); // 못 켠 까닭은 하루에 한 번만 남긴다
     if (!can && env.ios && app) return box("기기 업데이트가 필요해요", "<p>선생님 톡 알림은<br>iOS · iPadOS 16.4부터 받을 수 있어요.</p><p><b>설정 → 일반 → 소프트웨어 업데이트</b></p>", "확인", ov => ov.remove(), true);
     if (!can && env.ios) return box("선생님 톡 알림 받기", "<p>홈 화면에 HOLO 앱을 설치하고<br>그 앱으로 로그인하면 알림을 받을 수 있어요.</p>", "설치 방법 보기", ov => { ov.remove(); slInstallClick(); });
     if (!can && env.inapp) return box("선생님 톡 알림 받기", "<p>지금 여신 앱 안에서는 알림을 받을 수 없어요.<br>크롬이나 삼성 인터넷으로 열어 주세요.</p>", "여는 방법 보기", ov => { ov.remove(); slInstallClick(); });
     if (!can) return box("이 브라우저는 알림이 안 돼요", "<p>" + (env.android ? "크롬이나 삼성 인터넷으로 열면" : "크롬이나 엣지로 열면") + "<br>선생님 톡 알림을 받을 수 있어요.</p>", "주소 복사", ov => { slInstCopy(); ov.remove(); });
-    if (off) return box("알림이 꺼져 있어요", "<p>선생님 톡이 와도 알 수 없어요.<br>아래에서 HOLO 알림을 켜 주세요.</p><p><b>" + (env.ios ? "설정 → 알림 → HOLO → 알림 허용" : env.android && app ? "HOLO 앱 아이콘 길게 누르기 → 앱 정보 → 알림" : env.android ? "주소창 왼쪽 아이콘 → 권한 → 알림 → 허용" : /^((?!chrome|android|firefox).)*safari/i.test(navigator.userAgent) ? "Safari → 설정 → 웹 사이트 → 알림 → 허용" : "주소창 왼쪽 아이콘 → 알림 → 허용") + "</b></p>", "확인", ov => ov.remove(), true);
+    if (off) return box("알림이 꺼져 있어요", "<p>이 기기는 알림이 차단되어 있어서<br>여기서 바로 켤 수 없어요.<br>아래에서 켜고 돌아오면 자동으로 연결돼요.</p><p><b>" + (env.ios ? "설정 → 알림 → HOLO → 알림 허용" : env.android && app ? "HOLO 앱 아이콘 길게 누르기 → 앱 정보 → 알림" : env.android ? "주소창 왼쪽 아이콘 → 권한 → 알림 → 허용" : /^((?!chrome|android|firefox).)*safari/i.test(navigator.userAgent) ? "Safari → 설정 → 웹 사이트 → 알림 → 허용" : "주소창 왼쪽 아이콘 → 알림 → 허용") + "</b></p>", "확인", ov => ov.remove(), true);
     box("선생님 톡 알림을 켜 주세요", "<p>선생님이 톡을 보내면<br>앱을 열지 않아도 바로 알려 드려요.</p><p>다음에 나오는 창에서 <b>허용</b>을 눌러 주세요.</p>", "알림 켜기", pushTurnOn);
   }
   function pushBox(h, p, btn, fn, only) {
@@ -29435,9 +29442,9 @@
   function pushTurnOn(ov, b) {
       b.disabled = true; b.textContent = "켜는 중…";
       Promise.resolve(Notification.requestPermission()).then(p => {
-        if (p !== "granted") { ov.remove(); showToast("알림이 꺼져 있어요. 다음 로그인 때 다시 물어볼게요."); return; }
+        if (p !== "granted") { ov.remove(); showToast("알림이 꺼져 있어요. 다음에 접속할 때 다시 물어볼게요."); return; }
         return pushSub().then(() => { ov.remove(); showToast("알림을 켰어요"); });
-      }).catch(e => { console.error(e); ov.remove(); localStorage.removeItem("holoPushAsk"); showToast("알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요."); });
+      }).catch(e => { console.error(e); ov.remove(); showToast("알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요."); });
   }
   // 톡을 보고 있으면 읽은 것으로: 아이콘 숫자와 떠 있는 알림을 지운다
   let pushSeenId = null;
@@ -29618,7 +29625,7 @@
       if (role === "parent") {
         btn.disabled = false; btn.textContent = "로그인";
         document.getElementById("sl-pw").value = "";
-        localStorage.setItem("holoStudentId", id); localStorage.setItem("holoStudentLoginDate", getLoginDayKey()); localStorage.removeItem("holoPushAsk"); localStorage.setItem("holoRole", "parent");
+        localStorage.setItem("holoStudentId", id); localStorage.setItem("holoStudentLoginDate", getLoginDayKey()); pushAsked = ""; localStorage.setItem("holoRole", "parent");
         parEnter(); return;
       }
       localStorage.removeItem("holoRole");
@@ -29628,7 +29635,7 @@
         localStorage.setItem("holoStudentToken", res.token);
         localStorage.setItem("holoStudentId", id);
         localStorage.setItem("holoStudentLoginDate", getLoginDayKey());
-        localStorage.removeItem("holoPushAsk"); // 로그인할 때마다 알림이 꺼져 있으면 다시 묻는다
+        pushAsked = ""; // 로그인할 때마다 알림이 꺼져 있으면 다시 묻는다
         storeStudentJoinYm(doc.exists ? doc.data() : {});
         enterAfterLogin();
         chatUsageRefresh();
@@ -30055,7 +30062,7 @@
       if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
       Promise.race([off, new Promise(r => setTimeout(r, 1500))]).then(studentLogout); return;
     }
-    localStorage.removeItem("holoPushAsk");
+    pushAsked = "";
     localStorage.removeItem("holoRole");
     localStorage.removeItem("holoStudentId");
     localStorage.removeItem("holoStudentPw");
