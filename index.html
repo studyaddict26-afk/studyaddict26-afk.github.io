@@ -17892,7 +17892,7 @@
       return true;
     }
     const d = ppDrafts[k]; if (!d) return true;
-    const s = d.s.trim(), c = d.c.trim();
+    let s = d.s.trim(), c = d.c.trim();
     if (!s && !c) { delete ppDrafts[k]; return true; }
     if (!s || !c) return false;
     delete ppDrafts[k];
@@ -17903,6 +17903,7 @@
     item.saving.catch(err => {
       console.error(err);
       const at = list.indexOf(item); if (at >= 0) list.splice(at, 1);
+      if (ppEdit && ppEdit.id === item.tmp) { s = ppEdit.s; c = ppEdit.c; ppEdit = null; }
       showToast("계획을 저장하지 못했어요. 완료를 다시 눌러 주세요.");
       if (list !== ppPlanItems || currentView !== "plannerPage") return;
       if (!ppDrafts[k]) ppDrafts[k] = { s: s, c: c }; // 적은 글은 그대로 되돌려 둔다
@@ -17924,6 +17925,21 @@
     if (left.length) { renderPpPlanBlocks(); ppAskMissing(left[0]); return; }
     ppSetEditMode(false);
   }
+  // 다른 앱으로 넘어가거나 앱 · 브라우저를 끌 때: 다 적은 글을 바로 저장하고, 돌아오면 이어서 적을 수 있게 그 줄을 열어 둔다
+  function ppHide() {
+    if (currentView !== "plannerPage") return;
+    Object.keys(ppNoteTimers).forEach(d => ppNoteFlush(d));
+    if (!ppPlanEditMode || !ppReady) return;
+    const keep = ppEdit && { id: ppEdit.id, s: ppEdit.s, c: ppEdit.c }; ppCommit("edit"); ppEdit = keep;
+    PLAN_BLOCKS.forEach(b => {
+      const d = ppDrafts[b]; if (!d || !d.s.trim() || !d.c.trim()) return;
+      ppCommit(b);
+      if (!ppEdit) ppEdit = { id: -ppTmpSeq, s: d.s, c: d.c };
+    });
+    renderPpPlanBlocks();
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") ppHide(); });
+  window.addEventListener("pagehide", ppHide);
   // 플래너 페이지를 떠날 때: 다 적은 글은 저장하고 수정 상태를 끈다
   function ppLeave() { if (ppPlanEditMode) { ppCommitAll(); ppDropDrafts(); ppSetEditMode(false); } }
   // 공부 계획 세우기의 전환 버튼: 'plan'(플래너 작성하기) · 'goal'(목표 설정하기)
@@ -18121,13 +18137,16 @@
       })
       .catch(err => console.error(err));
   }
-  const ppNoteTimers = {};
+  const ppNoteTimers = {}, ppNoteTexts = {};
   function schedulePpSpecialNoteSave() {
     const input = document.getElementById("ppSpecialNoteInput"), date = ppSelectedDate;
     if (!input || !date) return;
-    const text = input.value;
-    clearTimeout(ppNoteTimers[date]);
-    ppNoteTimers[date] = setTimeout(() => planApi({ action: "special_note_save", date: date, text: text }).catch(err => console.error(err)), 700);
+    clearTimeout(ppNoteTimers[date]); ppNoteTexts[date] = input.value;
+    ppNoteTimers[date] = setTimeout(() => ppNoteFlush(date), 700);
+  }
+  function ppNoteFlush(date) {
+    clearTimeout(ppNoteTimers[date]); delete ppNoteTimers[date];
+    planApi({ action: "special_note_save", date: date, text: ppNoteTexts[date] }).catch(err => console.error(err));
   }
 
   // 날짜 선택용 달력 — 자유롭게 앞뒤 달로 넘길 수 있고, 미래 날짜도 눌러서 미리 계획을 써둘 수
@@ -18571,6 +18590,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.assign({ studentId: studentId }, payload)),
+      keepalive: document.visibilityState === "hidden" && /^(plan_add|plan_edit|special_note_save)$/.test(payload.action) && JSON.stringify(payload).length < 20000, // 앱을 바로 꺼도 저장 요청은 끝까지 간다
     }).then(res => res.json());
     // 제출 상태가 바뀔 수 있는 저장은 끝난 뒤에 화면의 제출 표시를 다시 맞춘다
     if (/^(plan_add|plan_edit|plan_toggle|plan_delete|plan_time|diary_save|special_note_save)$/.test(payload.action)) request.then(() => scheduleSubmitRefresh()).catch(() => {});
