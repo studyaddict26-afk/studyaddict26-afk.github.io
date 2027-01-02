@@ -808,6 +808,21 @@
   html.gb-narrow .ph-float > :not(.pcar-btn) { display: none; }
   html.gb-narrow .ph-float .pcar-btn { margin: 0; padding: 11px 18px; white-space: nowrap; color: #14213F; background: #F0A04B; box-shadow: 0 3px 10px rgba(12,20,40,.18); }
   html.gb-narrow .ph-float:nth-of-type(1) .pcar-btn { background: #8FD0F7; }
+  /* 신청 팝업: 학생 · 학부모 버튼은 입력란과 같은 모양, 컨설팅 오른쪽에 수학, 스크롤 없이 한 화면에 */
+  #applyModalOverlay .apply-who .inq-radios .inq-pill { height: 30px; min-height: 0; padding: 0 8px; box-sizing: border-box; font-size: .72rem; font-weight: 500; color: var(--ink); background: var(--cream); border: 1px solid var(--line-dark); border-radius: 8px; }
+  #applyModalOverlay .apply-who .inq-radios .inq-pill.on { background: var(--green-deep); border-color: var(--green-deep); color: #fff; font-weight: 700; }
+  #applyModalOverlay #applyChecks { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px 8px; }
+  #applyModalOverlay .apply-pcols { display: contents; }
+  #applyModalOverlay .apply-pgroup { margin: 0 !important; min-width: 0; }
+  #applyModalOverlay .apply-pgroup-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #applyModalOverlay { padding: 10px 20px; }
+  #applyModalOverlay .apply-modal { max-height: 100%; padding: 20px 26px 14px; }
+  #applyModalOverlay h3 { margin-bottom: 12px; }
+  #applyModalOverlay .apply-field { margin-bottom: 9px; }
+  #applyModalOverlay .apply-field label { margin-bottom: 4px; }
+  #applyModalOverlay .apply-step { margin-top: 12px; padding-top: 12px; margin-bottom: 8px; }
+  #applyModalOverlay .apply-actions { margin-top: 12px; }
+  #applyModalOverlay .apply-status-msg { min-height: 18px; margin-top: 6px; }
 </style>
 <script>holoFixMedia();</script>
 </head>
@@ -1615,8 +1630,11 @@
     const f = $("applyForm"); f.reset(); pillClear(f); say("applyStatusMsg", "apply-status-msg", "");
     $("applySubmitBtn").disabled = false; $("applySubmitBtn").textContent = "신청하기";
     const first = [...document.querySelectorAll('input[name="apply-type"]')].find(i => i.value.indexOf(type) === 0); if (first) first.checked = true;
-    applySyncReq(); $("applyModalOverlay").classList.add("on");
+    applySyncReq(); $("applyModalOverlay").classList.add("on"); fitApply();
   }
+  // 화면이 아주 낮으면 팝업을 통째로 조금 줄여서 스크롤 없이 다 보이게 한다(글자판이 올라올 때는 크기를 바꾸지 않는다)
+  function fitApply() { const o = $("applyModalOverlay"), m = o.querySelector(".apply-modal"); if (!o.classList.contains("on")) return; m.style.zoom = ""; for (let z = 0.97; z >= 0.7 && m.scrollHeight > m.clientHeight + 1; z -= 0.03) m.style.zoom = z; }
+  let fitW = innerWidth; window.addEventListener("resize", () => { if (innerWidth !== fitW) { fitW = innerWidth; setTimeout(fitApply, 200); } });
   function closeApplyModal() { $("applyModalOverlay").classList.remove("on"); }
   $("applyChecks").addEventListener("change", applySyncReq); applySyncReq();
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeApplyModal(); });
