@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>공부중독</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  :root { --cream: #F7F5F0; --paper: #FFFFFF; --ink: #17181A; --ink-soft: #5C5E58; --green: #0D2155; --green-deep: #0A1A44; --green-soft: #EEF1F7; --line: #E6E3DB; --line-dark: #CFCBC0; --tan: #B99A62; --sidebar-w: 264px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; background: var(--cream); color: var(--ink); display: flex; overflow: hidden; }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+  .sg-empty { color: #B8BCC5; }
+  .tp-card { padding: 16px 18px; background: #fff; border: 1px solid #E8E8EA; box-shadow: 0 1px 2px rgba(23,24,26,0.03); }
+  .tp-card h3 { margin: 0 0 6px; font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+  .tp-card p { margin: 0; font-size: 0.8rem; line-height: 1.65; color: #4A5568; }
+  .ti-wrap.tp-wide { max-width: 1080px; }
+  .tp { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+  .tp-main { min-width: 0; }
+  .tp-hero { display: flex; gap: 20px; padding: 26px 26px 22px; background: #fff; border: 1px solid #E3E6EC; }
+  .tp-ava { flex: none; display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; font-size: 1.9rem; font-weight: 800; color: #fff; background: #0D2155; }
+  .tp-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tp-b { padding: 2px 8px; font-size: 0.68rem; font-weight: 700; color: #17307A; border: 1px solid #C9D2E6; background: #F1FAF4; }
+  .tp-b.holo { color: #0D2155; border-color: #C9D2E6; background: #EEF1F7; }
+  .tp-hero h1 { margin: 0; font-size: 1.5rem; }
+  .tp-slogan { margin: 8px 0 0; font-size: 0.98rem; font-weight: 700; line-height: 1.5; color: #2B2D33; }
+  .tp-school { margin: 6px 0 0; font-size: 0.82rem; color: #6B7388; }
+  .tp-tags, .tp-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .tp-tags span, .tp-chips span { padding: 3px 9px; font-size: 0.72rem; font-weight: 600; color: #3A4152; background: #F1F3F6; }
+  .tp-jump { display: none; margin-top: 14px; padding: 10px 14px; font-size: 0.84rem; font-weight: 800; color: #fff; text-decoration: none; text-align: center; background: #0D2155; }
+  .tp-sec { margin-top: 12px; padding: 20px 26px; background: #fff; border: 1px solid #E3E6EC; }
+  .ti-wrap .tp-sec h2 { margin: 0 0 10px; padding: 0; font-size: 0.98rem; font-weight: 800; color: var(--ink); border: 0; }
+  .tp-sec h3 { margin: 14px 0 4px; font-size: 0.8rem; font-weight: 800; color: #0D2155; }
+  .tp-sec p, .tp-sec li { font-size: 0.86rem; line-height: 1.75; color: #2B2D33; }
+  .tp-sec p { margin: 0; }
+  .tp-sec ul { margin: 0; padding-left: 18px; }
+  .tp-muted { margin-top: 10px !important; font-size: 0.8rem !important; color: #6B7388 !important; }
+  .tp-fee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 1px solid #E6E8EC; }
+  .tp-fee div { padding: 12px 14px; }
+  .tp-fee div + div { border-left: 1px solid #E6E8EC; }
+  .tp-fee dt { font-size: 0.72rem; color: #6B7388; }
+  .tp-fee dd { margin: 3px 0 0; font-size: 0.94rem; font-weight: 800; color: var(--ink); }
+  .tp-steps { margin: 0; padding: 0; list-style: none; counter-reset: tps; }
+  .tp-steps li { position: relative; padding: 0 0 12px 34px; counter-increment: tps; }
+  .tp-steps li::before { content: counter(tps); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; font-size: 0.72rem; font-weight: 800; line-height: 22px; text-align: center; color: #fff; background: #0D2155; }
+  .tp-steps b { display: block; font-size: 0.86rem; }
+  .tp-steps span { font-size: 0.8rem; color: #6B7388; }
+  .tp-side { position: sticky; top: 16px; }
+  .tp-card { padding: 20px 20px 22px; background: #fff; border: 1px solid #E3E6EC; border-top: 3px solid #0D2155; }
+  .ti-wrap .tp-card-h { margin: 0; padding: 0; font-size: 1.05rem; font-weight: 800; border: 0; }
+  .tp-card-sub { margin: 4px 0 0; font-size: 0.78rem; color: #6B7388; }
+  .tp-step { margin: 18px 0 2px; font-size: 0.82rem; font-weight: 800; color: #0D2155; }
+  .tp-card .ta-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp-card .ti-f { margin-top: 10px; }
+  .tp-card .ti-f input, .tp-card .ti-f textarea { padding: 8px 10px; font-size: 0.84rem; }
+  @media (max-width: 900px) {
+    .tp { grid-template-columns: minmax(0, 1fr); }
+    .tp-side { position: static; }
+    .tp-jump { display: block; }
+    .tp-hero { flex-direction: column; padding: 20px; }
+    .tp-sec { padding: 18px 20px; }
+    .tp-fee { grid-template-columns: minmax(0, 1fr); }
+    .tp-fee div + div { border-left: 0; border-top: 1px solid #E6E8EC; }
+  }
+  .tp-meta { margin-left: 8px; font-size: 0.82rem; font-weight: 600; color: #6B7388; }
+  .tp-best { margin: 8px 0 0; font-size: 0.82rem; color: #4A5568; }
+  .tp-best b { color: #0D2155; }
+  .pf-w { flex: none; max-width: 100%; }
+  img.tp-ava { object-fit: cover; }
+  .tp-bio h3 { margin: 18px 0 8px; font-size: 0.98rem; font-weight: 800; color: var(--ink); }
+  .tp-bio h3:first-child { margin-top: 0; }
+  .tp-bio h4 { margin: 12px 0 4px; font-size: 0.86rem; font-weight: 800; }
+  .tp-bio ul, .tp-bio ol { margin: 4px 0; padding-left: 18px; }
+  .tp-bio p { margin: 0 0 8px !important; }
+  .lr-sec { margin-top: 18px; padding-top: 14px; border-top: 1px solid #E6E8EC; }
+  .ti-wrap .lr-sec h2 { margin: 0 0 8px; padding: 0; font-size: 0.9rem; font-weight: 800; color: #0D2155; border: 0; }
+  .lr-sec p { margin: 0; font-size: 0.88rem; line-height: 1.7; color: #2B2D33; }
+  .lr-hw { margin: 0; padding: 0; list-style: none; font-size: 0.86rem; line-height: 1.6; }
+  .lr-hw li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #F0F1F4; }
+  .lr-hw i { flex: none; font-size: 0.72rem; font-style: normal; font-weight: 700; color: #B54708; }
+  .lr-hw li.ok i { color: #17307A; }
+  .lr-hw em { margin-left: auto; font-size: 0.74rem; font-style: normal; color: #6B7388; }
+  .lr-fb textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; line-height: 1.6; border: 1px solid #D5DAE3; resize: vertical; }
+  .lr-sent { padding: 12px 14px; background: #fff; border-left: 3px solid #0D2155; }
+  .tr-btn { display: inline-block; padding: 7px 12px; font-family: inherit; font-size: 0.72rem; font-weight: 700; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid #D5DAE3; cursor: pointer; }
+  .tr-btn:hover { border-color: #0D2155; color: #0D2155; }
+  .tr-doc-sec { margin-top: 18px; }
+  .tr-doc-sec h4 { margin: 0 0 6px; padding-bottom: 5px; font-size: 0.84rem; font-weight: 800; color: #0D2155; border-bottom: 2px solid #0D2155; }
+  .tr-doc-sec ul { margin: 0; padding-left: 18px; font-size: 0.8rem; line-height: 1.7; color: var(--ink); }
+  .tr-ans { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .tr-ans th { width: 38%; padding: 6px 8px; text-align: left; font-weight: 700; color: #4A5568; background: #F6F7FA; border: 1px solid #E3E6EC; vertical-align: top; }
+  .tr-ans td { padding: 6px 8px; line-height: 1.55; border: 1px solid #E3E6EC; }
+  #view-trialInfo { background: #F4F4F5; }
+  .ti-wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 36px 20px 64px; box-sizing: border-box; overflow-y: auto; }
+  .ti-wrap h1 { margin: 0; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+  .ti-wrap h2 { margin: 26px 0 4px; padding-bottom: 6px; font-size: 0.98rem; font-weight: 800; color: #0D2155; border-bottom: 2px solid #0D2155; }
+  .ti-sub { margin: 8px 0 0; font-size: 0.84rem; line-height: 1.6; color: #4A5568; }
+  .ti-note { padding: 40px 0; text-align: center; font-size: 0.9rem; color: var(--ink-soft); }
+  .ti-by { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-size: 0.84rem; }
+  .ti-by > span { font-weight: 700; color: #4A5568; }
+  .ti-by label { cursor: pointer; }
+  .ti-f { display: block; margin-top: 14px; }
+  .ti-f > span { display: block; margin-bottom: 5px; font-size: 0.8rem; font-weight: 700; color: #2B2D33; }
+  .ti-f input, .ti-f textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; font-family: inherit; font-size: 0.9rem; color: var(--ink); background: #fff; border: 1px solid #D5DAE3; }
+  .ti-f textarea { display: block; resize: vertical; line-height: 1.55; }
+  .ti-f input:focus, .ti-f textarea:focus { outline: 2px solid #1F5CE0; outline-offset: -1px; }
+  .ti-submit { display: block; width: 100%; margin-top: 26px; padding: 14px; font-family: inherit; font-size: 0.95rem; font-weight: 800; color: #fff; background: #0D2155; border: 0; cursor: pointer; }
+  .ti-submit:hover { background: #17307A; }
+  .ti-submit:disabled { opacity: 0.6; cursor: default; }
+  .ti-submit.ghost { color: #0D2155; background: #fff; border: 1px solid #0D2155; }
+  .ti-done { margin-top: 6px; padding: 18px; text-align: center; background: #E4E9F5; }
+  .ti-done b { font-size: 1.1rem; color: #17307A; }
+  .ti-done p { margin: 6px 0 0; font-size: 0.86rem; color: #24407F; }
+  .ti-ans { margin-top: 18px; }
+  .ti-ans .tr-doc-sec h4 { font-size: 0.9rem; }
+  .ti-due { margin: 8px 0 0; font-size: 0.82rem; color: #B54708; }
+  .ti-f > span em { font-style: normal; color: #D92D20; }
+  #view-trialApply { background: #F4F4F5; }
+  .ta-notice { margin: 12px 0 0; padding: 10px 12px; font-size: 0.82rem; line-height: 1.6; color: #2B2D33; background: #fff; border-left: 3px solid #0D2155; }
+  .ta-mine { margin-top: 14px; padding: 10px 12px; font-size: 0.82rem; background: #EEF2FB; }
+  .ta-mine a { font-weight: 800; color: #0D2155; }
+  .ta-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+  .ta-slot { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; font-family: inherit; text-align: left; background: #fff; border: 1px solid #D5DAE3; cursor: pointer; }
+  .ta-slot b { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+  .ta-slot span { font-size: 0.8rem; color: #4A5568; }
+  .ta-slot:hover { border-color: #0D2155; }
+  .ta-slot.on { background: #0D2155; border-color: #0D2155; }
+  .ta-slot.on b, .ta-slot.on span { color: #fff; }
+  .ta-pay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 12px; padding: 14px; background: #fff; border: 1px solid #D5DAE3; }
+  .ta-pay b { font-size: 1.15rem; font-weight: 900; color: #0D2155; }
+  .ta-pay span { font-size: 0.86rem; color: #2B2D33; }
+  .ta-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+  .ta-policy { margin: 12px 0 0; font-size: 0.78rem; line-height: 1.65; color: #4A5568; }
+  .ta-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 16px; background: #D5DAE3; border: 1px solid #D5DAE3; }
+  .ta-info > div { padding: 10px 12px; background: #fff; }
+  .ta-info span { display: block; font-size: 0.7rem; color: var(--ink-soft); }
+  .ta-info b { font-size: 0.86rem; }
+  .ta-wait, .ta-cancel, .ta-survey { margin-top: 14px; padding: 16px; }
+  .ta-wait { background: #FFF8EC; }
+  .ta-cancel { background: #F1F2F4; }
+  .ta-survey { background: #fff; border: 1px solid #D5DAE3; }
+  .ta-wait > b, .ta-cancel > b, .ta-survey > b { font-size: 1rem; }
+  .ta-wait p, .ta-cancel p, .ta-survey p { margin: 6px 0 0; font-size: 0.84rem; line-height: 1.6; color: #4A5568; }
+  .ta-survey .ti-submit { box-sizing: border-box; margin-top: 14px; text-align: center; text-decoration: none; }
+  .ta-keep { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; font-size: 0.76rem; color: var(--ink-soft); }
+  @media (max-width: 520px) {
+    .ta-info { grid-template-columns: minmax(0, 1fr); }
+  }
+  .view { flex: 1; display: none; flex-direction: column; min-height: 0; }
+  .view.on { display: flex; }
+  html[data-boot="admin"] .view.on { display: none; }
+  html[data-boot="form"] .view.on { display: none; }
+  html[data-boot="trialinfo"] .view.on { display: none; }
+  html[data-boot="trialinfo"] #view-trialInfo { display: flex; }
+  html[data-boot="trialapply"] .view.on { display: none; }
+  html[data-boot="trialapply"] #view-trialApply { display: flex; }
+  html[data-boot="login"] .view.on, html[data-boot="choice"] .view.on { display: none; }
+  html[data-boot="teacher"] .view.on { display: none; }
+  html[data-boot="teacher"] body { background: #F4F4F5; }
+  @keyframes hdFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .chips { max-width: 760px; width: 100%; margin: 0 auto; padding: 4px 20px 4px 20px; display: flex; flex-wrap: wrap; gap: 8px; flex: none; justify-content: center; }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-dark) transparent; }
+  *::-webkit-scrollbar { width: 1px; height: 1px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--line-dark); border-radius: 999px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+  *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+</style>
+<script>
+// 저장: 기록은 공부중독 서버(gongbu_docs)에 있고, 여기서는 읽어 온 사본을 들고 있다가 바뀐 칸만 보낸다
+(function () {
+  const API = "https://api.studyholo.com", PUB = true, D = {}, subs = new Set(), clone = o => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
+  const tok = () => { try { return localStorage.getItem("gbAdmin") || ""; } catch (e) { return ""; } };
+  const realFetch = window.fetch.bind(window);
+  const post = b => realFetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(PUB ? b : Object.assign({ token: tok() }, b)) }).then(r => r.json()).then(r => {
+    if (!r || !r.ok) { if (r && r.needLogin && window.gbShell) gbShell.expired(); const e = new Error((r && (r.code || r.error)) || "서버 오류"); e.text = r && r.error; throw e; } return r; });
+  const fire = () => subs.forEach(f => setTimeout(f, 0));
+  let since = 0, go; const ready = PUB ? Promise.resolve() : new Promise(r => { go = r; });
+  const pull = () => post({ action: "gb_docs", since: since }).then(r => { let ch = false; r.rows.forEach(([c, id, d]) => { const o = D[c] = D[c] || {}; if (d === null) { if (id in o) { delete o[id]; ch = true; } } else if (JSON.stringify(o[id]) !== d) { const v = JSON.parse(d); if (!o[id] || JSON.stringify(sortK(o[id])) !== JSON.stringify(sortK(v))) ch = true; o[id] = v; } }); since = r.now; if (ch) fire(); return ch; });
+  const sortK = v => Array.isArray(v) ? v.map(sortK) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortK(v[k])])) : v;
+  const ts = ms => ({ toMillis: () => ms, toDate: () => new Date(ms), seconds: Math.floor(ms / 1000) });
+  const out = v => Array.isArray(v) ? v.map(out) : v && typeof v === "object" ? ("__ts" in v ? ts(v.__ts) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, out(x)]))) : v;
+  const inn = v => v === undefined ? null : v && v.__op === "now" ? { __ts: Date.now() } : v && typeof v.toMillis === "function" ? { __ts: v.toMillis() } : v instanceof Date ? { __ts: v.getTime() } : Array.isArray(v) ? v.map(inn) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => !(x && x.__op === "del")).map(([k, x]) => [k, inn(x)])) : v;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function put(o, k, v, deep) {
+    if (v && v.__op === "del") delete o[k];
+    else if (v && v.__op === "add") { const a = Array.isArray(o[k]) ? o[k] : []; v.v.map(inn).forEach(x => { if (!a.some(y => same(x, y))) a.push(x); }); o[k] = a; }
+    else if (v && v.__op === "rem") o[k] = (Array.isArray(o[k]) ? o[k] : []).filter(y => !v.v.map(inn).some(x => same(x, y)));
+    else if (deep && v && typeof v === "object" && !Array.isArray(v) && !v.__op && !(v instanceof Date) && typeof v.toMillis !== "function") { if (!o[k] || typeof o[k] !== "object" || Array.isArray(o[k])) o[k] = {}; Object.keys(v).forEach(x => put(o[k], x, v[x], true)); }
+    else o[k] = inn(v);
+  }
+  let chain = Promise.resolve(); // 저장은 누른 순서대로 하나씩 보낸다
+  function write(c, id, make, full) {
+    const run = () => { D[c] = D[c] || {}; const old = D[c][id], m = full ? {} : clone(old) || {}; make(m, old);
+      const op = full || !old ? { c: c, id: id, op: "set", set: m } : { c: c, id: id, op: "patch", set: {}, del: [] };
+      if (op.op === "patch") { Object.keys(m).forEach(k => { if (!same(m[k], old[k])) op.set[k] = m[k]; }); Object.keys(old).forEach(k => { if (!(k in m)) op.del.push(k); }); if (!Object.keys(op.set).length && !op.del.length) return; }
+      return post({ action: "gb_docs_write", ops: [op] }).then(() => { D[c][id] = m; fire(); }); };
+    const p = chain.then(run); chain = p.catch(() => {}); return p;
+  }
+  const snapOf = (id, v, r) => ({ id: id, exists: v !== undefined && v !== null, data: () => v ? out(clone(v)) : undefined, ref: r });
+  function ref(c, id) {
+    const r = { id: id, _c: c,
+      get: () => PUB ? post({ action: "gb_pub_get", id: id }).then(x => snapOf(id, x.data, r)) : ready.then(() => snapOf(id, (D[c] || {})[id], r)),
+      set: (v, o) => PUB ? post({ action: "gb_pub_put", id: id, data: inn(v) }) : ready.then(() => write(c, id, m => Object.keys(v).forEach(k => put(m, k, v[k], true)), !(o && o.merge))),
+      update: v => ready.then(() => write(c, id, (m, old) => { if (!old) throw new Error("없는 기록이에요."); Object.keys(v).forEach(k => { const p = k.split("."); let q = m; while (p.length > 1) { const x = p.shift(); q = q[x] = q[x] || {}; } put(q, p[0], v[k], false); }); })),
+      delete: () => ready.then(() => { const p = chain.then(() => post({ action: "gb_docs_write", ops: [{ c: c, id: id, op: "del" }] })).then(() => { if (D[c]) delete D[c][id]; fire(); }); chain = p.catch(() => {}); return p; }),
+      onSnapshot: (f, bad) => { let last; const tell = v => { const now = JSON.stringify(v) || ""; if (now !== last) { last = now; f(snapOf(id, v, r)); } };
+        if (PUB) { const g = () => post({ action: "gb_pub_get", id: id }).then(x => tell(x.data)).catch(e => { if (last === undefined && bad) bad(e); }); g(); const t = setInterval(() => { if (!document.hidden) g(); }, 20000); return () => clearInterval(t); }
+        const g = () => tell((D[c] || {})[id]); subs.add(g); ready.then(g); return () => subs.delete(g); } };
+    return r;
+  }
+  function query(c, w, ord, n) {
+    const run = () => { let a = Object.keys(D[c] || {}).filter(id => w.every(([k, , v]) => D[c][id][k] === v));
+      if (ord) { const val = id => { const x = D[c][id][ord[0]]; return x && x.__ts || x || 0; }; a.sort((p, q) => (val(p) < val(q) ? -1 : val(p) > val(q) ? 1 : 0) * (ord[1] === "desc" ? -1 : 1)); }
+      if (n) a = a.slice(0, n); const docs = a.map(id => snapOf(id, D[c][id], ref(c, id))); return { docs: docs, size: docs.length, empty: !docs.length, forEach: f => docs.forEach(f) }; };
+    return { where: (k, o, v) => { if (o !== "==") throw new Error("where " + o); return query(c, w.concat([[k, o, v]]), ord, n); }, orderBy: (k, d) => query(c, w, [k, d], n), limit: m => query(c, w, ord, m), get: () => ready.then(run),
+      onSnapshot: f => { let last; const g = () => { const s = run(), now = JSON.stringify(s.docs.map(d => [d.id, D[c][d.id]])); if (now !== last) { last = now; f(s); } }; subs.add(g); ready.then(g); return () => subs.delete(g); } };
+  }
+  const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), x => x.toString(16).padStart(2, "0")).join("");
+  const db = { collection: c => Object.assign(query(c, [], null, 0), { doc: id => ref(c, id || rid()), add: v => { const r = ref(c, rid()); return r.set(v).then(() => r); } }),
+    runTransaction: f => { const q = []; const t = { get: r => r.get(), set: (r, v, o) => { q.push([r, v, () => r.set(v, o)]); return t; }, update: (r, v) => { q.push([r, v, () => r.update(v)]); return t; }, delete: r => { q.push([r, null, () => r.delete()]); return t; } };
+      return Promise.resolve(f(t)).then(async x => { if (PUB) { const a = q.find(y => /^trialapp__/.test(y[0].id)); await post({ action: "gb_pub_apply", id: a[0].id, token: a[1].token, data: inn(a[1]) }); } else for (const g of q) await g[2](); return x; }); } };
+  const fs = () => db; fs.FieldValue = { serverTimestamp: () => ({ __op: "now" }), delete: () => ({ __op: "del" }), arrayUnion: (...v) => ({ __op: "add", v: v }), arrayRemove: (...v) => ({ __op: "rem", v: v }) };
+  window.firebase = { firestore: fs }; window.db = db;
+  window.gbDocs = { start: () => pull().then(go), pull: pull };
+  // AI(사진으로 시간표 읽기 · 자료 만들기)는 아직 연결하지 않았다
+  window.fetch = () => Promise.resolve(new Response(JSON.stringify({ error: "AI 기능은 아직 연결하지 않았어요." }), { status: 200, headers: { "Content-Type": "application/json" } }));
+})();
+</script>
+</head>
+<body>
+<div class="main">
+  <section class="view" id="view-trialInfo">
+    <div class="ti-wrap"><div id="tiBody"></div></div>
+  </section>
+    <section class="view" id="view-trialApply">
+    <div class="ti-wrap"><div id="taBody"></div><div id="tsaBody"></div></div>
+  </section>
+</div>
+<script>
+  const db = window.db;
+  const WEEKDAY_LABELS = ["일", "월", "화", "수", "목", "금", "토"];
+
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function escapeHtml(s) {
+    return (s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function tdParse(key) { return new Date(key + "T00:00:00"); }
+
+  function tdMD(key) { const d = tdParse(key); return (d.getMonth() + 1) + "/" + d.getDate() + " (" + WEEKDAY_LABELS[d.getDay()] + ")"; }
+
+  const TR_TRIAL_FEE = 30000;
+
+  const trLines = s => String(s || "").split(/\n+/).map(v => v.trim()).filter(Boolean);
+
+  function trCopyText(text, done) {
+    const fallback = () => { const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+
+
+  const TR_REQ_FIELDS = [ // 공개 입력 페이지(#trialinfo/…)와 제출 내용 확인이 같이 쓴다: [키, 이름, 입력 종류, 예시]
+    { sec: "학생 정보", items: [
+      ["name", "학생 이름", "text", "예: 김OO"],
+      ["school", "학교 · 학년", "text", "예: 서울고 2학년"],
+      ["subject", "배우고 싶은 과목", "text", "예: 영어"],
+      ["level", "현재 성적 · 수준", "textarea", "예: 최근 내신 영어 3등급, 모의고사 4등급"],
+      ["difficulty", "공부하면서 가장 어려운 점", "textarea", "예: 단어는 외우는데 독해에서 시간이 부족해요"],
+      ["exp", "이전 과외 · 학원 경험", "textarea", "예: 중3 때 학원 6개월, 과외는 처음이에요"],
+      ["phoneStu", "학생 연락처", "tel", "010-0000-0000"],
+      ["phoneParent", "학부모 연락처", "tel", "010-0000-0000"]
+    ] },
+    { sec: "수업에 바라는 점 (학생 · 학부모 요구사항)", items: [
+      ["goal", "수업 목표 (이번 과외로 얻고 싶은 것)", "textarea", "예: 다음 중간고사에서 2등급, 영어 공부 습관 만들기"],
+      ["way", "원하는 수업 방식", "textarea", "예: 대면 / 온라인, 개념 설명 위주 / 문제 풀이 위주"],
+      ["time", "가능한 요일 · 시간", "textarea", "예: 화 · 목 저녁 7시 이후, 주말 오전"],
+      ["wish", "선생님께 바라는 점", "textarea", "예: 질문하기 편한 분위기, 숙제는 너무 많지 않게"],
+      ["concern", "걱정되는 점 · 꼭 알아 두었으면 하는 점", "textarea", "예: 쉽게 포기하는 편이에요, 집중 시간이 짧아요"],
+      ["etc", "그 밖에 궁금한 점", "textarea", ""]
+    ] }
+  ];
+
+  function trAnswersHtml(a) {
+    const t = v => v ? escapeHtml(v).replace(/\n/g, "<br>") : '<span class="sg-empty">-</span>';
+    return TR_REQ_FIELDS.map(s => '<div class="tr-doc-sec"><h4>' + s.sec + '</h4><table class="tr-ans">' +
+      s.items.map(f => '<tr><th>' + escapeHtml(f[1]) + '</th><td>' + t(a[f[0]]) + '</td></tr>').join("") + '</table></div>').join("");
+  }
+
+  const w = (html, px) => '<div class="pf-w" style="width:' + px + 'px">' + html + '</div>';
+  const pfAge = y => { const n = Number(String(y || "").slice(0, 4)); return n > 1900 ? new Date().getFullYear() - n + 1 : 0; };
+
+  const PF_EDU = [["enrolled", "재학"], ["leave", "휴학"], ["graduated", "졸업"]];
+
+  const pfEduLabel = k => (PF_EDU.find(e => e[0] === k) || [])[1] || "";
+
+  const pfSchoolLine = e => [e.univ, e.major, e.entry ? String(e.entry).replace(/학번$/, "") + "학번" : "", pfEduLabel(e.status)].filter(Boolean).join(" ");
+  const trRand = n => Array.from({ length: n }, () => "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]).join("");
+
+  const trBaseUrl = () => location.origin + "/gongbu/t/";
+
+  const trPad = n => String(n).padStart(2, "0");
+
+  const trKDateTime = ms => { const d = new Date(ms); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + trPad(d.getHours()) + ":" + trPad(d.getMinutes()); };
+
+  const trMsOf = (date, hhmm) => { const p = String(date || "").split("-").map(Number), t = String(hhmm || "00:00").split(":").map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1, t[0] || 0, t[1] || 0).getTime(); };
+
+  const trWon = n => Number(n || 0).toLocaleString("ko-KR");
+
+  const trLinkRef = id => db.collection("teacherStudentLinks").doc(id);
+  function trMd(t) {
+    const out = []; let list = null;
+    const inline = s => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    const close = () => { if (list) { out.push("</" + list + ">"); list = null; } };
+    String(t || "").split(/\r?\n/).forEach(line => {
+      const l = line.trim();
+      let m;
+      if (!l || /^[-=_*]{3,}$/.test(l)) { close(); return; }
+      if ((m = /^#{3,6}\s+(.*)$/.exec(l))) { close(); out.push("<h4>" + inline(m[1]) + "</h4>"); return; }
+      if ((m = /^#{1,2}\s+(.*)$/.exec(l))) { close(); out.push("<h3>" + inline(m[1]) + "</h3>"); return; }
+      if ((m = /^[-*•]\s+(.*)$/.exec(l))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inline(m[1]) + "</li>"); return; }
+      if ((m = /^\d+[.)]\s+(.*)$/.exec(l))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(m[1]) + "</li>"); return; }
+      close(); out.push("<p>" + inline(l) + "</p>");
+    });
+    close();
+    return out.join("");
+  }
+
+  const pmApplyRef = tok => trLinkRef("trialapply__" + tok);
+  let taTok = "", taDoc = null, taSel = "";
+
+  function taBody(h) { document.getElementById("taBody").innerHTML = h; }
+
+  function taInit(tok) {
+    document.querySelector("#view-trialApply .ti-wrap").classList.add("tp-wide"); // 소개 페이지는 넓게(소개 + 신청 카드 두 칸)
+    taTok = tok; taDoc = null; taSel = "";
+    taBody('<p class="ti-note">불러오는 중이에요…</p>');
+    pmApplyRef(tok).get().then(s => {
+      const d = s.exists ? s.data() : null;
+      if (!d || d.kind !== "trialApply") { taBody('<p class="ti-note">이 신청 링크는 사용할 수 없어요. 선생님께 새 링크를 요청해 주세요.</p>'); return; }
+      taDoc = d; taRender();
+    }).catch(err => { console.error(err); taBody('<p class="ti-note">불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'); });
+  }
+
+  let taSrc = "";
+
+  function taPageHtml(d) {
+    const pb = d.pub || {}, p = pb.profile || {}, e = pb.edu || {}, t = pb.teach || {}, intro = d.intro || {}, bio = pb.bio || null;
+    const name = escapeHtml(p.name || d.teacherName || ""), list = s => trLines(s).map(v => '<li>' + escapeHtml(v) + '</li>').join("");
+    const chips = s => String(s || "").split(/\s*,\s*/).filter(Boolean).map(v => '<span>' + escapeHtml(v) + '</span>').join("");
+    const sec = (title, inner) => inner ? '<section class="tp-sec"><h2>' + title + '</h2>' + inner + '</section>' : '';
+    const para = s => s ? '<p>' + escapeHtml(s).replace(/\n/g, "<br>") + '</p>' : '';
+    const school = pfSchoolLine(e) || intro.school || "", age = pfAge(p.birth);
+    const slogan = (bio && bio.slogan) || p.slogan || intro.slogan || "";
+    return '<div class="tp-hero">' + (pb.photo ? '<img class="tp-ava" src="' + escapeHtml(pb.photo) + '" alt="' + name + ' 선생님">' : '<div class="tp-ava">' + escapeHtml((p.name || d.teacherName || "홀").charAt(0)) + '</div>') + '<div>' +
+        '<div class="tp-badges"><span class="tp-b holo">공부중독 파트너 선생님</span>' + (pb.certOk ? '<span class="tp-b">학력 인증 완료</span>' : '') + '</div>' +
+        '<h1>' + name + ' 선생님' + (p.gender || age ? '<small class="tp-meta">' + escapeHtml([p.gender, age ? age + "세" : ""].filter(Boolean).join(" · ")) + '</small>' : '') + '</h1>' + (slogan ? '<p class="tp-slogan">' + escapeHtml(slogan) + '</p>' : '') +
+        (school ? '<p class="tp-school">' + escapeHtml(school) + (e.high ? ' · ' + escapeHtml(e.high) + ' 졸업' : '') + '</p>' : '') +
+        (p.bestScore ? '<p class="tp-best">대표 성적 <b>' + escapeHtml(p.bestScore) + '</b>' + (pb.scoreOk ? ' <span class="tp-b">성적 인증</span>' : '') + '</p>' : '') +
+        '<div class="tp-tags">' + chips(p.subjects || intro.subjects) + chips(p.target) + chips(p.style) + '</div>' +
+        '<a class="tp-jump" href="javascript:void 0" onclick="document.getElementById(\'tpApply\').scrollIntoView({behavior:\'smooth\'})">시범 과외 신청하기 ↓</a></div></div>' +
+      (bio && bio.body ? '<section class="tp-sec tp-bio">' + trMd(bio.body) + '</section>' : sec("선생님 소개", para(p.intro))) +
+      sec("강점", (p.strengthTags ? '<div class="tp-chips">' + chips(p.strengthTags) + '</div>' : '') + (p.skills ? '<ul>' + list(p.skills) + '</ul>' : '')) +
+      sec("수업 가능 시간 · 지역", (p.times ? '<div class="tp-chips">' + chips(p.times) + '</div>' : '') + (p.area ? '<p class="tp-muted">오프라인 수업 지역: ' + escapeHtml(p.area) + '</p>' : '')) +
+      sec("경력", p.career ? '<ul>' + list(p.career) + '</ul>' : '') +
+      sec("수업 진행 방법", t.method ? para(t.method) : '') +
+      sec("수업료", '<dl class="tp-fee"><div><dt>시범 수업</dt><dd>' + trWon(TR_TRIAL_FEE) + '원</dd></div><div><dt>본 수업</dt><dd>' + (pb.hourly ? '시급 ' + escapeHtml(pb.hourly) : '시범 수업 후 상담') + '</dd></div><div><dt>납부</dt><dd>선납</dd></div></dl>') +
+      sec("수업 원칙", (pb.rules || []).length ? '<ul>' + pb.rules.map(r => '<li>' + escapeHtml(r) + '</li>').join("") + '</ul>' : '') +
+      sec("시범 과외는 이렇게 진행돼요", '<ol class="tp-steps"><li><b>신청 · 입금</b><span>가능한 일정을 고르고 시범 과외비 3만 원을 입금해요.</span></li><li><b>24시간 안에 확정</b><span>선생님이 일정을 확정하거나 조정해 연락드려요.</span></li>' +
+        '<li><b>사전 설문</b><span>확정되면 학생의 수준 · 목표 · 고민을 미리 적어 주세요.</span></li><li><b>맞춤 시범 수업</b><span>설문을 바탕으로 준비한 수업과 학부모 상담을 받아요.</span></li><li><b>결정</b><span>마음에 드시면 정규 수업으로 이어 가요. 시범 수업만 받고 끝내셔도 괜찮아요.</span></li></ol>');
+  }
+
+  function taRender() {
+    const d = taDoc, now = Date.now();
+    const page = card => '<div class="tp"><article class="tp-main">' + taPageHtml(d) + '</article><aside class="tp-side" id="tpApply"><div class="tp-card">' + card + '</div></aside></div>';
+    const cardHead = '<h2 class="tp-card-h">시범 과외 신청</h2><p class="tp-card-sub">시범 과외비 <b>' + trWon(TR_TRIAL_FEE) + '원</b> · 신청 후 24시간 안에 확정</p>' +
+      (d.notice ? '<p class="ta-notice">' + escapeHtml(d.notice).replace(/\n/g, "<br>") + '</p>' : '');
+    if (d.hidden) { taBody('<p class="ti-note">지금은 볼 수 없는 소개 페이지예요.</p>'); return; } // 관리자가 홍보를 멈춘 페이지
+    if (d.open === false) { taBody(page(cardHead + '<p class="ti-note">지금은 시범 과외 신청을 받고 있지 않아요. 다음에 다시 찾아 주세요.</p>')); return; }
+    let mine = "";
+    try { mine = localStorage.getItem("holoMyTrialApp_" + taTok) || ""; } catch (e) {}
+    const slots = (d.slots || []).filter(s => !s.taken && trMsOf(s.date, s.start) > now + 3600000).sort((a, b) => (a.date + a.start) < (b.date + b.start) ? -1 : 1);
+    if (taSel && !slots.some(s => s.id === taSel)) taSel = "";
+    const fld = (id, label, type, ph, req) => '<label class="ti-f"><span>' + label + (req ? ' <em>*</em>' : '') + '</span>' + (type === "textarea" ? '<textarea id="' + id + '" rows="2" placeholder="' + escapeHtml(ph) + '"></textarea>' : '<input type="' + type + '" id="' + id + '" placeholder="' + escapeHtml(ph) + '" autocomplete="off">') + '</label>';
+    taBody(page(cardHead +
+      (mine ? '<div class="ta-mine">이 기기에서 신청한 내역이 있어요. <a href="#trialapp/' + escapeHtml(mine) + '">내 신청 확인하기 →</a></div>' : '') +
+      '<h3 class="tp-step">1. 일정 고르기</h3>' +
+      (slots.length ? '<div class="ta-slots">' + slots.map(s => '<button type="button" class="ta-slot' + (taSel === s.id ? ' on' : '') + '" data-id="' + s.id + '" onclick="taPick(\'' + s.id + '\')"><b>' + escapeHtml(tdMD(s.date)) + '</b><span>' + escapeHtml(s.start + " ~ " + s.end) + '</span></button>').join("") + '</div>'
+        : '<p class="ti-note" style="padding:10px 0">지금 신청할 수 있는 일정이 없어요. 곧 새 일정이 열려요.</p>') +
+      '<h3 class="tp-step">2. 학생 정보</h3>' +
+      '<div class="ti-by"><span>작성하는 분</span><label><input type="radio" name="ta-by" value="parent" checked> 학부모</label><label><input type="radio" name="ta-by" value="student"> 학생</label></div>' +
+      fld("ta-name", "학생 이름", "text", "예: 김OO", true) + fld("ta-school", "학교 · 학년", "text", "예: 서울고 2학년") + fld("ta-subject", "배우고 싶은 과목", "text", "예: 수학") +
+      fld("ta-phoneParent", "학부모 연락처", "tel", "010-0000-0000") + fld("ta-phoneStu", "학생 연락처", "tel", "010-0000-0000") +
+      fld("ta-memo", "선생님께 남길 말 (선택)", "textarea", "예: 내신 대비가 급해요") +
+      '<h3 class="tp-step">3. 시범 과외비 입금</h3>' +
+      '<div class="ta-pay"><b>' + trWon(TR_TRIAL_FEE) + '원</b><span>' + (d.account ? escapeHtml(d.account) : "입금 계좌는 확정 안내 때 알려 드려요") + '</span></div>' +
+      fld("ta-payer", "입금자 이름", "text", "예: 김OO(학부모 이름)", true) +
+      '<label class="ta-check"><input type="checkbox" id="ta-paid"> 위 계좌로 시범 과외비를 입금했어요</label>' +
+      '<p class="ta-policy">신청 후 <b>24시간 안에</b> 선생님이 일정을 확정하거나 연락드려요. 시범 과외가 어려우면 하루 안에 취소되고, 입금하신 시범 과외비는 환불해 드려요. 상담은 공부중독을 통해 안전하게 진행돼요.</p>' +
+      '<button type="button" class="ti-submit" id="taSubmit" onclick="taSubmit()">시범 과외 신청하기</button>'));
+  }
+
+  function taPick(id) {
+    taSel = id;
+    document.querySelectorAll("#taBody .ta-slot").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  }
+
+  function taSubmit() {
+    const v = id => { const e = document.getElementById(id); return e ? e.value.trim() : ""; };
+    const a = { name: v("ta-name"), school: v("ta-school"), subject: v("ta-subject"), phoneParent: v("ta-phoneParent"), phoneStu: v("ta-phoneStu"), memo: v("ta-memo"), payer: v("ta-payer"),
+      by: (document.querySelector('input[name="ta-by"]:checked') || {}).value || "parent" };
+    if (!taSel) { alert("시범 과외 일정을 골라 주세요."); return; }
+    if (!a.name) { alert("학생 이름을 적어 주세요."); document.getElementById("ta-name").focus(); return; }
+    if (!a.phoneParent && !a.phoneStu) { alert("연락받을 번호를 하나 이상 적어 주세요."); document.getElementById("ta-phoneParent").focus(); return; }
+    if (!a.payer) { alert("입금자 이름을 적어 주세요."); document.getElementById("ta-payer").focus(); return; }
+    if (!document.getElementById("ta-paid").checked) { alert("시범 과외비를 입금한 뒤 체크해 주세요."); return; }
+    Object.keys(a).forEach(k => { if (!a[k]) delete a[k]; });
+    const appId = "q" + trRand(12), applyRef = pmApplyRef(taTok), appRef = trLinkRef("trialapp__" + appId);
+    const btn = document.getElementById("taSubmit"); btn.disabled = true; btn.textContent = "신청하는 중…";
+    db.runTransaction(t => t.get(applyRef).then(s => {
+      const d = s.data() || {}, slots = (d.slots || []).slice(), i = slots.findIndex(x => x.id === taSel);
+      if (d.open === false) throw new Error("closed");
+      if (i < 0 || slots[i].taken) throw new Error("taken");
+      const sl = slots[i];
+      slots[i] = Object.assign({}, sl, { taken: true, appId: appId });
+      t.update(applyRef, { slots: slots });
+      t.set(appRef, Object.assign({ kind: "trialApp", ownerId: d.ownerId || "", token: taTok, teacherName: d.teacherName || "", slotId: sl.id, date: sl.date, start: sl.start, end: sl.end,
+        fee: TR_TRIAL_FEE, status: "applied", appliedMs: Date.now(), appliedAt: firebase.firestore.FieldValue.serverTimestamp() }, taSrc ? { src: taSrc } : {}, a));
+    })).then(() => {
+      try { localStorage.setItem("holoMyTrialApp_" + taTok, appId); } catch (e) {}
+      location.hash = "#trialapp/" + appId;
+    }).catch(err => {
+      console.error(err);
+      btn.disabled = false; btn.textContent = "시범 과외 신청하기";
+      if (err && err.message === "taken") { alert("방금 다른 분이 그 일정을 신청했어요. 다른 일정을 골라 주세요."); taSel = ""; taInit(taTok); }
+      else if (err && err.message === "closed") alert("지금은 신청을 받고 있지 않아요.");
+      else alert("신청하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+    });
+  }
+  let tsaUnsub = null;
+
+  function tsaBody(h) { document.getElementById("tsaBody").innerHTML = h; }
+
+  function tsaInit(id) {
+    document.querySelector("#view-trialApply .ti-wrap").classList.remove("tp-wide");
+    if (tsaUnsub) { try { tsaUnsub(); } catch (e) {} tsaUnsub = null; }
+    tsaBody('<p class="ti-note">불러오는 중이에요…</p>');
+    const ref = trLinkRef("trialapp__" + id);
+    const apply = s => { if (!s.exists || (s.data() || {}).kind !== "trialApp") { tsaBody('<p class="ti-note">신청 내역을 찾을 수 없어요.</p>'); return; } tsaRender(id, s.data()); };
+    const once = () => ref.get().then(apply).catch(err => { console.error(err); tsaBody('<p class="ti-note">불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'); });
+    try { tsaUnsub = ref.onSnapshot(apply, err => { console.error(err); once(); }); } catch (e) { once(); }
+  }
+
+  function tsaRender(id, a) {
+    const when = tdMD(a.date) + " " + a.start + " ~ " + a.end, teacher = escapeHtml(a.teacherName || "") + " 선생님";
+    let main;
+    if (a.status === "confirmed") {
+      main = '<div class="ti-done"><b>시범 과외가 확정됐어요</b><p>' + escapeHtml(when) + (a.rescheduled ? ' · 선생님과 이야기한 대로 일정이 바뀌었어요' : '') + '</p></div>' +
+        (a.reqId ? '<div class="ta-survey"><b>사전 설문을 작성해 주세요</b><p>선생님이 시범 수업을 맞춤으로 준비할 수 있도록 ' + (a.dueMs ? '<b>' + trKDateTime(a.dueMs) + '까지</b> ' : '') + '작성해 주세요. 5분 정도 걸려요.</p>' +
+          '<a class="ti-submit" href="#trialinfo/' + escapeHtml(a.reqId) + '">사전 설문 작성하기 →</a></div>' : '');
+    } else if (a.status === "cancelled") {
+      main = '<div class="ta-cancel"><b>시범 과외가 취소됐어요</b><p>' + (a.cancelReason ? escapeHtml(a.cancelReason) + '<br>' : '') + '입금하신 시범 과외비 ' + trWon(a.fee) + '원은 환불해 드려요.</p></div>';
+    } else {
+      main = '<div class="ta-wait"><b>신청 완료 · 선생님 확인 중</b><p><b>' + trKDateTime((a.appliedMs || Date.now()) + 86400000) + '까지</b> 선생님이 일정을 확정하거나 연락드려요. 확정되면 이 페이지에 사전 설문 링크가 나타나요.</p></div>';
+    }
+    const link = trBaseUrl() + "#trialapp/" + id;
+    tsaBody('<h1>' + teacher + ' 시범 과외</h1>' +
+      '<div class="ta-info"><div><span>학생</span><b>' + escapeHtml(a.name || "") + '</b></div><div><span>일시</span><b>' + escapeHtml(when) + '</b></div><div><span>시범 과외비</span><b>' + trWon(a.fee) + '원</b></div></div>' + main +
+      '<div class="ta-keep"><span>이 페이지 주소를 저장해 두면 언제든 진행 상황을 볼 수 있어요.</span><button type="button" class="tr-btn" onclick="trCopyText(\'' + link.replace(/'/g, "") + '\', () => alert(\'주소를 복사했어요.\'))">주소 복사</button></div>');
+  }
+  let lrId = "", lrDoc = null;
+
+  function lrBody(h) { document.getElementById("taBody").innerHTML = h; }
+
+  function lrInit(id) {
+    document.querySelector("#view-trialApply .ti-wrap").classList.remove("tp-wide");
+    lrId = id; lrDoc = null;
+    lrBody('<p class="ti-note">불러오는 중이에요…</p>');
+    const ref = trLinkRef("lessonrep__" + id);
+    ref.get().then(s => {
+      const d = s.exists ? s.data() : null;
+      if (!d || d.kind !== "lessonReport") { lrBody('<p class="ti-note">이 리포트를 찾을 수 없어요. 선생님께 다시 요청해 주세요.</p>'); return; }
+      lrDoc = d; lrRender();
+      if (!d.readAt) ref.set({ readAt: firebase.firestore.FieldValue.serverTimestamp(), readMs: Date.now() }, { merge: true }).catch(err => console.error(err));
+    }).catch(err => { console.error(err); lrBody('<p class="ti-note">불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'); });
+  }
+
+  function lrRender() {
+    const d = lrDoc, para = v => escapeHtml(v).replace(/\n/g, "<br>");
+    const sec = (title, inner) => inner ? '<section class="lr-sec"><h2>' + title + '</h2>' + inner + '</section>' : '';
+    lrBody('<h1>' + escapeHtml(d.teacherName || "") + ' 선생님 수업 리포트</h1><p class="ti-sub">' + escapeHtml(d.who || "") + ' 학생 · ' + escapeHtml(tdMD(d.date)) + ' 수업</p>' +
+      sec("수업 내용 · 강점 · 보완할 점", d.content ? '<p>' + para(d.content) + '</p>' : "") +
+      sec("학습 태도", d.attitude ? '<p>' + para(d.attitude) + '</p>' : "") +
+      sec("지난 숙제", (d.prevHw || []).length ? '<ul class="lr-hw">' + d.prevHw.map(h => '<li class="' + (h.done ? "ok" : "") + '"><i>' + (h.done ? "완료" : "미완료") + '</i>' + escapeHtml(h.t) + '</li>').join("") + '</ul>' : "") +
+      sec("다음 숙제", (d.nextHw || []).length ? '<ul class="lr-hw">' + d.nextHw.map(h => '<li>' + escapeHtml(h.t) + (h.due ? '<em>' + escapeHtml(tdMD(h.due)) + '까지</em>' : '') + '</li>').join("") + '</ul>' : "") +
+      sec("다음 수업 계획", d.plan ? '<p>' + para(d.plan) + '</p>' : "") +
+      sec("다음 과외 일정", d.next ? '<p>' + escapeHtml(d.next) + '</p>' : "") +
+      '<section class="lr-sec lr-fb"><h2>선생님께 남길 말</h2>' + (d.feedback
+        ? '<p class="lr-sent">' + para(d.feedback) + '</p><p class="ti-note" style="padding:6px 0 0;text-align:left">선생님께 전달됐어요. 고마워요!</p>'
+        : '<textarea id="lrFb" rows="4" placeholder="예: 요즘 집에서도 숙제를 스스로 하기 시작했어요. 다음 주는 학교 행사로 수업 시간을 옮기고 싶어요."></textarea><button type="button" class="ti-submit" id="lrFbBtn" onclick="lrSend()">선생님께 보내기</button>') + '</section>');
+  }
+
+  function lrSend() {
+    const t = (document.getElementById("lrFb").value || "").trim();
+    if (!t) { alert("남길 말을 적어 주세요."); return; }
+    const btn = document.getElementById("lrFbBtn"); btn.disabled = true; btn.textContent = "보내는 중…";
+    trLinkRef("lessonrep__" + lrId).set({ feedback: t, feedbackAt: firebase.firestore.FieldValue.serverTimestamp(), feedbackMs: Date.now() }, { merge: true })
+      .then(() => { lrDoc.feedback = t; lrRender(); })
+      .catch(err => { console.error(err); btn.disabled = false; btn.textContent = "선생님께 보내기"; alert("보내지 못했어요. 잠시 뒤 다시 눌러 주세요."); });
+  }
+  let tiId = "", tiDoc = null, tiBy = "student";
+
+  function tiBody(html) { document.getElementById("tiBody").innerHTML = html; }
+
+  function tiInit(id) {
+    tiId = id; tiDoc = null;
+    tiBody('<p class="ti-note">불러오는 중이에요…</p>');
+    db.collection("teacherStudentLinks").doc("trialreq__" + id).get().then(snap => {
+      if (!snap.exists || (snap.data() || {}).kind !== "trialRequest") { tiBody('<p class="ti-note">이 링크는 사용할 수 없어요. 선생님께 새 링크를 요청해 주세요.</p>'); return; }
+      tiDoc = snap.data();
+      if (tiDoc.submitted) tiShowDone(); else tiShowForm(tiDoc.answers || {});
+    }).catch(err => { console.error(err); tiBody('<p class="ti-note">불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'); });
+  }
+
+  function tiTeacher() { return tiDoc && tiDoc.teacherName ? escapeHtml(tiDoc.teacherName) + " 선생님" : "선생님"; }
+
+  function tiShowForm(a) {
+    tiBy = tiDoc && tiDoc.by === "parent" ? "parent" : "student";
+    tiBody('<h1>시범 과외 사전 정보</h1><p class="ti-sub">' + tiTeacher() + '이 시범 수업을 잘 준비할 수 있도록 아래 내용을 적어 주세요. 제출하면 바로 선생님께 전달돼요.</p>' +
+      (tiDoc && tiDoc.dueMs ? '<p class="ti-due">작성 기한 <b>' + trKDateTime(tiDoc.dueMs) + '까지</b></p>' : '') +
+      '<div class="ti-by"><span>작성하는 분</span><label><input type="radio" name="ti-by" value="student"' + (tiBy === "student" ? " checked" : "") + '> 학생</label><label><input type="radio" name="ti-by" value="parent"' + (tiBy === "parent" ? " checked" : "") + '> 학부모</label></div>' +
+      TR_REQ_FIELDS.map(s => '<h2>' + s.sec + '</h2>' + s.items.map(f => '<label class="ti-f"><span>' + escapeHtml(f[1]) + '</span>' +
+        (f[2] === "textarea" ? '<textarea id="ti-' + f[0] + '" rows="3" placeholder="' + escapeHtml(f[3]) + '">' + escapeHtml(a[f[0]] || "") + '</textarea>'
+          : '<input type="' + f[2] + '" id="ti-' + f[0] + '" value="' + escapeHtml(a[f[0]] || "") + '" placeholder="' + escapeHtml(f[3]) + '" autocomplete="off">') + '</label>').join("")).join("") +
+      '<button type="button" class="ti-submit" id="tiSubmit" onclick="tiSubmit()">제출하기</button>');
+  }
+
+  function tiShowDone() {
+    const a = tiDoc.answers || {};
+    tiBody('<div class="ti-done"><b>제출 완료</b><p>' + tiTeacher() + '께 전달됐어요. 고마워요!</p></div>' +
+      '<div class="ti-ans">' + trAnswersHtml(a) + '</div>' +
+      '<button type="button" class="ti-submit ghost" onclick="tiShowForm(tiDoc.answers || {})">내용 고쳐서 다시 제출하기</button>');
+  }
+
+  function tiSubmit() {
+    const answers = {};
+    TR_REQ_FIELDS.forEach(s => s.items.forEach(f => { const e = document.getElementById("ti-" + f[0]); answers[f[0]] = e ? e.value.trim() : ""; }));
+    if (!answers.name) { document.getElementById("ti-name").focus(); alert("학생 이름을 적어 주세요."); return; }
+    const by = (document.querySelector('input[name="ti-by"]:checked') || {}).value || "student";
+    const btn = document.getElementById("tiSubmit"); btn.disabled = true; btn.textContent = "보내는 중…";
+    db.collection("teacherStudentLinks").doc("trialreq__" + tiId).set({ submitted: true, by: by, answers: answers, submittedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+      .then(() => { tiDoc = Object.assign({}, tiDoc, { submitted: true, by: by, answers: answers }); tiShowDone(); window.scrollTo(0, 0); const w = document.querySelector("#view-trialInfo .ti-wrap"); if (w) w.scrollTop = 0; })
+      .catch(err => { console.error(err); btn.disabled = false; btn.textContent = "제출하기"; alert("제출하지 못했어요. 잠시 뒤 다시 눌러 주세요."); });
+  }
+  function route() {
+    if (tsaUnsub) { try { tsaUnsub(); } catch (e) {} tsaUnsub = null; }
+    const m = /^#(trialinfo|trialapply|trialapp|lesson)\/([A-Za-z0-9_-]+)(?:\/([A-Za-z0-9_-]+))?/.exec(location.hash), k = m ? m[1] : "";
+    document.getElementById("view-trialInfo").classList.toggle("on", k === "trialinfo"); document.getElementById("view-trialApply").classList.toggle("on", k !== "trialinfo");
+    document.getElementById("taBody").innerHTML = document.getElementById("tsaBody").innerHTML = ""; window.scrollTo(0, 0);
+    if (!m) { document.getElementById("taBody").innerHTML = '<p class="ti-note">이 링크는 사용할 수 없어요. 선생님께 새 링크를 요청해 주세요.</p>'; return; }
+    if (k === "trialinfo") tiInit(m[2]); else if (k === "trialapply") { taSrc = (m[3] || "").slice(0, 20); taInit(m[2]); } else if (k === "trialapp") tsaInit(m[2]); else lrInit(m[2]);
+  }
+  window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
