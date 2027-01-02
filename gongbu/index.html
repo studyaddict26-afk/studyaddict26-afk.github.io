@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" id="vpMeta" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script>
+  // 화면 규칙: 노트북은 1280 기준 그대로, 가로 태블릿은 같은 비율로 줄이고, 세로 핸드폰 · 태블릿은 세로 전용 모양을 쓴다
+  var HOLO_W = 1280, HOLO_H = 800, HOLO_DMIN = 0.6, HOLO_ZMIN = 0.85, HOLO_ZMAX = 1.1, HOLO_PW = 393, HOLO_PH = 793, holoTabW = 0, holoTabZ = 0, holoTabR = 0, holoMediaRules = null, HOLO_DEMO = false;
+  window.holoZoom = 1;
+  function holoMobileOS() { var ua = navigator.userAgent || ""; return /iPad|iPhone|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
+  function holoIsLandscape() {
+    if (screen.orientation && screen.orientation.type) return screen.orientation.type.indexOf("landscape") === 0;
+    if (typeof window.orientation === "number") return Math.abs(window.orientation) === 90;
+    return window.matchMedia("(orientation: landscape)").matches;
+  }
+  function holoDeviceH() {
+    var a = screen.width, b = screen.height, h = holoIsLandscape() ? Math.min(a, b) : Math.max(a, b);
+    var ih = window.innerHeight; if (ih > 0 && ih < h * 0.6) h = ih; // 화면 분할 등으로 창이 많이 낮을 때
+    return h;
+  }
+  function holoLogicalW() { var z = window.holoZoom || 1; return window.innerWidth / z; }
+  function holoDeviceW() {
+    var a = screen.width, b = screen.height, w = holoIsLandscape() ? Math.max(a, b) : Math.min(a, b);
+    var iw = window.innerWidth; // (html의 zoom은 innerWidth에 영향 없음)
+    if (iw > 0 && iw < w - 1) w = iw; // 화면 분할 등으로 창이 더 좁을 때
+    return w;
+  }
+  function holoFixMedia() {
+    var z = window.holoZoom || 1, LW = holoTabW ? HOLO_PW : Math.max(HOLO_W, holoLogicalW()), LH = holoTabW ? HOLO_PH : window.innerHeight / z;
+    if (!holoMediaRules) { if (z === 1 && !holoTabW) return; holoMediaRules = new Map(); } // 한 번도 바꾼 적 없으면 그대로 둔다
+    var walk = function (rules) { for (var i = 0; i < rules.length; i++) { var r = rules[i]; if (r.type === 4 && !holoMediaRules.has(r)) holoMediaRules.set(r, r.media.mediaText); if (r.cssRules) walk(r.cssRules); } };
+    for (var k = 0; k < document.styleSheets.length; k++) { try { walk(document.styleSheets[k].cssRules); } catch (e) {} }
+    holoMediaRules.forEach(function (orig, rule) { var p = [rule, orig];
+      var orig = p[1], t = orig;
+      if ((z !== 1 || holoTabW) && /(min|max)-(width|height)/.test(orig)) {
+        t = orig.split(",").map(function (q) {
+          if (!/(min|max)-(width|height)/.test(q)) return q.trim();
+          var ok = true;
+          var rest = q.replace(/\(\s*(min|max)-(width|height)\s*:\s*([\d.]+)px\s*\)/g, function (_, mm, dim, n) { var v = dim === "width" ? LW : LH; if (mm === "min" ? v < +n : v > +n) ok = false; return ""; });
+          if (!ok) return "not all";
+          rest = rest.replace(/\band\s+and\b/g, "and").replace(/^\s*and\b/, "").replace(/\band\s*$/, "").trim();
+          return rest || "all";
+        }).join(", ");
+      }
+      if (p[0].media.mediaText !== t) p[0].media.mediaText = t;
+    });
+  }
+  function holoApplyZoom(useZoom) {
+    var z = 1;
+    if (useZoom && !holoMobileOS()) { // 컴퓨터: 창이 기준 크기(1280×800)보다 작아지면 화면 전체를 같은 비율로 줄인다(한계 0.6배, 7% 이내로 작아진 창은 그대로)
+      z = Math.min(window.innerWidth / HOLO_W, window.innerHeight / HOLO_H);
+      if (z >= 0.93) z = 1; else z = Math.max(HOLO_DMIN, Math.round(z * 10000) / 10000);
+    } else if (useZoom) { var h = holoDeviceH(); if (h > 0) { z = Math.max(HOLO_ZMIN, Math.min(HOLO_ZMAX, h / HOLO_H)); z = Math.round(z * 10000) / 10000; if (Math.abs(z - 1) < 0.015) z = 1; } }
+    if (holoTabW) z = holoTabZ;
+    window.holoZoom = z;
+    var de = document.documentElement;
+    de.style.zoom = z === 1 ? "" : String(z);
+    de.classList.toggle("holo-zoom", z !== 1);
+    // 화면 높이(vh) · 폭(vw) 단위도 zoom 때문에 작아지지 않게 실제 화면 크기로 다시 계산
+    if (!holoTabW) de.style.removeProperty("--fullh");
+    if (holoTabW) { de.style.setProperty("--vh", (HOLO_PH / 100) + "px"); de.style.setProperty("--vw", (HOLO_PW / 100) + "px"); de.style.setProperty("--fullh", HOLO_PH + "px"); de.style.setProperty("--tabw", holoTabW + "px"); } // 태블릿 세로: 핸드폰 크기 기준
+    else if (z === 1) { de.style.removeProperty("--vh"); de.style.removeProperty("--vw"); }
+    else { de.style.setProperty("--vh", (window.innerHeight / z / 100) + "px"); de.style.setProperty("--vw", (window.innerWidth / z / 100) + "px"); }
+    holoFixMedia();
+  }
+  function holoRectScale() { var b = document.body; if (!b || !b.offsetWidth) return 1; var r = b.getBoundingClientRect().width / b.offsetWidth; return r > 0 ? r : 1; }
+  function holoTabCalc() {
+    var r = window.innerHeight / Math.max(1, window.innerWidth); // 키보드가 올라와 낮아진 값은 쓰지 않는다
+    if (r > 1 && r < 2.4) holoTabR = Math.max(holoTabR, r);
+    if (!holoTabR) holoTabR = Math.max(screen.width, screen.height) / Math.min(screen.width, screen.height);
+    var w = holoDeviceW(); return Math.round(Math.min(w / HOLO_PW, w * holoTabR / HOLO_PH) * 10000) / 10000;
+  }
+  function setView() {
+    var m = document.getElementById("vpMeta"), de = document.documentElement, mob = holoMobileOS(), small = Math.min(screen.width, screen.height) < 600, land = holoIsLandscape();
+    var full = mob ? !land : window.innerWidth < 600, tab = mob && full && !small, short = mob && land && small; // short: 눕힌 핸드폰은 노트북 모양을 통째로 줄여 본다
+    holoTabZ = tab ? holoTabCalc() : 0; holoTabW = tab ? Math.round(holoDeviceW() / holoTabZ * 100) / 100 : 0;
+    de.classList.toggle("holo-full", full); de.classList.toggle("holo-tab", !!holoTabW); de.classList.toggle("holo-short", short);
+    var want = short ? "width=1280" : "width=device-width, initial-scale=1, maximum-scale=1";
+    if (m.getAttribute("content") !== want) m.setAttribute("content", want);
+    holoApplyZoom(!holoTabW && !full && !short);
+    de.classList.toggle("gb-narrow", !full && !short && window.innerWidth / window.holoZoom < 1270);
+  }
+  setView();
+  window.addEventListener("resize", function () { clearTimeout(setView.t); setView.t = setTimeout(setView, 80); });
+  window.addEventListener("orientationchange", function () { setTimeout(setView, 120); setTimeout(setView, 500); setTimeout(function () { setView(); window.dispatchEvent(new Event("resize")); }, 900); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var de = document.documentElement; de.classList.toggle("holo-zoomed", holoMobileOS() && window.visualViewport.width < de.clientWidth * 0.92); });
+</script>
+<title>공부중독 학습 프로그램</title>
+<meta name="description" content="1:1 온라인 학습 컨설팅 · 수학 문제 풀이 클리닉 · 국어 독해력 클리닉">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공부중독 학습 프로그램">
+<meta property="og:description" content="1:1 온라인 학습 컨설팅 · 수학 문제 풀이 클리닉 · 국어 독해력 클리닉">
+<meta name="theme-color" content="#0D2155">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  :root { --cream: #F7F5F0; --paper: #FFFFFF; --ink: #17181A; --ink-soft: #5C5E58; --green: #0D2155; --green-deep: #0A1A44; --green-soft: #EEF1F7; --line: #E6E3DB; --line-dark: #CFCBC0; --tan: #B99A62; --sidebar-w: 264px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; background: var(--cream); color: var(--ink); display: flex; overflow: hidden; }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: calc(100 * var(--vh, 1vh)); }
+  .consult-header { display: none; flex-direction: column; flex: none; }
+  .consult-header.on { display: flex; }
+  .consult-brand-row { background: #F4F4F5; padding: 95px 0 14px 0; }
+  .consult-brand-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; max-width: 1040px; margin: 0 auto; padding: 0 48px; }
+  .consult-brand { grid-column: 2; justify-self: center; display: flex; align-items: center; gap: 9px; font-family: inherit; font-size: 1.22rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); background: none; border: none; cursor: pointer; padding: 0; }
+  .consult-nav-row { display: flex; align-items: center; justify-content: center; gap: 32px; background: #F4F4F5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 13px 28px; }
+  .consult-nav-link { font-family: inherit; font-size: 0.78rem; font-weight: 600; color: var(--ink); background: none; border: none; cursor: pointer; padding: 2px 0; transition: color 0.15s; }
+  .consult-nav-link:hover, .consult-nav-link.on { color: var(--green-deep); }
+  .inq-wrap { max-width: 560px; margin: 10px auto 0; }
+  .vocab-callout.inq-callout { width: fit-content; max-width: 100%; margin: 8px auto 0; padding: 7px 14px; border-radius: 10px; gap: 9px; align-items: center; justify-content: center; }
+  .inq-callout p { margin: 0; font-size: 0.76rem; line-height: 1.5; color: var(--ink); }
+  .inq-callout .vc-ico { margin-top: 0; }
+  #view-consult-inquiry { overflow-y: auto; }
+  #view-consult-inquiry .consult-page { position: relative; flex: none; width: 100%; box-sizing: border-box; margin: auto; padding-top: 28px; padding-bottom: 28px; }
+  #view-consult-inquiry .cd-page-head { justify-content: center; text-align: center; }
+  .pcar-btn { margin-top: auto; align-self: stretch; text-align: center; font-family: inherit; font-size: 0.84rem; font-weight: 800; border: none; border-radius: 11px; padding: 11px 12px; cursor: pointer; transition: transform 0.15s; }
+  .pcar-btn:hover { transform: translateY(-2px); }
+  .pc-blue { background: #DDE6F5; color: #17294F; }
+  .pc-blue .pc-kicker { color: #3A4D7A; }
+  .pc-blue .pc-sub { color: #2F3E5E; }
+  .pc-blue .pcar-btn { background: #F0A04B; color: #1B2440; }
+  .view { flex: 1; display: none; flex-direction: column; min-height: 0; }
+  .view.on { display: flex; }
+  html[data-boot="admin"] .view.on { display: none; }
+  html[data-boot="form"] .view.on { display: none; }
+  html[data-boot="trialinfo"] .view.on { display: none; }
+  html[data-boot="trialapply"] .view.on { display: none; }
+  html[data-boot="choice"] .consult-header { display: none; }
+  html[data-boot="login"] .view.on, html[data-boot="choice"] .view.on { display: none; }
+  html[data-boot="teacher"] .consult-header, html[data-boot="teacher"] .view.on { display: none; }
+  html[data-boot="teacher"] body { background: #F4F4F5; }
+  .hb-logo { display: inline-flex; align-items: center; gap: 12px; color: #17294F; }
+  .hb-logo-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 1px; line-height: 1; }
+  .consult-brand .hb-logo-main { font-size: 1.41rem; }
+  .consult-brand .hb-logo-top { font-size: 0.66rem; }
+  .hb-logo-top { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.01em; word-spacing: -0.12em; white-space: nowrap; }
+  .hb-logo-main { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+  @container (max-width: 205px) {
+    .hxl-ico { width: 30px; height: 30px; margin-left: 9px; border-radius: 9px; }
+    .hxl-ico svg { width: 17px; height: 17px; }
+    .hxl-text { margin-left: 8px; }
+    .hxl-text b { font-size: 0.76rem; }
+    .hxl-text small { font-size: 0.6rem; }
+    .hxl-arrow { margin: 0 9px 0 4px; }
+  }
+  @container (max-width: 165px) {
+    .hxl-ico { display: none; }
+    .hxl-text { margin-left: 11px; }
+  }
+  @keyframes hdFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @container (max-height: 114px) { .hrp-dday, .hrp-week { margin-block: -2.5px; } }
+  @container (max-height: 100px) { .hrp-latest { display: none; } }
+  @container (max-width: 160px) { .hrp-week { gap: 5px; } .hrp-day { font-size: 0.58rem; } .hrp-day i { width: 13px; height: 13px; font-size: 0.5rem; } }
+  @container (max-width: 112px) { .hrp-week { gap: 3px; } .hrp-day i { width: 11px; height: 11px; font-size: 0.42rem; } .hrp-latest { padding: 3px 8px; font-size: 0.6rem; } }
+  @container (max-height: 84px) { .hrp-dday { font-size: 0.8rem; } }
+  html.holo-short { height: auto; overflow-y: auto; }
+  html.holo-short body { height: auto; min-height: 848px; overflow: visible; padding-bottom: 48px; }
+  html.holo-short .main { --vh: 8px; flex: none; width: 100%; height: 800px; }
+  html.holo-short .main:has(.view.on:not(#view-home):not(#view-admin):not([id^="view-consult-"])) { height: auto; min-height: 800px; }
+  html.holo-short .view.on:not(#view-home):not(#view-admin):not([id^="view-consult-"]) { flex: 1 0 auto; height: auto; max-height: none; overflow: visible; }
+  html.holo-short:has(.view.on[id^="view-consult-"]), html.holo-short:has(.view.on[id^="view-consult-"]) body { height: 100%; min-height: 0; padding-bottom: 0; overflow: hidden; }
+  html.holo-short .main:has(.view.on[id^="view-consult-"]) { --vh: 1dvh; height: 100dvh; }
+  html.holo-short .view.on[id^="view-consult-"]::after { content: ""; display: block; flex: none; height: 110px; }
+  html.holo-zoomed .ph-floats { display: none !important; }
+  html.holo-tab .view.on { width: 393px !important; max-width: 393px !important; margin-left: auto !important; margin-right: auto !important; }
+  html.holo-tab .view.dark-consult.on { width: 100% !important; max-width: none !important; box-sizing: border-box; border: 0 solid transparent; border-width: 0 calc((var(--tabw) - 393px) / 2); background-clip: border-box; }
+  html.holo-tab body { overflow-x: hidden; }
+  html.holo-tab :is(#mpPw, .mbti-pop, .pp-cal-pop, .ov-pop, .tsf-pop, .sfw-modal, .exend, .stu-modal-ov, .trial-ov, .fx-ack, .rs-cf, .pvz-pop, .pgx-ex, .vcat-pop, .ss-pop, .tp-pop, .earphone-warn) { padding-left: calc((var(--tabw) - 393px) / 2 + 18px); padding-right: calc((var(--tabw) - 393px) / 2 + 18px); }
+  html.holo-full:has(.view.dark-consult.on), html.holo-full:has(.view.dark-consult.on) body, html.holo-full .view.dark-consult.on, html.holo-full .view.dark-consult.on * { scrollbar-width: none !important; }
+  html.holo-full:has(.view.dark-consult.on)::-webkit-scrollbar, html.holo-full:has(.view.dark-consult.on) body::-webkit-scrollbar, html.holo-full .view.dark-consult.on::-webkit-scrollbar, html.holo-full .view.dark-consult.on *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+  html.holo-full .ph-floats { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto; flex-direction: row; gap: 8px; }
+  html.holo-full .ph-float { flex: 1; min-width: 0; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
+  html.holo-full .ph-float > :not(.pcar-btn) { display: none; }
+  html.holo-full .ph-float .pcar-btn { width: 100%; margin: 0; padding: 10px 0; font-size: 0.74rem; box-shadow: 0 3px 10px rgba(12,20,40,.18); }
+  html.holo-full .ph-floats .ph-float:nth-of-type(1) .pcar-btn { background: #8FD0F7; color: #14213F; }
+  html.holo-full .ph-floats .ph-float:nth-of-type(2) .pcar-btn { background: #F0A04B; color: #14213F; }
+  html.holo-full .ph-steps { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+  html.holo-full .ph-st, html.holo-full .ph-st:nth-child(2) { grid-column: auto; padding: 18px 20px 16px; }
+  html.holo-full .ph-st h5 { white-space: normal; }
+  html.holo-full .ph-st-gap { display: none; }
+  html.holo-full, html.holo-full body, html.holo-full .view.on { overflow-x: hidden; overscroll-behavior-x: none; max-width: 100%; }
+  html.holo-full:not(.holo-zoomed) body { touch-action: pan-y pinch-zoom; }
+  html.holo-full .ph-floats { left: 0; right: 0; justify-content: center; }
+  html.holo-full .ph-float { flex: 0 0 auto; }
+  html.holo-full .ph-float .pcar-btn { width: auto; padding: 9px 12px; white-space: nowrap; }
+  html.holo-full .consult-brand-row { padding-top: 38px !important; }
+  html.holo-full .ph-floats { bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
+  html.holo-full .ph-float { width: auto; }
+  html.holo-full .ph-float .pcar-btn { align-self: center; }
+  html.holo-full .teacher-layout { display: block; width: 100%; min-width: 0; }
+  html.holo-full .teacher-content { width: 100% !important; min-width: 0 !important; max-width: 100% !important; zoom: 0.8; }
+  html.holo-full .teacher-content * { min-width: 0; max-width: 100%; word-break: keep-all; }
+  html.holo-full .teacher-content video, html.holo-full .teacher-content iframe, html.holo-full .teacher-content img { max-width: 100%; }
+  html.holo-full .fee-tab { font-size: 0.6rem; padding: 6px 2px; letter-spacing: -0.04em; text-align: center; flex: 1 1 auto; }
+  html.holo-full .fee-cmp:not(.lab2) { display: grid !important; grid-template-columns: auto auto 1fr !important; gap: 4px; align-items: stretch; }
+  html.holo-full .fee-cmp:not(.lab2) > * { width: auto; min-width: 0; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-arw { align-self: center; font-size: 0 !important; transform: none !important; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-arw::after { content: "→"; font-size: 0.75rem; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-box { padding: 8px 6px; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-box * { white-space: nowrap; letter-spacing: -0.05em; }
+  html.holo-full .fee-cmp:not(.lab2) .fee-cmp-h { font-size: 0.6rem; }
+  html.holo-full .fee-cmp:not(.lab2) li { gap: 3px; font-size: 0.6rem; }
+  html.holo-full .fee-cmp:not(.lab2) li i { width: 8px; }
+  html.holo-full .fee-cmp:not(.lab2) li span { width: 18px; font-size: 0.52rem; }
+  html.holo-full .fee-cmp:not(.lab2) li small { font-size: 0.46rem; padding: 1px 3px; margin-left: 1px; }
+  html.holo-full .fee-cmp.lab2 { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px; }
+  html.holo-full .fee-cmp.lab2 > * { width: 100%; max-width: 100%; flex: none; box-sizing: border-box; }
+  html.holo-full .fee-cmp.lab2 .fee-cmp-arw { text-align: center; font-size: 0 !important; transform: none !important; }
+  html.holo-full .fee-cmp.lab2 .fee-cmp-arw::after { content: "↓"; font-size: 1rem; }
+  html.holo-full .fee-plans { display: flex !important; flex-direction: row !important; align-items: stretch; }
+  html.holo-full .fee-plan { flex: 1 1 0; min-width: 0; padding: 8px 2px !important; text-align: center; border-top: 0 !important; border-bottom: 0 !important; }
+  html.holo-full .fee-plan + .fee-plan { border-left: 1px solid #E1E6F0 !important; }
+  html.holo-full .fee-plan .fp-l { font-size: 0.52rem; letter-spacing: -0.05em; white-space: nowrap; }
+  html.holo-full .fee-plan .fp-p { font-size: 1rem; white-space: nowrap; }
+  html.holo-full .fw-title { font-size: 0.95rem; white-space: nowrap; }
+  html.holo-full .fw-sub { font-size: 0.68rem; white-space: nowrap; letter-spacing: -0.04em; }
+  html.holo-full .fee-why { padding-left: 8px; padding-right: 8px; }
+  html.holo-full .fw-eq { display: flex !important; flex-direction: row !important; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 3px; }
+  html.holo-full .fw-eq > i { flex: none; font-size: 0 !important; transform: none !important; margin: 0; }
+  html.holo-full .fw-eq > i::after { content: "→"; font-size: 0.7rem; }
+  html.holo-full .fw-eq > span { flex: 1 1 0; min-width: 0; width: auto !important; height: auto !important; aspect-ratio: 1; padding: 2px; box-sizing: border-box; font-size: 0.5rem; letter-spacing: -0.06em; line-height: 1.45; white-space: nowrap; }
+  html.holo-full .fw-eq > span b { font-size: 0.52rem; padding: 2px 4px; margin-bottom: 3px; }
+  html.holo-full .review-track { animation-duration: 8s; }
+  html.holo-full .view #teacherPane-preview .cx-photos, html.holo-full #teacherPane-preview .cx-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: none; margin-left: 0; margin-right: 0; }
+  html.holo-full #view-consult-fee .cd-page-head, html.holo-full #view-consult-programs .cd-page-head { justify-content: center !important; }
+  html.holo-full #view-consult-fee .consult-page h2, html.holo-full #view-consult-programs .consult-page h2 { width: 100%; text-align: center !important; }
+  html.holo-full #view-consult-fee .cd-page-head > div, html.holo-full #view-consult-programs .cd-page-head > div { width: 100%; }
+  html.holo-full #view-consult-fee .split, html.holo-full #view-consult-programs .split { margin-left: auto !important; margin-right: auto !important; }
+  html.holo-full #view-consult-programs .reco-grid { grid-template-columns: 1fr !important; }
+  html.holo-full #view-consult-programs .reco-card { white-space: normal !important; word-break: keep-all; }
+  html.holo-full #view-consult-programs .cd-gain-list { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: flex-start; }
+  html.holo-full #view-consult-programs .cd-gain-list li { white-space: normal !important; }
+  html.holo-full #view-consult-programs h2 { display: block !important; text-align: center; white-space: nowrap; }
+  html.holo-full #view-consult-programs h2 .cd-scope { display: block; margin: 6px 0 0; }
+  html.holo-full #view-consult-programs .cd-flow { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; justify-content: center; gap: 3px !important; }
+  html.holo-full #view-consult-programs .cd-flow > * { white-space: nowrap; }
+  html.holo-full #view-consult-programs .cd-flow-step { font-size: 0.56rem !important; padding: 5px 6px !important; letter-spacing: -0.03em; width: auto !important; }
+  html.holo-full #view-consult-programs .cd-flow > :not(.cd-flow-step) { font-size: 0.56rem !important; margin: 0 !important; }
+  html.holo-full #view-consult-programs .cd-points-row { display: flex !important; flex-direction: column !important; gap: 6px; align-items: stretch; }
+  html.holo-full #view-consult-programs .cd-points-row .cd-point { white-space: normal; }
+  html.holo-full .fee-cmp:not(.lab2) { grid-template-columns: minmax(0,1.15fr) auto minmax(0,1fr) !important; }
+  html.holo-full #view-consult-inquiry .consult-home-link { left: auto !important; right: 24px; }
+  #applyModalOverlay .apply-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #applyModalOverlay .apply-field { min-width: 0; }
+  #applyModalOverlay .apply-field input { width: 100%; box-sizing: border-box; height: 30px !important; min-height: 0 !important; padding: 0 8px !important; font-size: 0.72rem !important; }
+  #applyModalOverlay .apply-field label { font-size: 0.7rem; }
+  #applyModalOverlay .apply-agree-top span:not(.apply-check-box) { white-space: nowrap; }
+  @media (max-width: 640px) {
+    #applyModalOverlay .apply-agree-top, #applyModalOverlay .apply-agree-top span { font-size: 0.6rem !important; letter-spacing: -0.03em; }
+  }
+  html.holo-full #applyModalOverlay .apply-agree-top, html.holo-full #applyModalOverlay .apply-agree-top span { font-size: 0.6rem !important; letter-spacing: -0.03em; }
+  #view-consult-inquiry .cd-page-head { justify-content: center; text-align: center; }
+  #view-consult-inquiry .cd-page-head > div { width: 100%; text-align: center; }
+  #view-consult-inquiry .cd-page-head h2 { text-align: center; margin-left: auto; margin-right: auto; }
+  .ph-pi p .m-wrap { display: none; }
+  html.holo-full .ph-pi p .m-wrap { display: block; flex: 0 0 100%; height: 0; margin-top: -2px; }
+  html.holo-full .ph-pi p { row-gap: 2px; }
+  #teacherPane-preview > h2, #teacherPane-preview > h3, #teacherPane-preview > h4, #teacherPane-preview > div:not(.cx-photos) { text-align: center; justify-content: center; }
+  body { transition: opacity 0.28s ease; }
+  .apply-field .apply-pcols { display: block; }
+  .apply-field .apply-pgroup { margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; }
+  .apply-field .apply-pcols { margin: 0 !important; padding: 0 !important; }
+  .apply-field .apply-pgroup-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .apply-field .apply-pgroup-row .apply-check.apply-prog { display: flex; width: 100%; box-sizing: border-box; margin: 0; justify-content: center; border-radius: 6px; padding: 8px 4px; gap: 5px; }
+  @media (max-width: 600px) {
+    html body .apply-field .apply-pgroup-row .apply-check.apply-prog { padding: 1px 3px !important; min-height: 0 !important; height: 21px; line-height: 1; gap: 4px; }
+    html body .apply-field .apply-pgroup-row .apply-prog-t b { font-size: 0.6rem; }
+    html body .apply-field .apply-pgroup-row .apply-prog .apply-check-box { width: 10px; height: 10px; border-radius: 2px; }
+  }
+  html.holo-full, html.holo-full body { overscroll-behavior: none; }
+  html.holo-full .consult-brand-inner { position: relative; display: flex !important; justify-content: center; align-items: center; width: 100%; max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+  html.holo-full .consult-brand-inner > span[aria-hidden] { display: none; }
+  html.holo-full .consult-brand-inner .consult-brand { margin: 0; }
+  html.holo-full .consult-brand-inner .hb-logo-top { font-size: 11.2px !important; }
+  html.holo-full .consult-brand-inner .hb-logo-main { font-size: 20.8px !important; }
+  br.m-br { display: none; }
+  html.holo-full br.m-br { display: inline; }
+  html.holo-full .m-no { display: none; }
+  html.holo-full .ph-st:nth-child(2) ul { margin-top: 14px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .gpt-p { margin: 0 0 16px 0; line-height: 1.85; color: var(--ink-soft); }
+  .gpt-p-last { margin-bottom: 0; }
+  .gpt-lead { margin: 14px 0 24px 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 1.12rem; font-weight: 700; line-height: 1.65; color: var(--ink); letter-spacing: -0.01em; }
+  .gpt-quote { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 62%, rgba(185,154,98,0.28) 62%); }
+  .gpt-turn { margin: 22px 0; padding: 14px 0 14px 18px; border-left: 3px solid var(--green); font-size: 0.97rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .ef-hl { font-weight: 700; color: var(--green-deep); background: linear-gradient(transparent 60%, rgba(13,33,85,0.16) 60%); padding: 0 2px; }
+  #view-consult-teacher, #view-consult-home, #view-consult-programs, #view-consult-fee { overflow-y: auto; }
+  .consult-page { max-width: 1040px; width: 100%; margin: 0 auto; padding: 32px 24px 56px 24px; }
+  .dark-consult { background: #F4F4F5; }
+  .consult-page h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; }
+  .cd-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .cd-page-head { flex-direction: column; align-items: flex-start; }
+  }
+  .consult-page .split { height: 3px; width: 100px; border-radius: 2px; margin: 14px 0 10px 0; background: linear-gradient(to right, var(--green) 50%, var(--ink) 50%); }
+  .cd-promo { margin: 0 0 20px 0; }
+  .cd-promo-pre { margin-bottom: 8px; font-size: 1.05rem; font-weight: 800; line-height: 1.5; color: #0D2155; word-break: keep-all; }
+  .cd-plain { color: var(--green-deep); font-weight: 700; }
+  .cd-promo-head { font-size: 1.05rem; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+  .cd-scope { margin-left: 12px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; }
+  .consult-panel { display: none; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px; margin-bottom: 20px; animation: fadeIn 0.25s ease; }
+  .consult-panel.on { display: block; }
+  .consult-panel p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; margin-bottom: 16px; word-break: keep-all; }
+  .consult-panel p b { color: var(--ink); font-weight: 700; }
+  .ci-reco-label { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; color: var(--green); margin-bottom: 8px; }
+  .reco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reco-card { display: flex; align-items: flex-start; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 0.87rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; transition: border-color 0.18s, box-shadow 0.18s; }
+  .reco-card:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(13,33,85,0.1); }
+  .reco-card-ico { flex: none; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: var(--green-soft); color: var(--green-deep); border-radius: 50%; font-size: 0.7rem; font-weight: 800; margin-top: 1px; }
+  @media (max-width: 640px) {
+    .reco-grid { grid-template-columns: 1fr; }
+  }
+  .cd-section { margin-top: 26px; }
+  .cd-section:first-child { margin-top: 0; }
+  .cd-panel { background: var(--cream); border-radius: 10px; padding: 20px 22px; }
+  .cd-faq-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cd-faq-btn { flex: 1 1 0; min-width: 150px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--cream); border: 1px solid var(--line-dark); border-bottom-width: 3px; border-radius: 10px; padding: 14px 16px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; word-break: keep-all; box-shadow: 0 1px 4px rgba(23,24,26,0.06); transition: border-color 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s, transform 0.15s; }
+  .cd-faq-btn .arrow { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 0.95rem; transition: transform 0.2s, background 0.2s, color 0.2s; }
+  .cd-faq-btn:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(13,33,85,0.12); transform: translateY(-2px); }
+  .cd-faq-btn:active { transform: translateY(0); box-shadow: 0 1px 4px rgba(23,24,26,0.06); }
+  .cd-faq-btn.open { border-color: var(--green); background: var(--green-soft); color: var(--green-deep); box-shadow: 0 4px 16px rgba(13,33,85,0.14); }
+  .cd-faq-btn.open .arrow { transform: rotate(90deg); background: var(--green); color: #FFFFFF; }
+  .cd-faq-answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin-top 0.4s ease; }
+  .cd-faq-answer.on { grid-template-rows: 1fr; opacity: 1; margin-top: 14px; }
+  .cd-faq-answer-inner { overflow: hidden; min-height: 0; }
+  .cd-faq-answer-body { background: var(--cream); border-radius: 10px; padding: 22px 24px; }
+  @media (max-width: 640px) {
+    .cd-faq-btn { flex: 1 1 100%; }
+  }
+  .cd-pullquotes { display: flex; flex-direction: column; gap: 12px; }
+  .cd-pullquote { position: relative; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px 20px 56px; font-size: 0.98rem; font-weight: 700; color: var(--ink); line-height: 1.65; word-break: keep-all; }
+  .cd-pullquote::before { content: "“"; position: absolute; top: 8px; left: 18px; font-family: Georgia, "Times New Roman", serif; font-size: 2.8rem; font-weight: 700; line-height: 1; color: var(--tan); }
+  .cd-section .tag { display: inline-block; margin-bottom: 10px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; color: var(--green); }
+  .cd-section .gpt-lead { font-size: 1.05rem; margin: 0 0 14px 0; padding-bottom: 12px; }
+  .cd-section .gpt-p { font-size: 0.9rem; margin-bottom: 10px; }
+  .cd-section .gpt-turn { margin: 12px 0; }
+  .cd-points { background: var(--green-soft); border: 1px solid #C9D2E6; border-radius: 9px; padding: 14px 18px; margin: 14px 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px 26px; }
+  .cd-point { display: flex; align-items: flex-start; gap: 8px; font-size: 0.87rem; font-weight: 700; color: var(--green-deep); line-height: 1.5; word-break: keep-all; white-space: nowrap; }
+  .cd-point::before { content: "✓"; flex: none; color: var(--green); }
+  .cd-points.cd-points-row { flex-wrap: nowrap; justify-content: space-between; gap: 8px 12px; padding: 14px 14px; }
+  .prog-detail .cd-points-row .cd-point, .cd-points-row .cd-point { font-size: 0.7rem; gap: 5px; }
+  @media (max-width: 640px) {
+    .cd-points.cd-points-row { flex-wrap: wrap; }
+  }
+  .cd-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .cd-flow-step { background: var(--green-soft); border: 1px solid #C9D2E6; border-radius: 8px; padding: 9px 14px; font-size: 0.84rem; font-weight: 700; color: var(--green-deep); word-break: keep-all; }
+  .cd-flow-arw { color: var(--green); font-weight: 800; flex: none; }
+  @media (max-width: 640px) {
+    .cd-point { white-space: normal; }
+  }
+  .cx-block { margin-bottom: 28px; }
+  .cx-block:last-child { margin-bottom: 0; }
+  .cx-title { font-size: 0.9rem; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line-dark); }
+  .review-track-wrap { overflow: hidden; }
+  .review-track { display: flex; align-items: center; gap: 14px; width: max-content; animation: reviewScroll 55s linear infinite; pointer-events: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  @keyframes reviewScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .review-item { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; display: block; cursor: default; }
+  .review-item img { display: block; width: auto; height: auto; max-width: 228px; max-height: 210px; }
+  @media (max-width: 860px) {
+    .review-item img { max-width: 168px; max-height: 170px; }
+  }
+  .apply-modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(23,24,26,0.55); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .apply-modal-overlay.on { display: flex; }
+  .apply-modal { background: var(--paper); border-radius: 14px; max-width: 540px; width: 100%; max-height: calc(90 * var(--vh, 1vh)); overflow-y: auto; padding: 28px 26px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+  .apply-modal h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 18px; text-align: center; }
+  .apply-field { margin-bottom: 14px; }
+  .apply-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .apply-field input, .apply-field textarea, .apply-field select { width: 100%; font-family: inherit; font-size: 0.88rem; padding: 10px 12px; border: 1px solid var(--line-dark); border-radius: 8px; background: var(--cream); color: var(--ink); box-sizing: border-box; }
+  .apply-field textarea { resize: vertical; min-height: 70px; }
+  .apply-field select { cursor: pointer; }
+  .apply-req { color: #B3261E; }
+  .apply-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) {
+    .apply-checks { grid-template-columns: 1fr; }
+  }
+  .apply-field .apply-check { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 500; color: var(--ink); padding: 12px 14px; border: 1px solid var(--line-dark); border-radius: 8px; cursor: pointer; background: var(--cream); word-break: keep-all; line-height: 1.3; transition: border-color 0.15s, background 0.15s; }
+  .apply-check:hover { border-color: var(--green); }
+  .apply-check input[type="checkbox"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .apply-check-box { flex: none; width: 14px; height: 14px; border: 1.5px solid var(--line-dark); border-radius: 4px; background: var(--paper); display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; }
+  .apply-check-box::after { content: ""; width: 4px; height: 7px; border: solid #FFFFFF; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); opacity: 0; }
+  .apply-step { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 800; color: var(--ink); margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  #applyForm > .apply-step:first-child { margin-top: 8px; padding-top: 0; border-top: none; }
+  .apply-step span { width: 20px; height: 20px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 0.72rem; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .apply-step em { font-style: normal; font-size: 0.72rem; font-weight: 500; color: var(--ink-soft); }
+  .apply-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) {
+    .apply-row { grid-template-columns: 1fr; gap: 0; }
+  }
+  .apply-checks.apply-progs { grid-template-columns: 1fr; }
+  .apply-field .apply-check.apply-prog { justify-content: flex-start; padding: 12px 14px; }
+  .apply-pgroup + .apply-pgroup { margin-top: 14px; }
+  .apply-pgroup-t { font-size: 0.86rem; font-weight: 800; color: var(--ink); margin: 0 0 7px; }
+  .apply-pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; align-items: start; }
+  .apply-pcols .apply-pgroup + .apply-pgroup { margin-top: 0; }
+  .apply-pgroup-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .apply-pcols .apply-pgroup-row { flex-direction: column; flex-wrap: nowrap; }
+  .apply-pcols .apply-pgroup-row .apply-prog { width: 100%; box-sizing: border-box; }
+  @media (max-width: 520px) {
+    .apply-pcols { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .apply-field .apply-check.apply-prog { display: inline-flex; flex-direction: row; align-items: center; width: auto; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.2; }
+  .apply-pgroup-row .apply-prog .apply-check-box { width: 14px; height: 14px; }
+  .apply-pgroup-row .apply-prog-t { flex: none; flex-direction: row; align-items: baseline; gap: 6px; }
+  .apply-pgroup-row .apply-prog-t b { font-size: 0.72rem; }
+  .apply-pgroup-row .apply-prog-t em { font-size: 0.64rem; }
+  .apply-prog-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .apply-prog-t b { font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+  .apply-prog-t em { font-style: normal; font-size: 0.74rem; color: var(--ink-soft); font-weight: 500; }
+  .apply-agree.apply-agree-top { margin: 6px 0 6px; padding: 10px 12px; background: var(--cream); border: 1px solid var(--line-dark); border-radius: 10px; font-size: 0.8rem; line-height: 1.5; }
+  .apply-agree { position: relative; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 700; color: var(--ink); cursor: pointer; margin-bottom: 16px; }
+  .apply-agree input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .apply-agree:has(input:checked) .apply-check-box { background: var(--green); border-color: var(--green); }
+  .apply-agree:has(input:checked) .apply-check-box::after { opacity: 1; }
+  .apply-check:has(input:checked) .apply-check-box { background: var(--green); border-color: var(--green); }
+  .apply-check:has(input:checked) .apply-check-box::after { opacity: 1; }
+  .apply-check:has(input:checked) { border-color: var(--green); background: var(--green-soft); font-weight: 700; }
+  .apply-actions { display: flex; gap: 8px; margin-top: 18px; }
+  .apply-submit-btn { flex: 1; background: var(--green); color: #FFFFFF; border: none; border-radius: 8px; padding: 12px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.15s; }
+  .apply-submit-btn:hover { background: var(--green-deep); }
+  .apply-submit-btn:disabled { opacity: 0.6; cursor: default; }
+  .apply-cancel-btn { background: var(--cream); color: var(--ink-soft); border: 1px solid var(--line-dark); border-radius: 8px; padding: 12px 16px; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .apply-status-msg { font-size: 0.85rem; margin-top: 10px; word-break: keep-all; }
+  .apply-status-msg.error { color: #B3261E; }
+  .apply-status-msg.success { color: var(--green-deep); font-weight: 700; }
+  @page poster { size: A4; margin: 0; }
+  .cx-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cx-photo { aspect-ratio: 4 / 3; background: var(--cream); border: 1px dashed var(--line-dark); border-radius: 9px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cx-photo span { font-size: 0.8rem; color: #A6A69E; }
+  .cx-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cx-photo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cx-photo.is-filled { border: none; }
+  #teacherPane-preview .cx-photos { max-width: 800px; gap: 10px; }
+  @media (max-width: 860px) {
+    .cx-photos { grid-template-columns: 1fr; }
+  }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-dark) transparent; }
+  *::-webkit-scrollbar { width: 1px; height: 1px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--line-dark); border-radius: 999px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+  *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  .consult-home-link { align-self: flex-start; font-family: inherit; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+  .consult-home-link:hover { color: var(--ink); }
+  #consultHeader { position: relative; z-index: 6; }
+  .ch-home-row { position: relative; flex: none; height: 0; width: 100%; align-self: stretch; z-index: 6; }
+  .ch-home-row[hidden] { display: none; }
+  .ch-home-row .ch-home { position: absolute; top: 10px; left: 34px; white-space: nowrap; }
+  #view-consult-inquiry .consult-home-link { position: absolute; top: 31px; left: max(24px, calc(50% - 280px)); z-index: 6; }
+  #view-consult-teacher .consult-page h2 { font-size: 1.15rem; }
+  #view-consult-teacher #teacherPane-profile { zoom: 0.84; padding-top: 42px; }
+  #view-consult-teacher .consult-page h2.ph-h2 { font-size: 1.55rem; margin: 0; }
+  .teacher-layout { display: flex; gap: 32px; align-items: flex-start; margin-top: 30px; }
+  #view-consult-teacher .consult-page { padding-top: 28px; padding-bottom: 120px; }
+  #view-consult-teacher .teacher-layout { margin-top: 16px; }
+  .teacher-sidebar { flex: none; width: max-content; display: flex; flex-direction: column; background: rgba(255,255,255,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); padding: 13px; position: sticky; top: 20px; }
+  .ts-group { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .ts-group.ts-group-last { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .ts-link { display: block; width: 100%; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--ink); background: none; border: none; text-align: center; padding: 3px 2px; cursor: pointer; transition: color 0.15s; }
+  .ts-link:hover { color: var(--green-deep); }
+  .ts-link.on { color: var(--green-deep); }
+  .ts-link.ts-sub { font-size: 0.78rem; font-weight: 500; color: var(--ink-soft); padding: 3px 2px 3px 6px; }
+  .ts-link.ts-sub:hover, .ts-link.ts-sub.on { color: var(--green-deep); }
+  .ts-group-label { font-size: 0.86rem; font-weight: 700; color: var(--ink); padding: 4px 2px; }
+  .teacher-content { flex: 1; min-width: 0; }
+  .teacher-content .ts-sec { margin-bottom: 56px; opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; scroll-margin-top: 20px; }
+  .rv-head { text-align: center; margin: 4px 0 28px; }
+  .rv-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-family: Georgia, "Times New Roman", serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.42em; color: #A8884F; margin-bottom: 14px; }
+  .rv-eyebrow::before, .rv-eyebrow::after { content: ""; width: 44px; height: 1px; background: #CDBB93; }
+  .rv-claim { font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif; font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; color: #14213F; }
+  .rv-claim em { font-style: normal; color: #14213F; border-bottom: 1px solid #B8964F; padding-bottom: 1px; }
+  .rv-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px auto 0; width: 150px; }
+  .rv-rule::before, .rv-rule::after { content: ""; flex: 1; height: 1px; background: #D8CFBA; }
+  .rv-rule b { width: 6px; height: 6px; background: #B8964F; transform: rotate(45deg); }
+  .rv-tag { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: #9CC3FF; margin: 0 0 14px; }
+  .rv-tag svg { flex: none; padding: 2px; border-radius: 50%; background: #2F63D8; color: #fff; box-sizing: content-box; }
+  .rv-bubble { position: relative; }
+  .rv-bubbles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 22px; align-items: start; }
+  .rv-bubble { background: #1E1F22; border-radius: 30px; padding: 24px 28px 24px; min-width: 0; }
+  .rv-bubble.left { border-bottom-left-radius: 8px; }
+  .rv-bubble.right { border-bottom-right-radius: 8px; margin-top: 28px; }
+  .rv-q { font-size: 1.08rem; font-weight: 700; line-height: 1.5; color: #FFE27A; margin: 0 0 10px; word-break: keep-all; }
+  .rv-b { font-size: 0.82rem; line-height: 1.8; color: #C9CACE; margin: 0; word-break: keep-all; }
+  .rv-bubble .rv-b + .rv-b { margin-top: 8px; }
+  #view-consult-home .ph-page { padding-top: 40px; padding-bottom: 80px; zoom: 0.84; max-width: 1238px; }
+  .ph-intro { text-align: center; padding: 8px 0 40px; }
+  .ph-intro h1 { margin: 0; font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif; font-size: 2.1rem; font-weight: 700; line-height: 1.38; letter-spacing: -0.035em; color: #14213F; }
+  .ph-intro h1 em, .ph-intro .ph-p3 b { font-style: normal; box-shadow: inset 0 -0.45em 0 #FFE27A; }
+  .ph-icard { max-width: 860px; margin: 34px auto 0; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); padding: 34px 48px 32px; box-sizing: border-box; word-break: keep-all; }
+  .ph-intro .ph-p2 { margin: 0; font-size: 1.08rem; line-height: 1.9; color: #6B7280; }
+  .ph-iline { display: block; width: 1px; height: 26px; background: #CDBB93; margin: 20px auto; }
+  .ph-intro .ph-p3 { margin: 0; font-size: 1.24rem; line-height: 1.8; font-weight: 700; letter-spacing: -0.02em; color: #14213F; }
+  .ph-intro .ph-p3 b { font-weight: 700; padding: 0 2px; box-shadow: inset 0 -0.45em 0 #FFE27A; }
+  .ph-sec { border-top: 1px solid #E2DED2; padding: 56px 0 60px; }
+  .ph-eyebrow { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 0.72rem; letter-spacing: 0.36em; color: #A8884F; margin-bottom: 10px; }
+  .ph-h2 { margin: 0; text-align: center; font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; color: #14213F; }
+  .ph-sub { text-align: center; color: #6B7280; font-size: 0.88rem; margin: 10px 0 0; }
+  .ph-c { text-align: center; margin: 26px 0 0; }
+  .ph-link { font-family: inherit; background: none; border: none; padding: 0 0 2px; cursor: pointer; font-size: 0.85rem; font-weight: 700; color: #14213F; border-bottom: 1px solid #14213F; }
+  .ph-pf { width: max-content; max-width: 100%; box-sizing: border-box; margin: 30px auto 0; background: #fff; border: 1px solid #E4E4E7; border-radius: 22px; padding: 30px 36px 0; display: flex; gap: 24px; overflow: hidden; }
+  .ph-pf-txt { flex: 0 1 auto; min-width: 0; padding-bottom: 26px; }
+  .ph-nm { display: flex; align-items: center; gap: 12px; }
+  .ph-nm b { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: #14213F; }
+  .ph-now { margin: 10px 0 0; padding-bottom: 16px; border-bottom: 1px solid #E4E4E7; font-size: 0.86rem; color: #55607A; }
+  .ph-now i { font-style: normal; margin: 0 10px; color: #C0C4CC; }
+  .ph-pi { padding: 16px 0; border-bottom: 1px solid #EDEDF0; }
+  .ph-pi:last-child { border-bottom: none; }
+  .ph-pi h6 { margin: 0; font-size: 0.95rem; font-weight: 800; color: #14213F; display: flex; gap: 10px; align-items: center; }
+  .ph-pi h6 span { width: 21px; height: 21px; border-radius: 50%; background: #14213F; color: #fff; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; flex: none; }
+  .ph-pi p { margin: 8px 0 0 31px; font-size: 0.86rem; color: #4B5570; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ph-tg { background: #E6EBF5; color: #14213F; font-size: 0.72rem; font-weight: 800; border-radius: 8px; padding: 4px 9px; }
+  .ph-tg.y { background: #FFF1C2; }
+  .ph-ln { color: #4B5570; text-decoration: none; border-bottom: 1px solid #9AA0AC; }
+  .ph-pf-txt .ph-link { margin-top: 18px; }
+  .ph-pf-ph { width: 230px; flex: none; display: flex; align-items: flex-end; justify-content: center; }
+  .ph-photo { width: 220px; height: auto; display: block; }
+  .ph-rv .rv-head { margin-bottom: 30px; }
+  .ph-steps { max-width: 960px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .ph-st { grid-column: span 2; background: #fff; border: 1px solid #E1E6F0; border-radius: 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); padding: 24px 24px 22px; word-break: keep-all; }
+  .ph-st:nth-child(2) { grid-column: span 4; background: #14213F; border: none; }
+  .ph-st-hd { display: flex; align-items: baseline; gap: 10px; font-size: 19px; font-weight: 800; color: #14213F; letter-spacing: .02em; padding-bottom: 12px; border-bottom: 1px solid #E8E3D6; }
+  .ph-st-hd em { font-style: normal; }
+  .ph-st:nth-child(2) .ph-st-hd { color: #fff; border-bottom-color: #2A3B66; }
+  .ph-st h5 { margin: 16px 0 12px; font-size: 17px; font-weight: 800; line-height: 1.4; white-space: nowrap; letter-spacing: -0.02em; color: #14213F; }
+  .ph-st-gap { height: 18px; }
+  .ph-st ul { list-style: none; margin: 0; padding: 0; }
+  .ph-st li { position: relative; padding: 2px 0 2px 20px; font-size: 14px; line-height: 1.65; color: #36405A; }
+  .ph-st li::before { content: "✓"; position: absolute; left: 0; color: #2F5BD3; font-weight: 700; }
+  .ph-st:nth-child(2) li { color: #D5DCEB; font-size: 15px; line-height: 1.9; }
+  .ph-st:nth-child(2) li::before { color: #CDBB93; }
+  .ph-pill { display: inline-block; padding: 3px 11px; border: 1px solid #BFD3F5; border-radius: 999px; font-size: 13px; font-weight: 700; color: #1F4FB8; background: #E8F0FD; line-height: 1.5; }
+  .ph-kinds { max-width: 960px; margin: 32px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ph-kind { font-family: inherit; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px; background: #fff; border: 1px solid #E1E6F0; border-radius: 20px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); cursor: pointer; color: #14213F; transition: transform .15s, box-shadow .15s; }
+  .ph-kind:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(13,33,85,0.1); }
+  .ph-kind b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .ph-kind small { display: block; font-size: 13px; color: #6B7280; margin-top: 5px; }
+  .ph-kind i { font-style: normal; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #14213F; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  @media (max-width: 760px) {
+    .ph-kinds { grid-template-columns: 1fr; }
+  }
+  .ph-rv .rv-bubbles { max-width: 900px; margin-left: auto; margin-right: auto; }
+  .ph-go { display: block; width: 100%; margin-top: 18px; font-family: inherit; text-align: center; background: #14213F; color: #fff; border: none; border-radius: 12px; padding: 13px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+  .ph-adv { zoom: 0.84; }
+  .ph-adv .ph-sec:first-child { border-top: none; padding-top: 34px; }
+  #view-consult-programs .prog-detail:not(.ph-adv) { max-width: 720px; margin-left: auto; margin-right: auto; }
+  #view-consult-programs .prog-more-inline { margin-top: 20px; }
+  #view-consult-programs .prog-more-inline .reco-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  #view-consult-programs .prog-more-inline .reco-card { font-size: var(--reco-fs, 0.7rem); padding: 9px 10px; gap: 6px; white-space: nowrap; align-items: center; letter-spacing: -0.03em; }
+  #view-consult-programs .prog-more-inline .reco-card-ico { width: 16px; height: 16px; margin-top: 0; font-size: 0.56rem; }
+  .cd-gain { margin-top: 0 !important; }
+  .prog-detail .ci-reco-label.ci-reco-num { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .cd-gain-panel { margin-top: 14px; }
+  .cd-gain-list { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 6px; }
+  .cd-gain-list.in-box { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
+  .cd-gain-list.in-box li { white-space: nowrap; font-size: var(--gain-fs, 0.72rem); letter-spacing: -0.02em; }
+  .cd-gain-list.in-box { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid #E6E1D3; }
+  .cd-gain-list li { display: flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; color: #111111; }
+  .cd-gain-list li i { font-style: normal; width: 12px; height: 12px; border-radius: 50%; background: #111111; color: #fff; font-size: 0.46rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .ph-price-go { max-width: 360px; margin: 28px auto 0; }
+  .ph-floats { position: fixed; right: 24px; top: var(--ph-float-top, 216px);  z-index: 60; width: 198px; display: none; flex-direction: column; gap: 9px; }
+  body:has(.view.dark-consult.on) .ph-floats { display: flex; }
+  body:has(#view-consult-inquiry.on) .ph-floats { display: none; }
+  .ph-float-apply { background: #FFFFFF; border: 1px solid #E1E6F0; color: #17294F; }
+  .ph-float-apply .pc-kicker { color: #8A6A2E; }
+  .ph-float-apply .pc-sub { color: #4B5570; }
+  .ph-float-apply .pcar-btn { background: #14213F; color: #FFFFFF; }
+  .ph-float { width: 100%; box-sizing: border-box; border-radius: 15px; padding: 13px 14px 12px; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(13,33,85,0.18); }
+  .ph-float .pc-kicker { font-size: 0.63rem; font-weight: 700; margin-bottom: 3px; }
+  .ph-float-h { font-size: 0.9rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: #17294F; }
+  .ph-float .pc-sub { margin: 3px 0 0; font-size: 0.67rem; line-height: 1.5; }
+  .ph-float .pcar-btn { margin-top: 9px; padding: 8px 11px; font-size: 0.74rem; border-radius: 10px; }
+  @media (max-width: 900px) {
+    .ph-pf { flex-direction: column; }
+    .ph-pf-ph { display: none; }
+  }
+  @media (max-width: 760px) {
+    .rv-bubbles { grid-template-columns: 1fr; }
+    .rv-bubble.right { margin-top: 0; }
+  }
+  .ts-ai-sum { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 18px 4px; margin: 0 0 26px; }
+  .ts-ai-sum-head { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .ts-ai-sum-head svg { color: #4C6BD6; flex: none; }
+  .ts-ai-sum-head em { font-style: normal; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--line-dark); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+  .ts-ai-row { display: grid; grid-template-columns: 96px 1fr; gap: 10px;  padding: 10px 0; border-bottom: 1px solid #E6EAF0; }
+  .ts-ai-k b { display: block; font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.4; }
+  .ts-ai-k i { display: block; font-style: normal; font-size: 0.74rem; font-weight: 700; color: #4C6BD6; margin-top: 2px; }
+  .ts-ai-row p { margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--ink-soft); }
+  .ts-ai-row:last-of-type { border-bottom: none; }
+  .ts-ai-sum:not(.open) .ts-ai-row:nth-of-type(5) { border-bottom: none; }
+  @media (max-width: 560px) {
+    .ts-ai-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  .subj-tag { display: inline-block; vertical-align: middle; margin-right: 8px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0; color: var(--green-deep); background: #E9EDF4; border: 1px solid #D3DAE8; border-radius: 6px; padding: 1px 7px; position: relative; top: -1px; }
+  .subj-tag.lg { font-size: 0.7rem; margin-right: 12px; padding: 2px 10px; }
+  .prog-side { flex: none; width: 142px; position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; align-self: flex-start; }
+  .prog-side .teacher-sidebar { position: static; width: 100%; box-sizing: border-box; }
+  .prog-side .ts-link { font-size: 0.74rem; white-space: nowrap; }
+  .prog-side .ts-link.ts-sub { font-size: 0.72rem; font-weight: 500; color: var(--ink-soft); text-align: center; padding: 4px 2px; }
+  .prog-side .ts-link.ts-sub:hover { color: var(--green-deep); font-weight: 700; }
+  .prog-side .ts-link { border-radius: 8px; padding: 6px 8px; transition: background 0.15s, color 0.15s; }
+  .prog-side .ts-link:hover { background: #EEF2FA; }
+  .prog-side .ts-link.on, .prog-side .ts-link.ts-sub.on { background: #0D2155; color: #fff; font-weight: 800; }
+  .prog-side .ts-link.on:hover, .prog-side .ts-link.ts-sub.on:hover { background: #0D2155; color: #fff; }
+  .prog-side .teacher-sidebar { padding: 11px 10px; }
+  .prog-ask { align-self: center; width: 130px; box-sizing: border-box; background: #0D2155; border: none; border-radius: 16px; padding: 16px 10px 14px; box-shadow: 0 10px 28px rgba(13,33,85,0.25); }
+  .prog-ask { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+  .prog-ask:hover { transform: translateY(-5px) scale(1.04); box-shadow: 0 18px 38px rgba(13,33,85,0.34); }
+  .prog-ask:hover .ts-ask-btn { transform: translateY(-1px); }
+  .prog-ask .ts-ask-btn { transition: background 0.15s, transform 0.2s; }
+  .prog-ask p { margin: 0 0 10px; white-space: nowrap; font-size: 0.6rem; line-height: 1.65; color: rgba(255,255,255,0.88); text-align: center; }
+  .prog-ask .ts-ask-btn { margin-top: 0; color: #1B2440; background: #F0A04B; font-weight: 800; font-size: 0.68rem; border-radius: 9px; padding: 9px 4px; white-space: nowrap; }
+  .prog-ask .ts-ask-btn:hover { background: #E8912F; }
+  @media (max-width: 760px) {
+    .prog-side { width: 100%; position: static; }
+  }
+  .ts-ask-btn { width: 100%; margin-top: 12px; font-family: inherit; font-size: 0.76rem; font-weight: 800; color: #fff; background: #0D2155; border: none; border-radius: 999px; padding: 9px 10px; cursor: pointer; transition: background 0.15s; }
+  .ts-ask-btn:hover { background: #162A66; }
+  #view-consult-programs .teacher-layout { margin-top: 16px; }
+  .fee-chip { display: inline-block; vertical-align: middle; font-size: 0.72rem; font-weight: 700; color: #0D2155; background: #fff; border: 1px solid #B9C9E6; border-radius: 6px; padding: 0 7px; margin: 0 2px; position: relative; top: -1px; }
+  .fee-hchips { margin-left: auto; padding-left: 10px; white-space: nowrap; }
+  .fee-chip.sm { font-size: 0.6rem; padding: 0 6px; margin: 0 2px; top: -1px; }
+  .fee-cmp.lab2 { grid-template-columns: 1fr auto 1.45fr; margin-top: 14px; }
+  .fee-cmp.lab2 .fee-cmp-box li { align-items: baseline; }
+  .fee-cmp.lab2 .fee-cmp-box li span { width: 44px; }
+  .fee-cmp.lab2 .fee-cmp-box.us li b { font-size: 0.74rem; }
+  .ef-hl.ef-red { background: linear-gradient(transparent 55%, rgba(226,52,40,0.32) 55%); }
+  .prog-side .ts-group-label { font-size: 0.74rem; font-weight: 700; color: var(--ink); text-align: center; padding: 3px 2px 2px; }
+  .fee-plans { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 8px; padding: 18px 0 16px; border-bottom: 1px solid var(--line); }
+  .fee-plan { text-align: center; padding: 0 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .fee-plan + .fee-plan { border-left: 1px solid #E3E8F2; }
+  .fp-l { font-size: 0.74rem; font-weight: 600; color: #6B7280; }
+  .fp-p { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.04em; color: #0D2155; line-height: 1.15; }
+  .fee-plan.trial .fp-p { color: #8A5A12; }
+  @media (max-width: 640px) {
+    .fee-plans { grid-template-columns: 1fr; gap: 16px; }
+    .fee-plan + .fee-plan { border-left: none; border-top: 1px solid #E3E8F2; padding-top: 14px; }
+  }
+  .prog-detail .cd-promo-head { font-size: 0.95rem; }
+  .prog-detail .cd-promo-pre { font-size: 0.95rem; margin-bottom: 6px; }
+  .prog-detail .ci-reco-label { font-size: 0.6rem; }
+  .prog-detail .reco-grid { gap: 8px; }
+  .prog-detail .reco-card { font-size: 0.76rem; line-height: 1.5; padding: 11px 14px; gap: 9px; border-radius: 9px; }
+  .prog-detail .reco-card-ico { width: 18px; height: 18px; font-size: 0.62rem; }
+  .prog-detail .cd-section .tag { font-size: 0.6rem; margin-bottom: 8px; }
+  .prog-detail .cd-section .gpt-lead { font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px 0; padding-bottom: 10px; }
+  .prog-detail .cd-section .gpt-p { font-size: 0.76rem; line-height: 1.7; margin-bottom: 8px; }
+  .prog-detail .gpt-turn { font-size: 0.82rem; margin: 10px 0; padding: 10px 0 10px 14px; }
+  .prog-detail .consult-panel { padding: 10px 12px; margin-bottom: 10px; }
+  .prog-detail .cd-section { margin-top: 10px; }
+  .prog-detail .cd-section:first-child { margin-top: 0; }
+  .prog-detail .cd-panel { padding: 12px 16px; }
+  .prog-detail .ci-reco-label { margin-bottom: 6px; }
+  .prog-detail .cd-promo { margin-bottom: 12px; }
+  .prog-detail .consult-panel p { margin-bottom: 6px; line-height: 1.6; }
+  .prog-detail .cd-section .gpt-lead { margin-bottom: 8px; padding-bottom: 8px; }
+  .prog-detail .cd-point { font-size: 0.76rem; }
+  .prog-detail .cd-pullquotes { gap: 8px; }
+  .prog-detail .cd-pullquote { font-size: 0.8rem; line-height: 1.6; padding: 13px 18px 13px 44px; border-radius: 10px; }
+  .prog-detail .cd-pullquote::before { font-size: 2.1rem; top: 6px; left: 14px; }
+  .prog-detail .cd-faq-btns { gap: 8px; }
+  .prog-detail .cd-faq-btn { flex: 0 1 auto; min-width: 0; white-space: nowrap; font-size: 0.72rem; font-weight: 700; padding: 6px 8px 6px 14px; gap: 10px; border: 1px solid #C9D2E3; border-bottom-width: 1px; border-radius: 999px; background: #fff; box-shadow: none; }
+  .prog-detail .cd-faq-btn:hover { background: #F2F5FB; border-color: #9FB0D0; box-shadow: none; transform: none; }
+  .prog-detail .cd-faq-btn.open { background: #0D2155; border-color: #0D2155; color: #fff; box-shadow: none; }
+  .prog-detail .cd-faq-btn .arrow { width: 16px; height: 16px; font-size: 0.72rem; }
+  .prog-detail .cd-faq-btn.open .arrow { background: #fff; color: #0D2155; }
+  .prog-detail .cd-faq-answer-body { padding: 16px 18px; }
+  .fee-tabs { display: flex; gap: 4px; max-width: 720px; margin: 4px auto 22px; padding: 3px; background: #E9E7E1; border-radius: 13px; }
+  .fee-tab { flex: 1 1 0; min-width: 0; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: #6F6D66; background: transparent; border: none; border-radius: 10px; padding: 6px 8px; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+  .fee-tab:hover { color: #17181A; }
+  .fee-tab.on { background: #fff; color: #17181A; box-shadow: 0 2px 6px rgba(23,24,26,0.12); }
+  .fee-why { margin-top: 24px; background: #FFFFFF; border: 1px solid #E1E6F0; border-radius: 20px; padding: 24px 24px 24px; box-shadow: 0 10px 28px rgba(13,33,85,0.05); text-align: center; }
+  .fw-title { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.035em; color: #0D2155; line-height: 1.35; }
+  .fw-sub { margin: 6px 0 0; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; color: #0D2155; }
+  .fw-sub em { font-style: normal; background: linear-gradient(transparent 58%, #F3DFA0 58%); padding: 0 2px; }
+  .fw-eq { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 18px; }
+  .fw-eq span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; flex: none; width: 150px; height: 150px; box-sizing: border-box; padding: 0 8px; border-radius: 50%; background: #fff; border: 1px solid #C9D2E3; box-shadow: 0 6px 18px rgba(13,33,85,0.05); font-size: 0.68rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .fw-eq span b { font-size: 0.64rem; font-weight: 700; color: var(--green-deep); background: #E9EDF4; border-radius: 6px; padding: 2px 9px; }
+  .fw-eq i { font-style: normal; font-size: 1.05rem; color: #9AA8C4; }
+  @media (max-width: 640px) {
+    .fw-eq { flex-direction: column; }
+    .fw-eq i { transform: rotate(90deg); }
+  }
+  .fee-wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+  .fee-chap { display: flex; flex-direction: column; gap: 10px; }
+  .fee-apply { align-self: center; font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #0D2155; background: #E6EEFB; border: 1px solid #B9C9E6; border-radius: 999px; padding: 9px 22px; cursor: pointer; white-space: nowrap; transition: background 0.15s; }
+  .fee-apply:hover { background: #D5E2F7; }
+  #view-consult-fee .cd-page-head { justify-content: center; text-align: center; }
+  #view-consult-fee .consult-page .split { margin-left: auto; margin-right: auto; }
+  #view-consult-programs .teacher-content > .cd-page-head { justify-content: center; text-align: center; }
+  #view-consult-programs .teacher-content > .split { margin-left: auto; margin-right: auto; }
+  .fee-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .fee-h i { font-style: normal; width: 19px; height: 19px; border-radius: 50%; background: #0D2155; color: #fff; font-size: 0.66rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; vertical-align: middle; position: relative; top: -1px; }
+  .fee-h { display: flex; align-items: center; flex-wrap: wrap; }
+  .fee-h em { font-style: normal; font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); margin-left: 8px; }
+  .fee-cmp { display: grid; grid-template-columns: 1fr auto 1.2fr; align-items: center; gap: 10px; margin-top: 14px; }
+  .fee-cmp-arw { font-size: 1.1rem; color: #9AA8C4; }
+  .fee-cmp-box { border-radius: 12px; padding: 11px 14px 10px; min-width: 0; }
+  .fee-cmp-box.other { background: #F0F1F5; border: 1px solid #DADDE8; color: #6B7280; }
+  .fee-cmp-box.us { background: #fff; border: 2px solid #0D2155; box-shadow: 0 8px 22px rgba(13,33,85,0.12); padding-top: 12px; padding-bottom: 11px; }
+  .fee-cmp-h { font-size: 0.74rem; font-weight: 800; margin-bottom: 6px; }
+  .fee-cmp-box.other .fee-cmp-h { color: #6B7280; }
+  .fee-cmp-box.us .fee-cmp-h { color: #0D2155; font-size: 0.8rem; }
+  .fee-cmp-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .fee-cmp-box li { display: flex; align-items: baseline; gap: 7px; font-size: 0.72rem; }
+  .fee-cmp-box li i { font-style: normal; font-weight: 800; flex: none; width: 14px; }
+  .fee-cmp-box.other li i { color: #C0564D; }
+  .fee-cmp-box.us li i { color: #0D2155; }
+  .fee-cmp-box li span { flex: none; width: 26px; font-size: 0.62rem; font-weight: 700; color: #9AA0AE; }
+  .fee-cmp-box.us li span { color: var(--ink-soft); }
+  .fee-cmp-box li b { font-weight: 700; }
+  .fee-cmp-box.us li b { color: var(--ink); font-weight: 800; font-size: 0.78rem; }
+  .fee-cmp-box.us li b.pr { font-size: 0.88rem; }
+  .fee-cmp-box.us u { text-decoration: none; background: linear-gradient(transparent 58%, #F3DFA0 58%); color: #0D2155; padding: 0 1px; }
+  .fee-cmp-box.us small { font-size: 0.6rem; font-weight: 800; color: #0D2155; background: #E6EEFB; border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: middle; }
+  @media (max-width: 640px) {
+    .fee-cmp { grid-template-columns: 1fr; }
+    .fee-cmp-arw { transform: rotate(90deg); justify-self: center; }
+  }
+  @media (max-width: 640px) {
+    .fee-plans { grid-template-columns: 1fr; }
+  }
+  .fee-h { font-size: 0.86rem; font-weight: 800; color: var(--ink); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .inq-box { background: #fff; border: 1px solid #DDE2EA; border-radius: 12px; padding: 14px 16px 14px; }
+  .inq-form { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+  .inq-colL { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .inq-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .inq-grid2.inq-contact > .inq-f:last-child { grid-column: 1 / -1; }
+  .inq-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .inq-f > span { font-size: 0.64rem; font-weight: 700; color: #4A5568; letter-spacing: 0.01em; }
+  .inq-f > span em { font-style: normal; font-weight: 500; font-size: 0.64rem; color: #8A94A6; margin-left: 6px; }
+  .inq-f input[type="text"], .inq-f input[type="tel"], .inq-f textarea { font-family: inherit; font-size: 0.7rem; color: var(--ink); background: #F8F9FB; border: 1px solid #E1E5EC; border-radius: 6px; outline: none; width: 100%; box-sizing: border-box; min-width: 0; transition: border-color 0.15s, background 0.15s; }
+  .inq-f input[type="text"], .inq-f input[type="tel"] { height: 26px; padding: 0 8px; }
+  .inq-f textarea { padding: 9px 11px; line-height: 1.55; resize: vertical; min-height: 40px; }
+  .inq-f input::placeholder, .inq-f textarea::placeholder { color: #A5ADBB; }
+  .inq-f input:focus, .inq-f textarea:focus { background: #fff; border-color: var(--green-deep); }
+  .inq-ch { background: #F6F8FC; border: 1px solid #E5E9F2; border-radius: 12px; padding: 11px 14px 13px; display: flex; flex-direction: column; gap: 9px; }
+  .inq-ch-h { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 800; color: var(--green-deep); letter-spacing: -0.01em; }
+  .inq-ch-h i { width: 17px; height: 17px; border-radius: 50%; background: var(--green-deep); color: #fff; font-style: normal; font-size: 0.6rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .inq-ch-h::after { content: ''; flex: 1; height: 1px; background: #DCE2EE; }
+  .inq-ch .inq-f input[type="text"], .inq-ch .inq-f input[type="tel"], .inq-ch .inq-f textarea, .inq-ch .inq-radios .inq-pill:not(.on) { background: #fff; }
+  .inq-radios { display: grid; gap: 6px; }
+  .inq-radios[data-group="to"] { grid-template-columns: repeat(2, 1fr); }
+  .inq-radios[data-group="dir"] { grid-template-columns: repeat(4, 1fr); }
+  .inq-radios[data-group="scale"] { grid-template-columns: repeat(3, 1fr); max-width: 75%; margin-bottom: 2px; }
+  .inq-radios[data-group="mock"] { grid-template-columns: 70px; margin-bottom: 2px; }
+  .inq-radios[data-group="naesin"] { grid-template-columns: repeat(5, 1fr); }
+  .inq-radios .inq-pill { display: block; width: 100%; text-align: center; white-space: nowrap; font-style: normal; font-size: 0.64rem; font-weight: 600; color: #5B6577; background: #F8F9FB; border: 1px solid #E1E5EC; border-radius: 6px; padding: 3px 9px; cursor: pointer; font-family: inherit; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .inq-radios .inq-pill:hover { border-color: #C3CBDA; }
+  .inq-radios .inq-pill.on { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
+  .inq-actions { margin-top: 0; }
+  .inq-actions button { width: 100%; font-family: inherit; font-size: 0.76rem; font-weight: 800; color: #fff; background: var(--green-deep); border: none; border-radius: 8px; padding: 8px 0; cursor: pointer; transition: background 0.15s; }
+  .inq-actions button:hover { background: #0a1a44; }
+  .inq-actions button:disabled { opacity: 0.6; cursor: default; }
+  .inq-msg { font-size: 0.74rem; text-align: center; }
+  .inq-msg:empty { display: none; }
+  .inq-msg.success { color: #2E7D4F; }
+  .inq-msg.error { color: #C0392B; }
+  @media (max-width: 860px) {
+    .inq-form { grid-template-columns: 1fr; }
+  }
+  .teacher-content .ts-sec.in { opacity: 1; transform: none; }
+  #view-consult-teacher[data-tmode="reviews"] #teacherPane-profile, #view-consult-teacher[data-tmode="reviews"] #teacherPane-preview, #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-profile), #view-consult-teacher[data-tmode="reviews"] .ts-group:has(#tsLink-preview), #view-consult-teacher[data-tmode="teacher"] #teacherPane-reviews, #view-consult-teacher[data-tmode="teacher"] .ts-group:has(#tsLink-reviews) { display: none; }
+  #view-consult-programs .prog-side { display: none; }
+  #view-consult-teacher .prog-side { display: none; }
+  @media (min-width: 761px) {
+    #view-consult-teacher .teacher-layout { justify-content: center; }
+    #view-consult-teacher .teacher-content { max-width: calc(100% - 174px); }
+  }
+  #view-consult-teacher[data-tmode="reviews"] .teacher-sidebar { display: none; }
+  .teacher-content .ts-sec:last-child { margin-bottom: 24px; }
+  @media (prefers-reduced-motion: reduce) {
+    .teacher-content .ts-sec { opacity: 1; transform: none; transition: none; }
+  }
+  @media (max-width: 760px) {
+    .teacher-layout { flex-direction: column; gap: 16px; }
+    .teacher-sidebar { width: 100%; position: static; }
+  }
+  @page rpa4 { size: A4; margin: 0; }
+  .vocab-callout { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 18px; padding: 14px 16px; background: #EEF1FA; border: 1px solid #D5DBEE; border-radius: 12px; }
+  .vocab-callout .vc-ico { flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--green-deep); color: #fff; font-size: 0.68rem; font-weight: 800; font-style: italic; display: flex; align-items: center; justify-content: center; }
+  .vocab-callout ul { margin: 0; padding-left: 16px; font-size: 0.78rem; line-height: 1.7; color: var(--ink); }
+  .vocab-callout li + li { margin-top: 2px; }
+  @media (max-width: 760px) {
+    .gpt-lead { font-size: 1.04rem; }
+  }
+  /* 공부중독 페이지에서만 쓰는 모양 */
+  .apply-who .inq-radios { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .apply-who .inq-radios .inq-pill { height: 100%; min-height: 38px; font-family: inherit; cursor: pointer; }
+  .consult-brand .hb-logo-text { align-items: center; text-align: center; }
+  html:not(.holo-full) .ph-st:nth-child(n+3) { grid-column: span 3; }
+  .fee-plans { grid-template-columns: 1fr 1fr; }
+  .apply-who .inq-radios .inq-pill { height: auto; min-height: 0; font-size: 0.78rem; }
+  .inq-contact > .inq-f { grid-column: auto !important; }
+  .ph-pi h6 .m-no { width: auto; height: auto; border-radius: 0; background: none; color: inherit; font-size: inherit; display: inline; margin: 0 -5px 0 -10px; }
+  html.holo-full .ph-pi h6 .m-no { display: none; }
+  /* 링크로 들어오는 페이지라 앱처럼 위를 비워 두지 않는다 */
+  .consult-brand-row { padding-top: 34px; }
+  html.holo-full .consult-brand-row { padding-top: 20px !important; }
+  html.holo-tab .consult-brand-row { padding-top: 26px !important; }
+  .inq-contact .inq-radios .inq-pill { min-height: 26px; }
+  /* 가로 아이패드처럼 옆이 좁으면 상담 · 신청 상자가 본문을 가리지 않게 아래쪽 버튼 두 개로 바꾼다 */
+  html.gb-narrow .ph-floats { top: auto; bottom: 18px; left: 0; right: 0; width: auto; flex-direction: row; justify-content: center; gap: 10px; pointer-events: none; }
+  html.gb-narrow .ph-float { flex: none; width: auto; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; pointer-events: auto; }
+  html.gb-narrow .ph-float > :not(.pcar-btn) { display: none; }
+  html.gb-narrow .ph-float .pcar-btn { margin: 0; padding: 11px 18px; white-space: nowrap; color: #14213F; background: #F0A04B; box-shadow: 0 3px 10px rgba(12,20,40,.18); }
+  html.gb-narrow .ph-float:nth-of-type(1) .pcar-btn { background: #8FD0F7; }
+</style>
+<script>holoFixMedia();</script>
+</head>
+<body>
+<div class="main">
+  <div class="consult-header" id="consultHeader">
+    <div class="consult-brand-row">
+      <div class="consult-brand-inner">
+        <span aria-hidden="true"></span>
+        <button type="button" class="consult-brand" onclick="go('consult-home')">
+          <span class="hb-logo" role="img" aria-label="공부중독 학습 프로그램">
+            
+            <span class="hb-logo-text"><span class="hb-logo-top">공부중독</span><span class="hb-logo-main">학습 프로그램</span></span>
+          </span>
+        </button>
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+    <nav class="consult-nav-row">
+      <button type="button" class="consult-nav-link" id="consultNav-tprofile" onclick="teacherGo('teacher')">선생님</button>
+      <button type="button" class="consult-nav-link" id="consultNav-teachers" onclick="teacherGo('reviews')">수강후기</button>
+      <button type="button" class="consult-nav-link" id="consultNav-programs" onclick="go('consult-programs')">수업 안내</button>
+      <button type="button" class="consult-nav-link" id="consultNav-fee" onclick="go('consult-fee')">수업 비용 및 신청</button>
+    </nav>
+  </div>
+  <div class="ch-home-row" id="chHomeRow" hidden><button type="button" class="consult-home-link ch-home" onclick="go('consult-home')">홈으로 &rarr;</button></div>
+  <section class="view dark-consult" id="view-consult-home">
+    <div class="consult-page ph-page">
+            <div class="ph-intro">
+        <h1>집중해서 앉아 있는 것과<br><em>제대로 공부하는 것</em>은 <br class="m-br">전혀 다른 이야기입니다.</h1>
+        <div class="ph-icard">
+          <p class="ph-p2">하루 종일 독서실에서 열심히 공부해도 성적이 나오지 않는 학생을 너무 많이 봤습니다.</p>
+          <span class="ph-iline" aria-hidden="true"></span>
+          <p class="ph-p3">그래서 온라인으로 <br class="m-br">상담과 수업을 시작했습니다.<br><b>메타인지 향상</b>으로, 학생 스스로 올바른 공부를 하도록 돕겠습니다.</p>
+        </div>
+        </div>
+
+      <div class="ph-sec">
+        <div class="ph-eyebrow">TEACHER</div>
+        <h2 class="ph-h2">노베이스부터 최상위권까지 <br class="m-br">직접 경험한 선생님</h2>
+        <div class="ph-pf">
+          <div class="ph-pf-txt">
+            <div class="ph-nm"><b>송의준 선생님</b></div>
+            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i class="m-no">·</i><br class="m-br">現 로드맵 독서실 학습 컨설턴트</p>
+            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로<span class="m-no">,</span> <i class="m-wrap"></i>노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
+            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을<span class="m-no">,</span> <br class="m-br">공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <i class="m-wrap"></i><span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
+            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상<span class="m-no">,</span> <br class="m-br">학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <i class="m-wrap"></i><span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
+          </div>
+          <div class="ph-pf-ph"><svg class="ph-photo" viewBox="0 0 215 277" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#8A8A8A" d="M84.7 8.8Q79.6 8.9 76.3 9.9Q73 10.9 71.5 12Q70.1 13.2 69 13.6Q67.9 13.9 64.5 17.6Q61 21.3 58.8 24.6Q56.6 27.8 55.8 30.4Q55 32.9 54.3 36.8Q53.6 40.7 53.7 44.2Q53.7 47.7 54.4 51.8Q55 56 56 59.3Q57.1 62.6 56.4 66.3Q55.7 69.9 56.3 73.1Q57 76.2 57.5 77.3Q58.1 78.3 58.6 80.7Q59.2 83.1 60.1 84.6Q61 86.2 61.5 86.7Q62 87.3 63.9 88.2Q65.9 89.2 66.3 89.7Q66.8 90.3 68.3 93.7Q69.7 97 71.8 100.3Q73.8 103.6 74 105.9Q74.2 108.2 73.8 108.7Q73.4 109.2 66.6 112Q59.8 114.9 56.5 116.9Q53.2 119 50.2 122.6Q47.2 126.3 45.9 130.3Q44.5 134.3 44.4 137.4Q44.3 140.4 44.4 143.1Q44.6 145.8 45.4 147.8Q46.2 149.7 46.7 152.4Q47.2 155.1 40.9 161Q34.7 167 33.5 167.6Q32.4 168.2 31 170.2Q29.5 172.2 26.6 177.7Q23.6 183.1 21 193.1Q18.3 203.2 17.8 207.2Q17.2 211.2 17.6 217.2Q18 223.2 19.7 230.6Q21.3 238.1 22.4 244.6Q23.5 251.2 25.8 260.9Q28.1 270.7 28.2 273.3Q28.2 276 29.3 276.2Q30.3 276.5 120.2 276.3Q210.1 276.2 210 274.7Q209.9 273.1 208.9 268.6Q207.9 264 207.5 258.5Q207.2 252.9 206.7 251.1Q206.1 249.3 204.8 237.3Q203.4 225.2 202.9 223.4Q202.4 221.7 202.1 216.2Q201.7 210.7 200.7 204.5Q199.8 198.3 199.3 196.7Q198.8 195.2 197.4 187.1Q196 179 194.5 173.4Q193 167.8 192 165.5Q190.9 163.1 188.5 158.8Q186.1 154.5 184.2 152.6Q182.2 150.7 173.8 144.9Q165.4 139.1 165.3 136.8Q165.2 134.6 165.6 130.8Q166 127 165.5 125.5Q165 124.1 162 120.5Q159.1 117 156.6 114.4Q154.1 111.8 153.2 111.3Q152.4 110.8 151.9 109.8Q151.3 108.8 147 105.5Q142.7 102.2 140.4 101.4Q138 100.5 137.2 99.2Q136.5 97.9 134.8 96.2Q133.2 94.6 131.3 94.3Q129.4 94.1 126.9 94.7Q124.4 95.3 123.7 94.7Q122.9 94.2 123 92.6Q123 91.1 123.5 90Q123.9 88.9 126.4 87.9Q128.9 86.9 129.9 85.5Q131 84 131.4 81.5Q131.9 78.9 133.2 73.9Q134.5 68.9 133.6 65.8Q132.7 62.6 133.1 59.1Q133.6 55.6 133.5 47.4Q133.5 39.3 131.6 33.8Q129.6 28.2 126.2 23.8Q122.8 19.5 121 17.5Q119.2 15.6 118.1 14.8Q117.1 13.9 114.8 12.8Q112.4 11.6 109.1 11Q105.7 10.5 100.9 11.5Q96.2 12.4 95.1 11.4Q94 10.4 91.9 9.6Q89.8 8.8 84.7 8.8Z"/></svg></div>
+        </div>
+        <p class="ph-c"><button type="button" class="ph-link" onclick="teacherGo('teacher')">선생님 소개 자세히 보기 →</button></p>
+      </div>
+
+      <div class="ph-sec ph-rv">
+          <div class="rv-head"><span class="rv-eyebrow">REAL REVIEWS</span><div class="rv-claim"><span>학생들의 후기가 <em>증명</em>합니다</span></div><span class="rv-rule" aria-hidden="true"><b></b></span></div>
+          <div class="rv-bubbles">
+            <div class="rv-bubble left">
+              <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
+              <p class="rv-q">“합리적인 이유와 해답으로 불안감이 많이 줄었습니다”</p>
+              <p class="rv-b">인강이나 유튜브는 무조건 이렇게 하라는 답뿐이라 혼란스러웠는데, 합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다.</p>
+              <p class="rv-b">“오답을 어떻게 정리해야 하는지, 개념을 어떤 식으로 반복해야 하는지 같은 실질적인 방법”</p>
+              <p class="rv-b">“각 과목 공부법 커리큘럼과 함께 자세하게 방법을 설명”</p>
+            </div>
+            <div class="rv-bubble right">
+              <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
+              <p class="rv-q">“논리적으로 문제를 푸는 방식을 평가원 기출을 통해 직접 보여주시고”</p>
+              <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서<br>좋았습니다”</p>
+              <p class="rv-b">“방법대로 논리적이고 꼼꼼하게 문제를 바라보려고 하니 놓쳤던 조건들도 더 잘 보이는 것 같아”</p>
+            </div>
+          </div>
+        <p class="ph-c"><button type="button" class="ph-link" onclick="teacherGo('reviews')">수강후기 전체 보기 →</button></p>
+      </div>
+
+      <div class="ph-sec">
+        <div class="ph-eyebrow">CLASS &amp; CARE</div>
+        <h2 class="ph-h2">수업 과정과 관리 과정</h2>
+        <p class="ph-sub">과외의 수업 품질과 관리형 독서실의 매일 관리를 하나로 합쳤습니다</p>
+        <div class="ph-steps">
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 01</em>상담</div><h5>학습 상담으로 수업 계획 수립</h5><ul><li>학생의 학습 상황을 구체적으로 분석</li><li><span class="ph-pill">학습 상황 분석지</span> 제공</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 02</em>1:1 맞춤형 수업</div><div class="ph-st-gap"></div><ul><li>노베이스부터 상위권까지 수준 맞춤형 수업</li><li>바로 실행 가능한 효과적인 공부 방법 &amp; 명확하고 논리적인 문제 풀이 체계를 알려드립니다.</li><li>학생의 교재 또는 평가원 기출을 활용해 가르친 내용을 적용하는 과정을 직접 보여드립니다.</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 03</em>복습</div><h5>수업 직후 1시간 복습</h5><ul><li>수업 이후 1시간 동안 내용 복습 후 정리본 제출</li><li>정리본 내용을 선생님이 직접 평가</li></ul></div>
+          <div class="ph-st"><div class="ph-st-hd"><em>STEP 04</em>숙제</div><h5>하루 단위 숙제 검사</h5><ul><li>숙제는 하루 단위로 제공</li><li>매일 학생과 약속한 시간에 온라인으로 숙제 검사 진행</li></ul></div>
+        </div>
+      </div>
+
+      <div class="ph-sec">
+        <div class="ph-eyebrow">CLASSES</div>
+        <h2 class="ph-h2">수업 종류</h2>
+        <div class="ph-kinds">
+          <button type="button" class="ph-kind" onclick="go('consult-1')"><span><b>학습 컨설팅</b><small>공부 방법 · 계획 전반 점검</small></span><i aria-hidden="true">&rarr;</i></button>
+          <button type="button" class="ph-kind" onclick="go('consult-2')"><span><b>수학 문제 풀이 클리닉</b><small>문제 풀이 체계</small></span><i aria-hidden="true">&rarr;</i></button>
+          <button type="button" class="ph-kind" onclick="go('consult-3')"><span><b>국어 독해력 클리닉</b><small>독해력 · 선지 판단</small></span><i aria-hidden="true">&rarr;</i></button>
+        </div>
+      </div>
+
+      <div class="ph-sec">
+        <div class="ph-eyebrow">PRICE</div>
+        <h2 class="ph-h2">수업 비용 안내</h2>
+        <div class="ph-price-go"><button type="button" class="ph-go" onclick="go('consult-fee')">수업 비용 및 신청 보기 →</button></div>
+      </div>
+    </div>
+  </section>
+  <div class="ph-floats">
+    <aside class="ph-float pc-blue" aria-label="상담 문의">
+      <span class="pc-kicker">수업이 고민된다면</span>
+      <b class="ph-float-h">상담 문의부터 남겨 주세요</b>
+      <p class="pc-sub">적합한 방법을 함께 고민해드립니다.</p>
+      <button type="button" class="pcar-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
+    </aside>
+    <aside class="ph-float ph-float-apply" aria-label="수업 신청">
+      <span class="pc-kicker">수업을 정했다면</span>
+      <b class="ph-float-h">바로 수업 신청하기</b>
+      <p class="pc-sub">1회성 수업 · 4주 정기 수업</p>
+      <button type="button" class="pcar-btn" onclick="go('consult-fee')">수업 신청하기 &rarr;</button>
+    </aside>
+  </div>
+  <section class="view dark-consult" id="view-consult-teacher">
+    <div class="consult-page">
+      <div class="teacher-layout">
+        <div class="prog-side">
+        <nav class="teacher-sidebar">
+          <div class="ts-group">
+            <button type="button" class="ts-link on" id="tsLink-reviews" onclick="teacherShowSection('reviews')">수강후기</button>
+          </div>
+          <div class="ts-group">
+            <button type="button" class="ts-link" id="tsLink-profile" onclick="teacherShowSection('profile')">선생님 프로필</button>
+          </div>
+          <div class="ts-group">
+            <button type="button" class="ts-link" id="tsLink-preview" onclick="teacherShowSection('preview')">미리보기</button>
+          </div>
+          </nav>
+          <div class="prog-ask">
+            <p>적합한 수업을<br>추천해드립니다</p>
+            <button type="button" class="ts-ask-btn" onclick="go('consult-inquiry')">상담 문의하기 &rarr;</button>
+          </div>
+        </div>
+        <div class="teacher-content">
+        <div id="teacherModeDetail">
+        <div class="cx-block ts-sec" id="teacherPane-reviews">
+          <div class="rv-head"><span class="rv-eyebrow">REAL REVIEWS</span><div class="rv-claim"><span>학생들의 후기가 <em>증명</em>합니다</span></div><span class="rv-rule" aria-hidden="true"><b></b></span></div>
+          <div class="rv-bubbles">
+            <div class="rv-bubble left">
+              <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
+              <p class="rv-q">“합리적인 이유와 해답으로<br>불안감이 많이 줄었습니다”</p>
+              <p class="rv-b">인강이나 유튜브는 무조건 이렇게 하라는 답뿐이라 혼란스러웠는데, 합리적인 이유와 해답을 들으면서 공부 방향이 잡힌 것 같습니다.</p>
+              <p class="rv-b">“오답을 어떻게 정리해야 하는지, 개념을 어떤 식으로 반복해야 하는지 같은 실질적인 방법”</p>
+              <p class="rv-b">“각 과목 공부법 커리큘럼과 함께 자세하게 방법을 설명”</p>
+            </div>
+            <div class="rv-bubble right">
+              <p class="rv-tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 실제 수강생 후기</p>
+              <p class="rv-q">“논리적으로 문제를 푸는 방식을 평가원 기출을 통해 직접 보여주시고”</p>
+              <p class="rv-b">“그렇게 생각하기 위한 구체적인 방법들까지 알려주셔서<br>좋았습니다”</p>
+              <p class="rv-b">“방법대로 논리적이고 꼼꼼하게 문제를 바라보려고 하니 놓쳤던 조건들도 더 잘 보이는 것 같아”</p>
+            </div>
+          </div>
+          <div class="ts-ai-sum" id="tsAiSum">
+            <div class="ts-ai-sum-head"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>학생들은 이렇게 말했어요<em>AI 후기 요약</em></div>
+            <div class="ts-ai-rows">
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>정확한 진단</b></div><p>현재 실력과 문제점을 정확히 짚어주고, 직접 겪은 경험을 바탕으로 내 상황에 맞는 조언을 해줬다는 평가가 많았습니다.</p></div>
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>구체적인 방법</b></div><p>오답 정리, 개념 반복법까지 따라 할 수 있게 알려주고, 이유를 논리적으로 눈높이에 맞춰 설명해줘서 이해가 쉬웠다는 평가가 많았습니다.</p></div>
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>직접 만든 자료</b></div><p>직접 연구해 만든 공부법 자료와 파일을 받아 두고두고 볼 수 있어 좋았다는 평가가 많았습니다.</p></div>
+              <div class="ts-ai-row"><div class="ts-ai-k"><b>방향 · 불안 해소</b></div><p>막연했던 공부가 정리되고 불안감이 줄었으며, 상담 뒤 성적과 공부 습관이 달라졌다는 평가가 많았습니다.</p></div>
+            </div>
+          </div>
+          <div class="review-track-wrap">
+            <div class="review-track" id="reviewTrack"></div>
+          </div>
+        </div>
+
+                <div class="cx-block ts-sec" id="teacherPane-profile">
+        <div class="ph-eyebrow">TEACHER</div>
+        <h2 class="ph-h2">노베이스부터 최상위권까지 <br class="m-br">직접 경험한 선생님</h2>
+        <div class="ph-pf">
+          <div class="ph-pf-txt">
+            <div class="ph-nm"><b>송의준 선생님</b></div>
+            <p class="ph-now">現 인스타그램 &lt;공부중독&gt; 채널 운영자<i class="m-no">·</i><br class="m-br">現 로드맵 독서실 학습 컨설턴트</p>
+            <div class="ph-pi"><h6><span>1</span>하위권 · 중위권 · 상위권을 직접 경험했습니다.</h6><p>초중등 축구선수 출신으로<span class="m-no">,</span> <i class="m-wrap"></i>노베이스에서 과학중점고등학교 전교 6등 달성</p></div>
+            <div class="ph-pi"><h6><span>2</span>부족한 공부 재능을<span class="m-no">,</span> <br class="m-br">공부 전략과 공부 방법으로 직접 극복했습니다.</h6><p>현역 수능 33156 → 3수 수능 전과목 1등급 <i class="m-wrap"></i><span class="ph-tg y">총 13등급 상승</span><span class="ph-tg y">수능 성적 전국 상위 0.8%</span></p></div>
+            <div class="ph-pi"><h6><span>3</span>4년간 800회 이상<span class="m-no">,</span> <br class="m-br">학생들의 공부 방향을 함께 잡아왔습니다.</h6><p><span class="ph-tg">오프라인 수업</span>로드맵 입시 관리형 독서실 <i class="m-wrap"></i><span class="ph-tg">온라인 학습 컨설팅</span><a class="ph-ln" href="https://www.instagram.com/gongbu_addict" target="_blank" rel="noopener">Instagram gongbu_addict</a></p></div>
+          </div>
+          <div class="ph-pf-ph"><svg class="ph-photo" viewBox="0 0 215 277" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#8A8A8A" d="M84.7 8.8Q79.6 8.9 76.3 9.9Q73 10.9 71.5 12Q70.1 13.2 69 13.6Q67.9 13.9 64.5 17.6Q61 21.3 58.8 24.6Q56.6 27.8 55.8 30.4Q55 32.9 54.3 36.8Q53.6 40.7 53.7 44.2Q53.7 47.7 54.4 51.8Q55 56 56 59.3Q57.1 62.6 56.4 66.3Q55.7 69.9 56.3 73.1Q57 76.2 57.5 77.3Q58.1 78.3 58.6 80.7Q59.2 83.1 60.1 84.6Q61 86.2 61.5 86.7Q62 87.3 63.9 88.2Q65.9 89.2 66.3 89.7Q66.8 90.3 68.3 93.7Q69.7 97 71.8 100.3Q73.8 103.6 74 105.9Q74.2 108.2 73.8 108.7Q73.4 109.2 66.6 112Q59.8 114.9 56.5 116.9Q53.2 119 50.2 122.6Q47.2 126.3 45.9 130.3Q44.5 134.3 44.4 137.4Q44.3 140.4 44.4 143.1Q44.6 145.8 45.4 147.8Q46.2 149.7 46.7 152.4Q47.2 155.1 40.9 161Q34.7 167 33.5 167.6Q32.4 168.2 31 170.2Q29.5 172.2 26.6 177.7Q23.6 183.1 21 193.1Q18.3 203.2 17.8 207.2Q17.2 211.2 17.6 217.2Q18 223.2 19.7 230.6Q21.3 238.1 22.4 244.6Q23.5 251.2 25.8 260.9Q28.1 270.7 28.2 273.3Q28.2 276 29.3 276.2Q30.3 276.5 120.2 276.3Q210.1 276.2 210 274.7Q209.9 273.1 208.9 268.6Q207.9 264 207.5 258.5Q207.2 252.9 206.7 251.1Q206.1 249.3 204.8 237.3Q203.4 225.2 202.9 223.4Q202.4 221.7 202.1 216.2Q201.7 210.7 200.7 204.5Q199.8 198.3 199.3 196.7Q198.8 195.2 197.4 187.1Q196 179 194.5 173.4Q193 167.8 192 165.5Q190.9 163.1 188.5 158.8Q186.1 154.5 184.2 152.6Q182.2 150.7 173.8 144.9Q165.4 139.1 165.3 136.8Q165.2 134.6 165.6 130.8Q166 127 165.5 125.5Q165 124.1 162 120.5Q159.1 117 156.6 114.4Q154.1 111.8 153.2 111.3Q152.4 110.8 151.9 109.8Q151.3 108.8 147 105.5Q142.7 102.2 140.4 101.4Q138 100.5 137.2 99.2Q136.5 97.9 134.8 96.2Q133.2 94.6 131.3 94.3Q129.4 94.1 126.9 94.7Q124.4 95.3 123.7 94.7Q122.9 94.2 123 92.6Q123 91.1 123.5 90Q123.9 88.9 126.4 87.9Q128.9 86.9 129.9 85.5Q131 84 131.4 81.5Q131.9 78.9 133.2 73.9Q134.5 68.9 133.6 65.8Q132.7 62.6 133.1 59.1Q133.6 55.6 133.5 47.4Q133.5 39.3 131.6 33.8Q129.6 28.2 126.2 23.8Q122.8 19.5 121 17.5Q119.2 15.6 118.1 14.8Q117.1 13.9 114.8 12.8Q112.4 11.6 109.1 11Q105.7 10.5 100.9 11.5Q96.2 12.4 95.1 11.4Q94 10.4 91.9 9.6Q89.8 8.8 84.7 8.8Z"/></svg></div>
+        </div>
+        </div>
+
+        <div class="cx-block ts-sec" id="teacherPane-preview">
+          <div class="cx-title">미리보기</div>
+          <div class="cx-photos">
+            <div class="cx-photo is-filled"><video data-src="preview-1.mp4" autoplay muted loop playsinline></video></div>
+            <div class="cx-photo is-filled"><video data-src="preview-2.mp4" autoplay muted loop playsinline></video></div>
+            <div class="cx-photo is-filled"><video data-src="preview-3.mp4" autoplay muted loop playsinline></video></div>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view dark-consult" id="view-consult-programs">
+    <div class="consult-page">
+      <div class="teacher-layout">
+        <div class="prog-side">
+        <nav class="teacher-sidebar">
+          <div class="ts-group ts-group-last"><div class="ts-group-label">수업 프로그램</div>
+            <button type="button" class="ts-link ts-sub" id="progLink-d1" onclick="progShowDetail(1)">① 학습 컨설팅</button>
+            <button type="button" class="ts-link ts-sub" id="progLink-d2" onclick="progShowDetail(2)">② 수학 문제 풀이 클리닉</button>
+            <button type="button" class="ts-link ts-sub" id="progLink-d3" onclick="progShowDetail(3)">③ 국어 독해력 클리닉</button>
+          </div>
+        </nav>
+        </div>
+        <div class="teacher-content">
+      <div class="cd-page-head">
+        <div><h2>수업 안내</h2></div>
+      </div>
+      <div class="split"></div>
+      <div class="fee-tabs" id="progTabs" role="tablist">
+        <button type="button" class="fee-tab on" data-d="d0" onclick="progShowDetail(0)">수업 관리 과정</button>
+        <button type="button" class="fee-tab" data-d="d1" onclick="progShowDetail(1)">학습 컨설팅</button>
+        <button type="button" class="fee-tab" data-d="d2" onclick="progShowDetail(2)">수학 문제 풀이 클리닉</button>
+        <button type="button" class="fee-tab" data-d="d3" onclick="progShowDetail(3)">국어 독해력 클리닉</button>
+      </div>
+      <div class="prog-detail ph-adv" id="progDetail-0" style="display:none"></div>
+      <div class="prog-detail" id="progDetail-1" style="display:none">
+      <div class="cd-page-head">
+        <div>
+          <h2><span class="subj-tag lg">학습 상담</span>학습 컨설팅</h2>
+        </div>
+      </div>
+      <div class="split"></div>
+      <div class="cd-promo">
+        <div class="cd-promo-head"><span class="ef-hl ef-red">이번에도 흐지부지 시간을 보낼 건가요?</span></div>
+      </div>
+      <div class="prog-more-inline"><div class="consult-panel on">
+        <div class="cd-section">
+          <div class="ci-reco-label ci-reco-num">1. 이런 학생에게 필요합니다</div>
+          <div class="reco-grid">
+            <div class="reco-card"><span class="reco-card-ico">✓</span>열심히 공부하고 있지만 성적이 생각만큼 오르지 않는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>과목별로 무엇부터 어떻게 공부해야 할지 모르겠는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>재수·반수·뒤늦게 입시 공부를 시작해 효율적인 전략이 필요한 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>현재 공부 방향이 맞는지 객관적으로 점검받고 싶은 학생</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="consult-panel on">
+        <div class="ci-reco-label ci-reco-num">2. 수업 핵심 내용</div>
+        <div class="cd-section cd-panel">
+          <span class="tag">WHAT WE DO</span>
+          <div class="gpt-lead">
+            성적과 목표 대학만 보고 계획을 짜드리는 상담이 아니라<br>
+            <span class="ef-hl">지금 공부에서 무엇이 문제인지부터 진단하는 상담</span>입니다.
+          </div>
+          <p class="gpt-p"><span class="gpt-quote">학생의 현재 성적, 공부 시간, 과목별 학습 상태, 사용하고 있는 교재와 강의, 공부 습관과 생활 패턴을 함께 살펴보며</span><br>
+          지금 공부에서 무엇이 잘되고 있고 무엇이 성적 상승을 막고 있는지부터 진단합니다.</p>
+          <p class="gpt-p gpt-p-last">이후 각 과목을 앞으로 어떤 순서와 방식으로 공부해야 하는지 정리하고<br>
+          <span class="gpt-quote">학생이 실제로 실행할 수 있는 구체적인 학습 방향과 우선순위</span>를 함께 설계합니다.</p>
+        </div>
+      </div>
+      <div class="consult-panel on cd-gain-panel">
+        <div class="ci-reco-label ci-reco-num">3. 얻어갈 수 있는 것</div>
+        <div class="cd-section cd-panel">
+          <span class="tag">WHAT YOU GET</span>
+          <div class="gpt-lead">
+            "더 열심히 해야겠다"가 아니라<br class="m-br">
+            <span class="ef-hl">스스로 판단할 수 있는 나만의 학습 기준</span>을 갖는 것이 목표입니다.
+          </div>
+          <p class="gpt-p gpt-p-last">상담을 마치면 다음 세 가지를 스스로 설명할 수 있게 됩니다. 막연했던 공부를 구체적인 방향과 계획으로 바꿔드립니다.</p>
+          <div class="cd-points">
+            <div class="cd-point">지금 내 공부의 가장 큰 문제가 무엇인지</div>
+            <div class="cd-point">무엇을 먼저 바꿔야 하는지</div>
+            <div class="cd-point">앞으로 각 과목을 어떻게 공부해야 하는지</div>
+          </div>
+        </div>
+
+      </div>
+      </div></div>
+      <div class="prog-detail" id="progDetail-2" style="display:none">
+      <div class="cd-page-head">
+        <div>
+          <h2><span class="subj-tag lg">수학</span>문제 풀이 클리닉<small class="cd-scope">과외 범위: 대수, 미적분I</small></h2>
+        </div>
+      </div>
+      <div class="split"></div>
+      <div class="cd-promo">
+        <div class="cd-promo-pre"><span class="ef-hl ef-red">학생이 스스로 수학 문제를 분석하고 공부할 수 있도록 만들어드립니다.</span></div>
+        <div class="cd-promo-head"><span class="cd-plain">모든 유형을 하나의 일관된 논리 체계로 푸는 방법을 알려드립니다.</span></div>
+      </div>
+      <div class="prog-more-inline"><div class="consult-panel on">
+        <div class="cd-section">
+          <div class="ci-reco-label ci-reco-num">1. 이런 학생이라면 꼭 신청하세요</div>
+          <div class="reco-grid">
+            <div class="reco-card"><span class="reco-card-ico">✓</span>문제를 풀 때, 어떤 과정에서 왜 막혔는지 설명하지 못하는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>비슷한 문제를 풀어봤는데 조건이 조금만 달라지면 다시 막히는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>거시적인 일관된 체계 없이 행동강령만 계속 쌓이는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>문제를 많이 풀고 오답해도 수학 성적이 계속 정체되어 있는 학생</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="consult-panel on">
+        <div class="ci-reco-label ci-reco-num">2. 수업 핵심 내용</div>
+        <div class="cd-section">
+          <div class="cd-pullquotes">
+            <div class="cd-pullquote">“<span class="ef-hl">수학 문제는 아는 문제와 모르는 문제만 있어야 합니다</span>. <br class="m-br">헷갈리는 문제가 있다면 잘못 공부하고 있는 것입니다.”</div>
+            <div class="cd-pullquote">“문제를 풀다 막혔을 때, <span class="ef-hl">어떤 과정에서 왜 막힌 건지 설명할 수 없다면 꼭 문제 풀이 클리닉을 신청하세요.</span>”</div>
+          </div>
+        </div>
+
+        <div class="cd-section" id="mathFaqGroup">
+          <div class="cd-faq-btns">
+            <button class="cd-faq-btn" id="m1-btn" onclick="toggleCdFaq('m1','mathFaqGroup')">
+              <span>1. 상위권 학생</span> <span class="arrow">›</span>
+            </button>
+            <button class="cd-faq-btn" id="m2-btn" onclick="toggleCdFaq('m2','mathFaqGroup')">
+              <span>2. 중하위권 학생</span> <span class="arrow">›</span>
+            </button>
+          </div>
+
+          <div class="cd-faq-answer" id="m1-ans">
+            <div class="cd-faq-answer-inner">
+              <div class="cd-faq-answer-body">
+                <div class="cd-section">
+                  <div class="gpt-lead">
+                    수학 성적이 정체되는 가장 큰 이유 중 하나는<br class="m-br">
+                    <span class="ef-hl">문제 풀이에 체계성이 없기 때문</span>입니다.
+                  </div>
+                  <p class="gpt-p">최상위권으로 올라가기 위해서는 <span class="gpt-quote">본인만의 확고한 문제 풀이 절차</span>가 있어야 하고,
+                  <span class="gpt-quote">본인만의 확고한 조건 해석 체계</span>가 있어야 합니다.</p>
+                  <p class="gpt-p">체계 없이 그때그때 문제를 풀고 오답하는 공부는 <br class="m-br"><span class="gpt-quote">모래성을 쌓는 것</span>과 같습니다.</p>
+                  <div class="gpt-turn">“저번에 비슷한 문제 풀 때 이렇게 했었는데,<br class="m-br"> 이번에도 해볼까? 왜 안 되지?”</div>
+                  <p class="gpt-p">이런 생각을 반복하며 문제를 풀고 있다면 이미 공부의 방향성이 잘못된 것입니다.</p>
+                  <p class="gpt-p">문제마다 풀이를 외우는 것이 아니라, <span class="gpt-quote">어떤 문제를 만나더라도 일관되게 적용할 수 있는 사고의 기준</span>이 필요합니다.</p>
+                  <p class="gpt-p gpt-p-last">최상위권 선생님의 노하우와 지식이 담긴 <span class="gpt-quote">문제 풀이 절차와 조건 해석 체계</span>를 알려드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cd-faq-answer" id="m2-ans">
+            <div class="cd-faq-answer-inner">
+              <div class="cd-faq-answer-body">
+                <div class="cd-section">
+                  <p class="gpt-p">공부하면서 이런 생각을 해본 적이 있나요?</p>
+                  <div class="gpt-turn">“분명 개념을 공부했는데 예제도 안 풀리고, 유형서 문제도 잘 안 풀려. 나는 수학에 재능이 없나 봐. 스트레스 받아.”</div>
+                  <p class="gpt-p">이는 재능이 부족해서가 아니라, <span class="gpt-quote">현재 단계에서 무엇을 목표로 공부해야 하는지 모른 채 공부하고 있기 때문</span>에 발생하는 경우가 많습니다.</p>
+                  <p class="gpt-p">수학 공부에는 분명히 <span class="ef-hl">정해진 과정과 순서</span>가 있습니다.</p>
+                  <p class="gpt-p">아직 충분한 지식이 쌓이지 않은 상태라면 문제를 스스로 풀어내는 '출력'에 집착하기보다<br>
+                  <span class="gpt-quote">필요한 개념과 문제 풀이 방법을 제대로 쌓는 '입력'에 집중해야 합니다.</span></p>
+                  <p class="gpt-p">저 역시 축구선수 출신의 노베이스에서 시작해 최상위권까지 올라오는 과정을 직접 경험했습니다.</p>
+                  <p class="gpt-p">어디서 막히는지, 왜 공부해도 문제가 풀리지 않는지, 그리고 그 단계를 어떻게 넘어가야 하는지 직접 겪어봤습니다.</p>
+                  <p class="gpt-p gpt-p-last"><span class="gpt-quote">중하위권 학생이 상위권으로 올라가기 위해 무엇을, 어떤 순서로, 어떻게 공부해야 하는지</span> 알려드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="consult-panel on cd-gain-panel">
+        <div class="ci-reco-label ci-reco-num">3. 얻어갈 수 있는 것</div>
+                <div class="cd-section">
+          <div class="cd-faq-answer on cd-gain" id="m3-ans">
+            <div class="cd-faq-answer-inner">
+              <div class="cd-faq-answer-body">
+                <div class="cd-section">
+                  <ol class="cd-gain-list in-box"> <li><i>1</i>어떤 상황에도 통하는 일관된 논리 체계</li> <li><i>2</i>조건을 해석하는 일관적인 체계</li> <li><i>3</i>스스로 진단하고 해결하는 메타인지 능력</li> </ol>
+                  <p class="gpt-p">문제를 많이 풀며 풀이를 경험적으로 쌓는 것이 아니라,<br>
+                  <span class="gpt-quote">문제를 마주했을 때 무엇부터 확인하고, 조건을 어떻게 해석하며, 어떤 순서로 풀이를 전개해야 하는지를<br class="m-no"> 명확한 언어와 체계로 배우게 됩니다.</span></p>
+                  <p class="gpt-p gpt-p-last">궁극적으로는 처음 보는 문제를 만나더라도 스스로 풀이의 방향을 설정하고,<br>
+                  막혔을 때는 <span class="gpt-quote">어떤 과정에서 왜 막혔는지 스스로 진단할 수 있는 재현 가능한 수학 문제 풀이 체계</span>를 만들어드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div></div>
+      <div class="prog-detail" id="progDetail-3" style="display:none">
+      <div class="cd-page-head">
+        <div>
+          <h2><span class="subj-tag lg">국어</span>독해력 클리닉<small class="cd-scope">두루뭉실한 공부법에 지친 학생들 여기로 모이세요</small></h2>
+        </div>
+      </div>
+      <div class="split"></div>
+      <div class="cd-promo">
+        <div class="cd-promo-pre"><span class="ef-hl ef-red">학생 스스로 지문을 분석하고 공부할 수 있도록 만들어 드립니다.</span></div>
+        <div class="cd-promo-head"><span class="cd-plain">공감은 부수적인 것입니다. 문학을 비문학처럼 읽게 만들어 드립니다.</span></div>
+      </div>
+      <div class="prog-more-inline"><div class="consult-panel on">
+        <div class="cd-section">
+          <div class="ci-reco-label ci-reco-num">1. 이런 학생이라면 꼭 신청하세요</div>
+          <div class="reco-grid">
+            <div class="reco-card"><span class="reco-card-ico">✓</span>지문을 다 읽었는데 무슨 내용인지 정리가 되지 않는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>답을 맞혀도 왜 정답인지 명확하게 설명하지 못하는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>기출문제를 여러 번 풀었지만 실력이 늘고 있다는 느낌이 없는 학생</div>
+            <div class="reco-card"><span class="reco-card-ico">✓</span>비문학, 문학을 독해하는 일관적인 방법이 없는 학생</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="consult-panel on">
+        <div class="ci-reco-label ci-reco-num">2. 수업 핵심 내용</div>
+        <div class="cd-section">
+          <div class="cd-pullquotes">
+            <div class="cd-pullquote">“문학과 비문학은 결국 똑같습니다. 어떤 글을 만나더라도 적용할 수 있는 <span class="ef-hl">하나의 일관된 독해 체계</span>를 알려드립니다.”</div>
+            <div class="cd-pullquote">“처음 보는 문제도 스스로 설명할 수 있는 <br class="m-br"><span class="ef-hl">선지 판단 체계</span>를 알려드립니다.”</div>
+          </div>
+        </div>
+
+        <div class="cd-section" id="korFaqGroup">
+          <div class="cd-faq-btns">
+            <button class="cd-faq-btn" id="k1-btn" onclick="toggleCdFaq('k1','korFaqGroup')">
+              <span>1. 글을 읽는 체계</span> <span class="arrow">›</span>
+            </button>
+            <button class="cd-faq-btn" id="k2-btn" onclick="toggleCdFaq('k2','korFaqGroup')">
+              <span>2. 선지를 판단하는 체계</span> <span class="arrow">›</span>
+            </button>
+          </div>
+
+          <div class="cd-faq-answer" id="k1-ans">
+            <div class="cd-faq-answer-inner">
+              <div class="cd-faq-answer-body">
+                <div class="cd-section">
+                  <p class="gpt-p">많은 학생들이 비문학을 공부할 때 모든 문장을 이해하고 기억하려고 합니다. 문학에서는 더 심합니다.</p>
+                  <div class="gpt-turn">“화자가 슬퍼하는 것 같은데?”<br>“이 장면에서는 외로운 감정인 것 같은데?”</div>
+                  <p class="gpt-p">작품 속 인물과 화자에게 공감하며 글을 읽습니다.</p>
+                  <p class="gpt-p">하지만 수능 국어는 <span class="ef-hl">여러분의 감상 능력을 평가하는 시험이 아닙니다.</span></p>
+                  <p class="gpt-p">문학이든 비문학이든 글은 결국 <span class="gpt-quote">'무엇에 대해 이야기하고 있는가'와 '그 대상들이 어떤 관계를 맺고 있는가'</span>를 파악하는 것이 핵심입니다.</p>
+                  <p class="gpt-p">글에는 여러 개의 화제어가 등장합니다. 그리고 글의 내용은 결국 아래 흐름을 통해 만들어집니다.</p>
+                  <div class="cd-flow">
+                    <div class="cd-flow-step">화제어의 등장</div>
+                    <span class="cd-flow-arw">→</span>
+                    <div class="cd-flow-step">화제어의 구체화</div>
+                    <span class="cd-flow-arw">→</span>
+                    <div class="cd-flow-step">다른 화제어와의 관계 형성</div>
+                  </div>
+                  <p class="gpt-p">따라서 모든 문장을 똑같은 중요도로 읽는 것이 아니라<br class="m-br"> 다음을 따라가며 읽어야 합니다.</p>
+                  <div class="cd-points">
+                    <div class="cd-point">무엇이 핵심 화제어인지</div>
+                    <div class="cd-point">각 화제어가 어떤 관계를 맺고 있는지</div>
+                    <div class="cd-point">그 관계가 글 속에서 어떻게 변화하고 있는지</div>
+                  </div>
+                  <p class="gpt-p gpt-p-last">문학과 비문학을 별개의 독해법으로 배우는 것이 아니라<br class="m-br"> <span class="gpt-quote">어떤 글을 만나더라도 적용할 수 있는 하나의 일관된 독해 체계</span>를 알려드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cd-faq-answer" id="k2-ans">
+            <div class="cd-faq-answer-inner">
+              <div class="cd-faq-answer-body">
+                <div class="cd-section">
+                  <p class="gpt-p">글을 잘 읽는 것만으로는 수능 국어를 잘할 수 없습니다. 결국 시험장에서 점수를 결정하는 것은 <span class="ef-hl">선지를 판단하는 능력</span>입니다.</p>
+                  <p class="gpt-p">특히 국어 성적이 불안정한 학생들에게는 공통점이 있습니다.</p>
+                  <div class="gpt-turn">“둘 다 맞는 것 같은데…”<br>“이게 조금 더 맞는 것 같아서 골랐어요.”<br>“맞히긴 했는데 왜 맞는지는 잘 모르겠어요.”</div>
+                  <p class="gpt-p">이런 식으로 선지를 판단하고 있다면 시험의 난이도에 따라 성적이 크게 흔들릴 수밖에 없습니다.</p>
+                  <p class="gpt-p">선지는 느낌으로 고르는 것이 아니라 <span class="gpt-quote">명확한 근거</span>를 가지고 판단해야 합니다.<br>기출문제를 단순히 풀고 채점하는 것이 아니라, 다음을 분석합니다.</p>
+                  <div class="cd-points cd-points-row">
+                    <div class="cd-point">내가 이 선지를 왜 맞다고 생각했는지</div>
+                    <div class="cd-point">어떤 표현을 근거로 판단했는지</div>
+                    <div class="cd-point">틀린 선지는 정확히 어느 부분에서 틀렸는지</div>
+                  </div>
+                  <p class="gpt-p">그리고 반복되는 기출 선지를 통해 출제자가 정답과 오답을 만드는 방식을 체계적으로 익힙니다.</p>
+                  <p class="gpt-p gpt-p-last">목표는 문제를 많이 맞히는 것이 아닙니다. <span class="gpt-quote">처음 보는 문제에서도 스스로 설명할 수 있는 선지 판단 체계를 만드는 것</span>입니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="consult-panel on cd-gain-panel">
+        <div class="ci-reco-label ci-reco-num">3. 얻어갈 수 있는 것</div>
+                <div class="cd-section">
+          <div class="cd-faq-answer on cd-gain" id="k3-ans">
+            <div class="cd-faq-answer-inner">
+              <div class="cd-faq-answer-body">
+                <div class="cd-section">
+                  <ol class="cd-gain-list in-box"> <li><i>1</i>글을 일관된 구조로 논리적으로 읽는 방법</li> <li><i>2</i>선지를 판단하는 일관적인 체계</li> <li><i>3</i>처음 보는 글을 스스로 분석할 수 있게 해드립니다</li> </ol>
+                  <p class="gpt-p">국어를 잘하는 학생의 감각을 따라 하는 것이 아니라<br class="m-no">
+                  잘하는 학생이 <span class="gpt-quote">어떤 근거로 답을 결정하는지를 명확한 언어와 체계로 배우게 됩니다.</span></p>
+                  <p class="gpt-p gpt-p-last">궁극적으로는 새로운 지문과 새로운 작품을 만나더라도 스스로 읽고<br>
+                  스스로 판단할 수 있는 <span class="gpt-quote">재현 가능한 국어 문제 풀이 체계</span>를 만들어드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view dark-consult" id="view-consult-fee">
+    <div class="consult-page">
+      <div class="teacher-layout">
+        <div class="teacher-content">
+        <div id="feeMain">
+      <div class="cd-page-head">
+        <div><h2>수업 비용 및 신청</h2></div>
+      </div>
+      <div class="split"></div>
+      <div class="fee-tabs" role="tablist">
+        <button type="button" class="fee-tab on" onclick="feeTab(0)">학습 컨설팅</button>
+        <button type="button" class="fee-tab" onclick="feeTab(1)">수학 문제 풀이 클리닉</button>
+        <button type="button" class="fee-tab" onclick="feeTab(2)">국어 독해력 클리닉</button>
+      </div>
+      <div class="fee-wrap">
+        <div class="fee-chap">
+        <div class="fee-box">
+          <div class="fee-h"><i>1</i>학습 컨설팅</div>
+          <div class="fee-cmp">
+            <div class="fee-cmp-box other">
+              <div class="fee-cmp-h">타 업체 평균적인 사례</div>
+              <ul>
+                <li><span>방식</span><b>1:1 온라인 상담</b></li>
+                <li><span>시간</span><b>60분</b></li>
+                <li><span>비용</span><b class="pr">15만원</b></li>
+              </ul>
+            </div>
+            <div class="fee-cmp-arw">&rarr;</div>
+            <div class="fee-cmp-box us">
+              <div class="fee-cmp-h">공부중독 학습 컨설팅</div>
+              <ul>
+                <li><i>&#10003;</i><span>방식</span><b><u>1:1 온라인</u> 상담</b></li>
+                <li><i>&#10003;</i><span>시간</span><b><u>90분</u> <small>30분 더 길게</small></b></li>
+                <li><i>&#10003;</i><span>비용</span><b class="pr"><u>6만원</u> <small>60% 저렴</small></b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="fee-apply" onclick="openApplyModal('학습 컨설팅')">학습 컨설팅 신청하기 &rarr;</button>
+        <div class="fee-why">
+          <h3 class="fw-title">어떻게 이 가격에 제공할 수 있나요?</h3>
+          <p class="fw-sub">1회성 수업의 특성에 맞춰, <em>저렴한 가격</em>으로 제공합니다</p>
+          <div class="fw-eq">
+            <span><b>학습 컨설팅</b>학습 방향과<br>입시 전략 수립</span>
+            <i>&rarr;</i>
+            <span><b>1회성 수업</b>방향을 꾸준히 따르는<br>것은 학생의 몫</span>
+            <i>&rarr;</i>
+            <span><b>온라인 진행</b>더 많은 학생이<br>부담 없이</span>
+          </div>
+        </div>
+        </div>
+        <div class="fee-chap">
+        <div class="fee-box">
+          <div class="fee-h"><i>2</i>수학 문제 풀이 클리닉<span class="fee-hchips"><span class="fee-chip sm">1:1 온라인 수업</span><span class="fee-chip sm">범위: 대수, 미적분1</span></span></div>
+                    <div class="fee-plans">
+            <div class="fee-plan">
+              <div class="fp-l">4주 4회 (총 10시간)</div>
+              <div class="fp-p">40만원</div>
+            </div>
+            <div class="fee-plan trial">
+              <div class="fp-l">시범 수업 · 1회성 특강 90분</div>
+              <div class="fp-p">6만원</div>
+            </div>
+          </div>
+          <div class="fee-cmp lab2">
+            <div class="fee-cmp-box other">
+              <div class="fee-cmp-h">유명 학원 or 최상위대학 과외</div>
+              <ul>
+                <li><span>평소 관리</span><b>정확한 공부 현황 확인이 어려움</b></li>
+                <li><span>복습 과제</span><b>숙제 한번에 몰아서 해버림</b></li>
+              </ul>
+            </div>
+            <div class="fee-cmp-arw">&rarr;</div>
+            <div class="fee-cmp-box us">
+              <div class="fee-cmp-h">공부중독 수학 문제 풀이 클리닉</div>
+              <ul>
+                <li><i>&#10003;</i><span>평소 관리</span><b>하루 단위 숙제 제공 및 <u>매일 온라인 숙제 검사</u></b></li>
+                <li><i>&#10003;</i><span>복습 과제</span><b><u>수업 직후 1시간 이내</u> 복습 과제 제출 · 검사</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="fee-apply" onclick="openApplyModal('수학 문제 풀이 클리닉')">수학 문제 풀이 클리닉 신청하기 &rarr;</button>
+        </div>
+        <div class="fee-chap">
+        <div class="fee-box">
+          <div class="fee-h"><i>3</i>국어 독해력 클리닉<span class="fee-hchips"><span class="fee-chip sm">1:1 온라인 수업</span><span class="fee-chip sm">독해법 + 선지 분석</span></span></div>
+                    <div class="fee-plans">
+            <div class="fee-plan">
+              <div class="fp-l">4주 4회 (총 10시간)</div>
+              <div class="fp-p">40만원</div>
+            </div>
+            <div class="fee-plan trial">
+              <div class="fp-l">시범 수업 · 1회성 특강 90분</div>
+              <div class="fp-p">6만원</div>
+            </div>
+          </div>
+          <div class="fee-cmp lab2">
+            <div class="fee-cmp-box other">
+              <div class="fee-cmp-h">유명 학원 or 최상위대학 과외</div>
+              <ul>
+                <li><span>평소 관리</span><b>정확한 공부 현황 확인이 어려움</b></li>
+                <li><span>복습 과제</span><b>숙제 한번에 몰아서 해버림</b></li>
+              </ul>
+            </div>
+            <div class="fee-cmp-arw">&rarr;</div>
+            <div class="fee-cmp-box us">
+              <div class="fee-cmp-h">공부중독 국어 독해력 클리닉</div>
+              <ul>
+                <li><i>&#10003;</i><span>평소 관리</span><b>하루 단위 숙제 제공 및 <u>매일 온라인 숙제 검사</u></b></li>
+                <li><i>&#10003;</i><span>복습 과제</span><b><u>수업 직후 1시간 이내</u> 복습 과제 제출 · 검사</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="fee-apply" onclick="openApplyModal('독해력 클리닉')">국어 독해력 클리닉 신청하기 &rarr;</button>
+        </div>
+      </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="view dark-consult" id="view-consult-inquiry">
+    <div class="consult-page">
+      <button type="button" class="consult-home-link" onclick="go('consult-home')">홈으로 &rarr;</button>
+      <div class="cd-page-head">
+        <div>
+          <h2>상담 문의</h2>
+        </div>
+      </div>
+      <div class="vocab-callout inq-callout"><span class="vc-ico">i</span><p>간단한 전화 상담 후 적합한 수업을 추천해드립니다.</p></div>
+      <div class="inq-wrap">
+          <div class="inq-box">
+          <form class="inq-form" id="inqForm" onsubmit="submitInquiry(event)">
+            <div class="inq-colL">
+            <section class="inq-ch">
+              <h5 class="inq-ch-h"><i>1</i>가장 고민되는 점</h5>
+              <label class="inq-f"><textarea id="inq-topic" aria-label="가장 고민되는 점" rows="3" required placeholder="가장 고민되는 점을 먼저 적어 주세요 (예: 열심히 하는데 수학 성적이 안 올라요)"></textarea></label>
+            </section>
+            <section class="inq-ch">
+              <h5 class="inq-ch-h"><i>2</i>학생 정보</h5>
+              <div class="inq-grid2">
+                <label class="inq-f"><span>학생 이름</span><input type="text" id="inq-name" required autocomplete="name"></label>
+                <label class="inq-f"><span>학교</span><input type="text" id="inq-school" required></label>
+                <label class="inq-f"><span>학년</span><input type="text" id="inq-grade" required placeholder="예: 고2"></label>
+                <label class="inq-f"><span>생년월일</span><input type="text" id="inq-age" required inputmode="numeric" placeholder="예: 2003.11.28"></label>
+              </div>
+            </section>
+            <section class="inq-ch">
+              <h5 class="inq-ch-h"><i>3</i>연락 정보</h5>
+              <div class="inq-grid2 inq-contact">
+                <label class="inq-f"><span>학생 또는 학부모 연락처</span><input type="tel" id="inq-sphone" required autocomplete="tel" placeholder="010-0000-0000"></label>
+                <div class="inq-f">
+              <span>학생이신가요, 학부모이신가요?</span>
+<div class="inq-radios" data-group="to" data-multi="0">
+                <button type="button" class="inq-pill" data-v="학생" aria-pressed="false">학생</button>
+                <button type="button" class="inq-pill" data-v="학부모" aria-pressed="false">학부모</button>
+              </div>
+            </div>
+              </div>
+            </section>
+            <div class="inq-actions"><button type="submit" id="inqSubmit">제출하기</button></div>
+            <div class="inq-msg" id="inqMsg"></div>
+            </div>
+          </form>
+          </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="apply-modal-overlay" id="applyModalOverlay" onclick="if(event.target===this) closeApplyModal()">
+  <div class="apply-modal">
+    <h3 id="applyModalTitle">공부중독 학습 프로그램 신청하기</h3>
+    <form id="applyForm" onsubmit="submitApply(event)">
+      <label class="apply-agree apply-agree-top"><input type="checkbox" id="apply-agree-contact" required><span class="apply-check-box"></span><span>아래의 내용 입력 후 신청해 주시면 연락드리겠습니다. <span class="apply-req">*</span></span></label>
+      <div class="apply-step"><span>1</span>기본 정보</div>
+      <div class="apply-row">
+        <div class="apply-field"><label for="apply-name">학생 이름 <span class="apply-req">*</span></label><input type="text" id="apply-name" required autocomplete="name"></div>
+        <div class="apply-field"><label for="apply-birth">생년월일 <span class="apply-req">*</span></label><input type="text" id="apply-birth" required placeholder="예: 2009-03-15" inputmode="numeric"></div>
+      </div>
+      <div class="apply-row">
+        <div class="apply-field"><label for="apply-school">학교 <span class="apply-req">*</span></label><input type="text" id="apply-school" required placeholder="예: OO고등학교"></div>
+        <div class="apply-field"><label for="apply-grade">학년 <span class="apply-req">*</span></label><input type="text" id="apply-grade" required placeholder="예: 2학년"></div>
+      </div>
+      <div class="apply-row">
+        <div class="apply-field"><label for="apply-student-phone">학생 또는 학부모 연락처 <span class="apply-req">*</span></label><input type="tel" id="apply-student-phone" required autocomplete="tel" placeholder="010-0000-0000"></div>
+        <div class="apply-field apply-who"><label>학생인가요, 학부모인가요? <span class="apply-req">*</span></label><div class="inq-radios" data-group="apply-who" role="group" aria-label="학생 · 학부모"><button type="button" class="inq-pill" data-v="학생" aria-pressed="false">학생</button><button type="button" class="inq-pill" data-v="학부모" aria-pressed="false">학부모</button></div></div>
+      </div>
+      <div class="apply-step"><span>2</span>학습 프로그램 선택하기 <em>(중복 선택 가능)</em></div>
+      <div class="apply-field">
+        <div class="apply-checks apply-progs" id="applyChecks">
+          <div class="apply-pgroup"><div class="apply-pgroup-t">학습 컨설팅</div><div class="apply-pgroup-row">
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="학습 컨설팅 90분 (1회, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>90분 · 1회</b></span></label>
+          </div></div>
+          <div class="apply-pcols">
+          <div class="apply-pgroup"><div class="apply-pgroup-t">수학 문제 풀이 클리닉</div><div class="apply-pgroup-row">
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b></span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="수학 문제 풀이 클리닉 1회성 특강 (90분, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>1회성 특강</b></span></label>
+          </div></div>
+          <div class="apply-pgroup"><div class="apply-pgroup-t">국어 독해력 클리닉</div><div class="apply-pgroup-row">
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>4주 · 4회</b></span></label>
+            <label class="apply-check apply-prog"><input type="checkbox" name="apply-type" value="독해력 클리닉 1회성 특강 (90분, 6만원)"><span class="apply-check-box"></span><span class="apply-prog-t"><b>1회성 특강</b></span></label>
+          </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="apply-actions">
+        <button type="button" class="apply-cancel-btn" onclick="closeApplyModal()">취소</button>
+        <button type="submit" class="apply-submit-btn" id="applySubmitBtn">신청하기</button>
+      </div>
+      <div class="apply-status-msg" id="applyStatusMsg"></div>
+    </form>
+  </div>
+</div>
+<script>
+  // 신청서 · 상담 문의는 공부중독 관리자 페이지로 간다
+  const SEND_URL = "https://api.studyholo.com";
+  const $ = id => document.getElementById(id);
+  let currentView = "", TMODE = "reviews";
+
+  // ── 페이지 이동 (핸드폰의 뒤로 가기도 된다) ──
+  function show(s) {
+    const view = s.v;
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + view));
+    currentView = view;
+    if (view === "consult-teacher") { TMODE = s.m === "teacher" ? "teacher" : "reviews"; $("view-consult-teacher").dataset.tmode = TMODE; document.querySelectorAll(".ts-link").forEach(l => l.classList.toggle("on", l.id === "tsLink-" + (TMODE === "teacher" ? "profile" : "reviews"))); }
+    if (view === "consult-teacher") loadMedia(TMODE);
+    if (view === "consult-programs") progDraw(s.n || 0);
+    if (view === "consult-fee") feeTab(0);
+    const head = $("consultHeader"); head.dataset.v = view; head.classList.toggle("on", view !== "consult-inquiry"); // 상담 문의는 양식만
+    const nav = { "consult-programs": "programs", "consult-fee": "fee", "consult-teacher": TMODE === "teacher" ? "tprofile" : "teachers" }[view];
+    ["tprofile", "teachers", "programs", "fee"].forEach(n => $("consultNav-" + n).classList.toggle("on", n === nav));
+    const row = $("chHomeRow"); row.hidden = view === "consult-home" || view === "consult-inquiry"; if (!row.hidden) $("view-" + view).prepend(row);
+    toTop(); requestAnimationFrame(place); setTimeout(place, 400);
+  }
+  function move(s) { history.pushState(s, "", "#" + s.v.replace("consult-", "") + (s.m === "teacher" ? "-info" : "") + (s.n ? "-" + s.n : "")); show(s); }
+  function go(view) { const d = /^consult-([123])$/.exec(view); move(d ? { v: "consult-programs", n: +d[1] } : { v: view }); }
+  function teacherGo(mode) { move({ v: "consult-teacher", m: mode }); }
+  function toTop() { window.scrollTo(0, 0); const m = document.querySelector(".main"); m.scrollTop = 0; const v = document.querySelector(".view.on"); if (v) v.scrollTop = 0; }
+  window.addEventListener("popstate", e => { closeApplyModal(); show(e.state || { v: "consult-home" }); });
+
+  // 오른쪽 상담 · 신청 상자는 메뉴 줄 바로 아래에, "홈으로"는 본문 왼쪽 선에 맞춘다
+  const HOME_LINE = { "consult-programs": ".fee-tabs, .ph-steps, .consult-panel.on", "consult-fee": ".fee-box", "consult-teacher": "#teacherPane-profile .ph-pf, .ts-ai-sum" };
+  function placeFloat() { document.querySelector(".ph-floats").style.setProperty("--ph-float-top", Math.max(16, Math.round(document.querySelector(".consult-nav-row").getBoundingClientRect().bottom / holoRectScale() + 16)) + "px"); }
+  function place() {
+    placeFloat();
+    const sel = HOME_LINE[currentView]; if (!sel) return;
+    const l = [...$("view-" + currentView).querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(r => r.left);
+    if (l.length) $("chHomeRow").querySelector(".ch-home").style.left = Math.max(8, (Math.min(...l) - $("chHomeRow").getBoundingClientRect().left) / holoRectScale()) + "px";
+  }
+  document.addEventListener("scroll", placeFloat, true);
+  window.addEventListener("resize", () => requestAnimationFrame(place));
+  document.addEventListener("click", () => requestAnimationFrame(place));
+
+  // ── 선생님 · 수업 안내 · 비용 ──
+  function teacherShowSection(k) { $("teacherPane-" + k).scrollIntoView({ behavior: "smooth", block: "start" }); document.querySelectorAll(".ts-link").forEach(l => l.classList.toggle("on", l.id === "tsLink-" + k)); }
+  document.querySelectorAll(".ts-sec").forEach(x => x.classList.add("in"));
+  document.querySelectorAll("#view-consult-home .ph-sec").forEach(s => { const e = s.querySelector(".ph-eyebrow"); if (e && e.textContent.trim() === "CLASS & CARE") $("progDetail-0").appendChild(s.cloneNode(true)); }); // 수업 관리 과정: 홈의 내용을 그대로 쓴다
+  function progDraw(n) {
+    [0, 1, 2, 3].forEach(i => { $("progDetail-" + i).style.display = i === n ? "" : "none"; const l = $("progLink-d" + i); if (l) l.classList.toggle("on", i === n); });
+    document.querySelectorAll("#progTabs .fee-tab").forEach(b => b.classList.toggle("on", b.dataset.d === "d" + n));
+  }
+  function progShowDetail(n) { progDraw(n); history.replaceState({ v: "consult-programs", n: n }, "", "#programs" + (n ? "-" + n : "")); toTop(); }
+  function toggleCdFaq(key, groupId) {
+    const group = document.getElementById(groupId);
+    const ans = group.querySelector("#" + key + "-ans");
+    const btn = group.querySelector("#" + key + "-btn");
+    const isOpen = ans.classList.contains("on");
+    group.querySelectorAll(".cd-faq-answer").forEach(a => a.classList.remove("on"));
+    group.querySelectorAll(".cd-faq-btn").forEach(b => b.classList.remove("open"));
+    if (!isOpen) { ans.classList.add("on"); btn.classList.add("open"); }
+  }
+  function feeTab(n) {
+    document.querySelectorAll("#view-consult-fee .fee-chap").forEach((c, i) => { c.style.display = i === n ? "" : "none"; });
+    document.querySelectorAll("#view-consult-fee .fee-tab").forEach((b, i) => b.classList.toggle("on", i === n));
+  }
+  function applySyncReq() {
+    const boxes = Array.from(document.querySelectorAll('input[name="apply-type"]'));
+    const any = boxes.some(b => b.checked);
+    boxes.forEach(b => { b.required = !any; b.setCustomValidity(any ? "" : "학습 프로그램을 하나 이상 선택해 주세요."); });
+  }
+  function stuBirth(v) {
+    const s = String(v || "").trim(), m = s.match(/^(\d{4}|\d{2})(\d{2})(\d{2})$/) || s.match(/^(\d{4}|\d{2})\D+(\d{1,2})\D+(\d{1,2})\D*$/); if (!m) return s;
+    const y = m[1].length === 4 ? +m[1] : +m[1] + (+m[1] > new Date().getFullYear() % 100 ? 1900 : 2000), d = new Date(Date.UTC(y, +m[2] - 1, +m[3]));
+    return y >= 1900 && y <= new Date().getFullYear() && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? d.toISOString().slice(0, 10) : s;
+  }
+
+  // ── 수강후기 사진(끊기지 않게 두 벌을 이어 붙인다) ──
+  const loaded = {};
+  function loadMedia(m) { // 사진 · 영상은 그 화면을 처음 열 때만 불러온다(홈이 빨리 뜨게)
+    if (loaded[m]) return; loaded[m] = true;
+    if (m === "teacher") return document.querySelectorAll("video[data-src]").forEach(v => { v.src = v.dataset.src; v.play().catch(() => {}); });
+    for (let k = 0; k < 2; k++) for (let i = 1; i <= 18; i++) {
+    const d = document.createElement("div"), img = document.createElement("img"); d.className = "review-item";
+    img.src = "후기" + i + ([13, 14, 15, 17, 18].includes(i) ? ".png" : ".jpg"); img.alt = "학습 상담 후기"; d.appendChild(img); $("reviewTrack").appendChild(d);
+    }
+  }
+
+  // ── 상담 문의 · 신청서 ──
+  const pillClear = f => f.querySelectorAll(".inq-pill").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
+  const pillOf = g => { const b = document.querySelector('.inq-radios[data-group="' + g + '"] .inq-pill.on'); return b ? b.dataset.v : ""; };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest(".inq-pill"); if (!b) return;
+    pillClear(b.parentElement); b.classList.add("on"); b.setAttribute("aria-pressed", "true");
+  });
+  function openApplyModal(type) {
+    const f = $("applyForm"); f.reset(); pillClear(f); say("applyStatusMsg", "apply-status-msg", "");
+    $("applySubmitBtn").disabled = false; $("applySubmitBtn").textContent = "신청하기";
+    const first = [...document.querySelectorAll('input[name="apply-type"]')].find(i => i.value.indexOf(type) === 0); if (first) first.checked = true;
+    applySyncReq(); $("applyModalOverlay").classList.add("on");
+  }
+  function closeApplyModal() { $("applyModalOverlay").classList.remove("on"); }
+  $("applyChecks").addEventListener("change", applySyncReq); applySyncReq();
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeApplyModal(); });
+  function say(id, cls, text, kind) { const m = $(id); m.textContent = text; m.className = cls + (kind ? " " + kind : ""); }
+  const val = id => $(id).value.trim();
+  function send(data) {
+    return fetch(SEND_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then(r => r.json()).catch(() => null).then(r => { if (!r || !r.ok) throw new Error((r && r.error) || "보내지 못했어요. 잠시 후 다시 시도해 주세요."); });
+  }
+  function submitInquiry(e) {
+    e.preventDefault();
+    const who = pillOf("to"), b = $("inqSubmit"); if (!who) return say("inqMsg", "inq-msg", "학생인지 학부모인지 선택해 주세요.", "error");
+    b.disabled = true; b.textContent = "제출 중..."; say("inqMsg", "inq-msg", "");
+    send({ action: "gb_apply", kind: "inquiry", data: { topic: val("inq-topic"), name: val("inq-name"), school: val("inq-school"), grade: val("inq-grade"), birth: stuBirth(val("inq-age")), phone: val("inq-sphone"), who: who } })
+      .then(() => { $("inqForm").reset(); pillClear($("inqForm")); say("inqMsg", "inq-msg", "제출되었습니다. 곧 연락드릴게요!", "success"); }, x => say("inqMsg", "inq-msg", x.message, "error"))
+      .then(() => { b.disabled = false; b.textContent = "제출하기"; });
+  }
+  function submitApply(e) {
+    e.preventDefault();
+    const who = pillOf("apply-who"), b = $("applySubmitBtn"); if (!who) return say("applyStatusMsg", "apply-status-msg", "학생인지 학부모인지 선택해 주세요.", "error");
+    b.disabled = true; b.textContent = "신청 중..."; say("applyStatusMsg", "apply-status-msg", "");
+    send({ action: "gb_apply", kind: "apply", data: { types: [...document.querySelectorAll('input[name="apply-type"]:checked')].map(c => c.value), name: val("apply-name"), school: val("apply-school"), grade: val("apply-grade"), birth: stuBirth(val("apply-birth")), phone: val("apply-student-phone"), who: who } })
+      .then(() => { b.textContent = "완료"; say("applyStatusMsg", "apply-status-msg", "신청이 접수됐습니다. 곧 연락드릴게요!", "success"); setTimeout(closeApplyModal, 1400); }, x => { b.disabled = false; b.textContent = "신청하기"; say("applyStatusMsg", "apply-status-msg", x.message, "error"); });
+  }
+
+  // 주소 끝의 이름(#fee 등)으로 들어오면 그 페이지부터 보여 준다
+  (function () {
+    const h = /^#(home|fee|programs|teacher|inquiry)(-info)?(?:-([123]))?$/.exec(location.hash), s = h ? { v: "consult-" + h[1], m: h[2] ? "teacher" : "", n: +h[3] || 0 } : { v: "consult-home" };
+    history.replaceState(s, "", location.hash || location.pathname + location.search); show(s);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" id="vpMeta" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<script>
+  // 화면 규칙: 노트북은 1280 기준 그대로, 가로 태블릿은 같은 비율로 줄이고, 세로 핸드폰 · 태블릿은 세로 전용 모양을 쓴다
+  var HOLO_W = 1280, HOLO_H = 800, HOLO_DMIN = 0.6, HOLO_ZMIN = 0.85, HOLO_ZMAX = 1.1, HOLO_PW = 393, HOLO_PH = 793, holoTabW = 0, holoTabZ = 0, holoTabR = 0, holoMediaRules = null, HOLO_DEMO = false;
+  window.holoZoom = 1;
+  function holoMobileOS() { var ua = navigator.userAgent || ""; return /iPad|iPhone|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
+  function holoIsLandscape() {
+    if (screen.orientation && screen.orientation.type) return screen.orientation.type.indexOf("landscape") === 0;
+    if (typeof window.orientation === "number") return Math.abs(window.orientation) === 90;
+    return window.matchMedia("(orientation: landscape)").matches;
+  }
+  function holoDeviceH() {
+    var a = screen.width, b = screen.height, h = holoIsLandscape() ? Math.min(a, b) : Math.max(a, b);
+    var ih = window.innerHeight; if (ih > 0 && ih < h * 0.6) h = ih; // 화면 분할 등으로 창이 많이 낮을 때
+    return h;
+  }
+  function holoLogicalW() { var z = window.holoZoom || 1; return window.innerWidth / z; }
+  function holoDeviceW() {
+    var a = screen.width, b = screen.height, w = holoIsLandscape() ? Math.max(a, b) : Math.min(a, b);
+    var iw = window.innerWidth; // (html의 zoom은 innerWidth에 영향 없음)
+    if (iw > 0 && iw < w - 1) w = iw; // 화면 분할 등으로 창이 더 좁을 때
+    return w;
+  }
+  function holoFixMedia() {
+    var z = window.holoZoom || 1, LW = holoTabW ? HOLO_PW : Math.max(HOLO_W, holoLogicalW()), LH = holoTabW ? HOLO_PH : window.innerHeight / z;
+    if (!holoMediaRules) { if (z === 1 && !holoTabW) return; holoMediaRules = new Map(); } // 한 번도 바꾼 적 없으면 그대로 둔다
+    var walk = function (rules) { for (var i = 0; i < rules.length; i++) { var r = rules[i]; if (r.type === 4 && !holoMediaRules.has(r)) holoMediaRules.set(r, r.media.mediaText); if (r.cssRules) walk(r.cssRules); } };
+    for (var k = 0; k < document.styleSheets.length; k++) { try { walk(document.styleSheets[k].cssRules); } catch (e) {} }
+    holoMediaRules.forEach(function (orig, rule) { var p = [rule, orig];
+      var orig = p[1], t = orig;
+      if ((z !== 1 || holoTabW) && /(min|max)-(width|height)/.test(orig)) {
+        t = orig.split(",").map(function (q) {
+          if (!/(min|max)-(width|height)/.test(q)) return q.trim();
+          var ok = true;
+          var rest = q.replace(/\(\s*(min|max)-(width|height)\s*:\s*([\d.]+)px\s*\)/g, function (_, mm, dim, n) { var v = dim === "width" ? LW : LH; if (mm === "min" ? v < +n : v > +n) ok = false; return ""; });
+          if (!ok) return "not all";
+          rest = rest.replace(/\band\s+and\b/g, "and").replace(/^\s*and\b/, "").replace(/\band\s*$/, "").trim();
+          return rest || "all";
+        }).join(", ");
+      }
+      if (p[0].media.mediaText !== t) p[0].media.mediaText = t;
+    });
+  }
+  function holoApplyZoom(useZoom) {
+    var z = 1;
+    if (useZoom && !holoMobileOS()) { // 컴퓨터: 창이 기준 크기(1280×800)보다 작아지면 화면 전체를 같은 비율로 줄인다(한계 0.6배, 7% 이내로 작아진 창은 그대로)
+      z = Math.min(window.innerWidth / HOLO_W, window.innerHeight / HOLO_H);
+      if (z >= 0.93) z = 1; else z = Math.max(HOLO_DMIN, Math.round(z * 10000) / 10000);
+    } else if (useZoom) { var h = holoDeviceH(); if (h > 0) { z = Math.max(HOLO_ZMIN, Math.min(HOLO_ZMAX, h / HOLO_H)); z = Math.round(z * 10000) / 10000; if (Math.abs(z - 1) < 0.015) z = 1; } }
+    if (holoTabW) z = holoTabZ;
+    window.holoZoom = z;
+    var de = document.documentElement;
+    de.style.zoom = z === 1 ? "" : String(z);
+    de.classList.toggle("holo-zoom", z !== 1);
+    // 화면 높이(vh) · 폭(vw) 단위도 zoom 때문에 작아지지 않게 실제 화면 크기로 다시 계산
+    if (!holoTabW) de.style.removeProperty("--fullh");
+    if (holoTabW) { de.style.setProperty("--vh", (HOLO_PH / 100) + "px"); de.style.setProperty("--vw", (HOLO_PW / 100) + "px"); de.style.setProperty("--fullh", HOLO_PH + "px"); de.style.setProperty("--tabw", holoTabW + "px"); } // 태블릿 세로: 핸드폰 크기 기준
+    else if (z === 1) { de.style.removeProperty("--vh"); de.style.removeProperty("--vw"); }
+    else { de.style.setProperty("--vh", (window.innerHeight / z / 100) + "px"); de.style.setProperty("--vw", (window.innerWidth / z / 100) + "px"); }
+    holoFixMedia();
+  }
+  function holoRectScale() { var b = document.body; if (!b || !b.offsetWidth) return 1; var r = b.getBoundingClientRect().width / b.offsetWidth; return r > 0 ? r : 1; }
+  function holoTabCalc() {
+    var r = window.innerHeight / Math.max(1, window.innerWidth); // 키보드가 올라와 낮아진 값은 쓰지 않는다
+    if (r > 1 && r < 2.4) holoTabR = Math.max(holoTabR, r);
+    if (!holoTabR) holoTabR = Math.max(screen.width, screen.height) / Math.min(screen.width, screen.height);
+    var w = holoDeviceW(); return Math.round(Math.min(w / HOLO_PW, w * holoTabR / HOLO_PH) * 10000) / 10000;
+  }
+  function setView() {
+    var m = document.getElementById("vpMeta"), de = document.documentElement, mob = holoMobileOS(), small = Math.min(screen.width, screen.height) < 600, land = holoIsLandscape();
+    var full = mob ? !land : window.innerWidth < 600, tab = mob && full && !small, short = mob && land && small; // short: 눕힌 핸드폰은 노트북 모양을 통째로 줄여 본다
+    holoTabZ = tab ? holoTabCalc() : 0; holoTabW = tab ? Math.round(holoDeviceW() / holoTabZ * 100) / 100 : 0;
+    de.classList.toggle("holo-full", full); de.classList.toggle("holo-tab", !!holoTabW); de.classList.toggle("holo-short", short);
+    var want = short ? "width=1280" : "width=device-width, initial-scale=1, maximum-scale=1";
+    if (m.getAttribute("content") !== want) m.setAttribute("content", want);
+    holoApplyZoom(!holoTabW && !full && !short);
+    de.classList.toggle("gb-narrow", !full && !short && window.innerWidth / window.holoZoom < 1270);
+  }
+  setView();
+  window.addEventListener("resize", function () { clearTimeout(setView.t); setView.t = setTimeout(setView, 80); });
+  window.addEventListener("orientationchange", function () { setTimeout(setView, 120); setTimeout(setView, 500); setTimeout(function () { setView(); window.dispatchEvent(new Event("resize")); }, 900); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { var de = document.documentElement; de.classList.toggle("holo-zoomed", holoMobileOS() && window.visualViewport.width < de.clientWidth * 0.92); });
+</script>
+<title>공부중독 학습 관리 시스템</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  :root { --cream: #F7F5F0; --paper: #FFFFFF; --ink: #17181A; --ink-soft: #5C5E58; --green: #0D2155; --green-deep: #0A1A44; --green-soft: #EEF1F7; --line: #E6E3DB; --line-dark: #CFCBC0; --tan: #B99A62; --sidebar-w: 264px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; background: var(--cream); color: var(--ink); display: flex; overflow: hidden; }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: calc(100 * var(--vh, 1vh)); }
+  .view { flex: 1; display: none; flex-direction: column; min-height: 0; }
+  .view.on { display: flex; }
+  html[data-boot="admin"] .view.on { display: none; }
+  html[data-boot="admin"] #view-admin { display: flex; }
+  html[data-boot="form"] .view.on { display: none; }
+  html[data-boot="trialinfo"] .view.on { display: none; }
+  html[data-boot="trialapply"] .view.on { display: none; }
+  html[data-boot="login"] .view.on, html[data-boot="choice"] .view.on { display: none; }
+  html[data-boot="teacher"] .view.on { display: none; }
+  html[data-boot="teacher"] body { background: #F4F4F5; }
+  .aot-brand { text-align: center; }
+  .aot-eyebrow { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.12em; color: #D9BC8A; margin-bottom: 2px; }
+  .aot-title { font-size: 3.4rem; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+  .aot-brand-sm .aot-eyebrow { font-size: 0.7rem; }
+  .aot-brand-sm .aot-title { font-size: 2.1rem; line-height: 1.2; }
+  @container (max-width: 205px) {
+    .hxl-ico { width: 30px; height: 30px; margin-left: 9px; border-radius: 9px; }
+    .hxl-ico svg { width: 17px; height: 17px; }
+    .hxl-text { margin-left: 8px; }
+    .hxl-text b { font-size: 0.76rem; }
+    .hxl-text small { font-size: 0.6rem; }
+    .hxl-arrow { margin: 0 9px 0 4px; }
+  }
+  @container (max-width: 165px) {
+    .hxl-ico { display: none; }
+    .hxl-text { margin-left: 11px; }
+  }
+  @keyframes hdFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @container (max-height: 114px) { .hrp-dday, .hrp-week { margin-block: -2.5px; } }
+  @container (max-height: 100px) { .hrp-latest { display: none; } }
+  @container (max-width: 160px) { .hrp-week { gap: 5px; } .hrp-day { font-size: 0.58rem; } .hrp-day i { width: 13px; height: 13px; font-size: 0.5rem; } }
+  @container (max-width: 112px) { .hrp-week { gap: 3px; } .hrp-day i { width: 11px; height: 11px; font-size: 0.42rem; } .hrp-latest { padding: 3px 8px; font-size: 0.6rem; } }
+  @container (max-height: 84px) { .hrp-dday { font-size: 0.8rem; } }
+  .adk-badge { display: inline-block; min-width: 18px; padding: 1px 6px; margin-left: 6px; border-radius: 999px; background: #E05A47; color: #fff; font-size: 0.66rem; font-weight: 800; text-align: center; line-height: 1.5; }
+  .adk-badge[hidden] { display: none; }
+  .adk-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #F3F5FA; color: #0D2155; }
+  html.holo-short { height: auto; overflow-y: auto; }
+  html.holo-short body { height: auto; min-height: 848px; overflow: visible; padding-bottom: 48px; }
+  html.holo-short .main { --vh: 8px; flex: none; width: 100%; height: 800px; }
+  html.holo-short .main:has(.view.on:not(#view-home):not(#view-admin):not([id^="view-consult-"])) { height: auto; min-height: 800px; }
+  html.holo-short .view.on:not(#view-home):not(#view-admin):not([id^="view-consult-"]) { flex: 1 0 auto; height: auto; max-height: none; overflow: visible; }
+  html.holo-short:has(.view.on[id^="view-consult-"]), html.holo-short:has(.view.on[id^="view-consult-"]) body { height: 100%; min-height: 0; padding-bottom: 0; overflow: hidden; }
+  html.holo-short .main:has(.view.on[id^="view-consult-"]) { --vh: 1dvh; height: 100dvh; }
+  html.holo-short .view.on[id^="view-consult-"]::after { content: ""; display: block; flex: none; height: 110px; }
+  html.holo-tab .view.on { width: 393px !important; max-width: 393px !important; margin-left: auto !important; margin-right: auto !important; }
+  html.holo-tab body { overflow-x: hidden; }
+  html.holo-tab :is(#mpPw, .mbti-pop, .pp-cal-pop, .ov-pop, .tsf-pop, .sfw-modal, .exend, .stu-modal-ov, .trial-ov, .fx-ack, .rs-cf, .pvz-pop, .pgx-ex, .vcat-pop, .ss-pop, .tp-pop, .earphone-warn) { padding-left: calc((var(--tabw) - 393px) / 2 + 18px); padding-right: calc((var(--tabw) - 393px) / 2 + 18px); }
+  html.holo-full, html.holo-full body, html.holo-full .view.on { overflow-x: hidden; overscroll-behavior-x: none; max-width: 100%; }
+  html.holo-full:not(.holo-zoomed) body { touch-action: pan-y pinch-zoom; }
+  body { transition: opacity 0.28s ease; }
+  :is(#stuList, #fxList, #pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no] { position: relative; margin: -4px 0 -4px -12px; padding: 4px 0 4px 12px; }
+  :is(#stuList, #fxList, #pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no]::before { content: attr(data-no); position: absolute; left: 0; top: 50%; transform: translateY(-50%); box-sizing: border-box; min-width: 20px; height: 18px; padding: 0 3px; line-height: 16px; text-align: center; border: 1px solid #B9BDC7; border-radius: 3px; background: #fff; font-size: 0.62rem; font-weight: 700; color: #6B6F7A; font-variant-numeric: tabular-nums; }
+  html.holo-full, html.holo-full body { overscroll-behavior: none; }
+  .apply-field { margin-bottom: 14px; }
+  .apply-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .apply-field input, .apply-field textarea, .apply-field select { width: 100%; font-family: inherit; font-size: 0.88rem; padding: 10px 12px; border: 1px solid var(--line-dark); border-radius: 8px; background: var(--cream); color: var(--ink); box-sizing: border-box; }
+  .apply-field textarea { resize: vertical; min-height: 70px; }
+  .apply-field select { cursor: pointer; }
+  .apply-submit-btn { flex: 1; background: var(--green); color: #FFFFFF; border: none; border-radius: 8px; padding: 12px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.15s; }
+  .apply-submit-btn:hover { background: var(--green-deep); }
+  .apply-submit-btn:disabled { opacity: 0.6; cursor: default; }
+  .apply-status-msg { font-size: 0.85rem; margin-top: 10px; word-break: keep-all; }
+  .apply-status-msg.error { color: #B3261E; }
+  .apply-status-msg.success { color: var(--green-deep); font-weight: 700; }
+  #view-admin { position: relative; }
+  .admin-login-box { max-width: 480px; width: calc(100% - 40px); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 40px 40px; }
+  .admin-login-box h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 18px; }
+  .admin-shell { flex: 1; min-height: 0; display: flex; background: var(--cream); }
+  .admin-sidebar { flex: none; width: 240px; background: var(--green-deep); color: #FFFFFF; display: flex; flex-direction: column; padding: 56px 16px 22px 16px; height: calc(100 * var(--vh, 1vh)); position: sticky; top: 0; overflow: hidden; }
+  .admin-sidebar-top { padding: 0 6px 20px 6px; border-bottom: 1px solid rgba(255,255,255,0.14); margin-bottom: 16px; text-align: center; }
+  .admin-logo { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; text-align: center; }
+  .admin-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent; }
+  .admin-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: none; border-radius: 8px; padding: 11px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700; color: rgba(255,255,255,0.75); text-decoration: none; box-sizing: border-box; cursor: pointer; }
+  .admin-nav-item { transition: background 0.15s, color 0.15s; }
+  .admin-nav-item:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+  .admin-nav-item.active { background: rgba(255,255,255,0.14); color: #FFFFFF; }
+  .admin-nav-item.active:hover { background: rgba(255,255,255,0.18); }
+  .admin-nav-ico { font-size: 0.95rem; }
+  .admin-nav-group { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .admin-nav-group-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; color: rgba(255,255,255,0.5); padding: 4px 12px; margin-bottom: 2px; }
+  .admin-nav-group { margin-top: 26px; }
+  .admin-nav-item.admin-nav-group-title { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px 30px; margin: 0 0 6px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 900; letter-spacing: 0; color: #fff; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+  .admin-nav-item.admin-nav-group-title svg { position: absolute; left: 13px; width: 16px; height: 16px; }
+  .admin-nav-item.admin-nav-group-title em { font-style: normal; font-weight: 900; }
+  #adminDashboard .admin-nav-item.admin-nav-group-title .adk-badge { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); margin: 0; }
+  .admin-nav-item.admin-nav-group-title:hover { background: rgba(255,255,255,0.16); }
+  .admin-nav-item.admin-nav-group-title.active { background: #fff; color: #0D2155; border-color: #fff; }
+  .admin-nav-group-items { display: flex; flex-direction: column; gap: 2px; margin-left: 15px; padding-left: 12px; border-left: 1px solid rgba(255,255,255,0.16); }
+  .admin-nav-group-items { border-left: 2px solid rgba(255,255,255,0.3); }
+  .admin-nav-group-items .admin-nav-item { font-size: 0.82rem; padding: 9px 10px; }
+  .admin-sidebar-bottom { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); }
+  .admin-side-logout { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 9px 12px; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: #FFFFFF; cursor: pointer; }
+  .admin-side-logout:hover { background: rgba(255,255,255,0.18); }
+  .admin-main { flex: 1; min-width: 0; overflow-y: auto; padding: 64px 34px 50px 34px; }
+  .admin-page-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+  .admin-page-head h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+  .admin-delete-btn { border: none; background: none; color: #B3261E; font-weight: 700; font-size: 0.78rem; cursor: pointer; text-decoration: underline; }
+  #adminDashboard { background: #fff; }
+  #adminDashboard .admin-main { padding: 30px 36px 50px; }
+  #adminDashboard .admin-sidebar { background: #0D2155; }
+  #adminDashboard .admin-nav-ico { display: inline-flex; width: 15px; height: 15px; flex: none; opacity: 0.85; }
+  #adminDashboard .admin-nav-ico svg { width: 15px; height: 15px; }
+  #adminDashboard .admin-nav-item { border-radius: 4px; }
+  #adminDashboard .admin-nav-group-items .admin-nav-item { padding: 8px 10px; font-size: 0.8rem; }
+  #adminDashboard .admin-side-logout { border-radius: 4px; }
+  #adminDashboard .adk-badge { border-radius: 3px; }
+  #adminDashboard .admin-nav-group-items .admin-nav-item .adk-badge { margin-left: auto; flex: none; }
+  #adminDashboard .admin-sidebar { padding-top: clamp(14px, 4.5vh, 56px); padding-bottom: clamp(10px, 2vh, 22px); }
+  #adminDashboard .admin-sidebar-top { padding-bottom: clamp(8px, 1.6vh, 20px); margin-bottom: clamp(8px, 1.4vh, 16px); }
+  #adminDashboard .admin-nav { gap: clamp(1px, 0.3vh, 4px); }
+  #adminDashboard .admin-nav-group { margin-top: clamp(10px, 2.2vh, 20px) !important; }
+  #adminDashboard .admin-nav::after { content: ""; margin-top: auto; }
+  #adminDashboard .admin-nav-group { gap: clamp(1px, 0.3vh, 4px); margin-top: clamp(8px, 2.2vh, 24px); }
+  #adminDashboard .admin-nav-item.admin-nav-group-title { padding: clamp(5px, 0.9vh, 8px) 26px; font-size: 0.82rem; margin-bottom: 2px; }
+  #adminDashboard .admin-nav-item.admin-nav-group-title svg { width: 14px; height: 14px; left: 11px; }
+  #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.6vh, 6px) 10px; font-size: 0.76rem; }
+  #adminDashboard .admin-nav > .admin-nav-group, #adminDashboard .admin-nav > [data-nav="students"] { margin-top: clamp(16px, 3vh, 30px) !important; }
+  #adminDashboard .admin-nav-group-items { gap: 1px; }
+  #adminDashboard .admin-nav-group-items .admin-nav-item { padding: clamp(3px, 0.85vh, 8px) 10px; }
+  #adminDashboard .admin-sidebar-bottom { padding-top: clamp(8px, 1.4vh, 16px); }
+  @media (max-height: 700px) {
+    #adminDashboard .admin-nav-item, #adminDashboard .admin-nav-group-items .admin-nav-item { font-size: 0.76rem; }
+    #adminDashboard .admin-nav-group-title { font-size: 0.68rem; }
+  }
+  #adminDashboard .admin-page-head { display: block; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E2E5EC; }
+  #adminDashboard .admin-page-head h2 { font-size: 1.22rem; margin: 0; color: #17181A; }
+  #adminDashboard .admin-delete-btn { text-decoration: none; font-size: 0.75rem; }
+  #adminDashboard .admin-delete-btn:hover { text-decoration: underline; }
+  #adminDashboard input[type="text"], #adminDashboard input[type="password"], #adminDashboard input[type="date"], #adminDashboard input[type="search"], #adminDashboard input[type="number"], #adminDashboard select, #adminDashboard textarea { border-radius: 4px; }
+  .stu-title { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  .stu-title-ico svg { width: 24px; height: 24px; display: block; }
+  .stu-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .stu-left, .stu-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .stu-list-head, .stu-row { display: grid; grid-template-columns: 1.1fr 1.05fr 0.8fr 0.5fr 1.45fr 0.6fr; gap: 8px; align-items: center; padding: 11px 18px; text-align: left; }
+  .stu-list-head { font-size: 0.74rem; font-weight: 800; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
+  .stu-left { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; overflow: hidden; }
+  .stu-list { flex: 1; overflow-y: auto; }
+  .stu-left { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .stu-lbox { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: visible; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .seg-merge { display: flex; flex-direction: column; gap: 2px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 8px; flex: none; }
+  .seg-merge .stu-seg { background: none; margin: 0; padding: 0; }
+  .seg-merge .stu-seg + .stu-seg { border-top: 1px solid #DDD9CF; padding-top: 2px; height: 30px; }
+  .stu-seg { display: flex; gap: 4px; background: #ECEAE4; border-radius: 10px; padding: 3px; margin: 0 0 8px; flex: none; height: 28px; box-sizing: border-box; }
+  .stu-seg button { flex: 1; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: var(--ink-soft); background: none; border: none; border-radius: 8px; padding: 0; cursor: pointer; }
+  .stu-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,24,26,0.08); }
+  .stu-tools { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--line); }
+  .stu-tools input { flex: 1; min-width: 0; font-family: inherit; font-size: 0.7rem; padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; }
+  .stu-dd { position: relative; flex: none; }
+  .stu-dd-btn { display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #D5D9E1; border-radius: 8px; padding: 8px 9px; cursor: pointer; white-space: nowrap; }
+  .stu-dd[hidden] { display: none; }
+  .stu-dd-btn { justify-content: space-between; }
+  .stu-dd-btn i { font-style: normal; font-size: 0.7rem; color: var(--ink-soft); }
+  .stu-dd-btn { position: relative; justify-content: center; padding-left: 18px; padding-right: 18px; }
+  .stu-dd-btn span { flex: 1; text-align: center; }
+  .stu-dd-btn i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+  .stu-dd-btn.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .stu-dd-btn.on i { color: #fff; }
+  .stu-dd-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; box-sizing: border-box; background: #fff; border: 1px solid #D5D9E1; border-radius: 10px; box-shadow: 0 8px 24px rgba(23,24,26,0.14); padding: 6px; }
+  .stu-dd-menu[hidden] { display: none; }
+  .stu-dd-menu button { display: block; width: 100%; text-align: left; white-space: nowrap; font-family: inherit; font-size: 0.76rem; font-weight: 700; color: var(--ink); background: none; border: 0; border-radius: 6px; padding: 7px 9px; cursor: pointer; }
+  .stu-dd-menu button:hover { background: #F4F2EC; }
+  .stu-dd-menu button.on { background: #EEF1F8; color: #0D2155; }
+  .stu-row { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 0.78rem; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .stu-row:hover { background: #F7F5F0; }
+  .stu-row.on { background: #EEF1F8; font-weight: 800; box-shadow: inset 3px 0 0 #0D2155; }
+  .stu-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stu-empty { padding: 36px 18px; text-align: center; font-size: 0.84rem; color: var(--ink-soft); }
+  .stu-right { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; }
+  .stu-box { flex: 1; overflow-y: auto; padding: 16px 18px 16px; }
+  .stu-h { margin: 0 0 8px; font-size: 0.92rem; font-weight: 800; color: var(--ink); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .stu-dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); border-top: 1px solid #E4E1D8; border-left: 1px solid #E4E1D8; border-radius: 4px; }
+  .stu-kv { display: contents; }
+  .stu-kv dt, .stu-kv dd { margin: 0; display: flex; align-items: center; min-height: 28px; box-sizing: border-box; padding: 2px 8px; border-right: 1px solid #E4E1D8; border-bottom: 1px solid #E4E1D8; font-size: 0.68rem; white-space: nowrap; min-width: 0; }
+  .stu-kv dt { background: #F5F2EA; color: #6B6E78; font-weight: 800; }
+  .stu-kv dd { font-weight: 800; color: var(--ink); overflow: hidden; }
+  .stu-kv dd > * { min-width: 0; }
+  .stu-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .stu-h-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .stu-edit-btn, .stu-save-btn { font-family: inherit; font-size: 0.66rem; font-weight: 800; border-radius: 999px; padding: 3px 11px; cursor: pointer; white-space: nowrap; }
+  .stu-edit-btn { background: #fff; color: var(--ink); border: 1px solid #D5D9E1; }
+  .stu-save-btn { background: #0D2155; color: #fff; border: 1px solid #0D2155; }
+  .stu-note-wrap { margin-top: 8px; flex: 1; min-height: 52px; display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; }
+  .stu-note-wrap label { color: var(--ink-soft); font-weight: 700; }
+  .stu-note-in { font-family: inherit; font-size: 0.72rem; line-height: 1.45; flex: 1; min-height: 34px; resize: none; padding: 6px 9px; border: 1px solid #D5D9E1; border-radius: 8px; color: var(--ink); }
+  .stu-actions.stu-bottom { display: grid; }
+  .stu-actions.stu-bottom2 { grid-template-columns: repeat(2, 1fr); margin-top: auto; }
+  #adminDashboard .stu-actions.stu-bottom button { color: #fff; text-decoration: none; }
+  .stu-actions.stu-bottom button { width: 100%; padding: 3px 0; font-size: 0.68rem; line-height: 1.5; color: #fff; }
+  .stu-bottom { margin-top: 0; padding-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stu-bottom button { font-family: inherit; font-size: 0.86rem; font-weight: 800; padding: 12px 0; border-radius: 8px; cursor: pointer; background: #0D2155; border: 1px solid #0D2155; color: #fff; }
+  .stu-bottom button:hover { background: #16306F; }
+  .stu-bottom .admin-delete-btn { background: #B03A2E; border-color: #B03A2E; color: #fff; }
+  .stu-bottom .admin-delete-btn:hover { background: #962F25; }
+  .stu-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  @page poster { size: A4; margin: 0; }
+  .stu-list-head > span, .stu-row > span { text-align: center; }
+  .fx-when { font-size: 0.72rem; font-weight: 600; color: #8A8F99; }
+  :is(#pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no] { margin-left: -4px; padding-left: 22px; }
+  :is(#fxList, #pvList, #vqList, #dvList, #rzList) .stu-row > span[data-no=""]::before { display: none; }
+  #adminPanelResView .stu-list-head, #adminPanelResView .stu-row { grid-template-columns: 1fr 0.9fr 1.35fr 0.6fr 0.65fr; }
+  #rsBox { display: flex; flex-direction: column; overflow: hidden; }
+  #rsBox > .stu-empty { margin: auto; }
+  .rs-dl { margin-top: 10px; }
+  .rs-cf { position: fixed; inset: 0; z-index: 400; background: rgba(12, 14, 18, 0.5); display: flex; align-items: center; justify-content: center; }
+  .rs-cf[hidden] { display: none; }
+  .rs-cf-card { width: 360px; max-width: calc(100vw - 32px); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4); animation: fxPopIn .18s ease-out; display: flex; flex-direction: column; }
+  .rs-cf-bar { position: relative; background: #0D2155; color: #fff; text-align: center; padding: 15px 18px; font-size: 0.92rem; }
+  .rs-cf-bar button { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; font-size: 1.2rem; cursor: pointer; opacity: .85; }
+  .rs-cf-body { padding: 18px 22px 8px; text-align: center; }
+  .rs-cf-lab { font-size: 0.76rem; font-weight: 800; margin: 6px 0 8px; }
+  .rs-cf-date { font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 10px; border: 1px solid #D5D9E1; border-radius: 8px; background: #F5F2EA; }
+  .rs-tt-blk.sp { background: #F6D3CF; border-color: #E2A59E; border-left-color: #B03A2E; }
+  .rs-tt-blk.sp b { color: #7A1F16; }
+  .rs-tt-blk.sp small { color: #8E3A31; }
+  .rs-cf-chips { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .rs-cf-chips button { font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 22px; border-radius: 999px; border: 1px solid #D5D9E1; background: #fff; color: var(--ink); cursor: pointer; }
+  .rs-cf-chips button.on { background: #0D2155; border-color: #0D2155; color: #fff; }
+  .rs-cf-time { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 8px; }
+  .rs-cf-time select { font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 6px; border: 1px solid #D5D9E1; border-radius: 8px; background: #F5F2EA; }
+  .rs-cf-time i { font-style: normal; font-weight: 800; }
+  .rs-cf-time em { font-style: normal; margin: 0 8px; color: #6B6E78; }
+  .rs-cf-msg { white-space: pre-line; min-height: 18px; font-size: 0.72rem; color: #B03A2E; font-weight: 700; }
+  .rs-cf .stu-actions { padding: 6px 22px 18px; }
+  #rsBox .rs-tt-h { position: relative; justify-content: center; }
+  #rsBox .rs-tt-h .fx-when { position: absolute; right: 0; top: 50%; transform: translateY(-70%); }
+  .rs-tt { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 12px; }
+  .rs-tt-days, .rs-tt-body { display: grid; grid-template-columns: 52px 1fr 1fr; gap: 8px; }
+  .rs-tt-days span { text-align: center; font-size: 0.8rem; font-weight: 800; padding: 8px 0; border-radius: 10px; background: #EAE8E0; color: var(--ink); }
+  .rs-tt-body { flex: 1; min-height: 0; padding: 12px 0 14px; }
+  .rs-tt-time { position: relative; height: 100%; }
+  .rs-tt-time span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 0.64rem; color: #8A8F99; font-weight: 700; }
+  .rs-tt-col { position: relative; height: 100%; background: #FAF9F5; border-radius: 10px; }
+  .rs-tt-blk { position: absolute; box-sizing: border-box; padding: 3px 7px; border-radius: 6px; background: #EEF1F8; border: 1px solid #C9D1E6; border-left: 3px solid #0D2155; overflow: hidden; cursor: pointer; font-family: inherit; text-align: left; font-size: 0.68rem; line-height: 1.35; color: var(--ink); }
+  .rs-tt-blk b { display: block; font-size: 0.74rem; }
+  .rs-tt-blk small { display: block; color: #6B6E78; font-size: 0.62rem; }
+  .rs-tt-blk.short { display: flex; align-items: center; gap: 6px; }
+  .rs-tt-blk.short small { display: inline; }
+  #rsBox .stu-note-wrap { margin: 12px 0 0; }
+  #rsBox .rs-note-row { flex: 1; min-height: 0; display: flex; gap: 12px; }
+  #rsBox .rs-note-row .stu-note-wrap, #rsBox .rs-note-row .stu-note-wrap + .stu-note-wrap { flex: 1; min-width: 0; margin-bottom: 0; }
+  #rsBox .rs-note-row + .rs-note-row { margin-bottom: 14px; }
+  #rsBox .rs-note-row .stu-note-wrap { margin-top: 12px; }
+  #rsBox .rs-note-row .stu-note-wrap label { text-align: center; }
+  #rsBox .stu-note-wrap + .stu-note-wrap { margin-bottom: 14px; }
+  #rsBox .stu-note-wrap:last-of-type { margin-bottom: 14px; }
+  #rsBox textarea.stu-note-in { resize: none; outline: none; }
+  #rsBox .stu-note-wrap label { font-size: 0.78rem; color: var(--ink); font-weight: 800; }
+  #rsBox .stu-note-in { font-size: 0.82rem; line-height: 1.6; padding: 10px 12px; background: #F5F2EA; border-color: #E4E1D8; }
+  #rsBox .stu-kv dt, #rsBox .stu-kv dd { min-height: 38px; padding: 6px 12px; font-size: 0.78rem; }
+  #rsBox .stu-dl { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+  #rsBox .rs-wide dd { grid-column: span 3; white-space: pre-wrap; align-items: flex-start; line-height: 1.6; padding-top: 9px; padding-bottom: 9px; font-weight: 700; overflow: visible; }
+  #rsBox .rs-wide dd { flex-direction: column; align-items: stretch; gap: 4px; }
+  #rsBox .rs-wide dt { align-items: flex-start; padding-top: 9px; }
+  .rs-st-ok { color: #17307A; font-weight: 800; }
+  .rs-st-wait { color: #B03A2E; font-weight: 800; }
+  .stu-row .rs-st-ok, .stu-row .rs-st-wait { font-size: 0.7rem; }
+  @keyframes fxPopIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+  @media (max-width: 1100px) {
+    .stu-wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .admin-shell { flex-direction: column; }
+    .admin-sidebar { height: auto; position: static; width: 100%; flex-direction: row; align-items: center; padding: 14px 16px; }
+    .admin-sidebar-top { border-bottom: none; margin-bottom: 0; padding: 0; }
+    .admin-nav { display: none; }
+    .admin-sidebar-bottom { flex-direction: row; border-top: none; padding-top: 0; margin-left: auto; }
+    .admin-main { padding: 22px 18px 40px 18px; }
+  }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-dark) transparent; }
+  *::-webkit-scrollbar { width: 1px; height: 1px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--line-dark); border-radius: 999px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+  *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  @page rpa4 { size: A4; margin: 0; }
+  [hidden] { display: none !important; }
+  .gb-t { font-size: 1.12rem !important; white-space: nowrap; }
+  .gb-acc { background: none; border: 0; color: rgba(255,255,255,.6); font-family: inherit; font-size: .7rem; font-weight: 600; cursor: pointer; padding: 2px; }
+  .gb-acc:hover { color: #fff; }
+  .gb-toast { position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 12px); background: #17181A; color: #fff; font-size: .8rem; font-weight: 700; padding: 11px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .2s; z-index: 900; white-space: nowrap; }
+  .gb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #adminPanelResView .stu-list-head, #adminPanelResView .stu-row { grid-template-columns: 1.35fr .9fr 1.1fr .6fr .8fr; }
+  #adminPanelResView.home .stu-list-head, #adminPanelResView.home .stu-row { grid-template-columns: .9fr 1.1fr .6fr 1.5fr; }
+  .gb-add { flex: none; font-family: inherit; font-size: .7rem; font-weight: 800; color: #fff; background: #0D2155; border: 1px solid #0D2155; border-radius: 8px; padding: 8px 11px; cursor: pointer; white-space: nowrap; }
+  .gb-n { display: inline-block; min-width: 15px; height: 15px; line-height: 15px; margin-left: 4px; padding: 0 4px; box-sizing: border-box; border-radius: 5px; background: #C0392B; color: #fff; font-size: .6rem; font-weight: 800; vertical-align: 1px; }
+  .gb-four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .gb-four button { font-size: .76rem; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+  .gb-in { width: 100%; box-sizing: border-box; font-family: inherit; font-size: .7rem; font-weight: 700; color: var(--ink); background: #FFFDF5; border: 1px solid #B9C4DE; border-radius: 6px; padding: 3px 6px; height: 22px; }
+  .stu-box { display: flex; flex-direction: column; }
+  .stu-box .stu-dl { flex: none; }
+  .stu-note-wrap > div.stu-note-in { white-space: pre-wrap; overflow-y: auto; overflow-wrap: anywhere; flex: 1 1 0; }
+  .stu-note-wrap > textarea.stu-note-in { flex: 1 1 0; }
+  .stu-note-wrap > textarea.gb-ed { background: #FFFDF5; border-color: #B9C4DE; }
+  .stu-note-in.gb-off { color: #9A9EA8; }
+  .gb-save { font-size: .66rem; font-weight: 700; color: #6B6E78; white-space: nowrap; margin-left: auto; margin-right: 8px; }
+  .gb-save.bad { color: #B03A2E; }
+  .gb-btns { display: flex; gap: 6px; margin-left: auto; }
+  .gb-save + .gb-btns { margin-left: 0; }
+  .gb-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .gb-form label { display: block; font-size: .7rem; font-weight: 800; color: #6B6E78; }
+  .gb-form label.w { grid-column: 1 / -1; }
+  .gb-form input, .gb-form select, .gb-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font-family: inherit; font-size: .8rem; font-weight: 600; color: var(--ink); padding: 8px 9px; border: 1px solid #D5D9E1; border-radius: 8px; background: #fff; }
+  .gb-ask { font-size: .84rem; line-height: 1.7; font-weight: 600; white-space: pre-line; padding: 8px 0 4px; }
+  .rs-cf-card .rs-cf-msg { text-align: center; padding: 4px 18px; }
+  .rs-cf-card .stu-bottom { padding: 4px 22px 20px; }
+  .rs-cf-card { max-height: calc(94 * var(--vh, 1vh)); overflow-y: auto; }
+  html.holo-full .main, html.holo-full #view-admin, html.holo-full .admin-shell { height: auto; min-height: calc(100 * var(--vh, 1vh)); overflow: visible; }
+  html.holo-full body { overflow: auto; height: auto; }
+  html.holo-full .admin-shell { flex-direction: column; }
+  html.holo-full .admin-sidebar { width: auto; min-width: 0; max-width: none; height: auto; padding: 14px 14px 12px; position: relative; }
+  html.holo-full .admin-sidebar-top { padding: 0 0 10px; margin-bottom: 10px; }
+  html.holo-full .admin-nav { flex: none; overflow: visible; }
+  html.holo-full .admin-nav-group { display: grid; grid-template-columns: 1.3fr 2fr; gap: 6px; margin: 0; align-items: center; }
+  html.holo-full .admin-nav-item.admin-nav-group-title { margin: 0; padding: 10px 4px; font-size: .74rem; }
+  html.holo-full .admin-nav-item.admin-nav-group-title :is(svg, em) { display: none; }
+  html.holo-full .admin-nav-group-items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border: 0; margin: 0; padding: 0; }
+  html.holo-full .admin-nav-group-items .admin-nav-item { justify-content: center; padding: 10px 2px; font-size: .74rem; white-space: nowrap; }
+  html.holo-full .admin-nav-ico { display: none; }
+  html.holo-full .admin-sidebar-bottom { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; }
+  html.holo-full .admin-side-logout { width: auto; padding: 6px 14px; font-size: .7rem; }
+  html.holo-full .admin-main { overflow: visible; padding: 20px 14px 40px; }
+  html.holo-full .stu-wrap { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  html.holo-full .stu-wrap > section { height: auto; min-height: 0; }
+  html.holo-full .stu-list { max-height: 300px; overflow-y: auto; }
+  html.holo-full .stu-tools { padding: 8px 10px; gap: 5px; flex-wrap: wrap; }
+  html.holo-full .stu-tools input { flex: 1 1 100%; }
+  html.holo-full :is(.stu-list-head, .stu-row) { padding: 10px 8px; gap: 4px; font-size: .68rem; }
+  html.holo-full .stu-box { min-height: 420px; padding: 14px 12px; }
+  html.holo-full .stu-note-wrap { min-height: 130px; }
+  html.holo-full .rs-tt { min-height: 560px; }
+  html.holo-full .gb-four { grid-template-columns: 1fr 1fr; }
+  html.holo-full input, html.holo-full textarea, html.holo-full select { font-size: 16px; }
+  html.holo-full .gb-in { height: 28px; }
+  .gb-four button.admin-delete-btn { font-size: .76rem; }
+  .stu-bottom button { text-decoration: none !important; }
+  html.holo-full .admin-sidebar { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; overflow: visible; }
+  html.holo-full .admin-sidebar-top { border-bottom: 1px solid rgba(255,255,255,.14); }
+  html.holo-full .admin-nav { display: block; width: auto; }
+  html.holo-full .admin-sidebar-bottom { border-top: 1px solid rgba(255,255,255,.14); width: auto; margin-left: 0; }
+  html.holo-full .admin-nav-item { width: auto; }
+  html.holo-full .stu-dl { grid-template-columns: max-content minmax(0, 1fr); }
+  html.holo-full .stu-dl .stu-kv dd { grid-column: 2; }
+  html.holo-full .stu-tools input { flex: 1 1 150px; }
+  html.holo-full .gb-in { font-size: 16px; }
+  html.holo-full #rsBox .stu-dl { grid-template-columns: max-content minmax(0, 1fr) !important; }
+  html.holo-full #rsBox .stu-dl .stu-kv dt { grid-column: 1 !important; }
+  html.holo-full #rsBox .stu-dl .stu-kv dd { grid-column: 2 !important; white-space: normal; }
+</style>
+<script>holoFixMedia();</script>
+</head>
+<body>
+<div class="main"><section class="view on" id="view-admin">
+  <div class="admin-login-box" id="adminLoginBox" hidden>
+    <h2>공부중독 관리자 로그인</h2>
+    <form onsubmit="login(event)">
+      <div class="apply-field"><label for="admin-email">아이디</label><input type="text" id="admin-email" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="apply-field"><label for="admin-pw">비밀번호</label><input type="password" id="admin-pw" autocomplete="current-password"></div>
+      <button type="submit" class="apply-submit-btn" id="loginBtn" style="width:100%;">로그인</button>
+      <div class="apply-status-msg" id="adminLoginMsg"></div>
+    </form>
+  </div>
+  <div class="admin-shell" id="adminDashboard" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-top"><div class="admin-logo aot-brand aot-brand-sm"><div class="aot-eyebrow">공부중독</div><div class="aot-title gb-t">학습 관리 시스템</div></div></div>
+      <nav class="admin-nav"><div class="admin-nav-group">
+        <button type="button" class="admin-nav-item admin-nav-group-title" data-nav="home" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>수업 관리 Home</span><em>→</em></button>
+        <div class="admin-nav-group-items">
+          <button class="admin-nav-item" type="button" data-nav="inq" onclick="nav('inq')"><span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span> 상담 문의 <span class="adk-badge" id="bdInq" hidden></span></button>
+          <button class="admin-nav-item" type="button" data-nav="app" onclick="nav('app')"><span class="admin-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg></span> 수업 신청 <span class="adk-badge" id="bdApp" hidden></span></button>
+        </div>
+      </div></nav>
+      <div class="admin-sidebar-bottom"><button type="button" class="admin-side-logout" onclick="logout()">로그아웃</button><button type="button" class="gb-acc" onclick="accOpen()">아이디 · 비밀번호 변경</button></div>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-panel" id="adminPanelResView">
+        <div class="admin-page-head"><div><h2 class="stu-title"><span class="stu-title-ico" id="rsIco"></span><span id="rsTitle"></span></h2></div></div>
+        <div class="stu-wrap">
+          <section class="stu-left">
+            <div class="seg-merge"><div class="stu-seg" id="srcSeg"></div><div class="stu-seg" id="tabSeg"></div></div>
+            <div class="stu-lbox">
+              <div class="stu-tools" id="tools"></div>
+              <div class="stu-list-head" id="rsHead"></div>
+              <div class="stu-list" id="rsList"></div>
+            </div>
+          </section>
+          <section class="stu-right"><div class="stu-box" id="rsBox"></div></section>
+        </div>
+      </div>
+    </main>
+  </div>
+</section></div>
+<div class="rs-cf" id="dlg" hidden onmousedown="if(event.target===this)dlgClose()"><form class="rs-cf-card" onsubmit="event.preventDefault();dlgOk()"><div class="rs-cf-bar"><b id="dlgTitle"></b><button type="button" onclick="dlgClose()" aria-label="닫기">✕</button></div><div class="rs-cf-body" id="dlgBody"></div><div class="rs-cf-msg" id="dlgMsg"></div><div class="stu-actions stu-bottom stu-bottom2"><button type="submit" id="dlgOkBtn"></button><button type="button" class="admin-delete-btn" id="dlgNo" onclick="dlgClose()">취소</button></div></form></div>
+<div class="gb-toast" id="toast" role="status"></div>
+<script>
+  const API = "https://api.studyholo.com", $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SRC = [["insta", "INSTAGRAM"], ["roadmap", "ROADMAP"], ["etc", "그 외"]], SRC_NAME = Object.fromEntries(SRC);
+  const ICO = { home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>', inq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17H6zM9 4h6M9 10h6M9 14h6"/></svg>' };
+  const PROG = ["학습 컨설팅 90분 (1회, 6만원)", "수학 문제 풀이 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)", "수학 문제 풀이 클리닉 1회성 특강 (90분, 6만원)", "독해력 클리닉 4주 4회 (주 1회, 1회 2시간 30분, 40만원)", "독해력 클리닉 1회성 특강 (90분, 6만원)"];
+  const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  let token = store.get("gbAdmin"), all = [], loadedOnce = false, page = "home", edit = false, drawn = "", lastJson = "";
+  const S = { home: { src: "insta", tab: "on", q: "", sel: "" }, inq: { src: "insta", tab: "wait", q: "", sel: "", sort: "new" }, app: { src: "insta", tab: "wait", q: "", sel: "", sort: "new", type: "all", ck: "all" } };
+
+  // ── 서버 ──
+  function post(body, keep) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ token: token }, body)), keepalive: !!keep }).then(r => r.json()).catch(() => ({ ok: false, error: "서버에 연결하지 못했어요. 인터넷을 확인해 주세요." })).then(r => { if (r && r.needLogin && token) { signedOut("로그인이 만료됐어요. 다시 로그인해 주세요."); } return r || { ok: false }; });
+  }
+  let loadSeq = 0;
+  function load() {
+    if (!token) return Promise.resolve();
+    const q = ++loadSeq;
+    return post({ action: "gb_list" }).then(r => {
+      if (q !== loadSeq || !token) return;
+      if (!r.ok) { if (!loadedOnce && token) { $("rsList").innerHTML = '<div class="stu-empty">' + esc(r.error || "불러오지 못했어요.") + "</div>"; } return; }
+      const js = JSON.stringify(r.rows); if (loadedOnce && js === lastJson) return;
+      lastJson = js; loadedOnce = true; all = r.rows.map(x => Object.assign(x, sending[x.id], pend[x.id])); render(true);
+    });
+  }
+  setInterval(() => { if (!document.hidden) { load(); if (Object.keys(pend).length) flush(); } }, 20000);
+
+  // ── 자동 저장: 적는 대로 잠시 뒤 저장하고, 화면을 떠날 때도 바로 저장한다 ──
+  const pend = {}, sending = {}; let saveT = 0, flushing = null;
+  function queue(id, f, v) { const r = all.find(x => x.id === id); if (r) r[f] = v; (pend[id] = pend[id] || {})[f] = v; saveMsg("저장 중…"); clearTimeout(saveT); saveT = setTimeout(flush, 600); }
+  function flush(leaving) {
+    clearTimeout(saveT);
+    const ids = Object.keys(pend); if (!ids.length) return flushing || Promise.resolve(true);
+    if (flushing && leaving !== true) return flushing.then(() => flush());
+    const jobs = ids.map(id => { const d = pend[id]; delete pend[id]; sending[id] = Object.assign({}, sending[id], d);
+      return post({ action: "gb_update", id: id, data: d }, leaving === true && JSON.stringify(d).length < 18000).then(r => { delete sending[id]; if (r.ok) return true; if (r.error !== "이미 지워진 신청이에요.") pend[id] = Object.assign({}, d, pend[id]); saveMsg("저장 못 함 · " + (r.error || ""), true); return false; }); });
+    const p = Promise.all(jobs).then(a => { if (flushing === p) flushing = null; const ok = a.every(Boolean); if (ok && !Object.keys(pend).length) saveMsg("저장됨"); loadSeq++; lastJson = ""; return ok; });
+    flushing = p; return p;
+  }
+  function saveMsg(t, bad) { const e = $("saveMsg"); if (e) { e.textContent = t; e.classList.toggle("bad", !!bad); } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flush(true); else load(); });
+  window.addEventListener("pagehide", () => flush(true));
+  window.addEventListener("beforeunload", e => { if (Object.keys(pend).length) { flush(true); if (Object.keys(pend).length) e.preventDefault(); } });
+  function act(id, data, msg) { // 버튼으로 바꾸는 것(상태 · 일정)
+    return flush().then(() => post({ action: "gb_update", id: id, data: data })).then(r => { if (!r.ok) { toast(r.error || "저장하지 못했어요."); return false; } const x = all.find(o => o.id === id); if (x) Object.assign(x, data); loadSeq++; lastJson = ""; if (msg) toast(msg); return true; });
+  }
+
+  // ── 로그인 ──
+  function signedOut(msg) { clearTimeout(saveT); Object.keys(pend).forEach(k => delete pend[k]); token = ""; store.set("gbAdmin", ""); all = []; loadedOnce = false; lastJson = ""; loadSeq++; edit = false; Object.values(S).forEach(s => { s.sel = ""; s.q = ""; }); $("dlg").hidden = true; $("rsList").innerHTML = $("rsBox").innerHTML = ""; gate(); $("adminLoginMsg").textContent = msg || ""; $("adminLoginMsg").className = "apply-status-msg" + (msg ? " error" : ""); }
+  function gate() { $("adminLoginBox").hidden = !!token; $("adminDashboard").style.display = token ? "flex" : "none"; }
+  function login(e) {
+    e.preventDefault(); const b = $("loginBtn"); b.disabled = true;
+    post({ action: "gb_login", id: $("admin-email").value.trim(), pw: $("admin-pw").value }).then(r => {
+      b.disabled = false; $("adminLoginMsg").textContent = r.ok ? "" : r.error || "로그인하지 못했어요."; $("adminLoginMsg").className = "apply-status-msg error"; if (!r.ok) return;
+      $("admin-pw").value = ""; token = r.token; store.set("gbAdmin", token); gate(); nav("home"); load();
+    });
+  }
+  function logout() { flush().then(ok => { if (ok || confirm("아직 저장하지 못한 내용이 있어요. 그래도 로그아웃할까요?")) signedOut(); }); }
+
+  // ── 신청 자료 읽는 법 ──
+  const types = r => r.types || (r.type ? [r.type] : []), isInq = r => types(r).includes("상담 문의");
+  const stat = r => r.status !== "확정" ? "wait" : r.stage === (isInq(r) ? "완료" : "중단") ? "end" : "ok";
+  const LAB = { inq: { wait: "대기", ok: "확정", end: "상담 완료" }, app: { wait: "대기", ok: "확정", end: "수업 중단" } };
+  const lab = r => LAB[isInq(r) ? "inq" : "app"][stat(r)];
+  const school = r => r.schoolName || r.school || "-", grade = r => r.grade || (r.schoolName && r.school ? String(r.school).replace(r.schoolName, "").trim() : "") || "-";
+  const reg = r => types(r).some(t => /4주/.test(t));
+  const two = n => String(n).padStart(2, "0"), when = ms => { const d = new Date(ms); return (d.getMonth() + 1) + "/" + d.getDate() + " " + two(d.getHours()) + ":" + two(d.getMinutes()); };
+  const DAYS = ["토", "일"], min = t => { const m = /^(\d{1,2})(?::|시 ?)(\d{1,2})분?$/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
+  const hm = t => { const m = min(t); return m === null ? "" : two(Math.floor(m / 60)) + ":" + two(m % 60); };
+  const md = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")); return m ? +m[2] + "월 " + +m[3] + "일" : ""; };
+  const sched = r => isInq(r) ? (r.scheduleDate ? md(r.scheduleDate) + " " + hm(r.scheduleStart) : "-") : DAYS.includes(r.classDay) && min(r.classStart) !== null ? (!reg(r) && md(r.classDate) ? md(r.classDate) + " (" + r.classDay + ") " : r.classDay + "요일 ") + r.classStart + " ~ " + r.classEnd : "일정 미정";
+  const hay = r => [r.name, school(r), grade(r), r.birth, r.studentPhone, r.phone, r.parentPhone, r.contactTo, types(r).join(" "), sched(r), r.scheduleDate, r.classDate, r.topic, r.consult, r.note, r.wantSchedule, r.gradesNaesin, r.grades, r.gradesMock, r.source, SRC_NAME[r.src], when(r.createdAt)].join(" ").toLowerCase();
+  const byId = id => all.find(r => r.id === id);
+
+  // ── 화면 ──
+  function nav(p) { leave(); page = p; S[p].sel = ""; document.querySelectorAll(".admin-nav-item").forEach(b => b.classList.toggle("active", b.dataset.nav === p)); drawn = ""; render(); document.querySelector(".admin-main").scrollTop = 0; }
+  function leave() { if (edit) { edit = false; } flush(); drawn = ""; }
+  function set(k, v) { leave(); S[page][k] = v; if (k !== "q" && k !== "sort" && k !== "sel") S[page].sel = ""; render(); }
+  function pick(id) { leave(); const r = byId(id), s = S[page]; if (!r) return; s.sel = id; if (s.src !== r.src) s.src = r.src; if (page !== "home") s.tab = stat(r); render(); if (document.documentElement.classList.contains("holo-full")) $("rsBox").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  const inPage = r => page === "home" ? !isInq(r) && stat(r) === "ok" : isInq(r) === (page === "inq");
+  function rows() {
+    const s = S[page], q = s.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return all.filter(r => inPage(r) && r.src === s.src && (page === "home" || stat(r) === s.tab) && (page !== "app" || ((s.type === "all" || types(r).some(t => t.includes(s.type))) && (s.tab !== "ok" || s.ck === "all" || reg(r) === (s.ck === "reg")))) && (!q.length || (h => q.every(w => h.includes(w)))(hay(r))))
+      .sort((a, b) => page === "home" ? String(a.name).localeCompare(String(b.name), "ko") : s.sort === "old" ? a.createdAt - b.createdAt : s.sort === "sched" ? ((a.scheduleDate || "9999") + two(min(a.scheduleStart) || 0).padStart(5, "0")).localeCompare((b.scheduleDate || "9999") + two(min(b.scheduleStart) || 0).padStart(5, "0")) || b.createdAt - a.createdAt : b.createdAt - a.createdAt);
+  }
+  const DD = { type: ["수업 종류", [["all", "전체"], ["컨설팅", "학습 컨설팅"], ["수학", "수학 클리닉"], ["독해력", "독해력 클리닉"]]], sort: ["정렬 기준", [["new", "최근순"], ["old", "과거순"], ["sched", "상담 일정순"]]], ck: ["수업 구분", [["all", "전체"], ["reg", "정기 수업"], ["sp", "특강"]]] };
+  const ddOpts = k => DD[k][1].filter(o => k !== "sort" || page === "inq" || o[0] !== "sched");
+  function dd(k) { const v = S[page][k], base = ddOpts(k)[0][0]; return '<div class="stu-dd" data-dd="' + k + '"><button type="button" class="stu-dd-btn' + (v !== base ? " on" : "") + '" onclick="ddOpen(\'' + k + '\')"><span>' + (v === base ? DD[k][0] : ddOpts(k).find(o => o[0] === v)[1]) + '</span><i>▾</i></button><div class="stu-dd-menu" hidden>' + ddOpts(k).map(o => '<button type="button" class="' + (o[0] === v ? "on" : "") + '" onclick="set(\'' + k + "','" + o[0] + "')\">" + o[1] + "</button>").join("") + "</div></div>"; }
+  function ddOpen(k) { const m = document.querySelector('[data-dd="' + k + '"] .stu-dd-menu'), h = m.hidden; ddClose(); m.hidden = !h; }
+  function ddClose() { document.querySelectorAll(".stu-dd-menu").forEach(m => { m.hidden = true; }); }
+  document.addEventListener("mousedown", e => { if (!e.target.closest(".stu-dd")) ddClose(); });
+  let toolKey = "";
+  function render(fromServer) {
+    const s = S[page], w = k => all.filter(r => stat(r) === "wait" && isInq(r) === (k === "inq")), badge = (id, n) => { $(id).hidden = !n; $(id).textContent = n; };
+    badge("bdInq", w("inq").length); badge("bdApp", w("app").length);
+    $("adminPanelResView").classList.toggle("home", page === "home");
+    $("rsTitle").textContent = { home: "수업 관리 Home", inq: "상담 문의 현황", app: "수업 신청 현황" }[page]; $("rsIco").innerHTML = ICO[page];
+    const waits = page === "home" ? [] : w(page), n = x => x ? '<span class="gb-n">' + x + "</span>" : "";
+    $("srcSeg").innerHTML = SRC.map(o => '<button type="button" class="' + (s.src === o[0] ? "on" : "") + '" onclick="set(\'src\',\'' + o[0] + "')\">" + o[1] + n(waits.filter(r => r.src === o[0]).length) + "</button>").join("");
+    $("tabSeg").hidden = page === "home";
+    if (page !== "home") $("tabSeg").innerHTML = ["wait", "ok", "end"].map(t => '<button type="button" class="' + (s.tab === t ? "on" : "") + '" onclick="set(\'tab\',\'' + t + "')\">" + LAB[page][t] + (t === "wait" ? n(waits.filter(r => r.src === s.src).length) : "") + "</button>").join("");
+    const key = [page, s.tab, s.type, s.sort, s.ck].join();
+    if (key !== toolKey) { toolKey = key; $("tools").innerHTML = '<input type="search" id="q" autocomplete="off" placeholder="' + (page === "home" ? "이름 · 학년 등 모든 내용 검색" : "모든 내용 검색") + '" oninput="S[page].q=this.value;render()">' + (page === "app" ? dd("type") : "") + (page === "home" ? "" : dd("sort")) + (page === "app" && s.tab === "ok" ? dd("ck") : "") + '<button type="button" class="gb-add" onclick="addOpen()">+ 직접 추가</button>'; }
+    if ($("q").value !== s.q) $("q").value = s.q;
+    const list = rows(); if (s.sel && !(byId(s.sel) && inPage(byId(s.sel)))) { s.sel = ""; edit = false; }
+    const bySched = page === "inq" && s.tab !== "wait";
+    $("rsHead").innerHTML = (page === "home" ? ["이름", "학교", "학년", "수업 일정"] : [bySched ? "상담 일정" : "접수일시", "이름", "학교", "학년", "상태"]).map(x => "<span>" + x + "</span>").join("");
+    $("rsList").innerHTML = list.length ? list.map(r => '<button type="button" class="stu-row' + (r.id === s.sel ? " on" : "") + '" onclick="pick(\'' + r.id + "')\">" + (page === "home" ? [r.name, school(r), grade(r), sched(r)] : [bySched ? sched(r) : when(r.createdAt), r.name, school(r), grade(r)]).map(x => "<span>" + esc(x || "-") + "</span>").join("") + (page === "home" ? "" : '<span class="' + (stat(r) === "ok" ? "rs-st-ok" : stat(r) === "wait" ? "rs-st-wait" : "") + '">' + lab(r) + "</span>") + "</button>").join("")
+      : '<div class="stu-empty">' + (!loadedOnce ? "불러오는 중…" : s.q ? "검색 결과가 없어요." : page === "home" ? "수업 중인 학생이 없어요." : { wait: "대기 중인 ", ok: "확정된 ", end: page === "inq" ? "상담 완료된 " : "수업을 중단한 " }[s.tab] + (s.tab === "end" ? "학생이" : page === "inq" ? "문의가" : "신청이") + " 없어요.") + "</div>";
+    const box = $("rsBox"), ae = document.activeElement, typing = drawn === s.sel && s.sel && (edit || (ae && ae.tagName === "TEXTAREA" && box.contains(ae)));
+    if (!(typing && (fromServer || ae && ae.id === "q"))) show();
+    fit();
+  }
+
+  function timetable() {
+    const s = S.app, items = all.filter(r => !isInq(r) && stat(r) === "ok" && DAYS.includes(r.classDay) && min(r.classStart) !== null && min(r.classEnd) > min(r.classStart) && (page === "home" || s.ck === "all" || reg(r) === (s.ck === "reg")));
+    let h0 = 9, h1 = 22; items.forEach(r => { h0 = Math.min(h0, Math.floor(min(r.classStart) / 60)); h1 = Math.max(h1, Math.ceil(min(r.classEnd) / 60)); });
+    const span = (h1 - h0) * 60, pct = m => (m - h0 * 60) / span * 100 + "%";
+    const col = day => { const L = items.filter(r => r.classDay === day).sort((a, b) => min(a.classStart) - min(b.classStart)), lanes = [], at = {};
+      L.forEach(r => { let i = lanes.findIndex(e => e <= min(r.classStart)); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = min(r.classEnd); at[r.id] = i; });
+      const n = Math.max(1, lanes.length);
+      return '<div class="rs-tt-col">' + L.map(r => { const mins = min(r.classEnd) - min(r.classStart), short = mins <= 60, sp = !reg(r), dl = sp ? md(r.classDate) : "", prog = (types(r)[0] || "").replace(/\s+[\d(].*$/, "");
+        return '<button type="button" class="rs-tt-blk' + (short ? " short" : "") + (sp ? " sp" : "") + '" style="top:' + pct(min(r.classStart)) + ";height:calc(" + mins / span * 100 + "% - 2px);left:calc(" + at[r.id] * 100 / n + "% + 3px);width:calc(" + 100 / n + '% - 6px);" onclick="pick(\'' + r.id + "')\"><b>" + esc(r.name) + "</b><small>" + (short ? "" : esc(prog) + "<br>") + (dl ? dl + " · " : "") + esc(r.classStart + " ~ " + r.classEnd) + "</small></button>"; }).join("") + "</div>"; };
+    let t = ""; for (let h = h0; h <= h1; h++) t += '<span style="top:' + (h - h0) / (h1 - h0) * 100 + '%;">' + two(h) + ":00</span>";
+    return '<h3 class="stu-h rs-tt-h"><span class="stu-h-name">토 · 일 수업 일정표</span><span class="fx-when">확정된 수업 ' + items.length + '건</span></h3><div class="rs-tt"><div class="rs-tt-days"><span style="background:none;"></span><span>토요일</span><span>일요일</span></div><div class="rs-tt-body"><div class="rs-tt-time">' + t + "</div>" + col("토") + col("일") + "</div></div>";
+  }
+
+  function show() {
+    const s = S[page], box = $("rsBox"), r = byId(s.sel); drawn = s.sel;
+    if (!r) { edit = false; box.innerHTML = page === "home" || (page === "app" && s.tab === "ok") ? timetable() : '<div class="stu-empty">왼쪽 목록에서 ' + (page === "inq" ? "문의를" : "신청을") + " 선택하면 내용이 여기에 나와요.</div>"; return; }
+    const inq = isInq(r), st = stat(r), dash = v => v == null || String(v).trim() === "" ? "-" : v, kv = (k, h) => '<div class="stu-kv"><dt>' + k + "</dt><dd>" + h + "</dd></div>", wide = (k, v) => v ? '<div class="stu-kv rs-wide"><dt>' + k + "</dt><dd>" + esc(v) + "</dd></div>" : "";
+    const f = (k, key, v) => kv(k, edit ? '<input class="gb-in" data-f="' + key + '" aria-label="' + k + '" value="' + esc(v === "-" ? "" : v) + '">' : esc(dash(v)));
+    const sel = (k, key, opts, v) => kv(k, edit ? '<select class="gb-in" data-f="' + key + '" aria-label="' + k + '">' + (opts.includes(v) ? "" : '<option value="' + esc(v || "") + '" selected>' + esc(dash(v)) + "</option>") + opts.map(o => "<option" + (o === v ? " selected" : "") + ">" + esc(o) + "</option>").join("") + "</select>" : esc(dash(v)));
+    let t = "";
+    if (!inq) { if (edit && types(r).length === 1) t += '<div class="stu-kv rs-wide"><dt>신청 프로그램</dt><dd>' + sel("", "types", PROG, types(r)[0]).match(/<select.*<\/select>/)[0] + "</dd></div>"; else types(r).forEach(x => { t += wide("신청 프로그램", x); }); }
+    t += f("학생 이름", "name", r.name) + f("생년월일", "birth", r.birth) + f("학교", "schoolName", school(r)) + f("학년", "grade", grade(r)) + f("학생 연락처", "studentPhone", r.studentPhone || r.phone) + f("학부모 연락처", "parentPhone", r.parentPhone);
+    const ST = kv("예약 상태", '<b class="' + (st === "wait" ? "rs-st-wait" : "rs-st-ok") + '">' + lab(r) + "</b>");
+    if (!inq && !r.contactTo) t += kv("출처", esc(SRC_NAME[r.src])) + ST; else {
+    t += sel(r.src === "roadmap" ? "연락받을 곳" : "신청한 사람", "contactTo", ["학생", "학부모"], r.contactTo) + kv("출처", esc(SRC_NAME[r.src]));
+    if (inq && r.source) t += f("알게 된 경로", "source", r.source) + kv("예약 상태", '<b class="' + (st === "wait" ? "rs-st-wait" : "rs-st-ok") + '">' + lab(r) + "</b>"); else t += '<div class="stu-kv rs-wide"><dt>예약 상태</dt><dd><b class="' + (st === "wait" ? "rs-st-wait" : "rs-st-ok") + '">' + lab(r) + "</b></dd></div>"; }
+    if (st !== "wait") t += inq ? wide("상담 일정", r.scheduleDate ? r.scheduleDate + " " + r.scheduleStart + " ~ " + r.scheduleEnd : "") : wide("수업 일정", sched(r));
+    if (inq) { t += wide("입시 방향", Array.isArray(r.direction) ? r.direction.join(", ") : r.direction); if (r.naesinScale) t += wide("내신", r.naesinScale + (r.naesinGrade && r.naesinGrade !== "모름" ? " · 평균 " + r.naesinGrade : "")); const nm = { korean: "국어", math: "수학", english: "영어", tongsa: "통합사회", tonggwa: "통합과학" }, mg = r.mockGrades || {}; t += wide("모의고사", Object.keys(nm).filter(k => mg[k]).map(k => nm[k] + " " + mg[k]).join(" · ")); }
+    const area = (k, key, v, ph) => '<div class="stu-note-wrap"><label>' + k + "</label>" + (ph || edit ? '<textarea class="stu-note-in' + (ph ? "" : " gb-ed") + '" data-f="' + key + '" aria-label="' + k + '" placeholder="' + (ph || k + "을 적어 주세요") + '">' + esc(v) + "</textarea>" : '<div class="stu-note-in' + (v ? "" : " gb-off") + '">' + esc(v || (key === "consult" ? "수정하기를 누르면 상담 내용을 적을 수 있어요." : "")) + "</div>") + "</div>";
+    const notes = inq ? area("가장 고민되는 점", "topic", r.topic) + (st === "wait" ? "" : area("상담 내용", "consult", r.consult)) : '<div class="rs-note-row">' + area("특이사항", "note", r.note, "특이사항을 적어 두세요") + area("원하는 수업 일정", "wantSchedule", r.wantSchedule, "원하는 수업 일정을 적어 두세요") + '</div><div class="rs-note-row">' + area("내신 성적", "gradesNaesin", r.gradesNaesin || r.grades, "내신 성적을 적어 두세요") + area("모의고사 성적", "gradesMock", r.gradesMock, "모의고사 성적을 적어 두세요") + "</div>";
+    const b = (x, fn, c) => '<button type="button"' + (c ? ' class="admin-delete-btn"' : "") + ' onclick="' + fn + '">' + x + "</button>", del = b("삭제하기", "del()", 1);
+    const bt = st === "wait" ? b(inq ? "상담 일정 확정하기" : "확정하기", "schedOpen()") + del : st === "ok" ? b("일정 변경", "schedOpen()") + b("대기로 변경", "to('대기')") + b(inq ? "상담 완료로 변경" : "수업 중단으로 변경", "to('끝')") + del : b("확정으로 변경", "to('확정')") + del;
+    box.innerHTML = '<h3 class="stu-h"><span class="stu-h-name">' + esc(dash(r.name)) + "</span>" + (st === "wait" && !edit ? '<span class="fx-when">접수 ' + when(r.createdAt) + "</span>" : "") + '<span class="gb-save" id="saveMsg"></span><span class="gb-btns">' + (!inq && st === "ok" && !edit ? '<button type="button" class="stu-edit-btn" onclick="set(\'sel\',\'\')">일정표</button>' : "") + '<button type="button" class="' + (edit ? "stu-save-btn" : "stu-edit-btn") + '" onclick="editGo()">' + (edit ? "완료" : "수정하기") + '</button></span></h3><dl class="stu-dl rs-dl">' + t + "</dl>" + notes + '<div class="stu-actions stu-bottom ' + (st === "ok" ? "gb-four" : "stu-bottom2") + '">' + bt + "</div>";
+  }
+  $("rsBox").addEventListener("input", e => { const k = e.target.dataset.f; if (k) queue(S[page].sel, k, k === "types" ? [e.target.value] : e.target.value); });
+  function editGo() {
+    if (!edit) { edit = true; show(); const i = $("rsBox").querySelector(S[page].tab === "wait" ? ".gb-in" : '[data-f="consult"], .gb-in'); if (i) i.focus({ preventScroll: true }); return; }
+    flush().then(ok => { if (!ok) return toast("저장하지 못했어요. 적은 내용은 그대로 있으니 다시 눌러 주세요."); edit = false; render(); toast("저장했어요."); });
+  }
+  function to(v) { const id = S[page].sel, r = byId(id), end = isInq(r) ? "완료" : "중단"; act(id, v === "끝" ? { stage: end } : { status: v, stage: "" }, v === "끝" ? (isInq(r) ? "상담 완료로 옮겼어요." : "수업 중단으로 옮겼어요.") : v + "로 바꿨어요.".replace(/^로/, v === "확정" ? "으로" : "로")).then(ok => { if (ok) { edit = false; S[page].sel = ""; render(); } }); }
+  function del() {
+    const id = S[page].sel, r = byId(id);
+    dlg("삭제하기", '<p class="gb-ask">' + esc(r.name) + " 학생의 신청을 삭제할까요?\n삭제하면 되돌릴 수 없어요." + (r.src === "roadmap" ? "\n로드맵 관리자 페이지에서도 함께 지워져요." : "") + "</p>", "삭제하기", () => post({ action: "gb_delete", id: id }).then(x => { if (!x.ok) return x.error || "삭제하지 못했어요."; delete pend[id]; all = all.filter(o => o.id !== id); loadSeq++; lastJson = ""; S[page].sel = ""; edit = false; render(); toast("삭제했어요."); }));
+  }
+
+  // ── 작은 창 ──
+  let dlgFn = null;
+  function dlg(title, html, ok, fn) { $("dlgTitle").textContent = title; $("dlgBody").innerHTML = html; $("dlgOkBtn").textContent = ok; $("dlgOkBtn").disabled = false; $("dlgMsg").textContent = ""; dlgFn = fn; $("dlg").hidden = false; }
+  function dlgClose() { $("dlg").hidden = true; dlgFn = null; }
+  function dlgOk() { if (!dlgFn || $("dlgOkBtn").disabled) return; const f = dlgFn; $("dlgOkBtn").disabled = true; Promise.resolve(f()).then(err => { $("dlgOkBtn").disabled = false; if (err) $("dlgMsg").textContent = err; else if (dlgFn === f) dlgClose(); }); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { dlgClose(); ddClose(); } });
+  let toastT = 0; function toast(t) { $("toast").textContent = t; $("toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2200); }
+
+  const tsel = (id, v, a, b, st) => { let o = [], x = +v; for (let i = a; i <= b; i += st) o.push(i); if (!o.includes(x)) o.push(x); return '<select id="' + id + '">' + o.sort((p, q) => p - q).map(i => "<option" + (i === x ? " selected" : "") + ">" + two(i) + "</option>").join("") + "</select>"; };
+  function schedOpen() {
+    const id = S[page].sel, r = byId(id), inq = isInq(r), byDate = inq || !reg(r), m0 = min(inq ? r.scheduleStart : r.classStart), m1 = min(inq ? r.scheduleEnd : r.classEnd), a = m0 === null ? 13 * 60 : m0, b = m1 === null ? a + (inq ? 60 : byDate ? 90 : 150) : m1;
+    let day = DAYS.includes(r.classDay) ? r.classDay : "토";
+    dlg(r.name + (inq ? " 상담 일정 " : " 수업 일정 ") + (stat(r) === "wait" ? "확정" : "변경"), (byDate ? '<div class="rs-cf-lab">' + (inq ? "상담 날짜" : "특강 날짜") + '</div><div class="rs-cf-chips"><input type="date" id="cDate" class="rs-cf-date" value="' + esc((inq ? r.scheduleDate : r.classDate) || "") + '"></div>' : '<div class="rs-cf-lab">수업 요일</div><div class="rs-cf-chips" id="cDay">' + DAYS.map(d => '<button type="button" data-d="' + d + '" class="' + (d === day ? "on" : "") + '">' + d + "요일</button>").join("") + "</div>") + '<div class="rs-cf-lab">' + (inq ? "상담 시간" : "수업 시간") + '</div><div class="rs-cf-time">' + tsel("cSh", Math.floor(a / 60), 6, 23, 1) + "<i>:</i>" + tsel("cSm", a % 60, 0, 55, 5) + "<em>~</em>" + tsel("cEh", Math.floor(b / 60), 6, 23, 1) + "<i>:</i>" + tsel("cEm", b % 60, 0, 55, 5) + "</div>", stat(r) === "wait" ? "확정하기" : "저장하기", () => {
+      const s = $("cSh").value + ":" + $("cSm").value, e = $("cEh").value + ":" + $("cEm").value, date = byDate ? $("cDate").value : "";
+      if (min(e) <= min(s)) return "끝나는 시간이 시작 시간보다 뒤여야 해요.";
+      if (byDate && !date) return "날짜를 정해 주세요.";
+      if (!inq && byDate) { const w = new Date(date + "T00:00:00").getDay(); if (w !== 6 && w !== 0) return "특강 날짜는 토요일이나 일요일로 정해 주세요."; day = w ? "토" : "일"; }
+      const hit = all.find(o => o.id !== id && isInq(o) === inq && stat(o) === "ok" && (inq ? o.scheduleDate === date && min(s) < min(o.scheduleEnd) && min(e) > min(o.scheduleStart) : o.classDay === day && (reg(r) || reg(o) || o.classDate === date) && min(s) < min(o.classEnd) && min(e) > min(o.classStart)));
+      if (hit) return "이미 " + (inq ? "상담" : "수업") + "이 있는 시간이에요 (" + hit.name + " " + (inq ? hm(hit.scheduleStart) + " ~ " + hm(hit.scheduleEnd) : hit.classStart + " ~ " + hit.classEnd) + ").";
+      const k = t => t.slice(0, 2) + "시 " + t.slice(3) + "분";
+      return act(id, Object.assign({ status: "확정" }, stat(r) === "wait" ? { stage: "" } : {}, inq ? { scheduleDate: date, scheduleStart: k(s), scheduleEnd: k(e) } : { classDay: day, classDate: date, classStart: s, classEnd: e }), "일정을 저장했어요.").then(ok => { if (!ok) return "저장하지 못했어요. 다시 시도해 주세요."; pick(id); });
+    });
+    const c = $("cDay"); if (c) c.onclick = e => { if (!e.target.dataset.d) return; day = e.target.dataset.d; [...c.children].forEach(x => x.classList.toggle("on", x === e.target)); };
+  }
+  function addOpen() {
+    const inq = page === "inq", home = page === "home", F = (k, id, a) => "<label>" + k + '<input id="' + id + '" maxlength="40" autocomplete="off" ' + (a || "") + "></label>", sel = (k, id, o, v, w) => "<label" + (w ? ' class="w"' : "") + ">" + k + '<select id="' + id + '">' + o.map(x => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? " selected" : "") + ">" + esc(x[1]) + "</option>").join("") + "</select></label>";
+    dlg(inq ? "상담 문의 직접 추가" : home ? "수업 학생 직접 추가" : "수업 신청 직접 추가", '<div class="gb-form">' + F("학생 이름", "aName") + sel("출처", "aSrc", [["etc", "그 외"], ["insta", "INSTAGRAM"]], S[page].src === "insta" ? "insta" : "etc") + F("학교", "aSchool") + F("학년", "aGrade") + F("생년월일", "aBirth", 'placeholder="예: 2009-03-15"') + sel("신청한 사람", "aWho", [["학생", "학생"], ["학부모", "학부모"]]) + F("학생 연락처", "aSp", 'type="tel"') + F("학부모 연락처", "aPp", 'type="tel"') + (inq ? '<label class="w">가장 고민되는 점<textarea id="aTopic" rows="3" maxlength="1500"></textarea></label>' : sel("수업 종류", "aType", PROG.map(p => [p, p]), PROG[1], 1)) + "</div>", "추가하기", () => {
+      const v = i => $(i).value.trim(); if (!v("aName")) return "학생 이름을 적어 주세요.";
+      const d = { src: v("aSrc"), types: [inq ? "상담 문의" : v("aType")], name: v("aName"), schoolName: v("aSchool"), grade: v("aGrade"), birth: v("aBirth"), contactTo: v("aWho"), studentPhone: v("aSp"), parentPhone: v("aPp"), topic: inq ? v("aTopic") : "", status: home ? "확정" : "대기" };
+      return post({ action: "gb_create", data: d }).then(r => { if (!r.ok) return r.error || "추가하지 못했어요."; all.push(Object.assign(d, { id: r.id, createdAt: Date.now(), manual: true })); loadSeq++; lastJson = ""; S[page].q = ""; pick(r.id); toast("추가했어요."); if (home) setTimeout(schedOpen, 0); });
+    });
+    $("aName").focus();
+  }
+  function accOpen() {
+    dlg("아이디 · 비밀번호 변경", '<div class="gb-form"><label class="w">지금 비밀번호<input type="password" id="pNow" autocomplete="current-password"></label><label class="w">새 아이디 (그대로 쓰려면 비워 두세요)<input id="pId" maxlength="80" autocomplete="off" autocapitalize="none"></label><label class="w">새 비밀번호<input type="password" id="pNew" autocomplete="new-password"></label><label class="w">새 비밀번호 한 번 더<input type="password" id="pNew2" autocomplete="new-password"></label></div>', "변경하기", () => {
+      if ($("pNew").value.length < 4) return "새 비밀번호는 4자 이상이어야 해요."; if ($("pNew").value !== $("pNew2").value) return "새 비밀번호 두 개가 서로 달라요.";
+      return flush().then(() => post({ action: "gb_account", pw: $("pNow").value, newId: $("pId").value.trim(), newPw: $("pNew").value })).then(r => { if (!r.ok) return r.error || "바꾸지 못했어요."; token = r.token; store.set("gbAdmin", token); toast("변경했어요. 다음부터 새 비밀번호로 로그인해 주세요."); });
+    });
+  }
+  // 큰 상자의 아랫선을 왼쪽 로그아웃 버튼의 윗선에 맞춘다
+  function fit() {
+    const o = document.querySelector(".admin-side-logout"), wide = !document.documentElement.classList.contains("holo-full") && o.offsetParent, T = o.getBoundingClientRect().top;
+    document.querySelectorAll(".stu-wrap > section").forEach(e => { e.style.height = ""; if (!wide || !e.offsetHeight) return; const z = e.getBoundingClientRect().height / e.offsetHeight || 1; e.style.height = Math.max(480, (T - e.getBoundingClientRect().top - document.querySelector(".admin-main").scrollTop * 0) / z) + "px"; });
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(fit)); setTimeout(fit, 500);
+  gate(); if (token) { nav("home"); load(); }
+</script>
+</body>
+</html>
